@@ -1,0 +1,35 @@
+.jp-loading-overlay {
+  position: relative;
+}
+
+.jp-loading-overlay__layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-3);
+  border-radius: inherit;
+  background: color-mix(
+    in oklch,
+    var(--jp-color-bg),
+    transparent var(--jp-loading-overlay-transparency, 30%)
+  );
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-loading-overlay__message {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .jp-loading-overlay__layer {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,19 @@
+/* Doubled class so the square footprint wins over Button's size rules without depending on order. */
+.jp-button.jp-icon-button {
+  inline-size: var(--_height);
+  padding: 0;
+  border-radius: var(--jp-icon-button-radius, var(--jp-radius-md));
+  font-size: var(--jp-text-lg);
+}
+
+.jp-button.jp-icon-button[data-size="sm"] {
+  font-size: var(--jp-text-md);
+}
+
+.jp-button.jp-icon-button[data-size="lg"] {
+  font-size: var(--jp-text-xl);
+}
+
+.jp-button.jp-icon-button[data-shape="round"] {
+  border-radius: var(--jp-radius-full);
+}

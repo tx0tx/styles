@@ -1,0 +1,221 @@
+.jp-color-picker {
+  --_height: var(--jp-control-md);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--_height);
+  padding: 0 var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-color-picker-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-color-picker:hover:not(:disabled) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-color-picker:focus-visible {
+  border-color: var(--jp-color-ring);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-color-picker:disabled {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-color-picker[data-invalid],
+.jp-color-picker[data-invalid]:hover:not(:disabled) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-color-picker[data-invalid]:focus-visible {
+  outline-color: var(--jp-color-danger);
+}
+
+.jp-color-picker[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+
+  padding: 0 var(--jp-space-2);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-color-picker[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+
+  padding: 0 var(--jp-space-4);
+  font-size: var(--jp-text-md);
+}
+
+.jp-color-picker__swatch {
+  flex: none;
+  box-sizing: border-box;
+  width: 1.25em;
+  height: 1.25em;
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-sm);
+}
+
+.jp-color-picker__value {
+  flex: 1;
+  font-family: var(--jp-font-mono);
+  text-transform: uppercase;
+}
+
+.jp-color-picker__icon {
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-color-picker__positioner {
+  z-index: var(--jp-z-dropdown);
+  outline: none;
+}
+
+.jp-color-picker__popup {
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--jp-space-3);
+  width: 16rem;
+  max-width: var(--available-width);
+  padding: var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-color-picker-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-color-picker__popup[data-starting-style],
+.jp-color-picker__popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-color-picker__controls {
+  display: grid;
+  gap: var(--jp-space-3);
+  direction: ltr;
+}
+
+.jp-color-picker__area,
+.jp-color-picker__hue {
+  position: relative;
+  box-sizing: border-box;
+  border-radius: var(--jp-radius-sm);
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+
+/* Lightness blends toward white above 50% and black below it; saturation blends grey to the pure hue. */
+.jp-color-picker__area {
+  height: 9rem;
+  background:
+    linear-gradient(
+      to bottom,
+      hsl(0 0% 100%),
+      hsl(0 0% 100% / 0%) 50%,
+      hsl(0 0% 0% / 0%) 50%,
+      hsl(0 0% 0%)
+    ),
+    linear-gradient(
+      to right,
+      hsl(var(--jp-color-picker-hue) 0% 50%),
+      hsl(var(--jp-color-picker-hue) 100% 50%)
+    );
+}
+
+.jp-color-picker__hue {
+  height: var(--jp-space-3);
+  background: linear-gradient(
+    to right,
+    hsl(0 100% 50%),
+    hsl(60 100% 50%),
+    hsl(120 100% 50%),
+    hsl(180 100% 50%),
+    hsl(240 100% 50%),
+    hsl(300 100% 50%),
+    hsl(360 100% 50%)
+  );
+}
+
+.jp-color-picker__area-thumb,
+.jp-color-picker__hue-thumb {
+  position: absolute;
+  box-sizing: border-box;
+  width: var(--jp-space-4);
+  height: var(--jp-space-4);
+  border: var(--jp-space-0-5) solid var(--jp-color-surface);
+  border-radius: var(--jp-radius-full);
+  box-shadow: var(--jp-shadow-sm);
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.jp-color-picker__hue-thumb {
+  inset-block-start: 50%;
+}
+
+.jp-color-picker__area:focus-visible,
+.jp-color-picker__hue:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-color-picker__presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2);
+}
+
+.jp-color-picker__preset {
+  box-sizing: border-box;
+  width: var(--jp-space-6);
+  height: var(--jp-space-6);
+  padding: 0;
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-sm);
+  cursor: pointer;
+}
+
+.jp-color-picker__preset[aria-pressed="true"] {
+  outline: var(--jp-ring-width) solid var(--jp-color-fg);
+  outline-offset: var(--jp-space-0-5);
+}
+
+.jp-color-picker__preset:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-space-0-5);
+}
+
+@media (forced-colors: active) {
+  .jp-color-picker__area-thumb,
+  .jp-color-picker__hue-thumb {
+    border-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .jp-color-picker__preset[aria-pressed="true"] {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,19 @@
+.jp-sticky {
+  position: sticky;
+  inset-block-start: var(--jp-sticky-offset, 0);
+  z-index: var(--jp-z-sticky);
+}
+
+/*
+ * Absolutely positioned so it takes no part in flex or grid gaps. The translation moves it up by
+ * the offset plus its own height, so it leaves the viewport exactly when the element sticks.
+ */
+.jp-sticky__sentinel {
+  position: absolute;
+  display: block;
+  inline-size: var(--jp-border-width);
+  block-size: var(--jp-border-width);
+  transform: translateY(calc(-1 * (var(--jp-sticky-offset, 0) + var(--jp-border-width))));
+  visibility: hidden;
+  pointer-events: none;
+}

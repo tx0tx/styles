@@ -1,0 +1,68 @@
+.jp-pin-input {
+  --_size: var(--jp-control-lg);
+
+  display: inline-flex;
+  gap: var(--jp-space-2);
+}
+
+.jp-pin-input[data-size="sm"] {
+  --_size: var(--jp-control-md);
+}
+
+.jp-pin-input[data-size="lg"] {
+  --_size: var(--jp-control-lg);
+  --_slot-font-size: var(--jp-text-xl);
+}
+
+.jp-pin-input__slot {
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  padding: 0;
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-pin-input-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-mono);
+  font-size: var(--_slot-font-size, var(--jp-text-lg));
+  line-height: 1;
+  text-align: center;
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-pin-input__slot:hover:not(:disabled) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-pin-input__slot:focus-visible {
+  border-color: var(--jp-color-ring);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-pin-input__slot:disabled {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-pin-input__slot[aria-invalid="true"],
+.jp-pin-input__slot[aria-invalid="true"]:hover:not(:disabled) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-pin-input__slot[aria-invalid="true"]:focus-visible {
+  outline-color: var(--jp-color-danger);
+}
+
+.jp-pin-input__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

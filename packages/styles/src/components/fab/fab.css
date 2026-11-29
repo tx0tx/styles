@@ -1,0 +1,41 @@
+.jp-button.jp-fab {
+  inline-size: var(--_height);
+  padding: 0;
+  border-radius: var(--jp-fab-radius, var(--jp-radius-full));
+  box-shadow: var(--jp-shadow-lg);
+  font-size: var(--jp-text-xl);
+}
+
+.jp-button.jp-fab[data-extended] {
+  inline-size: auto;
+  padding-inline: var(--jp-space-5);
+}
+
+.jp-button.jp-fab[data-extended] {
+  font-size: var(--jp-text-md);
+}
+
+.jp-button.jp-fab:not([data-position="static"]) {
+  position: fixed;
+  z-index: var(--jp-z-sticky);
+}
+
+.jp-button.jp-fab[data-position="bottom-end"] {
+  inset-block-end: var(--jp-fab-offset, var(--jp-space-6));
+  inset-inline-end: var(--jp-fab-offset, var(--jp-space-6));
+}
+
+.jp-button.jp-fab[data-position="bottom-start"] {
+  inset-block-end: var(--jp-fab-offset, var(--jp-space-6));
+  inset-inline-start: var(--jp-fab-offset, var(--jp-space-6));
+}
+
+.jp-button.jp-fab[data-position="top-end"] {
+  inset-block-start: var(--jp-fab-offset, var(--jp-space-6));
+  inset-inline-end: var(--jp-fab-offset, var(--jp-space-6));
+}
+
+.jp-button.jp-fab[data-position="top-start"] {
+  inset-block-start: var(--jp-fab-offset, var(--jp-space-6));
+  inset-inline-start: var(--jp-fab-offset, var(--jp-space-6));
+}

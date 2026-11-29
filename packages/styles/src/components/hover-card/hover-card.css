@@ -1,0 +1,125 @@
+.jp-hover-card__trigger {
+  border-radius: var(--jp-radius-sm);
+  color: var(--jp-color-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklch, currentcolor 50%, transparent);
+  text-underline-offset: var(--jp-space-0-5);
+  outline: none;
+  transition: text-decoration-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-hover-card__trigger:hover,
+.jp-hover-card__trigger[data-popup-open] {
+  text-decoration-color: currentcolor;
+}
+
+.jp-hover-card__trigger:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-hover-card__positioner {
+  z-index: var(--jp-z-dropdown);
+}
+
+.jp-hover-card {
+  --_max-width: 20rem;
+
+  position: relative;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(var(--_max-width), var(--available-width, 100vw));
+  padding: var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-hover-card-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-hover-card[data-starting-style],
+.jp-hover-card[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-hover-card__arrow {
+  --_size: var(--jp-space-2);
+
+  width: calc(var(--_size) * 2);
+  height: var(--_size);
+  overflow: clip;
+}
+
+.jp-hover-card__arrow::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--_size) * sqrt(2));
+  height: calc(var(--_size) * sqrt(2));
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-surface-raised);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+/* data-side is the rendered side, so these rules are physical; the inline-* values appear only
+   when the content asked for a logical side. */
+.jp-hover-card__arrow[data-side="bottom"] {
+  top: calc(-1 * var(--_size));
+}
+
+.jp-hover-card__arrow[data-side="top"] {
+  bottom: calc(-1 * var(--_size));
+  rotate: 180deg;
+}
+
+.jp-hover-card__arrow[data-side="left"] {
+  right: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-hover-card__arrow[data-side="right"] {
+  left: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-hover-card__arrow[data-side="inline-start"] {
+  inset-inline-end: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-hover-card__arrow[data-side="inline-end"] {
+  inset-inline-start: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-hover-card__arrow[data-side="inline-start"]:dir(rtl) {
+  rotate: -90deg;
+}
+
+.jp-hover-card__arrow[data-side="inline-end"]:dir(rtl) {
+  rotate: 90deg;
+}
+
+@media (forced-colors: active) {
+  .jp-hover-card {
+    border-color: CanvasText;
+  }
+
+  .jp-hover-card__arrow::before {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .jp-hover-card__trigger {
+    color: LinkText;
+  }
+}

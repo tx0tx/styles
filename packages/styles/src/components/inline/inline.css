@@ -1,0 +1,39 @@
+.jp-inline {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--jp-inline-gap, var(--jp-space-2));
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.jp-inline[data-wrap] {
+  flex-wrap: wrap;
+}
+
+.jp-inline[data-align="start"] {
+  align-items: flex-start;
+}
+
+.jp-inline[data-align="end"] {
+  align-items: flex-end;
+}
+
+.jp-inline[data-align="baseline"] {
+  align-items: baseline;
+}
+
+.jp-inline[data-align="stretch"] {
+  align-items: stretch;
+}
+
+.jp-inline[data-justify="center"] {
+  justify-content: center;
+}
+
+.jp-inline[data-justify="end"] {
+  justify-content: flex-end;
+}
+
+.jp-inline[data-justify="between"] {
+  justify-content: space-between;
+}

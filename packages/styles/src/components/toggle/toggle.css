@@ -1,0 +1,77 @@
+.jp-toggle {
+  --_height: var(--jp-control-md);
+  --_pad: var(--jp-space-3);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--_height);
+  min-inline-size: var(--_height);
+  padding: 0 var(--_pad);
+  border: var(--jp-border-width) solid transparent;
+  border-radius: var(--jp-toggle-radius, var(--jp-radius-md));
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-toggle:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-toggle[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+  --_pad: var(--jp-space-2);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-toggle[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+  --_pad: var(--jp-space-4);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-toggle[data-variant="outline"] {
+  border-color: var(--jp-color-border-strong);
+}
+
+.jp-toggle:hover:not([data-pressed], [data-disabled]) {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+/* Hover excludes pressed above, so the pressed fill is never replaced under the pointer. */
+.jp-toggle[data-pressed] {
+  border-color: transparent;
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-toggle[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .jp-toggle[data-pressed] {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

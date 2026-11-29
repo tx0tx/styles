@@ -1,0 +1,47 @@
+.jp-toggle-group {
+  display: inline-flex;
+  flex-direction: row;
+  gap: var(--jp-toggle-group-gap, var(--jp-space-1));
+}
+
+.jp-toggle-group[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.jp-toggle-group[data-variant="outline"] {
+  gap: 0;
+}
+
+/* Overlap by one border so adjacent outlines collapse into one line. */
+.jp-toggle-group[data-variant="outline"][data-orientation="horizontal"]
+  > .jp-toggle-group__item:not(:first-child) {
+  margin-inline-start: calc(var(--jp-border-width) * -1);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.jp-toggle-group[data-variant="outline"][data-orientation="horizontal"]
+  > .jp-toggle-group__item:not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.jp-toggle-group[data-variant="outline"][data-orientation="vertical"]
+  > .jp-toggle-group__item:not(:first-child) {
+  margin-block-start: calc(var(--jp-border-width) * -1);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.jp-toggle-group[data-variant="outline"][data-orientation="vertical"]
+  > .jp-toggle-group__item:not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* A pressed item drops its border colour, so lift it above neighbours to keep its fill whole. */
+.jp-toggle-group[data-variant="outline"]
+  > .jp-toggle-group__item:is([data-pressed], :focus-visible) {
+  position: relative;
+  z-index: 1;
+}

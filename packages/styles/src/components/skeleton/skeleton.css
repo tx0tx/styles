@@ -1,0 +1,75 @@
+.jp-skeleton {
+  --_base: var(--jp-color-bg-muted);
+  --_shine: var(--jp-color-bg-subtle);
+
+  display: block;
+  box-sizing: border-box;
+  border-radius: var(--jp-skeleton-radius, var(--jp-radius-sm));
+}
+
+.jp-skeleton:not([data-lines]),
+.jp-skeleton__line {
+  background: linear-gradient(90deg, var(--_base) 30%, var(--_shine) 50%, var(--_base) 70%);
+  background-size: 300% 100%;
+  animation: jp-skeleton-shimmer calc(var(--jp-duration-slow) * 5) linear infinite;
+}
+
+.jp-skeleton[data-variant="text"] {
+  width: 100%;
+  height: 1em;
+  font-size: var(--jp-text-md);
+}
+
+.jp-skeleton[data-variant="rect"] {
+  width: 100%;
+  height: var(--jp-space-24);
+  border-radius: var(--jp-skeleton-radius, var(--jp-radius-md));
+}
+
+.jp-skeleton[data-variant="circle"] {
+  width: var(--jp-space-10);
+  height: var(--jp-space-10);
+  border-radius: var(--jp-radius-full);
+}
+
+.jp-skeleton[data-lines] {
+  display: grid;
+  gap: var(--jp-space-2);
+  height: auto;
+}
+
+.jp-skeleton__line {
+  display: block;
+  height: 1em;
+  border-radius: inherit;
+}
+
+.jp-skeleton__line:last-child {
+  width: var(--jp-skeleton-last-line-width, 60%);
+}
+
+@keyframes jp-skeleton-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* A moving shimmer is motion; hold a flat fill instead. */
+@media (prefers-reduced-motion: reduce) {
+  .jp-skeleton:not([data-lines]),
+  .jp-skeleton__line {
+    background: var(--_base);
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-skeleton:not([data-lines]),
+  .jp-skeleton__line {
+    background: GrayText;
+  }
+}

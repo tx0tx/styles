@@ -1,0 +1,160 @@
+.jp-date-range-picker {
+  --_height: var(--jp-control-md);
+
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.jp-date-range-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--_height);
+  padding: 0 var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-date-range-picker-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-align: start;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-date-range-picker__trigger[data-clearable] {
+  padding-inline-end: calc(var(--_height) + var(--jp-space-1));
+}
+
+.jp-date-range-picker__trigger:hover:not(:disabled) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-date-range-picker__trigger:focus-visible {
+  border-color: var(--jp-color-ring);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-date-range-picker__trigger:disabled {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-date-range-picker[data-invalid] .jp-date-range-picker__trigger,
+.jp-date-range-picker[data-invalid] .jp-date-range-picker__trigger:hover:not(:disabled) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-date-range-picker[data-invalid] .jp-date-range-picker__trigger:focus-visible {
+  outline-color: var(--jp-color-danger);
+}
+
+.jp-date-range-picker[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+}
+
+.jp-date-range-picker[data-size="sm"] .jp-date-range-picker__trigger {
+  padding-inline: var(--jp-space-2);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-date-range-picker[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+}
+
+.jp-date-range-picker[data-size="lg"] .jp-date-range-picker__trigger {
+  padding-inline: var(--jp-space-4);
+  font-size: var(--jp-text-md);
+}
+
+.jp-date-range-picker__icon {
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-date-range-picker__value {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-date-range-picker__value[data-placeholder] {
+  color: var(--jp-color-fg-subtle);
+}
+
+.jp-date-range-picker__clear {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--jp-space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: calc(var(--_height) - var(--jp-space-2));
+  height: calc(var(--_height) - var(--jp-space-2));
+  margin-block: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  cursor: pointer;
+}
+
+.jp-date-range-picker__clear:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-date-range-picker__clear:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: 0;
+}
+
+.jp-date-range-picker__positioner {
+  z-index: var(--jp-z-dropdown);
+  outline: none;
+}
+
+.jp-date-range-picker__popup {
+  box-sizing: border-box;
+  max-width: var(--available-width);
+  padding: var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-date-range-picker-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-date-range-picker__popup[data-starting-style],
+.jp-date-range-picker__popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-date-range-picker__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-4);
+}
+
+.jp-date-range-picker__presets {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--jp-space-1);
+  min-width: 8rem;
+}

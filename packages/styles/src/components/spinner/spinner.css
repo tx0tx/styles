@@ -1,0 +1,69 @@
+.jp-spinner {
+  --_color: var(--jp-color-accent-text);
+  --_size: var(--jp-space-6);
+  --_stroke: var(--jp-space-0-5);
+
+  position: relative;
+  display: inline-flex;
+  color: var(--_color);
+}
+
+.jp-spinner[data-size="sm"] {
+  --_size: var(--jp-space-4);
+}
+
+.jp-spinner[data-size="lg"] {
+  --_size: var(--jp-space-10);
+  --_stroke: var(--jp-space-1);
+}
+
+.jp-spinner[data-tone="neutral"] {
+  --_color: var(--jp-color-fg-muted);
+}
+
+.jp-spinner[data-tone="current"] {
+  --_color: currentcolor;
+}
+
+.jp-spinner__ring {
+  box-sizing: border-box;
+  width: var(--_size);
+  height: var(--_size);
+  border: var(--_stroke) solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: var(--jp-radius-full);
+  animation: jp-spinner-spin calc(var(--jp-duration-slow) * 2) linear infinite;
+}
+
+.jp-spinner__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes jp-spinner-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* A rotating arc is motion; show a static dotted ring instead. */
+@media (prefers-reduced-motion: reduce) {
+  .jp-spinner__ring {
+    border-style: dotted;
+    border-color: currentcolor;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-spinner {
+    --_color: CanvasText;
+  }
+}

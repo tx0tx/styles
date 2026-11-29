@@ -1,0 +1,31 @@
+/* Doubled class so these rules win over alert.css regardless of stylesheet order. */
+.jp-alert.jp-banner {
+  --jp-alert-radius: 0;
+
+  width: 100%;
+  border-inline-width: 0;
+  padding-inline: var(--jp-banner-padding-inline, var(--jp-space-4));
+}
+
+.jp-alert.jp-banner[data-sticky] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--jp-z-sticky);
+}
+
+.jp-banner__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-2) var(--jp-space-4);
+}
+
+.jp-banner__message {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.jp-banner__action {
+  flex: none;
+}

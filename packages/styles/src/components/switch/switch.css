@@ -1,0 +1,109 @@
+.jp-switch {
+  --_thumb: var(--jp-space-4);
+  --_inset: var(--jp-space-0-5);
+  --_track-height: calc(var(--_thumb) + var(--_inset) * 2);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  cursor: pointer;
+}
+
+.jp-switch[data-size="sm"] {
+  --_thumb: var(--jp-space-3);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-switch[data-size="lg"] {
+  --_thumb: var(--jp-space-5);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-switch[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-switch__track {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(var(--_thumb) * 2 + var(--_inset) * 2);
+  height: var(--_track-height);
+  /* Centres the track on the first text line whatever the size. */
+  margin-block: calc((1lh - var(--_track-height)) / 2);
+  padding: var(--_inset);
+  border: 0;
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-border-strong);
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-switch__track:hover:not([data-disabled]) {
+  background: var(--jp-color-fg-muted);
+}
+
+.jp-switch__track[data-checked],
+.jp-switch__track[data-checked]:hover:not([data-disabled]) {
+  background: var(--jp-color-accent);
+}
+
+.jp-switch__track:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-switch__thumb {
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-surface);
+  box-shadow: var(--jp-shadow-sm);
+  transition: translate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-switch__thumb[data-checked] {
+  translate: var(--_thumb);
+}
+
+.jp-switch__label {
+  min-width: 0;
+}
+
+.jp-switch__thumb[data-checked]:dir(rtl) {
+  translate: calc(var(--_thumb) * -1);
+}
+
+@media (forced-colors: active) {
+  .jp-switch__track,
+  .jp-switch__track:hover:not([data-disabled]) {
+    border: var(--jp-border-width) solid CanvasText;
+    background: Canvas;
+    forced-color-adjust: none;
+  }
+
+  .jp-switch__track[data-checked],
+  .jp-switch__track[data-checked]:hover:not([data-disabled]) {
+    border-color: Highlight;
+    background: Highlight;
+  }
+
+  .jp-switch__thumb {
+    background: CanvasText;
+  }
+
+  .jp-switch__track[data-checked] .jp-switch__thumb {
+    background: HighlightText;
+  }
+
+  .jp-switch__track:focus-visible {
+    outline-color: Highlight;
+  }
+}

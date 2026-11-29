@@ -1,0 +1,79 @@
+.jp-resizable {
+  display: flex;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-resizable[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+/* A zero basis lets the size act as a pure ratio, so handles never push the group past 100%. */
+.jp-resizable__panel {
+  flex: var(--jp-resizable-size, 1) 1 0%;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.jp-resizable__handle {
+  position: relative;
+  flex: none;
+  background: var(--jp-resizable-handle-color, var(--jp-color-border));
+  touch-action: none;
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-resizable__handle[data-orientation="horizontal"] {
+  inline-size: var(--jp-border-width);
+  cursor: col-resize;
+}
+
+.jp-resizable__handle[data-orientation="vertical"] {
+  block-size: var(--jp-border-width);
+  cursor: row-resize;
+}
+
+/* The visible rule is thin; this pseudo-element widens the pointer target around it. */
+.jp-resizable__handle::before {
+  position: absolute;
+  content: "";
+}
+
+.jp-resizable__handle[data-orientation="horizontal"]::before {
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--jp-space-1));
+}
+
+.jp-resizable__handle[data-orientation="vertical"]::before {
+  inset-inline: 0;
+  inset-block: calc(-1 * var(--jp-space-1));
+}
+
+.jp-resizable__handle:hover,
+.jp-resizable__handle[data-dragging] {
+  background: var(--jp-color-accent);
+}
+
+.jp-resizable__handle:focus-visible {
+  background: var(--jp-color-accent);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-resizable__handle {
+    background: CanvasText;
+  }
+
+  .jp-resizable__handle:hover,
+  .jp-resizable__handle[data-dragging],
+  .jp-resizable__handle:focus-visible {
+    background: Highlight;
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,4 @@
+/*
+ * RangeSlider is drawn with the Slider classes (`jp-slider*`), so it needs no rules of its own.
+ * Load slider.css with it (the bundled styles.css already does).
+ */

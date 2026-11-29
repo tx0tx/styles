@@ -1,0 +1,40 @@
+.jp-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-4);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--jp-font-sans);
+}
+
+.jp-fieldset[data-variant="boxed"] {
+  padding: var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-fieldset-radius, var(--jp-radius-md));
+}
+
+.jp-fieldset__legend {
+  margin-block-end: var(--jp-space-3);
+  padding: 0;
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-fieldset__legend[data-visually-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jp-fieldset:disabled {
+  opacity: 0.6;
+}

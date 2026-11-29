@@ -1,0 +1,4 @@
+/* The container only receives focus when it holds nothing tabbable, so it needs no ring. */
+.jp-focus-trap:focus {
+  outline: none;
+}

@@ -1,0 +1,105 @@
+.jp-progress {
+  --_fill: var(--jp-color-accent);
+  --_height: var(--jp-space-2);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--jp-space-1-5) var(--jp-space-3);
+  width: 100%;
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-progress[data-size="sm"] {
+  --_height: var(--jp-space-1);
+}
+
+.jp-progress[data-size="lg"] {
+  --_height: var(--jp-space-3);
+}
+
+.jp-progress[data-tone="neutral"] {
+  --_fill: var(--jp-color-fg);
+}
+
+.jp-progress[data-tone="success"] {
+  --_fill: var(--jp-color-success);
+}
+
+.jp-progress[data-tone="warning"] {
+  --_fill: var(--jp-color-warning);
+}
+
+.jp-progress[data-tone="danger"] {
+  --_fill: var(--jp-color-danger);
+}
+
+.jp-progress__label {
+  color: var(--jp-color-fg);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-progress__value {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--jp-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-progress__track {
+  position: relative;
+  grid-column: 1 / -1;
+  height: var(--_height);
+  overflow: hidden;
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-progress__indicator {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+  transition: width var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-progress__indicator[data-indeterminate] {
+  position: absolute;
+  inset-inline-start: 0;
+  width: var(--jp-progress-indeterminate-width, 40%);
+  animation: jp-progress-slide calc(var(--jp-duration-slow) * 4) var(--jp-ease-in-out) infinite;
+}
+
+@keyframes jp-progress-slide {
+  from {
+    translate: -100% 0;
+  }
+
+  to {
+    translate: 250% 0;
+  }
+}
+
+/* A sliding bar is motion; show a static striped bar instead. */
+@media (prefers-reduced-motion: reduce) {
+  .jp-progress__indicator[data-indeterminate] {
+    inset-inline-end: 0;
+    width: auto;
+    animation: none;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--_fill) 0 var(--jp-space-2),
+      transparent var(--jp-space-2) var(--jp-space-4)
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-progress__track {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+
+  .jp-progress__indicator {
+    background: Highlight;
+  }
+}

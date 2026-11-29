@@ -1,0 +1,149 @@
+/* :where() keeps element rules at class specificity so authors can override them. */
+.jp-prose {
+  --_size: var(--jp-text-md);
+  --_leading: var(--jp-leading-md);
+
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--_size);
+  line-height: var(--_leading);
+}
+
+.jp-prose[data-size="sm"] {
+  --_size: var(--jp-text-sm);
+  --_leading: var(--jp-leading-sm);
+}
+
+.jp-prose[data-size="lg"] {
+  --_size: var(--jp-text-lg);
+  --_leading: var(--jp-leading-lg);
+}
+
+.jp-prose > :where(:first-child) {
+  margin-block-start: 0;
+}
+
+.jp-prose > :where(:last-child) {
+  margin-block-end: 0;
+}
+
+.jp-prose :where(p, ul, ol, blockquote, pre, table, figure, hr, img) {
+  margin-block: var(--jp-space-4);
+}
+
+.jp-prose :where(h1, h2, h3, h4, h5, h6) {
+  margin-block: var(--jp-space-8) var(--jp-space-3);
+  font-family: var(--jp-font-display);
+  font-weight: var(--jp-weight-semibold);
+  text-wrap: balance;
+}
+
+.jp-prose :where(h1) {
+  font-size: var(--jp-text-3xl);
+  line-height: var(--jp-leading-3xl);
+}
+
+.jp-prose :where(h2) {
+  font-size: var(--jp-text-2xl);
+  line-height: var(--jp-leading-2xl);
+}
+
+.jp-prose :where(h3) {
+  font-size: var(--jp-text-xl);
+  line-height: var(--jp-leading-xl);
+}
+
+.jp-prose :where(h4, h5, h6) {
+  font-size: var(--jp-text-lg);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-prose :where(ul, ol) {
+  padding-inline-start: var(--jp-space-6);
+}
+
+.jp-prose :where(li) {
+  margin-block: var(--jp-space-1);
+}
+
+.jp-prose :where(li > ul, li > ol) {
+  margin-block: var(--jp-space-1);
+}
+
+.jp-prose :where(a) {
+  color: var(--jp-color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jp-prose :where(a:hover) {
+  color: var(--jp-color-accent-hover);
+}
+
+.jp-prose :where(a:focus-visible) {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+  border-radius: var(--jp-radius-sm);
+}
+
+.jp-prose :where(strong) {
+  font-weight: var(--jp-weight-semibold);
+}
+
+.jp-prose :where(code, kbd) {
+  padding-block: var(--jp-space-0-5);
+  padding-inline: var(--jp-space-1-5);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-color-bg-muted);
+  font-family: var(--jp-font-mono);
+  font-size: 0.9em;
+}
+
+.jp-prose :where(pre) {
+  overflow-x: auto;
+  padding: var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-prose :where(pre code) {
+  padding: 0;
+  background: none;
+  font-size: var(--jp-text-sm);
+}
+
+.jp-prose :where(blockquote) {
+  padding-inline-start: var(--jp-space-4);
+  border-inline-start: var(--jp-space-1) solid var(--jp-color-border-strong);
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-prose :where(hr) {
+  border: 0;
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+}
+
+.jp-prose :where(img) {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--jp-radius-md);
+}
+
+.jp-prose :where(table) {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--jp-text-sm);
+}
+
+.jp-prose :where(th, td) {
+  padding: var(--jp-space-2) var(--jp-space-3);
+  border-block-end: var(--jp-border-width) solid var(--jp-color-border);
+  text-align: start;
+}
+
+.jp-prose :where(th) {
+  border-block-end-color: var(--jp-color-border-strong);
+  font-weight: var(--jp-weight-semibold);
+}

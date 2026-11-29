@@ -1,0 +1,35 @@
+.jp-empty-state.jp-error-state .jp-empty-state__icon {
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-error-state__detail {
+  width: 100%;
+  margin-block-start: var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  text-align: start;
+}
+
+.jp-error-state__summary {
+  width: fit-content;
+  margin-inline: auto;
+  border-radius: var(--jp-radius-sm);
+  cursor: pointer;
+}
+
+.jp-error-state__summary:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-error-state__detail-body {
+  margin-block-start: var(--jp-space-2);
+  padding: var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-bg-subtle);
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+  overflow-wrap: anywhere;
+}

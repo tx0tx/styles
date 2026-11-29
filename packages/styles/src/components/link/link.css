@@ -1,0 +1,58 @@
+.jp-link {
+  border-radius: var(--jp-radius-sm);
+  color: var(--jp-color-accent-text);
+  font-family: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: var(--jp-link-underline-offset, 0.2em);
+  transition: color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-link[data-tone="neutral"] {
+  color: var(--jp-color-fg);
+}
+
+.jp-link[data-tone="inherit"] {
+  color: inherit;
+}
+
+.jp-link[data-tone="accent"]:hover {
+  color: var(--jp-color-accent-hover);
+}
+
+.jp-link[data-tone="neutral"]:hover {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-link[data-underline="hover"],
+.jp-link[data-underline="none"] {
+  text-decoration-line: none;
+}
+
+.jp-link[data-underline="hover"]:hover,
+.jp-link[data-underline="hover"]:focus-visible {
+  text-decoration-line: underline;
+}
+
+.jp-link:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-link__hint {
+  position: absolute;
+  overflow: hidden;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (forced-colors: active) {
+  .jp-link {
+    color: LinkText;
+  }
+}

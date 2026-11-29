@@ -1,0 +1,88 @@
+.jp-alert-dialog__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  background: color-mix(in oklch, var(--jp-color-backdrop) 55%, transparent);
+  transition: opacity var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-alert-dialog__backdrop[data-starting-style],
+.jp-alert-dialog__backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.jp-alert-dialog__viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  display: grid;
+  place-items: center;
+  padding: var(--jp-space-4);
+  overflow-y: auto;
+}
+
+.jp-alert-dialog {
+  --_width: 26rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-6);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--_width);
+  padding: var(--jp-space-6);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-alert-dialog-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-lg);
+  font-family: var(--jp-font-sans);
+  outline: none;
+  transition:
+    opacity var(--jp-duration-normal) var(--jp-ease-out),
+    scale var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-alert-dialog[data-starting-style],
+.jp-alert-dialog[data-ending-style] {
+  opacity: 0;
+  scale: 0.96;
+}
+
+.jp-alert-dialog[data-size="md"] {
+  --_width: 32rem;
+}
+
+.jp-alert-dialog__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+}
+
+.jp-alert-dialog__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-lg);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-alert-dialog__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-alert-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--jp-space-3);
+}
+
+@media (forced-colors: active) {
+  .jp-alert-dialog {
+    border-color: CanvasText;
+  }
+}

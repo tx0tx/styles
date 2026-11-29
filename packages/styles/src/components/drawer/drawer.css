@@ -1,0 +1,220 @@
+.jp-drawer__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  background: color-mix(in oklch, var(--jp-color-backdrop) 55%, transparent);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity var(--jp-duration-slow) var(--jp-ease-out);
+}
+
+.jp-drawer__backdrop[data-starting-style],
+.jp-drawer__backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.jp-drawer__backdrop[data-swiping] {
+  transition-duration: 0ms;
+}
+
+.jp-drawer__viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  display: flex;
+  overflow: hidden;
+}
+
+/* A non-modal drawer must not swallow clicks meant for the page behind it. */
+.jp-drawer__viewport:not([data-modal]) {
+  pointer-events: none;
+}
+
+/* The edge is physical: the swipe direction was already resolved against the reading direction. */
+.jp-drawer__viewport[data-edge="left"] {
+  justify-content: flex-start;
+}
+
+.jp-drawer__viewport[data-edge="right"] {
+  justify-content: flex-end;
+}
+
+.jp-drawer__viewport[data-edge="up"] {
+  align-items: flex-start;
+}
+
+.jp-drawer__viewport[data-edge="down"] {
+  align-items: flex-end;
+}
+
+.jp-drawer {
+  --_extent: 24rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 0 solid var(--jp-color-border);
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-lg);
+  font-family: var(--jp-font-sans);
+  outline: none;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(var(--drawer-swipe-movement-x, 0px), var(--drawer-swipe-movement-y, 0px));
+  transition: transform var(--jp-duration-slow) var(--jp-ease-out);
+}
+
+.jp-drawer[data-swiping] {
+  transition-duration: 0ms;
+}
+
+.jp-drawer[data-ending-style] {
+  transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--jp-duration-slow));
+}
+
+.jp-drawer[data-size="sm"] {
+  --_extent: 18rem;
+}
+
+.jp-drawer[data-size="lg"] {
+  --_extent: 36rem;
+}
+
+.jp-drawer[data-size="full"] {
+  --_extent: 100%;
+}
+
+.jp-drawer[data-swipe-direction="left"],
+.jp-drawer[data-swipe-direction="right"] {
+  width: min(var(--_extent), 100%);
+  height: 100%;
+}
+
+.jp-drawer[data-swipe-direction="up"],
+.jp-drawer[data-swipe-direction="down"] {
+  width: 100%;
+  max-height: min(var(--_extent), 100%);
+}
+
+.jp-drawer[data-swipe-direction="left"] {
+  border-right-width: var(--jp-border-width);
+}
+
+.jp-drawer[data-swipe-direction="right"] {
+  border-left-width: var(--jp-border-width);
+}
+
+.jp-drawer[data-swipe-direction="up"] {
+  border-bottom-width: var(--jp-border-width);
+  border-bottom-left-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
+  border-bottom-right-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
+}
+
+.jp-drawer[data-swipe-direction="down"] {
+  border-top-width: var(--jp-border-width);
+  border-top-left-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
+  border-top-right-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
+}
+
+.jp-drawer[data-swipe-direction="left"][data-starting-style],
+.jp-drawer[data-swipe-direction="left"][data-ending-style] {
+  transform: translateX(-100%);
+}
+
+.jp-drawer[data-swipe-direction="right"][data-starting-style],
+.jp-drawer[data-swipe-direction="right"][data-ending-style] {
+  transform: translateX(100%);
+}
+
+.jp-drawer[data-swipe-direction="up"][data-starting-style],
+.jp-drawer[data-swipe-direction="up"][data-ending-style] {
+  transform: translateY(-100%);
+}
+
+.jp-drawer[data-swipe-direction="down"][data-starting-style],
+.jp-drawer[data-swipe-direction="down"][data-ending-style] {
+  transform: translateY(100%);
+}
+
+.jp-drawer__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  touch-action: auto;
+}
+
+.jp-drawer__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  padding-block: var(--jp-space-6) 0;
+  padding-inline: var(--jp-space-6) var(--jp-space-12);
+}
+
+.jp-drawer__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-lg);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-drawer__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-drawer__body {
+  flex: 1;
+  padding: var(--jp-space-4) var(--jp-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-drawer__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--jp-space-3);
+  padding: var(--jp-space-4) var(--jp-space-6) var(--jp-space-6);
+}
+
+.jp-drawer__close {
+  position: absolute;
+  inset-block-start: var(--jp-space-4);
+  inset-inline-end: var(--jp-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--jp-control-sm);
+  height: var(--jp-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-md);
+  cursor: pointer;
+}
+
+.jp-drawer__close:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-drawer__close:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-drawer {
+    border-color: CanvasText;
+  }
+}

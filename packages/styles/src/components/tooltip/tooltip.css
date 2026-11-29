@@ -1,0 +1,104 @@
+.jp-tooltip__positioner {
+  z-index: var(--jp-z-tooltip);
+}
+
+.jp-tooltip {
+  --_max-width: 18rem;
+
+  position: relative;
+  box-sizing: border-box;
+  max-width: min(var(--_max-width), var(--available-width, 100vw));
+  padding: var(--jp-space-1) var(--jp-space-2);
+  border: var(--jp-border-width) solid var(--jp-color-fg);
+  border-radius: var(--jp-tooltip-radius, var(--jp-radius-sm));
+  background: var(--jp-color-fg);
+  color: var(--jp-color-bg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+  overflow-wrap: anywhere;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-tooltip[data-starting-style],
+.jp-tooltip[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-tooltip[data-instant] {
+  transition: none;
+}
+
+.jp-tooltip__arrow {
+  --_size: var(--jp-space-1-5);
+
+  width: calc(var(--_size) * 2);
+  height: var(--_size);
+  overflow: clip;
+}
+
+.jp-tooltip__arrow::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--_size) * sqrt(2));
+  height: calc(var(--_size) * sqrt(2));
+  background: var(--jp-color-fg);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+/* data-side is the rendered side, so these rules are physical; the inline-* values appear only
+   when the content asked for a logical side. */
+.jp-tooltip__arrow[data-side="bottom"] {
+  top: calc(-1 * var(--_size));
+}
+
+.jp-tooltip__arrow[data-side="top"] {
+  bottom: calc(-1 * var(--_size));
+  rotate: 180deg;
+}
+
+.jp-tooltip__arrow[data-side="left"] {
+  right: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-tooltip__arrow[data-side="right"] {
+  left: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-tooltip__arrow[data-side="inline-start"] {
+  inset-inline-end: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-tooltip__arrow[data-side="inline-end"] {
+  inset-inline-start: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-tooltip__arrow[data-side="inline-start"]:dir(rtl) {
+  rotate: -90deg;
+}
+
+.jp-tooltip__arrow[data-side="inline-end"]:dir(rtl) {
+  rotate: 90deg;
+}
+
+@media (forced-colors: active) {
+  .jp-tooltip {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .jp-tooltip__arrow::before {
+    background: CanvasText;
+  }
+}

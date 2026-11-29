@@ -1,0 +1,43 @@
+.jp-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-5);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-form__summary {
+  padding: var(--jp-space-3) var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-danger-border);
+  border-radius: var(--jp-form-radius, var(--jp-radius-md));
+  background: var(--jp-color-danger-subtle);
+  color: var(--jp-color-danger-subtle-fg);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-form__summary:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-form__summary-title {
+  margin: 0;
+  font-weight: var(--jp-weight-semibold);
+}
+
+.jp-form__summary-list {
+  margin: var(--jp-space-1-5) 0 0;
+  padding-inline-start: var(--jp-space-5);
+}
+
+.jp-form__summary-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jp-form__summary-link:focus-visible {
+  border-radius: var(--jp-radius-sm);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}

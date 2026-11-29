@@ -1,0 +1,15 @@
+.jp-aspect-ratio {
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: var(--jp-aspect-ratio, 1);
+  inline-size: 100%;
+  border-radius: var(--jp-aspect-ratio-radius, 0);
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-aspect-ratio > :where(img, video, iframe, canvas, svg, picture) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

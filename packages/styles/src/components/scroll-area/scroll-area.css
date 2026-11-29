@@ -1,0 +1,69 @@
+.jp-scroll-area {
+  position: relative;
+  box-sizing: border-box;
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-scroll-area-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-scroll-area__viewport {
+  box-sizing: border-box;
+  block-size: 100%;
+  border-radius: inherit;
+}
+
+.jp-scroll-area__viewport:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(-1 * var(--jp-ring-width));
+}
+
+.jp-scroll-area__content {
+  box-sizing: border-box;
+  padding: var(--jp-scroll-area-padding, var(--jp-space-3));
+}
+
+.jp-scroll-area__scrollbar {
+  display: flex;
+  box-sizing: border-box;
+  padding: var(--jp-space-0-5);
+  opacity: 0;
+  transition: opacity var(--jp-duration-fast) var(--jp-ease-out);
+  pointer-events: none;
+}
+
+.jp-scroll-area__scrollbar[data-orientation="vertical"] {
+  inline-size: var(--jp-space-3);
+}
+
+.jp-scroll-area__scrollbar[data-orientation="horizontal"] {
+  flex-direction: column;
+  block-size: var(--jp-space-3);
+}
+
+.jp-scroll-area__scrollbar[data-hovering],
+.jp-scroll-area__scrollbar[data-scrolling] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.jp-scroll-area__thumb {
+  flex: 1;
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-border-strong);
+}
+
+.jp-scroll-area__thumb:hover {
+  background: var(--jp-color-fg-subtle);
+}
+
+@media (forced-colors: active) {
+  .jp-scroll-area__thumb {
+    background: CanvasText;
+  }
+
+  .jp-scroll-area__viewport:focus-visible {
+    outline-color: Highlight;
+  }
+}

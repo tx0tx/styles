@@ -218,6 +218,8 @@ describe("validateUsage", () => {
   });
 
   it("ignores components that are not from the library", () => {
-    expect(validateUsage(data.manifest, '<Link href="/x">x</Link>').checked).toEqual([]);
+    expect(validateUsage(data.manifest, '<RouterLink href="/x">x</RouterLink>').checked).toEqual(
+      [],
+    );
   });
 });

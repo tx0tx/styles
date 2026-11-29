@@ -1,0 +1,183 @@
+.jp-combobox {
+  --_height: var(--jp-control-md);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--_height);
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-combobox-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-combobox:hover:not([data-disabled]) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-combobox:has(:focus-visible) {
+  border-color: var(--jp-color-ring);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-combobox[data-disabled] {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-combobox[data-invalid],
+.jp-combobox[data-invalid]:hover:not([data-disabled]) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-combobox[data-invalid]:has(:focus-visible) {
+  outline-color: var(--jp-color-danger);
+}
+
+.jp-combobox[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-combobox[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-combobox__input {
+  flex: 1;
+  box-sizing: border-box;
+  align-self: stretch;
+  min-width: 0;
+  padding-block: 0;
+  padding-inline: var(--jp-space-3) var(--jp-space-8);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.jp-combobox__input::placeholder {
+  color: var(--jp-color-fg-subtle);
+  opacity: 1;
+}
+
+.jp-combobox__input:disabled {
+  cursor: not-allowed;
+}
+
+.jp-combobox[data-size="sm"] .jp-combobox__input {
+  padding-inline: var(--jp-space-2) var(--jp-space-8);
+}
+
+.jp-combobox[data-size="lg"] .jp-combobox__input {
+  padding-inline: var(--jp-space-4) var(--jp-space-8);
+}
+
+.jp-combobox__icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--jp-space-3);
+  display: inline-flex;
+  align-items: center;
+  color: var(--jp-color-fg-muted);
+  pointer-events: none;
+}
+
+.jp-combobox__positioner {
+  z-index: var(--jp-z-dropdown);
+  outline: none;
+}
+
+.jp-combobox__popup {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--anchor-width);
+  max-height: min(var(--available-height), 20rem);
+  padding: var(--jp-space-1);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-combobox-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-combobox__popup[data-starting-style],
+.jp-combobox__popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-combobox__list {
+  overflow-y: auto;
+  outline: none;
+}
+
+.jp-combobox__empty:not(:empty) {
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-combobox__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-3);
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  border-radius: var(--jp-radius-sm);
+  outline: none;
+  cursor: default;
+  user-select: none;
+}
+
+.jp-combobox__item[data-highlighted] {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-combobox__item[data-disabled] {
+  color: var(--jp-color-fg-subtle);
+}
+
+.jp-combobox__item-indicator {
+  display: inline-flex;
+  color: var(--jp-color-accent-text);
+}
+
+.jp-combobox__group-label {
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+}
+
+@media (forced-colors: active) {
+  .jp-combobox__item[data-highlighted] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .jp-combobox__item[data-highlighted] .jp-combobox__item-indicator {
+    color: inherit;
+  }
+}

@@ -23,7 +23,7 @@ Full plan: `~/.claude/plans/golden-conjuring-map-of-ef4e94f0-4e18-48a8-b9bf-cf00
 
 ## Phase 2: core UI
 
-- [ ] Typography, Layout, Actions, Forms, Feedback, Overlays
+- [x] Typography, Layout, Actions, Forms, Feedback, Overlays (70 components, hooks); built in parallel worktrees, merged, browser-checked in light and dark
 
 ## Phase 3: navigation and data
 

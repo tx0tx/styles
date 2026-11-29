@@ -1,0 +1,191 @@
+.jp-sheet__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  background: color-mix(in oklch, var(--jp-color-backdrop) 55%, transparent);
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+  transition: opacity var(--jp-duration-slow) var(--jp-ease-out);
+}
+
+.jp-sheet__backdrop[data-starting-style],
+.jp-sheet__backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.jp-sheet__backdrop[data-swiping] {
+  transition-duration: 0ms;
+}
+
+.jp-sheet__viewport {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jp-z-overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.jp-sheet {
+  --_top-gap: var(--jp-space-8);
+  --_bleed: var(--jp-space-16);
+  --_lift: max(
+    0px,
+    calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))
+  );
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--jp-container-sm);
+  max-height: calc(100dvh - var(--_top-gap));
+  padding-bottom: var(--_lift);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-bottom-width: 0;
+  border-start-start-radius: var(--jp-sheet-radius, var(--jp-radius-xl));
+  border-start-end-radius: var(--jp-sheet-radius, var(--jp-radius-xl));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-lg);
+  font-family: var(--jp-font-sans);
+  outline: none;
+  touch-action: none;
+  transform: translateY(
+    calc(var(--drawer-snap-point-offset, 0px) + var(--drawer-swipe-movement-y, 0px))
+  );
+  transition: transform var(--jp-duration-slow) var(--jp-ease-out);
+}
+
+/* With snap points the sheet is full height and the snap offset pushes the lower part off screen. */
+.jp-sheet[data-snap] {
+  height: calc(100dvh - var(--_top-gap));
+}
+
+/* Keeps the surface continuous below the sheet while it is dragged up past its resting point. */
+.jp-sheet::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: var(--_bleed);
+  background: inherit;
+  pointer-events: none;
+}
+
+.jp-sheet[data-swiping] {
+  transition-duration: 0ms;
+}
+
+.jp-sheet[data-starting-style],
+.jp-sheet[data-ending-style] {
+  padding-bottom: 0;
+  transform: translateY(100%);
+}
+
+.jp-sheet[data-ending-style] {
+  transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--jp-duration-slow));
+}
+
+.jp-sheet__grabber {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  padding-block: var(--jp-space-3);
+  cursor: grab;
+  user-select: none;
+}
+
+.jp-sheet__handle {
+  width: var(--jp-space-12);
+  height: var(--jp-space-1);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-border-strong);
+}
+
+.jp-sheet__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  touch-action: auto;
+}
+
+.jp-sheet__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  padding-block: 0;
+  padding-inline: var(--jp-space-6) var(--jp-space-12);
+}
+
+.jp-sheet__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-lg);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-sheet__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-sheet__body {
+  flex: 1;
+  padding: var(--jp-space-4) var(--jp-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-sheet__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--jp-space-3);
+  padding: var(--jp-space-4) var(--jp-space-6) var(--jp-space-6);
+}
+
+.jp-sheet__close {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--jp-space-1));
+  inset-inline-end: var(--jp-space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--jp-control-sm);
+  height: var(--jp-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-md);
+  cursor: pointer;
+}
+
+.jp-sheet__close:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-sheet__close:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-sheet {
+    border-color: CanvasText;
+  }
+
+  .jp-sheet__handle {
+    background: CanvasText;
+  }
+}

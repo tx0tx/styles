@@ -1,0 +1,44 @@
+.jp-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1-5);
+  min-width: 0;
+  font-family: var(--jp-font-sans);
+}
+
+.jp-field__label {
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-field[data-disabled] .jp-field__label {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-field__required {
+  margin-inline-start: var(--jp-space-0-5);
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-field__optional {
+  margin-inline-start: var(--jp-space-1);
+  color: var(--jp-color-fg-muted);
+  font-weight: var(--jp-weight-regular);
+}
+
+.jp-field__hint,
+.jp-field__error {
+  margin: 0;
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+.jp-field__hint {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-field__error {
+  color: var(--jp-color-danger-subtle-fg);
+}

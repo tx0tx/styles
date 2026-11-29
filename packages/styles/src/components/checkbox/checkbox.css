@@ -1,0 +1,124 @@
+.jp-checkbox {
+  --_box: var(--jp-space-5);
+  --_icon: var(--jp-text-sm);
+
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  cursor: pointer;
+}
+
+.jp-checkbox[data-size="sm"] {
+  --_box: var(--jp-space-4);
+  --_icon: var(--jp-text-xs);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-checkbox[data-size="lg"] {
+  --_box: var(--jp-space-6);
+  --_icon: var(--jp-text-md);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-checkbox[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-checkbox__box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_box);
+  height: var(--_box);
+  /* Centres the box on the first text line whatever the size. */
+  margin-block: calc((1lh - var(--_box)) / 2);
+  padding: 0;
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-checkbox-radius, var(--jp-radius-sm));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-accent-fg);
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-checkbox__box:hover:not([data-disabled]) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-checkbox__box[data-checked],
+.jp-checkbox__box[data-indeterminate],
+.jp-checkbox__box[data-checked]:hover:not([data-disabled]),
+.jp-checkbox__box[data-indeterminate]:hover:not([data-disabled]) {
+  border-color: var(--jp-color-accent);
+  background: var(--jp-color-accent);
+}
+
+.jp-checkbox__box[aria-invalid="true"],
+.jp-checkbox__box[aria-invalid="true"]:hover:not([data-disabled]),
+.jp-checkbox-group[data-invalid] .jp-checkbox__box,
+.jp-checkbox-group[data-invalid] .jp-checkbox__box:hover:not([data-disabled]) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-checkbox__box[data-checked][aria-invalid="true"],
+.jp-checkbox__box[data-indeterminate][aria-invalid="true"],
+.jp-checkbox__box[data-checked][aria-invalid="true"]:hover:not([data-disabled]),
+.jp-checkbox__box[data-indeterminate][aria-invalid="true"]:hover:not([data-disabled]),
+.jp-checkbox-group[data-invalid] .jp-checkbox__box[data-checked],
+.jp-checkbox-group[data-invalid] .jp-checkbox__box[data-indeterminate],
+.jp-checkbox-group[data-invalid] .jp-checkbox__box[data-checked]:hover:not([data-disabled]),
+.jp-checkbox-group[data-invalid] .jp-checkbox__box[data-indeterminate]:hover:not([data-disabled]) {
+  background: var(--jp-color-danger);
+}
+
+.jp-checkbox__box:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-checkbox__indicator {
+  display: inline-flex;
+  font-size: var(--_icon);
+}
+
+.jp-checkbox__label {
+  min-width: 0;
+}
+
+.jp-checkbox-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+}
+
+.jp-checkbox-group[data-orientation="horizontal"] {
+  flex-flow: row wrap;
+  gap: var(--jp-space-2) var(--jp-space-5);
+}
+
+@media (forced-colors: active) {
+  .jp-checkbox__box[data-checked],
+  .jp-checkbox__box[data-indeterminate],
+  .jp-checkbox__box[data-checked]:hover:not([data-disabled]),
+  .jp-checkbox__box[data-indeterminate]:hover:not([data-disabled]) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .jp-checkbox__box:focus-visible {
+    outline-color: Highlight;
+  }
+}

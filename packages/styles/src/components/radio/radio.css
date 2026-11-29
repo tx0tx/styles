@@ -1,0 +1,114 @@
+.jp-radio-group {
+  --_control: var(--jp-space-5);
+  --_dot: var(--jp-space-2);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-radio-group[data-orientation="horizontal"] {
+  flex-flow: row wrap;
+  gap: var(--jp-space-2) var(--jp-space-5);
+}
+
+.jp-radio-group[data-size="sm"] {
+  --_control: var(--jp-space-4);
+  --_dot: var(--jp-space-1-5);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-radio-group[data-size="lg"] {
+  --_control: var(--jp-space-6);
+  --_dot: var(--jp-space-3);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-radio {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg);
+  cursor: pointer;
+}
+
+.jp-radio[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-radio__control {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_control);
+  height: var(--_control);
+  /* Centres the control on the first text line whatever the size. */
+  margin-block: calc((1lh - var(--_control)) / 2);
+  padding: 0;
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-surface);
+  color: var(--jp-color-accent-fg);
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-radio__control:hover:not([data-disabled]) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-radio__control[data-checked],
+.jp-radio__control[data-checked]:hover:not([data-disabled]) {
+  border-color: var(--jp-color-accent);
+  background: var(--jp-color-accent);
+}
+
+.jp-radio-group[data-invalid] .jp-radio__control,
+.jp-radio-group[data-invalid] .jp-radio__control:hover:not([data-disabled]) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-radio-group[data-invalid] .jp-radio__control[data-checked],
+.jp-radio-group[data-invalid] .jp-radio__control[data-checked]:hover:not([data-disabled]) {
+  background: var(--jp-color-danger);
+}
+
+.jp-radio__control:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-radio__indicator {
+  width: var(--_dot);
+  height: var(--_dot);
+  border-radius: var(--jp-radius-full);
+  background: currentcolor;
+}
+
+.jp-radio__label {
+  min-width: 0;
+}
+
+@media (forced-colors: active) {
+  .jp-radio__control[data-checked],
+  .jp-radio__control[data-checked]:hover:not([data-disabled]) {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .jp-radio__control:focus-visible {
+    outline-color: Highlight;
+  }
+}

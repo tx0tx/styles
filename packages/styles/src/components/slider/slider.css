@@ -1,0 +1,187 @@
+.jp-slider {
+  --_thumb: var(--jp-space-5);
+  --_track: var(--jp-space-1-5);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  box-sizing: border-box;
+  width: 100%;
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  touch-action: none;
+}
+
+.jp-slider[data-marks="labelled"] {
+  padding-block-end: var(--jp-space-5);
+}
+
+.jp-slider__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--jp-space-3);
+}
+
+.jp-slider__label {
+  color: var(--jp-color-fg);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-slider__value {
+  color: var(--jp-color-fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-slider__control {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--jp-control-sm);
+  padding-inline: calc(var(--_thumb) / 2);
+  user-select: none;
+}
+
+.jp-slider__track {
+  position: relative;
+  width: 100%;
+  height: var(--_track);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-border-strong);
+}
+
+.jp-slider__indicator {
+  border-radius: inherit;
+  background: var(--jp-color-accent);
+}
+
+.jp-slider__thumb {
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: var(--jp-border-width) solid var(--jp-color-accent);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-surface);
+  box-shadow: var(--jp-shadow-sm);
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-slider__thumb:hover {
+  border-color: var(--jp-color-accent-hover);
+}
+
+.jp-slider__thumb:has(:focus-visible) {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-slider[data-invalid] .jp-slider__thumb,
+.jp-slider[data-invalid] .jp-slider__thumb:hover {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-slider[data-invalid] .jp-slider__indicator {
+  background: var(--jp-color-danger);
+}
+
+.jp-slider[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-slider__mark {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: var(--_mark-position);
+  width: var(--jp-border-width);
+  height: var(--jp-space-1-5);
+  margin-block-start: var(--jp-space-1);
+  background: var(--jp-color-border-strong);
+  translate: -50% 0;
+}
+
+.jp-slider__mark:dir(rtl) {
+  translate: 50% 0;
+}
+
+.jp-slider__mark-label {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+  white-space: nowrap;
+}
+
+.jp-slider__mark-label:dir(rtl) {
+  translate: 50% 0;
+}
+
+.jp-slider[data-orientation="vertical"] {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+}
+
+.jp-slider[data-orientation="vertical"][data-marks="labelled"] {
+  padding-block-end: 0;
+  padding-inline-end: var(--jp-space-8);
+}
+
+.jp-slider[data-orientation="vertical"] .jp-slider__control {
+  justify-content: center;
+  height: var(--jp-slider-length, calc(var(--jp-space-16) * 2));
+  min-height: 0;
+  padding: calc(var(--_thumb) / 2) 0;
+}
+
+.jp-slider[data-orientation="vertical"] .jp-slider__track {
+  width: var(--_track);
+  height: 100%;
+}
+
+.jp-slider[data-orientation="vertical"] .jp-slider__mark {
+  inset-block-start: auto;
+  inset-block-end: var(--_mark-position);
+  inset-inline-start: 100%;
+  width: var(--jp-space-1-5);
+  height: var(--jp-border-width);
+  margin-block-start: 0;
+  margin-inline-start: var(--jp-space-1);
+  translate: 0 50%;
+}
+
+.jp-slider[data-orientation="vertical"] .jp-slider__mark-label {
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  margin-inline-start: var(--jp-space-1);
+  translate: 0 -50%;
+}
+
+@media (forced-colors: active) {
+  .jp-slider__track {
+    border: var(--jp-border-width) solid CanvasText;
+    background: Canvas;
+  }
+
+  .jp-slider__indicator {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .jp-slider__thumb {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .jp-slider__thumb:hover {
+    border-color: Highlight;
+  }
+
+  .jp-slider__thumb:has(:focus-visible) {
+    outline-color: Highlight;
+  }
+}

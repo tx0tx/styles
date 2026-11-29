@@ -1,0 +1,37 @@
+.jp-blockquote {
+  margin: 0;
+  padding-block: var(--jp-space-1);
+  padding-inline-start: var(--jp-space-4);
+  border-inline-start: var(--jp-blockquote-border-width, var(--jp-space-1)) solid
+    var(--jp-color-border-strong);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-serif);
+  font-size: var(--jp-text-lg);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-blockquote > :where(p) {
+  margin: 0;
+}
+
+.jp-blockquote > :where(p + p) {
+  margin-block-start: var(--jp-space-3);
+}
+
+.jp-blockquote__citation {
+  margin-block-start: var(--jp-space-3);
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-blockquote__citation::before {
+  content: "\2014\00a0";
+}
+
+@media (forced-colors: active) {
+  .jp-blockquote {
+    border-inline-start-color: CanvasText;
+  }
+}

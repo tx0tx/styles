@@ -1,0 +1,64 @@
+.jp-split-button__trigger svg {
+  transition: rotate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-split-button__trigger[data-popup-open] svg {
+  rotate: 180deg;
+}
+
+.jp-split-button__positioner {
+  z-index: var(--jp-z-dropdown);
+  outline: none;
+}
+
+.jp-split-button__popup {
+  box-sizing: border-box;
+  min-inline-size: var(--anchor-width);
+  padding: var(--jp-space-1);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-split-button-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-split-button__popup[data-starting-style],
+.jp-split-button__popup[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-split-button__item {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-3);
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  border-radius: var(--jp-radius-sm);
+  outline: none;
+  cursor: default;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.jp-split-button__item[data-highlighted] {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-split-button__item[data-disabled] {
+  color: var(--jp-color-fg-subtle);
+}
+
+@media (forced-colors: active) {
+  .jp-split-button__item[data-highlighted] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

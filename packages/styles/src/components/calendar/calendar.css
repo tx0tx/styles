@@ -1,0 +1,204 @@
+.jp-calendar {
+  --_cell: var(--jp-calendar-cell-size, var(--jp-control-md));
+
+  display: inline-block;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-calendar[data-size="sm"] {
+  --_cell: var(--jp-calendar-cell-size, var(--jp-control-sm));
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-calendar[data-size="lg"] {
+  --_cell: var(--jp-calendar-cell-size, var(--jp-control-lg));
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-calendar__months {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-4);
+}
+
+.jp-calendar__month {
+  display: grid;
+  gap: var(--jp-space-2);
+}
+
+.jp-calendar__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--_cell);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-calendar__nav {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.jp-calendar__nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_cell);
+  height: var(--_cell);
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-lg);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.jp-calendar__nav-button:hover:not([aria-disabled="true"]) {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-calendar__nav-button:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-calendar__nav-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[dir="rtl"] .jp-calendar__nav-button svg {
+  scale: -1 1;
+}
+
+.jp-calendar__grid {
+  border-collapse: collapse;
+}
+
+.jp-calendar__weekday,
+.jp-calendar__week-number-header {
+  width: var(--_cell);
+  height: var(--_cell);
+  padding: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+  text-align: center;
+}
+
+.jp-calendar__week-number {
+  color: var(--jp-color-fg-subtle);
+  font-size: var(--jp-text-xs);
+  text-align: center;
+}
+
+.jp-calendar__day {
+  width: var(--_cell);
+  height: var(--_cell);
+  padding: 0;
+  text-align: center;
+}
+
+.jp-calendar__day-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.jp-calendar__day-button:hover:not(:disabled) {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-calendar__day-button:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-calendar__day[data-today] .jp-calendar__day-button {
+  box-shadow: inset 0 0 0 var(--jp-border-width) var(--jp-color-border-strong);
+  font-weight: var(--jp-weight-semibold);
+}
+
+.jp-calendar__day[data-outside] .jp-calendar__day-button {
+  color: var(--jp-color-fg-subtle);
+}
+
+.jp-calendar__day[data-disabled] .jp-calendar__day-button {
+  color: var(--jp-color-fg-subtle);
+  text-decoration: line-through;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-calendar__day[data-selected] .jp-calendar__day-button,
+.jp-calendar__day[data-selected] .jp-calendar__day-button:hover:not(:disabled) {
+  background: var(--jp-color-accent);
+  color: var(--jp-color-accent-fg);
+}
+
+.jp-calendar__day--range-middle {
+  background: var(--jp-color-accent-subtle);
+}
+
+.jp-calendar__day--range-middle .jp-calendar__day-button,
+.jp-calendar__day--range-middle .jp-calendar__day-button:hover:not(:disabled) {
+  border-radius: 0;
+  background: transparent;
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-calendar__day--range-start {
+  border-start-start-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  border-end-start-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  background: var(--jp-color-accent-subtle);
+}
+
+.jp-calendar__day--range-end {
+  border-start-end-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  border-end-end-radius: var(--jp-calendar-radius, var(--jp-radius-md));
+  background: var(--jp-color-accent-subtle);
+}
+
+@media (forced-colors: active) {
+  .jp-calendar__day[data-selected] .jp-calendar__day-button,
+  .jp-calendar__day[data-selected] .jp-calendar__day-button:hover:not(:disabled) {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .jp-calendar__day--range-middle,
+  .jp-calendar__day--range-start,
+  .jp-calendar__day--range-end {
+    outline: var(--jp-border-width) solid Highlight;
+  }
+
+  .jp-calendar__day[data-today] .jp-calendar__day-button {
+    outline: var(--jp-border-width) solid CanvasText;
+  }
+}

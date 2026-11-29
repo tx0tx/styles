@@ -1,0 +1,55 @@
+.jp-button-group {
+  display: inline-flex;
+  flex-direction: row;
+  gap: var(--jp-button-group-gap, var(--jp-space-2));
+}
+
+.jp-button-group[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.jp-button-group[data-attached] {
+  gap: 0;
+}
+
+/* Overlap by one border so adjacent borders collapse into a single line. */
+.jp-button-group[data-attached][data-orientation="horizontal"] > :not(:first-child) {
+  margin-inline-start: calc(var(--jp-border-width) * -1);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.jp-button-group[data-attached][data-orientation="horizontal"] > :not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.jp-button-group[data-attached][data-orientation="vertical"] > :not(:first-child) {
+  margin-block-start: calc(var(--jp-border-width) * -1);
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.jp-button-group[data-attached][data-orientation="vertical"] > :not(:last-child) {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* The hovered or focused button must paint its whole border over its neighbours. */
+.jp-button-group[data-attached] > :is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Two solid buttons would otherwise merge into one block; keep a faint divider. */
+.jp-button-group[data-attached][data-orientation="horizontal"]
+  > .jp-button[data-variant="solid"]
+  + .jp-button[data-variant="solid"] {
+  border-inline-start-color: color-mix(in oklch, var(--jp-color-bg), transparent 60%);
+}
+
+.jp-button-group[data-attached][data-orientation="vertical"]
+  > .jp-button[data-variant="solid"]
+  + .jp-button[data-variant="solid"] {
+  border-block-start-color: color-mix(in oklch, var(--jp-color-bg), transparent 60%);
+}

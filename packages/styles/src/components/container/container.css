@@ -1,0 +1,25 @@
+.jp-container {
+  --_max: 64rem;
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--jp-container-max, var(--_max));
+  margin-inline: auto;
+  padding-inline: var(--jp-container-padding, var(--jp-space-4));
+}
+
+.jp-container[data-size="sm"] {
+  --_max: 40rem;
+}
+
+.jp-container[data-size="md"] {
+  --_max: 48rem;
+}
+
+.jp-container[data-size="xl"] {
+  --_max: 80rem;
+}
+
+.jp-container[data-size="full"] {
+  --_max: none;
+}

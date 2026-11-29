@@ -1,0 +1,13 @@
+.jp-grid {
+  display: grid;
+  gap: var(--jp-grid-gap, var(--jp-space-4));
+}
+
+.jp-grid[data-mode="fixed"] {
+  grid-template-columns: repeat(var(--jp-grid-columns, 1), minmax(0, 1fr));
+}
+
+/* min() keeps a single column from overflowing a container narrower than the minimum. */
+.jp-grid[data-mode="auto"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--jp-grid-min-item), 100%), 1fr));
+}

@@ -1,0 +1,10 @@
+.jp-copy-button:is([data-status="copied"], [data-status="failed"]) svg {
+  animation: jp-copy-button-pop var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+@keyframes jp-copy-button-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}

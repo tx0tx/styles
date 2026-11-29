@@ -1,0 +1,42 @@
+.jp-section {
+  --_pad: var(--jp-space-12);
+
+  box-sizing: border-box;
+  padding-block: var(--jp-section-padding, var(--_pad));
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-section[data-padding="none"] {
+  --_pad: 0;
+}
+
+.jp-section[data-padding="sm"] {
+  --_pad: var(--jp-space-6);
+}
+
+.jp-section[data-padding="lg"] {
+  --_pad: var(--jp-space-20);
+}
+
+.jp-section[data-padding="xl"] {
+  --_pad: var(--jp-space-32);
+}
+
+.jp-section[data-tone="subtle"] {
+  background: var(--jp-color-bg-subtle);
+}
+
+/* Foreground and background swap, so the band stays readable in light and dark without data-theme. */
+.jp-section[data-tone="inverted"] {
+  background: var(--jp-color-fg);
+  color: var(--jp-color-bg);
+}
+
+@media (forced-colors: active) {
+  .jp-section[data-tone="inverted"] {
+    background: CanvasText;
+    color: Canvas;
+  }
+}

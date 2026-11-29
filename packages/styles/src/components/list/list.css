@@ -1,0 +1,67 @@
+.jp-list {
+  --_gap: var(--jp-space-2);
+
+  margin: 0;
+  padding-inline-start: var(--jp-list-indent, var(--jp-space-6));
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-list[data-spacing="tight"] {
+  --_gap: var(--jp-space-0-5);
+}
+
+.jp-list[data-spacing="relaxed"] {
+  --_gap: var(--jp-space-4);
+}
+
+.jp-list[data-marker="disc"] {
+  list-style: disc;
+}
+
+.jp-list[data-marker="circle"] {
+  list-style: circle;
+}
+
+.jp-list[data-marker="square"] {
+  list-style: square;
+}
+
+.jp-list[data-marker="decimal"] {
+  list-style: decimal;
+}
+
+.jp-list[data-marker="none"] {
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.jp-list__item + .jp-list__item {
+  margin-block-start: var(--_gap);
+}
+
+.jp-list__item[data-has-icon] {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--jp-space-2);
+  list-style: none;
+}
+
+.jp-list__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  block-size: var(--jp-leading-md);
+  color: var(--jp-color-accent-text);
+}
+
+.jp-list__icon > svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.jp-list__content {
+  min-inline-size: 0;
+}

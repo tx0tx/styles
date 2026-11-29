@@ -1,0 +1,68 @@
+/* The root is the size container; the layout grid is its child so container queries can restyle it. */
+.jp-split {
+  container-type: inline-size;
+}
+
+.jp-split__layout {
+  --_main: 2fr;
+  --_aside: 1fr;
+
+  display: grid;
+  grid-template-columns: minmax(0, var(--_main)) minmax(0, var(--_aside));
+  gap: var(--jp-split-gap, var(--jp-space-6));
+  align-items: start;
+}
+
+.jp-split[data-ratio="1:1"] > .jp-split__layout {
+  --_main: 1fr;
+  --_aside: 1fr;
+}
+
+.jp-split[data-ratio="3:1"] > .jp-split__layout {
+  --_main: 3fr;
+  --_aside: 1fr;
+}
+
+.jp-split[data-ratio="1:2"] > .jp-split__layout {
+  --_main: 1fr;
+  --_aside: 2fr;
+}
+
+/* Swap the tracks as well as the order so each pane keeps its ratio. */
+.jp-split[data-aside="start"] > .jp-split__layout {
+  grid-template-columns: minmax(0, var(--_aside)) minmax(0, var(--_main));
+}
+
+.jp-split[data-aside="start"] .jp-split__aside {
+  order: -1;
+}
+
+@container (max-width: 30rem) {
+  .jp-split[data-collapse="sm"] > .jp-split__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-split[data-collapse="sm"] .jp-split__aside {
+    order: 0;
+  }
+}
+
+@container (max-width: 40rem) {
+  .jp-split[data-collapse="md"] > .jp-split__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-split[data-collapse="md"] .jp-split__aside {
+    order: 0;
+  }
+}
+
+@container (max-width: 50rem) {
+  .jp-split[data-collapse="lg"] > .jp-split__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-split[data-collapse="lg"] .jp-split__aside {
+    order: 0;
+  }
+}

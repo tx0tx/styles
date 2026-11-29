@@ -1,0 +1,94 @@
+.jp-status-dot {
+  --_fill: var(--jp-color-fg-subtle);
+  --_size: var(--jp-space-2);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-status-dot[data-tone="success"] {
+  --_fill: var(--jp-color-success);
+}
+
+.jp-status-dot[data-tone="warning"] {
+  --_fill: var(--jp-color-warning);
+}
+
+.jp-status-dot[data-tone="danger"] {
+  --_fill: var(--jp-color-danger);
+}
+
+.jp-status-dot[data-tone="info"] {
+  --_fill: var(--jp-color-info);
+}
+
+.jp-status-dot__dot {
+  position: relative;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  border-radius: var(--jp-radius-full);
+  background: var(--_fill);
+}
+
+.jp-status-dot[data-pulse] .jp-status-dot__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_fill);
+  animation: jp-status-dot-pulse calc(var(--jp-duration-slow) * 5) var(--jp-ease-out) infinite;
+}
+
+.jp-status-dot__label[data-hidden] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes jp-status-dot-pulse {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.5;
+  }
+}
+
+/* An expanding halo is motion; show a static ring around the dot instead. */
+@media (prefers-reduced-motion: reduce) {
+  .jp-status-dot[data-pulse] .jp-status-dot__dot::after {
+    inset: calc(var(--jp-space-1) * -1);
+    border: var(--jp-border-width) solid var(--_fill);
+    background: transparent;
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-status-dot__dot,
+  .jp-status-dot[data-pulse] .jp-status-dot__dot::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .jp-status-dot[data-pulse] .jp-status-dot__dot::after {
+    background: transparent;
+    border-color: CanvasText;
+  }
+}

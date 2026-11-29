@@ -1,0 +1,147 @@
+.jp-popover__positioner {
+  z-index: var(--jp-z-dropdown);
+  outline: none;
+}
+
+.jp-popover {
+  --_max-width: 22rem;
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  width: max-content;
+  max-width: min(var(--_max-width), var(--available-width, 100vw));
+  padding: var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-popover-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  outline: none;
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-popover[data-starting-style],
+.jp-popover[data-ending-style] {
+  opacity: 0;
+  scale: 0.97;
+}
+
+.jp-popover__title {
+  margin: 0;
+  padding-inline-end: var(--jp-space-6);
+  font-size: var(--jp-text-md);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-popover__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-popover__close {
+  position: absolute;
+  inset-block-start: var(--jp-space-2);
+  inset-inline-end: var(--jp-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--jp-control-sm);
+  height: var(--jp-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-md);
+  cursor: pointer;
+}
+
+.jp-popover__close:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-popover__close:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-popover__arrow {
+  --_size: var(--jp-space-2);
+
+  width: calc(var(--_size) * 2);
+  height: var(--_size);
+  overflow: clip;
+}
+
+.jp-popover__arrow::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--_size) * sqrt(2));
+  height: calc(var(--_size) * sqrt(2));
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-surface-raised);
+  transform: translate(-50%, 50%) rotate(45deg);
+}
+
+/* data-side is the rendered side, so these rules are physical; the inline-* values appear only
+   when the content asked for a logical side. */
+.jp-popover__arrow[data-side="bottom"] {
+  top: calc(-1 * var(--_size));
+}
+
+.jp-popover__arrow[data-side="top"] {
+  bottom: calc(-1 * var(--_size));
+  rotate: 180deg;
+}
+
+.jp-popover__arrow[data-side="left"] {
+  right: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-popover__arrow[data-side="right"] {
+  left: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-popover__arrow[data-side="inline-start"] {
+  inset-inline-end: calc(-1.5 * var(--_size));
+  rotate: 90deg;
+}
+
+.jp-popover__arrow[data-side="inline-end"] {
+  inset-inline-start: calc(-1.5 * var(--_size));
+  rotate: -90deg;
+}
+
+.jp-popover__arrow[data-side="inline-start"]:dir(rtl) {
+  rotate: -90deg;
+}
+
+.jp-popover__arrow[data-side="inline-end"]:dir(rtl) {
+  rotate: 90deg;
+}
+
+@media (forced-colors: active) {
+  .jp-popover {
+    border-color: CanvasText;
+  }
+
+  .jp-popover__arrow::before {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}

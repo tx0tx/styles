@@ -1,0 +1,60 @@
+.jp-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-page-header__breadcrumb {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+}
+
+.jp-page-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.jp-page-header__heading {
+  display: flex;
+  flex: 1 1 var(--jp-page-header-heading-basis, 20rem);
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  min-inline-size: 0;
+}
+
+.jp-page-header__title {
+  margin: 0;
+  font-family: var(--jp-font-display, var(--jp-font-sans));
+  font-size: var(--jp-text-3xl);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-3xl);
+}
+
+.jp-page-header__description {
+  margin: 0;
+  max-inline-size: 65ch;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2);
+  align-items: center;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+}
+
+.jp-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2);
+  align-items: center;
+}

@@ -1,0 +1,138 @@
+.jp-file-upload {
+  display: grid;
+  gap: var(--jp-space-3);
+  width: 100%;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-file-upload__dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  padding: var(--jp-space-6);
+  border: var(--jp-border-width) dashed var(--jp-color-border-strong);
+  border-radius: var(--jp-file-upload-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface);
+  text-align: center;
+  transition:
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-file-upload__dropzone[data-dragging] {
+  border-color: var(--jp-color-ring);
+  background: var(--jp-color-accent-subtle);
+}
+
+.jp-file-upload__dropzone[data-invalid],
+.jp-file-upload__dropzone[data-invalid][data-dragging] {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-file-upload__dropzone[data-disabled] {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-file-upload__icon {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-2xl);
+}
+
+.jp-file-upload__label,
+.jp-file-upload__hint {
+  margin: 0;
+}
+
+.jp-file-upload__hint {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-file-upload__rejections:empty {
+  display: none;
+}
+
+.jp-file-upload__rejection {
+  margin: 0;
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-file-upload__list {
+  display: grid;
+  gap: var(--jp-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-file-upload__file {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-2) var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-surface);
+}
+
+.jp-file-upload__file-icon {
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-file-upload__file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-file-upload__file-size {
+  flex: none;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-file-upload__remove {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--jp-space-1);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.jp-file-upload__remove:hover:not(:disabled) {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-file-upload__remove:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: 0;
+}
+
+.jp-file-upload__remove:disabled {
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .jp-file-upload__dropzone[data-dragging] {
+    border-color: Highlight;
+    border-style: solid;
+  }
+}

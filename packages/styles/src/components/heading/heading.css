@@ -1,0 +1,55 @@
+.jp-heading {
+  margin: 0;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-display);
+  font-weight: var(--jp-heading-weight, var(--jp-weight-semibold));
+}
+
+.jp-heading[data-balance] {
+  text-wrap: balance;
+}
+
+.jp-heading[data-size="md"] {
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-heading[data-size="lg"] {
+  font-size: var(--jp-text-lg);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-heading[data-size="xl"] {
+  font-size: var(--jp-text-xl);
+  line-height: var(--jp-leading-xl);
+}
+
+.jp-heading[data-size="2xl"] {
+  font-size: var(--jp-text-2xl);
+  line-height: var(--jp-leading-2xl);
+}
+
+.jp-heading[data-size="3xl"] {
+  font-size: var(--jp-text-3xl);
+  line-height: var(--jp-leading-3xl);
+}
+
+.jp-heading[data-size="4xl"] {
+  font-size: var(--jp-text-4xl);
+  line-height: var(--jp-leading-4xl);
+}
+
+.jp-heading[data-size="5xl"] {
+  font-size: var(--jp-text-5xl);
+  line-height: var(--jp-leading-5xl);
+}
+
+.jp-heading[data-size="6xl"] {
+  font-size: var(--jp-text-6xl);
+  line-height: var(--jp-leading-6xl);
+}
+
+.jp-heading[data-size="7xl"] {
+  font-size: var(--jp-text-7xl);
+  line-height: var(--jp-leading-7xl);
+}

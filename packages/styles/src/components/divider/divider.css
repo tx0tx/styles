@@ -1,0 +1,55 @@
+.jp-divider {
+  --_color: var(--jp-divider-color, var(--jp-color-border));
+
+  flex-shrink: 0;
+  box-sizing: border-box;
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+}
+
+.jp-divider:not([data-labelled]) {
+  background: var(--_color);
+}
+
+.jp-divider[data-orientation="horizontal"]:not([data-labelled]) {
+  inline-size: 100%;
+  block-size: var(--jp-border-width);
+}
+
+.jp-divider[data-orientation="vertical"]:not([data-labelled]) {
+  align-self: stretch;
+  inline-size: var(--jp-border-width);
+  min-block-size: 1em;
+}
+
+.jp-divider[data-labelled] {
+  display: flex;
+  gap: var(--jp-space-3);
+  align-items: center;
+}
+
+.jp-divider[data-labelled][data-orientation="vertical"] {
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.jp-divider__line {
+  flex: 1;
+  background: var(--_color);
+}
+
+.jp-divider[data-orientation="horizontal"] > .jp-divider__line {
+  block-size: var(--jp-border-width);
+}
+
+.jp-divider[data-orientation="vertical"] > .jp-divider__line {
+  inline-size: var(--jp-border-width);
+}
+
+@media (forced-colors: active) {
+  .jp-divider:not([data-labelled]),
+  .jp-divider__line {
+    background: CanvasText;
+  }
+}

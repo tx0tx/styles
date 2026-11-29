@@ -1,0 +1,112 @@
+.jp-time-picker {
+  --_height: var(--jp-control-md);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  box-sizing: border-box;
+  min-height: var(--_height);
+  padding: 0 var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-time-picker-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-time-picker:hover:not([data-disabled]) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-time-picker:has(:focus-visible) {
+  border-color: var(--jp-color-ring);
+}
+
+.jp-time-picker[data-disabled] {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-time-picker[data-invalid],
+.jp-time-picker[data-invalid]:hover:not([data-disabled]) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-time-picker[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+
+  padding: 0 var(--jp-space-2);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-time-picker[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+
+  padding: 0 var(--jp-space-4);
+  font-size: var(--jp-text-md);
+}
+
+.jp-time-picker__icon {
+  flex: none;
+  margin-inline-end: var(--jp-space-1);
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-time-picker__segment-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+}
+
+.jp-time-picker__separator {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-time-picker__segment {
+  box-sizing: content-box;
+  width: 2ch;
+  padding: var(--jp-space-0-5) var(--jp-space-1);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  caret-color: transparent;
+}
+
+.jp-time-picker__segment[data-segment="period"] {
+  width: 3ch;
+}
+
+.jp-time-picker__segment::selection {
+  background: transparent;
+}
+
+.jp-time-picker__segment:hover:not(:disabled) {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-time-picker__segment:focus-visible {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: 0;
+}
+
+.jp-time-picker__segment:disabled {
+  cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .jp-time-picker__segment:focus-visible {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}
