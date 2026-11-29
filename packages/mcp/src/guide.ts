@@ -93,7 +93,7 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
       ),
       code(
         "css",
-        `@import "@jplimack/styles/fonts/inter.css";
+        `@import "@jplimack/styles/fonts/inter-tight.css";
 @import "@jplimack/styles/styles.css";`,
         "app/globals.css",
       ),
@@ -114,7 +114,7 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
         "css",
         `@layer theme, base, jp, components, utilities;
 @import "tailwindcss";
-@import "@jplimack/styles/fonts/inter.css";
+@import "@jplimack/styles/fonts/inter-tight.css";
 @import "@jplimack/styles/styles.css";
 @import "@jplimack/styles/tailwind.css";`,
         "app/globals.css",
@@ -144,7 +144,7 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
         `// Tailwind 3: import order is the cascade order. The library's unlayered build
 // goes after Tailwind's reset and before its utilities.
 import "./tailwind-base.css";
-import "@jplimack/styles/fonts/inter.css";
+import "@jplimack/styles/fonts/inter-tight.css";
 import "@jplimack/styles/styles.unlayered.css";
 import "./globals.css";`,
         "app/styles.ts",
@@ -245,7 +245,7 @@ export const viteSection: GuideSection = {
     ),
     code(
       "tsx",
-      `import "@jplimack/styles/fonts/inter.css";
+      `import "@jplimack/styles/fonts/inter-tight.css";
 import "@jplimack/styles/styles.css";
 import { ThemeProvider } from "@jplimack/styles";
 import { StrictMode } from "react";
@@ -299,12 +299,82 @@ export const serverClientSection: GuideSection = {
   ],
 };
 
+export const defaultLookSection: GuideSection = {
+  id: "default-look",
+  title: "The default look",
+  blocks: [
+    prose(
+      "With no theme at all the library renders warm paper and ink, set in Inter Tight: an off-white page, dark brown-black text, compact controls with 6px corners, bold tight headings and small uppercase labels. The same look holds in dark mode, on a warm near-black.",
+    ),
+    list(
+      "**Ink is the primary colour.** `color-accent` and its siblings (`-hover`, `-fg`, `-subtle`, `-subtle-fg`, `-text`) map to the neutral ramp, so the primary button, links and soft badges are ink on paper, not a hue.",
+      '**The accent ramp is a signal colour.** It is a cyan-teal (hue 195, chroma 0.8) used for selection (`selected-fg` and `selected-indicator`: the current nav item, the active tab underline) and for the focus ring (`color-ring`). Nothing else is tinted by default, so colour keeps meaning "this is selected" or "this has focus".',
+      "**Changing the accent hue still changes the theme.** `hues: { accent: { hue: 20 } }` recolours selection and the focus ring, and every pair is re-checked for contrast.",
+    ),
+    prose(
+      "To make the primary button, links and soft tints take the accent colour instead, point the accent tokens at the accent ramp. Light and dark values use different steps so contrast holds in both:",
+    ),
+    code(
+      "ts",
+      `import { createTheme } from "@jplimack/styles";
+
+export const coloured = createTheme({
+  name: "coloured",
+  hues: { accent: { hue: 262, chroma: 1 } },
+  tokens: {
+    "color-accent": { light: "var(--jp-accent-600)", dark: "var(--jp-accent-500)" },
+    "color-accent-hover": { light: "var(--jp-accent-700)", dark: "var(--jp-accent-400)" },
+    "color-accent-fg": { light: "var(--jp-neutral-0)", dark: "var(--jp-neutral-950)" },
+    "color-accent-subtle": { light: "var(--jp-accent-100)", dark: "var(--jp-accent-900)" },
+    "color-accent-subtle-fg": { light: "var(--jp-accent-800)", dark: "var(--jp-accent-200)" },
+    "color-accent-text": { light: "var(--jp-accent-700)", dark: "var(--jp-accent-300)" },
+    "selected-bg": "var(--jp-color-accent-subtle)",
+    "selected-fg": "var(--jp-color-accent-subtle-fg)",
+    "selected-indicator": "var(--jp-color-accent)",
+  },
+});
+
+// contrastIssues scores these references too: an empty array means every pair passes.
+console.log(coloured.contrastIssues);`,
+      "coloured-theme.ts",
+    ),
+    prose(
+      "The `classic` preset (see Theme presets) is this recipe in a blue, with the cool neutrals and Inter the library used before the warm default.",
+    ),
+  ],
+};
+
+export const presetsSection: GuideSection = {
+  id: "theme-presets",
+  title: "Theme presets",
+  blocks: [
+    prose(
+      "`@jplimack/styles/themes` ships ready-made themes as plain `createTheme` options: `classic`, `swiss`, `midnight`, `editorial`, `terminal`, `signal` and `studio`. The entry point imports no React and no optional peer, so it is safe in server code. `themePresets` lists each preset with a tagline, a rationale and the font packages it needs.",
+    ),
+    code(
+      "ts",
+      `import { createTheme } from "@jplimack/styles/create-theme";
+import { swiss, themePresets } from "@jplimack/styles/themes";
+
+// Use a preset as is, or spread it and change what you want.
+export const theme = createTheme({ ...swiss, name: "acme", radius: "0.25rem" });
+
+// The font packages to install and import: ["@fontsource-variable/inter-tight"]
+console.log(themePresets.swiss.fontPackages);`,
+      "theme.ts",
+    ),
+    prose(
+      "Every preset states all of its values, so it keeps its look whatever the library's own defaults are. The gallery's theme picker starts from these presets and from the default.",
+    ),
+  ],
+};
+
 export const cssVariablesSection: GuideSection = {
   id: "css-variables",
   title: "Brand it",
   blocks: [
     prose(
-      "Change the seeds and everything derived from them follows (call `styles_create_theme` to generate these):",
+      "Change the seeds and everything derived from them follows (call `styles_create_theme` to generate these). The accent hue recolours selection and the focus ring; the primary button stays ink unless you map `color-accent` to the accent ramp (see The default look).",
     ),
     code(
       "css",
@@ -358,7 +428,7 @@ export const createThemeSection: GuideSection = {
   title: "createTheme and contrast checks",
   blocks: [
     prose(
-      "`createTheme` turns brand seeds and token overrides into a class name, an inline style object and a stylesheet. It scores every required text and background pair in light and dark against WCAG AA (4.5:1) and lists the failures in `contrastIssues`. Only hex overrides can be scored; other values are skipped.",
+      "`createTheme` turns brand seeds and token overrides into a class name, an inline style object and a stylesheet. It scores every required text and background pair in light and dark against WCAG AA (4.5:1) and lists the failures in `contrastIssues`. Hex colours, `light-dark()` pairs, aliases such as `var(--jp-color-accent-subtle)` and ramp references such as `var(--jp-accent-600)` are scored; anything else, such as `color-mix()`, is skipped. Selection and status colours are checked too.",
     ),
     code(
       "ts",
@@ -468,7 +538,9 @@ export function ResetTheme() {
 };
 
 export const themingSections: GuideSection[] = [
+  defaultLookSection,
   cssVariablesSection,
+  presetsSection,
   scopedThemeSection,
   createThemeSection,
   stylesProviderSection,

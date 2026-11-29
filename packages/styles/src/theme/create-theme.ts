@@ -1,12 +1,16 @@
 import {
+  CHARACTER,
   CONTRAST_PAIRS,
   type HueName,
   NON_TEXT_CONTRAST_PAIRS,
   PREFIX,
+  SELECTION_CONTRAST_PAIRS,
+  SELECTION_NON_TEXT_CONTRAST_PAIRS,
+  SEMANTIC_COLORS,
 } from "../tokens/definitions.ts";
 import type { TokenName } from "../tokens/tokens.generated.ts";
 import { hexLuminance, luminanceContrast, relativeLuminance } from "./color.ts";
-import { type HueOverrides, resolveSemantic, type Scheme } from "./resolve.ts";
+import { type HueOverrides, resolveRamp, resolveSemantic, type Scheme } from "./resolve.ts";
 
 const WCAG_AA_TEXT = 4.5;
 const WCAG_NON_TEXT = 3;
@@ -62,31 +66,85 @@ export interface Theme {
   style: Record<string, string>;
   /** A complete stylesheet for the theme class and any scheme scopes nested inside it. */
   css: string;
-  /** Colour pairs that fail WCAG (AA text, 3:1 borders and focus ring). Empty when the theme is accessible. Non-hex overrides are not scored. */
+  /** Colour pairs that fail WCAG (AA text, 3:1 borders and focus ring). Empty when the theme is accessible. Hex colours, light-dark() pairs, colour aliases and ramp references are scored; other values are not. */
   contrastIssues: ContrastIssue[];
 }
 
 type TokenOverrides = Partial<Record<TokenName, TokenOverride>>;
 
+const MAX_ALIAS_DEPTH = 6;
+const LIGHT_DARK = /^light-dark\((.*)\)$/s;
+const COLOUR_ALIAS = /^var\(--jp-color-([a-z0-9-]+)\)$/;
+const RAMP_REFERENCE = /^var\(--jp-([a-z]+-\d+)\)$/;
+
+/** Splits `a, b` at the one comma that is not inside parentheses. */
+function splitPair(value: string): [string, string] | undefined {
+  let depth = 0;
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+    if (char === "(") depth++;
+    else if (char === ")") depth--;
+    else if (char === "," && depth === 0) {
+      return [value.slice(0, index).trim(), value.slice(index + 1).trim()];
+    }
+  }
+  return undefined;
+}
+
 /**
- * Luminance of a semantic colour under the given overrides, or `undefined`
- * when it was overridden with something other than a hex colour and so cannot
- * be scored here.
+ * Luminance of a colour value for one scheme: a hex, a `light-dark()` pair, an alias to another
+ * colour token or a reference to a ramp step. `undefined` for anything else (`color-mix()`,
+ * named colours), which cannot be scored here.
  */
-function semanticLuminance(
+function valueLuminance(
+  value: string,
+  scheme: Scheme,
+  hues: HueOverrides,
+  tokens: TokenOverrides,
+  depth: number,
+): number | undefined {
+  if (depth > MAX_ALIAS_DEPTH) return undefined;
+  const text = value.trim();
+  const hex = hexLuminance(text);
+  if (hex !== undefined) return hex;
+  const pair = LIGHT_DARK.exec(text)?.[1];
+  if (pair !== undefined) {
+    const sides = splitPair(pair);
+    if (!sides) return undefined;
+    return valueLuminance(sides[scheme === "light" ? 0 : 1], scheme, hues, tokens, depth + 1);
+  }
+  const alias = COLOUR_ALIAS.exec(text)?.[1];
+  if (alias) return colourLuminance(alias, scheme, hues, tokens, depth + 1);
+  const ramp = RAMP_REFERENCE.exec(text)?.[1];
+  if (ramp) return relativeLuminance(resolveRamp(ramp, hues));
+  return undefined;
+}
+
+/**
+ * Luminance of a semantic or character colour under the given overrides, or `undefined` when it
+ * was overridden with something that cannot be scored here.
+ */
+function colourLuminance(
   name: string,
   scheme: Scheme,
   hues: HueOverrides,
   tokens: TokenOverrides,
+  depth = 0,
 ): number | undefined {
-  const override = tokens[`color-${name}` as TokenName];
-  if (override === undefined) return relativeLuminance(resolveSemantic(name, scheme, hues));
-  return hexLuminance(typeof override === "string" ? override : override[scheme]);
+  const isSemantic = name in SEMANTIC_COLORS;
+  const override = tokens[(isSemantic ? `color-${name}` : name) as TokenName];
+  if (override !== undefined) {
+    const value = typeof override === "string" ? override : override[scheme];
+    return valueLuminance(value, scheme, hues, tokens, depth);
+  }
+  if (isSemantic) return relativeLuminance(resolveSemantic(name, scheme, hues));
+  const fallback = CHARACTER[name]?.value;
+  return fallback === undefined ? undefined : valueLuminance(fallback, scheme, hues, tokens, depth);
 }
 
 /**
  * Scores every required foreground/background pair in both schemes: text at 4.5:1, control
- * borders and the focus ring at 3:1.
+ * borders, the focus ring, status fills and the selection mark at 3:1.
  * Hue overrides keep each ramp's lightness, so they stay accessible by
  * construction; explicit hex token overrides are where failures come from.
  */
@@ -97,12 +155,14 @@ export function checkContrast(
   const issues: ContrastIssue[] = [];
   const checks = [
     ...CONTRAST_PAIRS.map((pair) => [...pair, WCAG_AA_TEXT] as const),
+    ...SELECTION_CONTRAST_PAIRS.map((pair) => [...pair, WCAG_AA_TEXT] as const),
     ...NON_TEXT_CONTRAST_PAIRS.map((pair) => [...pair, WCAG_NON_TEXT] as const),
+    ...SELECTION_NON_TEXT_CONTRAST_PAIRS.map((pair) => [...pair, WCAG_NON_TEXT] as const),
   ];
   for (const scheme of SCHEMES) {
     for (const [foreground, background, required] of checks) {
-      const foregroundLuminance = semanticLuminance(foreground, scheme, hues, tokens);
-      const backgroundLuminance = semanticLuminance(background, scheme, hues, tokens);
+      const foregroundLuminance = colourLuminance(foreground, scheme, hues, tokens);
+      const backgroundLuminance = colourLuminance(background, scheme, hues, tokens);
       if (foregroundLuminance === undefined || backgroundLuminance === undefined) continue;
       const ratio = luminanceContrast(foregroundLuminance, backgroundLuminance);
       if (ratio < required) issues.push({ scheme, foreground, background, ratio, required });

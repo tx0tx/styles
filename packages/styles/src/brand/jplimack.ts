@@ -56,7 +56,7 @@ export const jplimack = defineBrand({
     clearSpace: "Keep empty space equal to half the mark's height on every side.",
     misuse: [
       "Don't stretch, rotate or skew the logo.",
-      "Don't recolour the mark outside the brand accent or a single ink colour.",
+      "Don't recolour the mark outside ink, paper or the signal cyan.",
       "Don't add shadows, outlines or gradients.",
       "Don't place the logo on a background that fails contrast with it.",
       "Don't rebuild the wordmark in another typeface.",
@@ -64,13 +64,18 @@ export const jplimack = defineBrand({
   },
   colors: [
     {
-      token: "color-accent",
-      name: "Accent",
+      token: "color-fg",
+      name: "Ink",
       usage:
-        "Primary actions, links, focus and the logo mark. Use sparingly: one accent action per view.",
+        "Body text, headings, the primary button, links and the logo mark. Ink is the brand's main colour.",
     },
-    { token: "color-fg", name: "Ink", usage: "Body text and headings." },
-    { token: "color-bg", name: "Paper", usage: "Page background." },
+    { token: "color-bg", name: "Paper", usage: "Warm off-white page background." },
+    {
+      token: "color-ring",
+      name: "Signal",
+      usage:
+        "Cyan-teal, kept for state: the selected item, the active tab and the focus ring. It never fills a button.",
+    },
     { token: "color-surface", name: "Surface", usage: "Cards, panels and inputs." },
     { token: "color-fg-muted", name: "Muted ink", usage: "Secondary text, captions and metadata." },
     { token: "color-border", name: "Line", usage: "Dividers and outlines." },
@@ -83,15 +88,16 @@ export const jplimack = defineBrand({
     {
       role: "display",
       token: "font-display",
-      name: "Inter",
-      usage: "Headlines and heroes. Semibold or bold, tight tracking.",
+      name: "Inter Tight",
+      usage: "Headlines and heroes. Bold, with tight tracking.",
       specimen: "Software that stays out of your way.",
     },
     {
       role: "body",
       token: "font-sans",
-      name: "Inter",
-      usage: "Interface and body text. Regular for reading, medium for labels.",
+      name: "Inter Tight",
+      usage:
+        "Interface and body text. Regular for reading; labels are semibold, small and uppercase.",
       specimen: "Every screen should make the next action obvious.",
     },
     {

@@ -1,5 +1,5 @@
 import { createTheme, type Theme, type ThemeOptions, type TokenOverride } from "@jplimack/styles";
-import { HUES, SEMANTIC_COLORS, type TokenName } from "@jplimack/styles/tokens";
+import { SEMANTIC_COLORS, type TokenName } from "@jplimack/styles/tokens";
 import type { CSSProperties } from "react";
 import type { Picks } from "./candidates.ts";
 import {
@@ -14,7 +14,6 @@ import {
 } from "./character-specs.ts";
 
 export const THEME_NAME = "custom";
-const DEFAULT_DENSITY = 1;
 const SEMANTIC_PREFIX = "color-";
 /** Every colour the picks override, keyed without the `color-` prefix. Later layers win. */
 export function colourOverrides(picks: Picks): Record<string, Pair> {
@@ -55,13 +54,15 @@ function tokenName(key: string): TokenName {
   return (key in SEMANTIC_COLORS ? `${SEMANTIC_PREFIX}${key}` : key) as TokenName;
 }
 
-/** The picks as `createTheme` options. Values equal to the library default are left out. */
+/**
+ * The picks as `createTheme` options. Every value is written out, so the theme reads the same
+ * whatever the library's own defaults are.
+ */
 export function buildThemeOptions(picks: Picks): ThemeOptions {
   const type = TYPES[picks.type];
   const shape = SHAPES[picks.shape];
-  const density = DENSITIES[picks.density] ?? DEFAULT_DENSITY;
+  const density = DENSITIES[picks.density];
   const accent = ACCENTS[picks.accent];
-
   const tokens: NonNullable<ThemeOptions["tokens"]> = {};
   for (const [key, pair] of Object.entries(colourOverrides(picks))) {
     tokens[tokenName(key)] = toOverride(pair);
@@ -69,16 +70,12 @@ export function buildThemeOptions(picks: Picks): ThemeOptions {
   for (const [name, value] of Object.entries(scalarOverrides(picks))) {
     tokens[name as TokenName] = value;
   }
-
-  const fonts = type?.fonts;
   return {
     name: THEME_NAME,
-    ...(accent && (accent.hue !== HUES.accent.hue || accent.chroma !== HUES.accent.chroma)
-      ? { hues: { accent } }
-      : {}),
+    ...(accent ? { hues: { accent } } : {}),
     ...(shape ? { radius: shape.radius } : {}),
-    ...(density !== DEFAULT_DENSITY ? { density } : {}),
-    ...(fonts ? { fonts } : {}),
+    ...(density !== undefined ? { density } : {}),
+    ...(type ? { fonts: type.fonts } : {}),
     tokens,
   };
 }

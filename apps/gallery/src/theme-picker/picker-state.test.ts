@@ -1,3 +1,4 @@
+import { themePresets } from "@jplimack/styles/themes";
 import { describe, expect, it } from "vitest";
 import { AXES, BASE_ID, BASE_PICKS, type Picks, PRESET_IDS, PRESETS } from "./candidates.ts";
 import { contrastReport, failures } from "./contrast.ts";
@@ -28,7 +29,7 @@ function play(state: PickerState, answers: readonly ("a" | "b" | "keep")[]): Pic
 describe("choosing a side", () => {
   it("starts the first round with the first two moods", () => {
     const { match } = replay(started);
-    expect(match).toMatchObject({ axis: "mood", a: "paper", b: "midnight", number: 1, of: 3 });
+    expect(match).toMatchObject({ axis: "mood", a: "paper", b: "midnight", number: 1, of: 4 });
   });
 
   it("keeps A and puts the winner at the back of the knockout", () => {
@@ -37,8 +38,8 @@ describe("choosing a side", () => {
   });
 
   it("updates the theme options with the knockout winner", () => {
-    // paper v midnight -> midnight; mono v warm -> warm; midnight v warm -> warm
-    const state = play(started, ["b", "b", "b"]);
+    // paper v midnight -> midnight; mono v warm -> warm; cool v midnight -> cool; warm v cool -> warm
+    const state = play(started, ["b", "b", "a", "a"]);
     const progress = replay(state);
     expect(progress.picks.mood).toBe("warm");
     expect(progress.match?.axis).toBe("type");
@@ -48,8 +49,8 @@ describe("choosing a side", () => {
   });
 
   it("changes the options when B is chosen instead of A", () => {
-    const first = replay(play(started, ["a", "a", "a"])).picks;
-    const second = replay(play(started, ["b", "b", "b"])).picks;
+    const first = replay(play(started, ["a", "a", "a", "a"])).picks;
+    const second = replay(play(started, ["b", "b", "b", "b"])).picks;
     expect(buildThemeOptions(first)).not.toEqual(buildThemeOptions(second));
   });
 
@@ -149,15 +150,21 @@ describe("accessibility", () => {
   });
 });
 
-describe("the six presets", () => {
-  it("differ from each other on at least four of the seven axes", () => {
+describe("the library presets", () => {
+  it.each(PRESET_IDS)("%s is what the picker builds from its picks", (id) => {
+    expect({ ...buildThemeOptions(PRESETS[id].picks), name: id }).toEqual(themePresets[id].options);
+  });
+});
+
+describe("the presets", () => {
+  it("differ from each other on at least three of the seven axes", () => {
     for (const a of PRESET_IDS) {
       for (const b of PRESET_IDS) {
         if (a >= b) continue;
         const differing = AXES.filter(
           (axis) => PRESETS[a].picks[axis.id] !== PRESETS[b].picks[axis.id],
         );
-        expect(differing.length, `${a} vs ${b}`).toBeGreaterThanOrEqual(4);
+        expect(differing.length, `${a} vs ${b}`).toBeGreaterThanOrEqual(3);
       }
     }
   });

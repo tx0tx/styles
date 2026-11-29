@@ -5,6 +5,8 @@ import {
   RAMP_CHROMA,
   RAMP_LIGHTNESS,
   type RampStep,
+  rampChroma,
+  rampLightness,
   SEMANTIC_COLORS,
 } from "../tokens/definitions.ts";
 import type { Oklch } from "./color.ts";
@@ -25,8 +27,8 @@ export function resolveRamp(ref: string, overrides: HueOverrides = {}): Oklch {
   const base = HUES[name];
   const override = overrides[name] ?? {};
   return {
-    l: RAMP_LIGHTNESS[step],
-    c: RAMP_CHROMA[step] * (override.chroma ?? base.chroma),
+    l: rampLightness(name, step),
+    c: rampChroma(name, step) * (override.chroma ?? base.chroma),
     h: override.hue ?? base.hue,
   };
 }

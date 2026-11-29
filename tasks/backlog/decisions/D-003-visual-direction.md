@@ -2,8 +2,8 @@
 id: D-003
 title: Which visual direction becomes the default look?
 type: decision
-state: open
-answer: ""
+state: answered
+answer: "The owner picked a theme in the Theme picker on 2026-11-29: warm paper neutrals, ink accent with hue-195 selection, Inter Tight (heading 700, tight tracking, uppercase labels), radius 0.375rem, density 0.8, raised cards. It becomes the library default; the presets ship as optional themes."
 who: user
 blocks: [T-0010]
 ---

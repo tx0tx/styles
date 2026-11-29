@@ -71,6 +71,18 @@ export const MOODS: Record<string, Palette> = {
     border: ["#c8c8c3", "#2b2b29"],
     "border-strong": ["#686864", "#7d7d79"],
   },
+  cool: {
+    bg: ["#ffffff", "#111213"],
+    "bg-subtle": ["#fafafb", "#252629"],
+    "bg-muted": ["#f2f3f5", "#3b3d41"],
+    surface: ["#ffffff", "#252629"],
+    "surface-raised": ["#ffffff", "#383a3e"],
+    fg: ["#111213", "#fafafb"],
+    "fg-muted": ["#6b6f75", "#a7abb1"],
+    "fg-subtle": ["#6b6f75", "#a7abb1"],
+    border: ["#e3e5e7", "#3b3d41"],
+    "border-strong": ["#888c93", "#888c93"],
+  },
   warm: {
     bg: ["#faf6ee", "#1b1612"],
     "bg-subtle": ["#f2ebdd", "#231d17"],
@@ -98,16 +110,39 @@ const SANS_FALLBACK = "ui-sans-serif, system-ui, -apple-system, sans-serif";
 const MONO_FALLBACK = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const SERIF_FALLBACK = "ui-serif, Georgia, Cambria, serif";
 
-const INTER_TIGHT = `'Inter Tight', ${SANS_FALLBACK}`;
-const NEWSREADER = `'Newsreader', ${SERIF_FALLBACK}`;
-const PUBLIC_SANS = `'Public Sans', ${SANS_FALLBACK}`;
-const PLEX_SANS = `'IBM Plex Sans', ${SANS_FALLBACK}`;
-const PLEX_MONO = `'IBM Plex Mono', ${MONO_FALLBACK}`;
-const INSTRUMENT = `'Instrument Sans', ${SANS_FALLBACK}`;
-const GEIST = `'Geist', ${SANS_FALLBACK}`;
-const GEIST_MONO = `'Geist Mono', ${MONO_FALLBACK}`;
+/** Each stack names the `@fontsource` variable family first and the Google Fonts family second. */
+const INTER = `"Inter Variable", Inter, ${SANS_FALLBACK}`;
+const INTER_TIGHT = `"Inter Tight Variable", "Inter Tight", ${SANS_FALLBACK}`;
+const NEWSREADER = `"Newsreader Variable", Newsreader, ${SERIF_FALLBACK}`;
+const PUBLIC_SANS = `"Public Sans Variable", "Public Sans", ${SANS_FALLBACK}`;
+const PLEX_SANS = `"IBM Plex Sans", ${SANS_FALLBACK}`;
+const PLEX_MONO = `"IBM Plex Mono", ${MONO_FALLBACK}`;
+const INSTRUMENT = `"Instrument Sans Variable", "Instrument Sans", ${SANS_FALLBACK}`;
+const GEIST = `"Geist Variable", Geist, ${SANS_FALLBACK}`;
+const GEIST_MONO = `"Geist Mono Variable", "Geist Mono", ${MONO_FALLBACK}`;
+
+/**
+ * Every type candidate states all eight character values, so a theme reads the same whatever
+ * the library's own defaults are. This is the sentence-case, semibold look most products start from.
+ */
+const SENTENCE_CASE_TYPE = {
+  "weight-heading": "600",
+  "tracking-heading": "normal",
+  "scale-heading": "1",
+  "weight-label": "500",
+  "weight-strong": "600",
+  "tracking-label": "normal",
+  "case-label": "none",
+  "scale-label": "1",
+};
 
 export const TYPES: Record<string, TypeSpec> = {
+  inter: {
+    fonts: { sans: INTER, display: INTER, label: INTER },
+    scalars: SENTENCE_CASE_TYPE,
+    google: ["Inter:wght@400..700"],
+    fontsource: ["@fontsource-variable/inter"],
+  },
   grotesk: {
     fonts: { sans: INTER_TIGHT, display: INTER_TIGHT, label: INTER_TIGHT },
     scalars: {
@@ -126,11 +161,10 @@ export const TYPES: Record<string, TypeSpec> = {
   serif: {
     fonts: { sans: PUBLIC_SANS, display: NEWSREADER, label: PUBLIC_SANS },
     scalars: {
+      ...SENTENCE_CASE_TYPE,
       "weight-heading": "500",
       "tracking-heading": "-0.015em",
       "scale-heading": "1.45",
-      "weight-label": "500",
-      "weight-strong": "600",
     },
     google: ["Newsreader:opsz,wght@6..72,400..700", "Public+Sans:wght@400..700"],
     fontsource: ["@fontsource-variable/newsreader", "@fontsource-variable/public-sans"],
@@ -144,11 +178,9 @@ export const TYPES: Record<string, TypeSpec> = {
       mono: PLEX_MONO,
     },
     scalars: {
-      "weight-heading": "600",
+      ...SENTENCE_CASE_TYPE,
       "tracking-heading": "-0.01em",
       "scale-heading": "0.9",
-      "weight-label": "500",
-      "weight-strong": "600",
       "scale-label": "0.9",
     },
     google: ["IBM+Plex+Sans:wght@400;500;600;700", "IBM+Plex+Mono:wght@400;500;600"],
@@ -157,7 +189,7 @@ export const TYPES: Record<string, TypeSpec> = {
   humanist: {
     fonts: { sans: INSTRUMENT, display: INSTRUMENT, label: INSTRUMENT },
     scalars: {
-      "weight-heading": "600",
+      ...SENTENCE_CASE_TYPE,
       "tracking-heading": "-0.02em",
       "scale-heading": "1.1",
       "weight-label": "600",
@@ -168,9 +200,8 @@ export const TYPES: Record<string, TypeSpec> = {
   neutral: {
     fonts: { sans: GEIST, display: GEIST, label: GEIST, numeric: GEIST_MONO, mono: GEIST_MONO },
     scalars: {
-      "weight-heading": "600",
+      ...SENTENCE_CASE_TYPE,
       "tracking-heading": "-0.025em",
-      "weight-label": "500",
     },
     google: ["Geist:wght@400..700", "Geist+Mono:wght@400..600"],
     fontsource: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono"],
@@ -180,6 +211,7 @@ export const TYPES: Record<string, TypeSpec> = {
 export const SHAPES: Record<string, Patch & { radius: string }> = {
   square: { radius: "0", scalars: { "radius-badge": "0" } },
   soft: { radius: "0.375rem", scalars: { "radius-badge": "var(--jp-radius-sm)" } },
+  medium: { radius: "0.5rem", scalars: { "radius-badge": "var(--jp-radius-full)" } },
   round: {
     radius: "0.875rem",
     scalars: { "radius-button": "var(--jp-radius-full)", "radius-badge": "var(--jp-radius-full)" },
@@ -200,11 +232,18 @@ export const ACCENTS: Record<string, { hue: number; chroma: number }> = {
 
 type PatchFn = (palette: Palette) => Patch;
 
-/** How surfaces separate and how thick the lines are. */
+/**
+ * How surfaces separate and how thick the lines are. Each candidate states the card fill and
+ * shadow, so it does not depend on the library's own card defaults.
+ */
 export const STRUCTURES: Record<string, PatchFn> = {
+  outline: (p) => ({
+    colours: { "card-bg": p.surface },
+    scalars: { "card-shadow": "none" },
+  }),
   flat: (p) => ({
     colours: { "card-bg": p["bg-subtle"] },
-    scalars: { "card-border-color": "transparent" },
+    scalars: { "card-border-color": "transparent", "card-shadow": "none" },
   }),
   heavy: (p) => ({
     colours: { "border-strong": p.fg, "card-bg": p.surface },
@@ -212,6 +251,7 @@ export const STRUCTURES: Record<string, PatchFn> = {
       "border-width-control": "2px",
       "card-border-width": "2px",
       "card-border-color": INK,
+      "card-shadow": "none",
       "rule-width": "3px",
       "rule-color": INK,
       "indicator-width": "4px",
@@ -227,17 +267,32 @@ export const STRUCTURES: Record<string, PatchFn> = {
     colours: { "card-bg": p.surface },
     scalars: {
       "card-border-color": "var(--jp-color-border-strong)",
+      "card-shadow": "none",
       "rule-color": "var(--jp-color-border-strong)",
       "rule-style": "dotted",
     },
   }),
 };
 
-/** How loudly the accent speaks. */
+/** The accent ramp as the primary colour: a coloured button, a tinted selection. */
+const COLOURED_ACCENT: Record<string, Pair> = {
+  accent: ["accent-600", "accent-500"],
+  "accent-hover": ["accent-700", "accent-400"],
+  "accent-fg": ["neutral-0", "neutral-950"],
+  "accent-subtle": ["accent-100", "accent-900"],
+  "accent-subtle-fg": ["accent-800", "accent-200"],
+  "accent-text": ["accent-700", "accent-300"],
+  "selected-bg": ["@accent-subtle", "@accent-subtle"],
+  "selected-fg": ["@accent-subtle-fg", "@accent-subtle-fg"],
+  "selected-indicator": ["@accent", "@accent"],
+};
+
+/** How loudly the accent speaks. Each candidate states every accent colour it uses. */
 export const USES: Record<string, PatchFn> = {
-  quiet: () => ({}),
+  quiet: () => ({ colours: COLOURED_ACCENT }),
   bold: () => ({
     colours: {
+      ...COLOURED_ACCENT,
       "card-bg": ["accent-100", "accent-900"],
       "panel-header-bg": ["@accent", "@accent"],
       "panel-header-fg": ["@accent-fg", "@accent-fg"],

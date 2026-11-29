@@ -21,6 +21,14 @@ export default defineConfig({
               find: /^@jplimack\/styles$/,
               replacement: join(import.meta.dirname, "packages/styles/src/index.ts"),
             },
+            {
+              find: /^@jplimack\/styles\/themes$/,
+              replacement: join(import.meta.dirname, "packages/styles/src/themes/index.ts"),
+            },
+            {
+              find: /^@jplimack\/styles\/tokens$/,
+              replacement: join(import.meta.dirname, "packages/styles/src/tokens/index.ts"),
+            },
             { find: "@mcp-src", replacement: join(import.meta.dirname, "packages/mcp/src") },
             { find: "@styles-src", replacement: join(import.meta.dirname, "packages/styles/src") },
           ],

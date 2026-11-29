@@ -13,6 +13,8 @@ export interface EditorState {
 }
 
 export const FONT_STACKS = {
+  interTight:
+    '"Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   inter: '"Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif',
   system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
   serif: 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
@@ -20,16 +22,16 @@ export const FONT_STACKS = {
 } as const;
 
 export const DEFAULT_EDITOR_STATE: EditorState = {
-  accentHue: 262,
-  accentChroma: 1,
-  neutralHue: 260,
-  neutralChroma: 0.06,
-  radiusRem: 0.5,
-  density: 1,
-  font: "inter",
+  accentHue: 195,
+  accentChroma: 0.8,
+  neutralHue: 82,
+  neutralChroma: 1,
+  radiusRem: 0.375,
+  density: 0.8,
+  font: "interTight",
 };
 
-const STORAGE_KEY = "jp-gallery-theme-editor";
+const STORAGE_KEY = "jp-gallery-theme-editor-v2";
 
 interface ThemeEditorValue {
   state: EditorState;

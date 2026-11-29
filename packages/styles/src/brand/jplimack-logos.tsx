@@ -10,7 +10,7 @@ import { type LogoArtworkProps, type LogoPalette, THEME_PALETTE } from "./define
 const MARK_SIZE = 64;
 const LOCKUP_GAP = 16;
 const WORDMARK_WIDTH = 190;
-const WORDMARK_FONT = '"Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif';
+const WORDMARK_FONT = '"Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, sans-serif';
 
 function Monogram({ palette }: { palette: LogoPalette }) {
   return (

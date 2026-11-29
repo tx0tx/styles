@@ -118,12 +118,13 @@ function StartScreen({ onStart }: { onStart: (id: BaseId) => void }) {
   return (
     <section aria-labelledby="pk-start-title">
       <h2 id="pk-start-title" className="pk-section-title">
-        Six themes, one product screen
+        Seven themes, one product screen
       </h2>
       <p className="pk-muted">
-        Pick the one closest to what you want, then {AXES.length} rounds follow: mood, type, shape,
-        structure, accent use, density and accent colour. Every round shows the same screen twice
-        and you keep the one you prefer. Skip any round to keep what you have.
+        Pick the one closest to what you want, or start from the library default, then {AXES.length}{" "}
+        rounds follow: mood, type, shape, structure, accent use, density and accent colour. Every
+        round shows the same screen twice and you keep the one you prefer. Skip any round to keep
+        what you have.
       </p>
       <div className="pk-starts">
         {PRESET_IDS.map((id) => (
@@ -138,7 +139,7 @@ function StartScreen({ onStart }: { onStart: (id: BaseId) => void }) {
       </div>
       <div className="pk-plain">
         <Button variant="outline" tone="neutral" onClick={() => onStart(BASE_ID)}>
-          Start from a plain base instead
+          Start from the default
         </Button>
       </div>
     </section>
@@ -510,7 +511,7 @@ export function ThemePickerPage({ route }: { route: string }) {
       {state.base === null ? (
         <StartScreen
           onStart={(base) => {
-            setMessage(`Started from ${base === BASE_ID ? "neutral" : PRESETS[base].name}.`);
+            setMessage(`Started from ${base === BASE_ID ? "the default" : PRESETS[base].name}.`);
             go(start(state, base));
           }}
         />

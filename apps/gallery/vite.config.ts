@@ -15,6 +15,7 @@ export default defineConfig({
     // Read the library from source so edits hot-reload without a build.
     alias: [
       { find: /^@jplimack\/styles\/brand$/, replacement: join(stylesSrc, "brand/index.ts") },
+      { find: /^@jplimack\/styles\/themes$/, replacement: join(stylesSrc, "themes/index.ts") },
       { find: /^@jplimack\/styles\/tokens$/, replacement: join(stylesSrc, "tokens/index.ts") },
       {
         find: /^@jplimack\/styles\/styles\.css$/,

@@ -44,6 +44,36 @@ export const RAMP_CHROMA: Record<RampStep, number> = {
   950: 0.065,
 };
 
+/**
+ * The neutral ramp is tuned by hand instead of following the shared curves: warm paper and ink
+ * need their own lightness steps and a flatter chroma, and every hue override on `neutral` still
+ * scales the chroma. Other ramps keep `RAMP_LIGHTNESS` and `RAMP_CHROMA`.
+ */
+export const NEUTRAL_RAMP: Record<RampStep, { lightness: number; chroma: number }> = {
+  0: { lightness: 1, chroma: 0 },
+  50: { lightness: 0.974, chroma: 0.0114 },
+  100: { lightness: 0.944, chroma: 0.0203 },
+  200: { lightness: 0.899, chroma: 0.0298 },
+  300: { lightness: 0.859, chroma: 0.0342 },
+  400: { lightness: 0.715, chroma: 0.0323 },
+  500: { lightness: 0.576, chroma: 0.0428 },
+  600: { lightness: 0.442, chroma: 0.0279 },
+  700: { lightness: 0.317, chroma: 0.0224 },
+  800: { lightness: 0.277, chroma: 0.0186 },
+  900: { lightness: 0.238, chroma: 0.0145 },
+  950: { lightness: 0.218, chroma: 0.0147 },
+};
+
+/** OKLCH lightness of one step of a hue's ramp. */
+export function rampLightness(hue: HueName, step: RampStep): number {
+  return hue === "neutral" ? NEUTRAL_RAMP[step].lightness : RAMP_LIGHTNESS[step];
+}
+
+/** Peak OKLCH chroma of one step of a hue's ramp, before the hue's chroma multiplier. */
+export function rampChroma(hue: HueName, step: RampStep): number {
+  return hue === "neutral" ? NEUTRAL_RAMP[step].chroma : RAMP_CHROMA[step];
+}
+
 export interface HueDefinition {
   /** Default OKLCH hue angle. Consumers retheme by overriding `--jp-<name>-hue`. */
   hue: number;
@@ -53,8 +83,13 @@ export interface HueDefinition {
 }
 
 export const HUES = {
-  neutral: { hue: 260, chroma: 0.06, description: "Text, surfaces and borders." },
-  accent: { hue: 262, chroma: 1, description: "Brand colour: primary actions, links, focus." },
+  neutral: { hue: 82, chroma: 1, description: "Warm paper and ink: text, surfaces and borders." },
+  accent: {
+    hue: 195,
+    chroma: 0.8,
+    description:
+      "Signal colour: selection, the focus ring and accent-tinted states. Primary buttons are ink unless you map color-accent to this ramp.",
+  },
   success: { hue: 152, chroma: 0.85, description: "Positive outcomes." },
   warning: { hue: 75, chroma: 0.9, description: "Caution." },
   danger: { hue: 25, chroma: 1, description: "Errors and destructive actions." },
@@ -93,10 +128,13 @@ function statusColors(name: (typeof STATUSES)[number]): Record<string, SemanticC
 }
 
 export const SEMANTIC_COLORS: Record<string, SemanticColor> = {
-  bg: { value: ["neutral-0", "neutral-950"], description: "Page background." },
-  "bg-subtle": { value: ["neutral-50", "neutral-900"], description: "Recessed areas and stripes." },
+  bg: { value: ["neutral-50", "neutral-950"], description: "Page background." },
+  "bg-subtle": {
+    value: ["neutral-100", "neutral-900"],
+    description: "Recessed areas and stripes.",
+  },
   "bg-muted": {
-    value: ["neutral-100", "neutral-800"],
+    value: ["neutral-200", "neutral-800"],
     description: "Hover fills and quiet controls.",
   },
   surface: { value: ["neutral-0", "neutral-900"], description: "Cards and panels." },
@@ -104,32 +142,49 @@ export const SEMANTIC_COLORS: Record<string, SemanticColor> = {
     value: ["neutral-0", "neutral-800"],
     description: "Popovers, menus and dialogs.",
   },
-  fg: { value: ["neutral-950", "neutral-50"], description: "Primary text." },
+  fg: { value: ["neutral-950", "neutral-100"], description: "Primary text." },
   "fg-muted": { value: ["neutral-600", "neutral-400"], description: "Secondary text." },
   "fg-subtle": {
     value: ["neutral-600", "neutral-400"],
     description: "Placeholder and disabled text. Meets 4.5:1 on every page and panel surface.",
   },
-  border: { value: ["neutral-200", "neutral-800"], description: "Default borders and dividers." },
+  border: { value: ["neutral-300", "neutral-700"], description: "Default borders and dividers." },
   "border-strong": {
     value: ["neutral-500", "neutral-500"],
     description: "Input borders and emphasis. Meets 3:1 on every page and panel surface.",
   },
-  accent: { value: ["accent-600", "accent-500"], description: "Solid brand fill." },
-  "accent-hover": { value: ["accent-700", "accent-400"], description: "Hovered solid brand fill." },
-  "accent-fg": { value: ["neutral-0", "neutral-950"], description: "Text on solid brand fill." },
-  "accent-subtle": { value: ["accent-100", "accent-900"], description: "Tinted brand background." },
+  accent: {
+    value: ["neutral-950", "neutral-100"],
+    description:
+      "Solid primary fill. Ink by default, so the primary button is black on paper and paper on black. For a coloured button set color-accent to accent-600 / accent-500 (see the Theming docs).",
+  },
+  "accent-hover": {
+    value: ["neutral-600", "neutral-400"],
+    description: "Hovered solid primary fill. Use accent-700 / accent-400 with a coloured accent.",
+  },
+  "accent-fg": {
+    value: ["neutral-50", "neutral-950"],
+    description: "Text on solid primary fill. Use neutral-0 / neutral-950 with a coloured accent.",
+  },
+  "accent-subtle": {
+    value: ["neutral-200", "neutral-800"],
+    description:
+      "Quiet tinted background: selected rows, soft badges, hover. Use accent-100 / accent-900 for a coloured tint.",
+  },
   "accent-subtle-fg": {
-    value: ["accent-800", "accent-200"],
-    description: "Text on tinted brand background.",
+    value: ["neutral-950", "neutral-100"],
+    description:
+      "Text on the quiet tinted background. Use accent-800 / accent-200 with a coloured tint.",
   },
   "accent-text": {
-    value: ["accent-700", "accent-300"],
-    description: "Brand-coloured text and links.",
+    value: ["neutral-950", "neutral-100"],
+    description:
+      "Link and emphasis text. Ink by default; use accent-700 / accent-300 for coloured links.",
   },
   ring: {
     value: ["accent-600", "accent-400"],
-    description: "Focus ring. Meets 3:1 on every page and panel surface.",
+    description:
+      "Focus ring, drawn in the accent ramp so changing the accent hue recolours it. Meets 3:1 on every page and panel surface.",
   },
   backdrop: { value: ["neutral-950", "neutral-950"], description: "Scrim behind overlays." },
   ...statusColors("success"),
@@ -167,11 +222,29 @@ export const CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = 
 ];
 
 const PANEL_SURFACES = ["bg", "bg-subtle", "bg-muted", "surface", "surface-raised"] as const;
+/** Where status fills sit as content. `bg-muted` is a hover fill, not a resting surface. */
+const STATUS_SURFACES = ["bg", "bg-subtle", "surface", "surface-raised"] as const;
 
-/** Control borders and the focus ring must reach 3:1 (WCAG 1.4.11) on every surface they sit on. */
+/**
+ * Control borders and the focus ring must reach 3:1 (WCAG 1.4.11) on every surface they sit on,
+ * and so must the solid status colours (fills, dots and field borders) on the resting surfaces.
+ */
 export const NON_TEXT_CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = [
   ...PANEL_SURFACES.map((surface) => ["border-strong", surface] as const),
   ...[...PANEL_SURFACES, "accent-subtle"].map((surface) => ["ring", surface] as const),
+  ...STATUSES.flatMap((status) => STATUS_SURFACES.map((surface) => [status, surface] as const)),
+];
+
+/**
+ * Selection is drawn from character tokens, not semantic colours, so its pairs are named apart.
+ * Selected text must reach 4.5:1 on the selected fill; the selection mark 3:1 on the page and panels.
+ */
+export const SELECTION_CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = [
+  ["selected-fg", "selected-bg"],
+];
+export const SELECTION_NON_TEXT_CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = [
+  ["selected-indicator", "bg"],
+  ["selected-indicator", "surface"],
 ];
 
 /** Categorical chart colours as `[hue, light step, dark step]`. Order maximises adjacent contrast. */
@@ -195,7 +268,7 @@ export interface ScalarToken {
 export const FONTS: Record<string, ScalarToken> = {
   "font-sans": {
     value:
-      '"Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+      '"Inter Tight Variable", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
     description: "Interface and body text.",
   },
   "font-display": { value: "var(--jp-font-sans)", description: "Headlines and heroes." },
@@ -252,7 +325,7 @@ export const SPACE_UNIT_REM = 0.25;
 
 export const SCALARS: Record<string, ScalarToken> = {
   radius: {
-    value: "0.5rem",
+    value: "0.375rem",
     description: "Base corner radius. Every other radius derives from it.",
   },
   "radius-sm": { value: "calc(var(--jp-radius) * 0.5)", description: "Badges, checkboxes." },
@@ -261,9 +334,9 @@ export const SCALARS: Record<string, ScalarToken> = {
   "radius-xl": { value: "calc(var(--jp-radius) * 2.5)", description: "Heroes, large media." },
   "radius-full": { value: "9999px", description: "Pills and avatars." },
   density: {
-    value: "1",
+    value: "0.8",
     description:
-      "Control height multiplier, and the scale for inset-sm/md/lg paddings. 0.85 is compact, 1.15 is comfortable.",
+      "Control height multiplier, and the scale for inset-sm/md/lg paddings. The default 0.8 is compact; 1 is the roomy classic size, 1.2 is airy.",
   },
   "control-sm": { value: "calc(2rem * var(--jp-density))", description: "Small control height." },
   "control-md": {
@@ -300,27 +373,28 @@ export const SCALARS: Record<string, ScalarToken> = {
 };
 
 /**
- * Character tokens: the knobs that make one component set read as different products. Every
- * default reproduces the library's base look; a theme changes weight, case, rules, card
+ * Character tokens: the knobs that make one component set read as different products. The
+ * defaults are the library's own look: heavy tight headings, small uppercase labels, a soft
+ * raised card; a theme changes weight, case, rules, card
  * construction and selection emphasis without touching component CSS.
  */
 export const CHARACTER: Record<string, ScalarToken> = {
   "weight-body": { value: "var(--jp-weight-regular)", description: "Body text weight." },
   "weight-heading": {
-    value: "var(--jp-weight-semibold)",
+    value: "var(--jp-weight-bold)",
     description: "Headings, card titles, dialog titles and stat figures.",
   },
   "weight-label": {
-    value: "var(--jp-weight-medium)",
+    value: "var(--jp-weight-semibold)",
     description: "Buttons, badges, tags, tabs, nav items and field labels.",
   },
   "weight-strong": {
-    value: "var(--jp-weight-semibold)",
+    value: "var(--jp-weight-bold)",
     description: "Emphasis inside components: table heads, sidebar section titles, alert titles.",
   },
-  "tracking-heading": { value: "normal", description: "Letter spacing of headings." },
+  "tracking-heading": { value: "-0.035em", description: "Letter spacing of headings." },
   "tracking-label": {
-    value: "normal",
+    value: "0.06em",
     description: "Letter spacing of labels. Open it up (0.06em) when case-label is uppercase.",
   },
   "case-heading": {
@@ -328,18 +402,19 @@ export const CHARACTER: Record<string, ScalarToken> = {
     description: "text-transform of headings: none or uppercase.",
   },
   "case-label": {
-    value: "none",
+    value: "uppercase",
     description:
       "text-transform of labels (buttons, badges, tabs, table heads): none or uppercase.",
   },
   "scale-heading": {
-    value: "1",
+    value: "1.25",
     description:
       "Multiplier on Heading and PageHeader sizes. Above 1 widens the contrast between headings and body.",
   },
   "scale-label": {
-    value: "1",
-    description: "Multiplier on label font size. Use about 0.85 with uppercase labels.",
+    value: "0.82",
+    description:
+      "Multiplier on label font size. Use about 0.85 with uppercase labels, 1 with sentence case.",
   },
   "heading-color": { value: "var(--jp-color-fg)", description: "Colour of headings." },
   "border-width-control": {
@@ -368,11 +443,11 @@ export const CHARACTER: Record<string, ScalarToken> = {
     description: "Border width of cards, stats, tables, alerts, dialogs and drawers.",
   },
   "card-bg": {
-    value: "var(--jp-color-surface)",
+    value: "var(--jp-color-surface-raised)",
     description: "Fill of cards and stats. A tint gives a colour field.",
   },
   "card-shadow": {
-    value: "none",
+    value: "var(--jp-shadow-md)",
     description: "Resting shadow of outline cards and stats.",
   },
   "panel-header-bg": {
@@ -392,19 +467,20 @@ export const CHARACTER: Record<string, ScalarToken> = {
     description: "Padding under a panel header. Give a header band room below its text.",
   },
   "radius-button": { value: "var(--jp-radius-md)", description: "Buttons and toggles." },
-  "radius-badge": { value: "var(--jp-radius-full)", description: "Badges and stat deltas." },
+  "radius-badge": { value: "var(--jp-radius-sm)", description: "Badges and stat deltas." },
   "selected-bg": {
     value: "var(--jp-color-accent-subtle)",
     description:
       "Fill of the selected or current item in navs, sidebars and toggles. Tint is quiet; the solid accent is loud.",
   },
   "selected-fg": {
-    value: "var(--jp-color-accent-subtle-fg)",
-    description: "Text on the selected item. Pair it with selected-bg.",
+    value: "light-dark(var(--jp-accent-700), var(--jp-accent-300))",
+    description:
+      "Text on the selected item. Drawn in the accent ramp, so selection is where the accent hue shows. Pair it with selected-bg.",
   },
   "selected-indicator": {
-    value: "var(--jp-color-accent)",
-    description: "Colour of the active-tab and current-link underline.",
+    value: "light-dark(var(--jp-accent-600), var(--jp-accent-400))",
+    description: "Colour of the active-tab and current-link underline. Drawn in the accent ramp.",
   },
   "inset-sm": {
     value: "calc(var(--jp-space-3) * var(--jp-density))",

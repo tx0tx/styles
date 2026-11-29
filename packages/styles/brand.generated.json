@@ -28,8 +28,8 @@
       "usage": "The default. Use it wherever there is room: site headers, documents, slides.",
       "minWidth": 120,
       "svg": {
-        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#2a66db\"></rect><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g><text x=\"80\" y=\"45\" fill=\"#111213\" font-family=\"&quot;Inter Variable&quot;, Inter, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>",
-        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#4886fe\"></rect><g fill=\"none\" stroke=\"#111213\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g><text x=\"80\" y=\"45\" fill=\"#fafafb\" font-family=\"&quot;Inter Variable&quot;, Inter, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>"
+        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1e1a12\"></rect><g fill=\"none\" stroke=\"#faf6ee\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g><text x=\"80\" y=\"45\" fill=\"#1e1a12\" font-family=\"&quot;Inter Tight Variable&quot;, &quot;Inter Tight&quot;, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>",
+        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 270 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#f3ecde\"></rect><g fill=\"none\" stroke=\"#1e1a12\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g><text x=\"80\" y=\"45\" fill=\"#f3ecde\" font-family=\"&quot;Inter Tight Variable&quot;, &quot;Inter Tight&quot;, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>"
       }
     },
     {
@@ -38,8 +38,8 @@
       "usage": "For small or square spaces: favicons, app icons, avatars, tight headers.",
       "minWidth": 20,
       "svg": {
-        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#2a66db\"></rect><g fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g></svg>",
-        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#4886fe\"></rect><g fill=\"none\" stroke=\"#111213\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g></svg>"
+        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#1e1a12\"></rect><g fill=\"none\" stroke=\"#faf6ee\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g></svg>",
+        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><rect width=\"64\" height=\"64\" rx=\"15\" fill=\"#f3ecde\"></rect><g fill=\"none\" stroke=\"#1e1a12\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M27 18v20a7.5 7.5 0 0 1-15 0\"></path><path d=\"M36 46V18h8a9 9 0 0 1 0 18h-8\"></path></g></svg>"
       }
     },
     {
@@ -48,8 +48,8 @@
       "usage": "When the mark already appears nearby, or on a busy background where the tile would compete.",
       "minWidth": 88,
       "svg": {
-        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 64\"><text x=\"0\" y=\"45\" fill=\"#111213\" font-family=\"&quot;Inter Variable&quot;, Inter, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>",
-        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 64\"><text x=\"0\" y=\"45\" fill=\"#fafafb\" font-family=\"&quot;Inter Variable&quot;, Inter, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>"
+        "light": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 64\"><text x=\"0\" y=\"45\" fill=\"#1e1a12\" font-family=\"&quot;Inter Tight Variable&quot;, &quot;Inter Tight&quot;, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>",
+        "dark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 190 64\"><text x=\"0\" y=\"45\" fill=\"#f3ecde\" font-family=\"&quot;Inter Tight Variable&quot;, &quot;Inter Tight&quot;, ui-sans-serif, system-ui, sans-serif\" font-size=\"40\" font-weight=\"700\" letter-spacing=\"-0.03em\">JPlimack</text></svg>"
       }
     }
   ],
@@ -57,7 +57,7 @@
     "clearSpace": "Keep empty space equal to half the mark's height on every side.",
     "misuse": [
       "Don't stretch, rotate or skew the logo.",
-      "Don't recolour the mark outside the brand accent or a single ink colour.",
+      "Don't recolour the mark outside ink, paper or the signal cyan.",
       "Don't add shadows, outlines or gradients.",
       "Don't place the logo on a background that fails contrast with it.",
       "Don't rebuild the wordmark in another typeface."
@@ -65,19 +65,19 @@
   },
   "colors": [
     {
-      "token": "color-accent",
-      "name": "Accent",
-      "usage": "Primary actions, links, focus and the logo mark. Use sparingly: one accent action per view."
-    },
-    {
       "token": "color-fg",
       "name": "Ink",
-      "usage": "Body text and headings."
+      "usage": "Body text, headings, the primary button, links and the logo mark. Ink is the brand's main colour."
     },
     {
       "token": "color-bg",
       "name": "Paper",
-      "usage": "Page background."
+      "usage": "Warm off-white page background."
+    },
+    {
+      "token": "color-ring",
+      "name": "Signal",
+      "usage": "Cyan-teal, kept for state: the selected item, the active tab and the focus ring. It never fills a button."
     },
     {
       "token": "color-surface",
@@ -119,15 +119,15 @@
     {
       "role": "display",
       "token": "font-display",
-      "name": "Inter",
-      "usage": "Headlines and heroes. Semibold or bold, tight tracking.",
+      "name": "Inter Tight",
+      "usage": "Headlines and heroes. Bold, with tight tracking.",
       "specimen": "Software that stays out of your way."
     },
     {
       "role": "body",
       "token": "font-sans",
-      "name": "Inter",
-      "usage": "Interface and body text. Regular for reading, medium for labels.",
+      "name": "Inter Tight",
+      "usage": "Interface and body text. Regular for reading; labels are semibold, small and uppercase.",
       "specimen": "Every screen should make the next action obvious."
     },
     {

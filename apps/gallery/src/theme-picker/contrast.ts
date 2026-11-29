@@ -3,6 +3,8 @@ import { type HueOverrides, resolveRamp } from "@styles-src/theme/resolve.ts";
 import {
   CONTRAST_PAIRS,
   NON_TEXT_CONTRAST_PAIRS,
+  SELECTION_CONTRAST_PAIRS,
+  SELECTION_NON_TEXT_CONTRAST_PAIRS,
   SEMANTIC_COLORS,
 } from "@styles-src/tokens/definitions.ts";
 import type { Picks } from "./candidates.ts";
@@ -26,27 +28,26 @@ export interface ContrastRow {
   pass: boolean;
 }
 
-/** Defaults for the character colours a theme may leave alone, as aliases. */
+/** Defaults for the character colours a theme may leave alone, as aliases or ramp steps. */
 const CHARACTER_DEFAULTS: Record<string, Pair> = {
-  "card-bg": ["@surface", "@surface"],
+  "card-bg": ["@surface-raised", "@surface-raised"],
   "selected-bg": ["@accent-subtle", "@accent-subtle"],
-  "selected-fg": ["@accent-subtle-fg", "@accent-subtle-fg"],
-  "selected-indicator": ["@accent", "@accent"],
+  "selected-fg": ["accent-700", "accent-300"],
+  "selected-indicator": ["accent-600", "accent-400"],
 };
 
-/** Pairs this picker adds: what sits on cards, selection, panel headers, and the selection mark. */
+/** Pairs this picker adds: what sits on cards and panel headers. Selection pairs come from the library. */
 const CHARACTER_TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ["fg", "card-bg"],
   ["fg-muted", "card-bg"],
   ["fg-subtle", "card-bg"],
-  ["selected-fg", "selected-bg"],
   ["panel-header-fg", "panel-header-bg"],
   ["panel-header-muted", "panel-header-bg"],
+  ...SELECTION_CONTRAST_PAIRS,
 ];
 const CHARACTER_NON_TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
   ["border-strong", "card-bg"],
-  ["selected-indicator", "bg"],
-  ["selected-indicator", "surface"],
+  ...SELECTION_NON_TEXT_CONTRAST_PAIRS,
 ];
 
 function hueOverrides(picks: Picks): HueOverrides {

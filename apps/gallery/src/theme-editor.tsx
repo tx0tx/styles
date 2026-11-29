@@ -31,12 +31,13 @@ const SLIDERS: SliderSpec[] = [
   { key: "accentHue", label: "Accent hue", min: 0, max: 360, step: 1, unit: "°" },
   { key: "accentChroma", label: "Accent intensity", min: 0, max: 1.3, step: 0.05, unit: "×" },
   { key: "neutralHue", label: "Neutral hue", min: 0, max: 360, step: 1, unit: "°" },
-  { key: "neutralChroma", label: "Neutral tint", min: 0, max: 0.4, step: 0.02, unit: "×" },
+  { key: "neutralChroma", label: "Neutral tint", min: 0, max: 3, step: 0.1, unit: "×" },
   { key: "radiusRem", label: "Corner radius", min: 0, max: 1.25, step: 0.125, unit: "rem" },
-  { key: "density", label: "Density", min: 0.85, max: 1.15, step: 0.05, unit: "×" },
+  { key: "density", label: "Density", min: 0.7, max: 1.3, step: 0.05, unit: "×" },
 ];
 
 const FONT_OPTIONS = [
+  { value: "interTight", label: "Inter Tight" },
   { value: "inter", label: "Inter" },
   { value: "system", label: "System UI" },
   { value: "serif", label: "Serif" },
@@ -101,7 +102,7 @@ export const theme = createTheme(${JSON.stringify({ ...options, name: "brand" },
           items={FONT_OPTIONS}
           value={state.font}
           onValueChange={(font) =>
-            setState({ ...state, font: (font ?? "inter") as keyof typeof FONT_STACKS })
+            setState({ ...state, font: (font ?? "interTight") as keyof typeof FONT_STACKS })
           }
         />
       </div>

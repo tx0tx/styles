@@ -1,9 +1,11 @@
-import "@fontsource-variable/inter/wght.css";
+import "@jplimack/styles/fonts/inter-tight.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@jplimack/styles/styles.css";
 import "./gallery.css";
 import { ThemeProvider } from "@jplimack/styles";
 import { jplimack } from "@jplimack/styles/brand";
+import { oklchToHex } from "@styles-src/theme/color.ts";
+import { resolveSemantic } from "@styles-src/theme/resolve.ts";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";
@@ -14,7 +16,12 @@ import { ThemeEditorProvider } from "./theme-state.tsx";
 function setFavicon(): void {
   const mark = jplimack.logos.find((logo) => logo.variant === "mark");
   if (!mark) return;
-  const svg = logoSvg(mark, { accent: "#2a66db", onAccent: "#ffffff", ink: "#111213" });
+  const palette = {
+    accent: oklchToHex(resolveSemantic("accent", "light")),
+    onAccent: oklchToHex(resolveSemantic("accent-fg", "light")),
+    ink: oklchToHex(resolveSemantic("fg", "light")),
+  };
+  const svg = logoSvg(mark, palette);
   const link = document.createElement("link");
   link.rel = "icon";
   link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;

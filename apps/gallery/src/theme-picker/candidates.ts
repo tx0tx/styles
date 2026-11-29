@@ -1,3 +1,5 @@
+import { themePresets } from "@jplimack/styles/themes";
+
 export const AXIS_IDS = [
   "mood",
   "type",
@@ -39,8 +41,9 @@ export const AXES: readonly Axis[] = [
       {
         id: "warm",
         label: "Warm colour field",
-        detail: "Ivory and umber. Room for colour fields.",
+        detail: "Ivory and umber. Room for colour fields. The library default.",
       },
+      { id: "cool", label: "Cool grey", detail: "White and graphite with a faint blue cast." },
     ],
   },
   {
@@ -51,7 +54,7 @@ export const AXES: readonly Axis[] = [
       {
         id: "grotesk",
         label: "Heavy grotesk",
-        detail: "Inter Tight. Tight, bold, uppercase labels.",
+        detail: "Inter Tight. Tight, bold, uppercase labels. The library default.",
       },
       {
         id: "serif",
@@ -73,6 +76,11 @@ export const AXES: readonly Axis[] = [
         label: "Neutral sans",
         detail: "Geist with Geist Mono figures. Exact and quiet.",
       },
+      {
+        id: "inter",
+        label: "Inter",
+        detail: "Inter in sentence case, semibold headings. The pre-1.0 default.",
+      },
     ],
   },
   {
@@ -81,8 +89,9 @@ export const AXES: readonly Axis[] = [
     question: "Which shape?",
     candidates: [
       { id: "square", label: "Square", detail: "No rounding anywhere." },
-      { id: "soft", label: "Soft", detail: "6 px corners. Crisp but kind." },
+      { id: "soft", label: "Soft", detail: "6 px corners. Crisp but kind. The library default." },
       { id: "round", label: "Round", detail: "14 px corners, pill buttons and badges." },
+      { id: "medium", label: "Medium", detail: "8 px corners with pill badges." },
     ],
   },
   {
@@ -92,8 +101,13 @@ export const AXES: readonly Axis[] = [
     candidates: [
       { id: "flat", label: "Flat", detail: "Tonal fills, no borders, no shadows." },
       { id: "heavy", label: "Heavy rules", detail: "2 px ink borders and 3 px rules." },
-      { id: "layered", label: "Layered", detail: "Raised cards with a hairline and a shadow." },
+      {
+        id: "layered",
+        label: "Layered",
+        detail: "Raised cards with a hairline and a shadow. The library default.",
+      },
       { id: "ruled", label: "Ruled", detail: "Strong 1 px borders and dotted row dividers." },
+      { id: "outline", label: "Outlined", detail: "Hairline borders on plain cards, no shadow." },
     ],
   },
   {
@@ -114,7 +128,8 @@ export const AXES: readonly Axis[] = [
       {
         id: "signal",
         label: "Signal only",
-        detail: "Buttons are ink. The accent marks state: focus and selection.",
+        detail:
+          "Buttons are ink. The accent marks state: focus and selection. The library default.",
       },
     ],
   },
@@ -123,8 +138,12 @@ export const AXES: readonly Axis[] = [
     title: "Density",
     question: "How much room?",
     candidates: [
-      { id: "dense", label: "Dense", detail: "Controls 20% shorter, tight rows and cards." },
-      { id: "standard", label: "Standard", detail: "The library default." },
+      {
+        id: "dense",
+        label: "Dense",
+        detail: "Controls 20% shorter (2 rem), tight rows and cards. The library default.",
+      },
+      { id: "standard", label: "Standard", detail: "Controls 2.5 rem tall, the pre-1.0 size." },
       { id: "airy", label: "Airy", detail: "Controls 20% taller, loose rows and cards." },
     ],
   },
@@ -136,8 +155,12 @@ export const AXES: readonly Axis[] = [
       { id: "red", label: "Red", detail: "A clear signal red." },
       { id: "orange", label: "Orange", detail: "Vermilion, burnt in light mode." },
       { id: "green", label: "Green", detail: "A deep, calm green." },
-      { id: "teal", label: "Teal", detail: "Blue-green, sea rather than sky." },
-      { id: "blue", label: "Blue", detail: "The library default." },
+      {
+        id: "teal",
+        label: "Teal",
+        detail: "Blue-green, sea rather than sky. The library default.",
+      },
+      { id: "blue", label: "Blue", detail: "A confident mid blue." },
       { id: "violet", label: "Violet", detail: "Blue-leaning purple." },
     ],
   },
@@ -157,6 +180,7 @@ export function findCandidate(axis: AxisId, id: string): Candidate {
 
 export const BASE_ID = "base";
 export const PRESET_IDS = [
+  "classic",
   "swiss",
   "midnight",
   "editorial",
@@ -167,15 +191,85 @@ export const PRESET_IDS = [
 export type PresetId = (typeof PRESET_IDS)[number];
 export type BaseId = typeof BASE_ID | PresetId;
 
-/** The plain starting point: a sensible combination, not any one personality. */
+/** The library's default look expressed in the picker's seven choices. */
 export const BASE_PICKS: Picks = {
-  mood: "paper",
-  type: "neutral",
+  mood: "warm",
+  type: "grotesk",
   shape: "soft",
   structure: "layered",
-  accentUse: "quiet",
-  density: "standard",
-  accent: "blue",
+  accentUse: "signal",
+  density: "dense",
+  accent: "teal",
+};
+
+/**
+ * Each library preset in the picker's vocabulary: how to reach it, so a round can start from it.
+ * The presets themselves live in `@jplimack/styles/themes`; a test keeps these in step.
+ */
+export const PRESET_PICKS: Record<PresetId, Picks> = {
+  classic: {
+    mood: "cool",
+    type: "inter",
+    shape: "medium",
+    structure: "outline",
+    accentUse: "quiet",
+    density: "standard",
+    accent: "blue",
+  },
+  swiss: {
+    mood: "paper",
+    type: "grotesk",
+    shape: "square",
+    structure: "heavy",
+    accentUse: "quiet",
+    density: "standard",
+    accent: "red",
+  },
+  midnight: {
+    mood: "midnight",
+    type: "neutral",
+    shape: "soft",
+    structure: "layered",
+    accentUse: "quiet",
+    density: "standard",
+    accent: "violet",
+  },
+  editorial: {
+    mood: "warm",
+    type: "serif",
+    shape: "square",
+    structure: "flat",
+    accentUse: "quiet",
+    density: "airy",
+    accent: "blue",
+  },
+  terminal: {
+    mood: "mono",
+    type: "mono",
+    shape: "square",
+    structure: "ruled",
+    accentUse: "signal",
+    density: "dense",
+    accent: "green",
+  },
+  signal: {
+    mood: "paper",
+    type: "neutral",
+    shape: "round",
+    structure: "flat",
+    accentUse: "signal",
+    density: "airy",
+    accent: "orange",
+  },
+  studio: {
+    mood: "warm",
+    type: "humanist",
+    shape: "round",
+    structure: "layered",
+    accentUse: "bold",
+    density: "standard",
+    accent: "teal",
+  },
 };
 
 export interface Preset {
@@ -187,104 +281,12 @@ export interface Preset {
   picks: Picks;
 }
 
-export const PRESETS: Record<PresetId, Preset> = {
-  swiss: {
-    id: "swiss",
-    name: "Swiss",
-    tagline: "White, black ink, one red. Heavy type and thick rules.",
-    rationale:
-      "Inter Tight in bold with tight tracking and small uppercase labels gives the page a poster voice. Square corners, 2 px ink borders and 3 px rules do the structuring; red appears only on the main action and the current item.",
-    picks: {
-      mood: "paper",
-      type: "grotesk",
-      shape: "square",
-      structure: "heavy",
-      accentUse: "quiet",
-      density: "standard",
-      accent: "red",
-    },
-  },
-  midnight: {
-    id: "midnight",
-    name: "Midnight",
-    tagline: "Blue-black product UI. Layered panels, one violet.",
-    rationale:
-      "Geist is exact and recedes, which suits a tool that lives on screen all day. Raised panels with hairlines read as depth without effects, and the violet is the only chroma in a blue-black field.",
-    picks: {
-      mood: "midnight",
-      type: "neutral",
-      shape: "soft",
-      structure: "layered",
-      accentUse: "quiet",
-      density: "standard",
-      accent: "violet",
-    },
-  },
-  editorial: {
-    id: "editorial",
-    name: "Editorial",
-    tagline: "Ivory page, large serif headings, quiet flat surfaces.",
-    rationale:
-      "Newsreader at a 1.45 scale puts the weight in the headline while Public Sans keeps controls plain. Flat tonal panels, square corners and roomy spacing leave the words as the only loud thing on the page.",
-    picks: {
-      mood: "warm",
-      type: "serif",
-      shape: "square",
-      structure: "flat",
-      accentUse: "quiet",
-      density: "airy",
-      accent: "blue",
-    },
-  },
-  terminal: {
-    id: "terminal",
-    name: "Terminal",
-    tagline: "Dense, mono-forward, square. Ink and one green signal.",
-    rationale:
-      "IBM Plex Mono carries headings, labels and every figure, so columns align without effort. Strong 1 px borders, dotted dividers and short controls pack in information; green marks only focus and selection.",
-    picks: {
-      mood: "mono",
-      type: "mono",
-      shape: "square",
-      structure: "ruled",
-      accentUse: "signal",
-      density: "dense",
-      accent: "green",
-    },
-  },
-  signal: {
-    id: "signal",
-    name: "Signal",
-    tagline: "White, grey panels, black pills. Orange only for state.",
-    rationale:
-      "Ink buttons on tonal flat panels keep the screen almost colourless, so the one orange that appears on focus and selection is read as meaning. Geist Mono figures and pill controls give it an instrument feel.",
-    picks: {
-      mood: "paper",
-      type: "neutral",
-      shape: "round",
-      structure: "flat",
-      accentUse: "signal",
-      density: "airy",
-      accent: "orange",
-    },
-  },
-  studio: {
-    id: "studio",
-    name: "Studio",
-    tagline: "Warm paper, teal colour fields, soft shapes.",
-    rationale:
-      "Instrument Sans is friendly without turning childish. Tinted cards and a solid teal header band give the page confident blocks of colour, and round shapes with raised panels keep it approachable.",
-    picks: {
-      mood: "warm",
-      type: "humanist",
-      shape: "round",
-      structure: "layered",
-      accentUse: "bold",
-      density: "standard",
-      accent: "teal",
-    },
-  },
-};
+export const PRESETS: Record<PresetId, Preset> = Object.fromEntries(
+  PRESET_IDS.map((id) => {
+    const { name, tagline, rationale } = themePresets[id];
+    return [id, { id, name, tagline, rationale, picks: PRESET_PICKS[id] }];
+  }),
+) as Record<PresetId, Preset>;
 
 export function isBaseId(value: string): value is BaseId {
   return value === BASE_ID || (PRESET_IDS as readonly string[]).includes(value);

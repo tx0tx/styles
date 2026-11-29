@@ -289,7 +289,8 @@ export function BrandColourPage({ brand }: { brand: Brand }) {
       <Section title="Ramps" id="ramps">
         <p>
           Each ramp is generated from one hue. Change <code>--jp-accent-hue</code> and all twelve
-          steps follow.
+          steps follow. The accent ramp colours selection and the focus ring; the neutral ramp has
+          its own lightness steps, tuned for warm paper and ink.
         </p>
         {(Object.keys(HUES) as HueName[]).map((hue) => (
           <div key={hue} className="g-ramp">

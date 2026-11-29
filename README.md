@@ -4,6 +4,7 @@ Themeable React components, design tokens, fonts and a brand book, shared across
 
 - **Components** with light, dark and auto colour schemes built in.
 - **Tokens** as CSS custom properties: change a few seeds and everything follows.
+- **A default look** of warm paper and ink in Inter Tight, with a cyan signal colour for selection and focus, plus ready-made presets in `@jplimack/styles/themes`.
 - **Gallery and brand book** generated from the components themselves.
 - **MCP server** so coding agents use the library correctly.
 
@@ -19,7 +20,7 @@ The full instructions live in the gallery's **Docs** section (run `make gallery`
 
 - **Getting started**: token, `.npmrc`, install, first component.
 - **Using it in a project**: stylesheet setup for Tailwind 4, Tailwind 3, no Tailwind and existing shadcn apps, plus Next.js and Vite.
-- **Theming**: CSS variables, scoped themes, `createTheme`, `StylesProvider`, dark mode.
+- **Theming**: the default look, CSS variables, theme presets, scoped themes, `createTheme`, `StylesProvider`, dark mode.
 - **Examples**: copyable compositions, tested for accessibility.
 - **MCP server**: connect Claude Code, Claude Desktop, Cursor or VS Code.
 

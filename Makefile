@@ -111,7 +111,7 @@ ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-
 ##@ Development
 
 .PHONY: gallery
-gallery: generate ## Serve the generated gallery and brand book.
+gallery: build ## Serve the generated gallery and brand book (builds the package for its fonts).
 	$(call pnpm-run,$(GALLERY),dev)
 
 .PHONY: gallery-build

@@ -238,24 +238,31 @@ export function createStylesServer(data: StylesData, version: string): McpServer
           .min(0)
           .max(360)
           .optional()
-          .describe("Brand hue angle in OKLCH: 25 red, 75 amber, 150 green, 230 blue, 300 purple"),
+          .describe(
+            "Accent hue angle in OKLCH: 25 red, 75 amber, 150 green, 195 cyan (default), 230 blue, 300 purple. The accent colours selection and the focus ring; the primary button is ink unless color-accent is overridden.",
+          ),
         accentChroma: z
           .number()
           .min(0)
           .max(1.3)
           .optional()
-          .describe("Brand colour intensity; 1 is the default"),
+          .describe("Accent colour intensity; 0.8 is the default"),
         neutralHue: z.number().min(0).max(360).optional().describe("Hue the greys are tinted with"),
         neutralChroma: z
           .number()
           .min(0)
-          .max(0.4)
+          .max(3)
           .optional()
-          .describe("How strongly greys are tinted; 0 is pure grey"),
+          .describe("How strongly greys are tinted; 1 is the default warm tint, 0 is pure grey"),
         radius: cssValue
           .optional()
           .describe("Base corner radius, e.g. 0.25rem (sharp) or 1rem (soft)"),
-        density: z.number().min(0.8).max(1.2).optional().describe("Control height multiplier"),
+        density: z
+          .number()
+          .min(0.7)
+          .max(1.3)
+          .optional()
+          .describe("Control height multiplier; 0.8 is the default, 1 the roomier classic size"),
         fontSans: cssValue.optional().describe("CSS font-family stack for interface text"),
         tokens: z
           .record(z.string().max(MAX_NAME_LENGTH), cssValue)
@@ -264,7 +271,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
           })
           .optional()
           .describe(
-            'Explicit token overrides, e.g. { "color-accent": "#0a7d4f" }. Only hex colours are contrast-checked.',
+            'Explicit token overrides, e.g. { "color-accent": "#0a7d4f" }. Hex colours, light-dark() pairs, colour aliases and ramp references are contrast-checked.',
           ),
       },
       annotations: READ_ONLY,

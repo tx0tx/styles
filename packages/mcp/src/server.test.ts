@@ -93,7 +93,7 @@ describe("styles MCP server", () => {
     const bare = await call("styles_get_token", { name: "radius" });
     const prefixed = await call("styles_get_token", { name: "var(--jp-radius)" });
     expect(bare.text).toBe(prefixed.text);
-    expect(bare.text).toContain("0.5rem");
+    expect(bare.text).toContain("0.375rem");
   });
 
   it("creates a theme and confirms its contrast", async () => {

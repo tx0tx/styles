@@ -3,15 +3,15 @@
     "name": "neutral-hue",
     "tier": "primitive",
     "group": "hue",
-    "value": "260",
-    "description": "Hue angle. Text, surfaces and borders.",
+    "value": "82",
+    "description": "Hue angle. Warm paper and ink: text, surfaces and borders.",
     "cssVar": "--jp-neutral-hue"
   },
   {
     "name": "neutral-chroma",
     "tier": "primitive",
     "group": "hue",
-    "value": "0.06",
+    "value": "1",
     "description": "Chroma multiplier for the neutral ramp.",
     "cssVar": "--jp-neutral-chroma"
   },
@@ -31,11 +31,11 @@
     "name": "neutral-50",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.985 calc(0.015 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.974 calc(0.0114 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 50",
     "resolved": {
-      "light": "#fafafb",
-      "dark": "#fafafb"
+      "light": "#faf6ee",
+      "dark": "#faf6ee"
     },
     "cssVar": "--jp-neutral-50"
   },
@@ -43,11 +43,11 @@
     "name": "neutral-100",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.965 calc(0.035 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.944 calc(0.0203 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 100",
     "resolved": {
-      "light": "#f2f3f5",
-      "dark": "#f2f3f5"
+      "light": "#f3ecde",
+      "dark": "#f3ecde"
     },
     "cssVar": "--jp-neutral-100"
   },
@@ -55,11 +55,11 @@
     "name": "neutral-200",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.92 calc(0.07 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.899 calc(0.0298 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 200",
     "resolved": {
-      "light": "#e3e5e7",
-      "dark": "#e3e5e7"
+      "light": "#e8dcc8",
+      "dark": "#e8dcc8"
     },
     "cssVar": "--jp-neutral-200"
   },
@@ -67,11 +67,11 @@
     "name": "neutral-300",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.86 calc(0.11 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.859 calc(0.0342 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 300",
     "resolved": {
-      "light": "#ced1d5",
-      "dark": "#ced1d5"
+      "light": "#dccfb8",
+      "dark": "#dccfb8"
     },
     "cssVar": "--jp-neutral-300"
   },
@@ -79,11 +79,11 @@
     "name": "neutral-400",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.74 calc(0.155 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.715 calc(0.0323 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 400",
     "resolved": {
-      "light": "#a7abb1",
-      "dark": "#a7abb1"
+      "light": "#ada28d",
+      "dark": "#ada28d"
     },
     "cssVar": "--jp-neutral-400"
   },
@@ -91,11 +91,11 @@
     "name": "neutral-500",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.64 calc(0.19 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.576 calc(0.0428 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 500",
     "resolved": {
-      "light": "#888c93",
-      "dark": "#888c93"
+      "light": "#86775c",
+      "dark": "#86775c"
     },
     "cssVar": "--jp-neutral-500"
   },
@@ -103,11 +103,11 @@
     "name": "neutral-600",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.54 calc(0.19 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.442 calc(0.0279 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 600",
     "resolved": {
-      "light": "#6b6f75",
-      "dark": "#6b6f75"
+      "light": "#5b5242",
+      "dark": "#5b5242"
     },
     "cssVar": "--jp-neutral-600"
   },
@@ -115,11 +115,11 @@
     "name": "neutral-700",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.45 calc(0.165 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.317 calc(0.0224 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 700",
     "resolved": {
-      "light": "#52555b",
-      "dark": "#52555b"
+      "light": "#383125",
+      "dark": "#383125"
     },
     "cssVar": "--jp-neutral-700"
   },
@@ -127,11 +127,11 @@
     "name": "neutral-800",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.36 calc(0.13 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.277 calc(0.0186 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 800",
     "resolved": {
-      "light": "#3b3d41",
-      "dark": "#3b3d41"
+      "light": "#2d271e",
+      "dark": "#2d271e"
     },
     "cssVar": "--jp-neutral-800"
   },
@@ -139,11 +139,11 @@
     "name": "neutral-900",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.27 calc(0.095 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.238 calc(0.0145 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 900",
     "resolved": {
-      "light": "#252629",
-      "dark": "#252629"
+      "light": "#221e17",
+      "dark": "#221e17"
     },
     "cssVar": "--jp-neutral-900"
   },
@@ -151,11 +151,11 @@
     "name": "neutral-950",
     "tier": "primitive",
     "group": "ramp-neutral",
-    "value": "oklch(0.18 calc(0.065 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "value": "oklch(0.218 calc(0.0147 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
     "description": "neutral 950",
     "resolved": {
-      "light": "#111213",
-      "dark": "#111213"
+      "light": "#1e1a12",
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-neutral-950"
   },
@@ -163,15 +163,15 @@
     "name": "accent-hue",
     "tier": "primitive",
     "group": "hue",
-    "value": "262",
-    "description": "Hue angle. Brand colour: primary actions, links, focus.",
+    "value": "195",
+    "description": "Hue angle. Signal colour: selection, the focus ring and accent-tinted states. Primary buttons are ink unless you map color-accent to this ramp.",
     "cssVar": "--jp-accent-hue"
   },
   {
     "name": "accent-chroma",
     "tier": "primitive",
     "group": "hue",
-    "value": "1",
+    "value": "0.8",
     "description": "Chroma multiplier for the accent ramp.",
     "cssVar": "--jp-accent-chroma"
   },
@@ -194,8 +194,8 @@
     "value": "oklch(0.985 calc(0.015 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 50",
     "resolved": {
-      "light": "#f7faff",
-      "dark": "#f7faff"
+      "light": "#f1fdfd",
+      "dark": "#f1fdfd"
     },
     "cssVar": "--jp-accent-50"
   },
@@ -206,8 +206,8 @@
     "value": "oklch(0.965 calc(0.035 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 100",
     "resolved": {
-      "light": "#edf4ff",
-      "dark": "#edf4ff"
+      "light": "#dffaf9",
+      "dark": "#dffaf9"
     },
     "cssVar": "--jp-accent-100"
   },
@@ -218,8 +218,8 @@
     "value": "oklch(0.92 calc(0.07 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 200",
     "resolved": {
-      "light": "#d7e5ff",
-      "dark": "#d7e5ff"
+      "light": "#baf1f0",
+      "dark": "#baf1f0"
     },
     "cssVar": "--jp-accent-200"
   },
@@ -230,8 +230,8 @@
     "value": "oklch(0.86 calc(0.11 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 300",
     "resolved": {
-      "light": "#b9d2ff",
-      "dark": "#b9d2ff"
+      "light": "#88e3e3",
+      "dark": "#88e3e3"
     },
     "cssVar": "--jp-accent-300"
   },
@@ -242,8 +242,8 @@
     "value": "oklch(0.74 calc(0.155 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 400",
     "resolved": {
-      "light": "#7caaff",
-      "dark": "#7caaff"
+      "light": "#14c3c3",
+      "dark": "#14c3c3"
     },
     "cssVar": "--jp-accent-400"
   },
@@ -254,8 +254,8 @@
     "value": "oklch(0.64 calc(0.19 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 500",
     "resolved": {
-      "light": "#4886fe",
-      "dark": "#4886fe"
+      "light": "#00a0a1",
+      "dark": "#00a0a1"
     },
     "cssVar": "--jp-accent-500"
   },
@@ -266,8 +266,8 @@
     "value": "oklch(0.54 calc(0.19 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 600",
     "resolved": {
-      "light": "#2a66db",
-      "dark": "#2a66db"
+      "light": "#007f7f",
+      "dark": "#007f7f"
     },
     "cssVar": "--jp-accent-600"
   },
@@ -278,8 +278,8 @@
     "value": "oklch(0.45 calc(0.165 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 700",
     "resolved": {
-      "light": "#1c4daf",
-      "dark": "#1c4daf"
+      "light": "#006262",
+      "dark": "#006262"
     },
     "cssVar": "--jp-accent-700"
   },
@@ -290,8 +290,8 @@
     "value": "oklch(0.36 calc(0.13 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 800",
     "resolved": {
-      "light": "#123780",
-      "dark": "#123780"
+      "light": "#004747",
+      "dark": "#004747"
     },
     "cssVar": "--jp-accent-800"
   },
@@ -302,8 +302,8 @@
     "value": "oklch(0.27 calc(0.095 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 900",
     "resolved": {
-      "light": "#0a2354",
-      "dark": "#0a2354"
+      "light": "#002d2d",
+      "dark": "#002d2d"
     },
     "cssVar": "--jp-accent-900"
   },
@@ -314,8 +314,8 @@
     "value": "oklch(0.18 calc(0.065 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
     "description": "accent 950",
     "resolved": {
-      "light": "#030f2e",
-      "dark": "#030f2e"
+      "light": "#001616",
+      "dark": "#001616"
     },
     "cssVar": "--jp-accent-950"
   },
@@ -963,11 +963,11 @@
     "name": "color-bg",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "value": "light-dark(var(--jp-neutral-50), var(--jp-neutral-950))",
     "description": "Page background.",
     "resolved": {
-      "light": "#ffffff",
-      "dark": "#111213"
+      "light": "#faf6ee",
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-bg"
   },
@@ -975,11 +975,11 @@
     "name": "color-bg-subtle",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-50), var(--jp-neutral-900))",
+    "value": "light-dark(var(--jp-neutral-100), var(--jp-neutral-900))",
     "description": "Recessed areas and stripes.",
     "resolved": {
-      "light": "#fafafb",
-      "dark": "#252629"
+      "light": "#f3ecde",
+      "dark": "#221e17"
     },
     "cssVar": "--jp-color-bg-subtle"
   },
@@ -987,11 +987,11 @@
     "name": "color-bg-muted",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-100), var(--jp-neutral-800))",
+    "value": "light-dark(var(--jp-neutral-200), var(--jp-neutral-800))",
     "description": "Hover fills and quiet controls.",
     "resolved": {
-      "light": "#f2f3f5",
-      "dark": "#3b3d41"
+      "light": "#e8dcc8",
+      "dark": "#2d271e"
     },
     "cssVar": "--jp-color-bg-muted"
   },
@@ -1003,7 +1003,7 @@
     "description": "Cards and panels.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#252629"
+      "dark": "#221e17"
     },
     "cssVar": "--jp-color-surface"
   },
@@ -1015,7 +1015,7 @@
     "description": "Popovers, menus and dialogs.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#3b3d41"
+      "dark": "#2d271e"
     },
     "cssVar": "--jp-color-surface-raised"
   },
@@ -1023,11 +1023,11 @@
     "name": "color-fg",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-50))",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-100))",
     "description": "Primary text.",
     "resolved": {
-      "light": "#111213",
-      "dark": "#fafafb"
+      "light": "#1e1a12",
+      "dark": "#f3ecde"
     },
     "cssVar": "--jp-color-fg"
   },
@@ -1038,8 +1038,8 @@
     "value": "light-dark(var(--jp-neutral-600), var(--jp-neutral-400))",
     "description": "Secondary text.",
     "resolved": {
-      "light": "#6b6f75",
-      "dark": "#a7abb1"
+      "light": "#5b5242",
+      "dark": "#ada28d"
     },
     "cssVar": "--jp-color-fg-muted"
   },
@@ -1050,8 +1050,8 @@
     "value": "light-dark(var(--jp-neutral-600), var(--jp-neutral-400))",
     "description": "Placeholder and disabled text. Meets 4.5:1 on every page and panel surface.",
     "resolved": {
-      "light": "#6b6f75",
-      "dark": "#a7abb1"
+      "light": "#5b5242",
+      "dark": "#ada28d"
     },
     "cssVar": "--jp-color-fg-subtle"
   },
@@ -1059,11 +1059,11 @@
     "name": "color-border",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-200), var(--jp-neutral-800))",
+    "value": "light-dark(var(--jp-neutral-300), var(--jp-neutral-700))",
     "description": "Default borders and dividers.",
     "resolved": {
-      "light": "#e3e5e7",
-      "dark": "#3b3d41"
+      "light": "#dccfb8",
+      "dark": "#383125"
     },
     "cssVar": "--jp-color-border"
   },
@@ -1074,8 +1074,8 @@
     "value": "light-dark(var(--jp-neutral-500), var(--jp-neutral-500))",
     "description": "Input borders and emphasis. Meets 3:1 on every page and panel surface.",
     "resolved": {
-      "light": "#888c93",
-      "dark": "#888c93"
+      "light": "#86775c",
+      "dark": "#86775c"
     },
     "cssVar": "--jp-color-border-strong"
   },
@@ -1083,11 +1083,11 @@
     "name": "color-accent",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-600), var(--jp-accent-500))",
-    "description": "Solid brand fill.",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-100))",
+    "description": "Solid primary fill. Ink by default, so the primary button is black on paper and paper on black. For a coloured button set color-accent to accent-600 / accent-500 (see the Theming docs).",
     "resolved": {
-      "light": "#2a66db",
-      "dark": "#4886fe"
+      "light": "#1e1a12",
+      "dark": "#f3ecde"
     },
     "cssVar": "--jp-color-accent"
   },
@@ -1095,11 +1095,11 @@
     "name": "color-accent-hover",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-700), var(--jp-accent-400))",
-    "description": "Hovered solid brand fill.",
+    "value": "light-dark(var(--jp-neutral-600), var(--jp-neutral-400))",
+    "description": "Hovered solid primary fill. Use accent-700 / accent-400 with a coloured accent.",
     "resolved": {
-      "light": "#1c4daf",
-      "dark": "#7caaff"
+      "light": "#5b5242",
+      "dark": "#ada28d"
     },
     "cssVar": "--jp-color-accent-hover"
   },
@@ -1107,11 +1107,11 @@
     "name": "color-accent-fg",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
-    "description": "Text on solid brand fill.",
+    "value": "light-dark(var(--jp-neutral-50), var(--jp-neutral-950))",
+    "description": "Text on solid primary fill. Use neutral-0 / neutral-950 with a coloured accent.",
     "resolved": {
-      "light": "#ffffff",
-      "dark": "#111213"
+      "light": "#faf6ee",
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-accent-fg"
   },
@@ -1119,11 +1119,11 @@
     "name": "color-accent-subtle",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-100), var(--jp-accent-900))",
-    "description": "Tinted brand background.",
+    "value": "light-dark(var(--jp-neutral-200), var(--jp-neutral-800))",
+    "description": "Quiet tinted background: selected rows, soft badges, hover. Use accent-100 / accent-900 for a coloured tint.",
     "resolved": {
-      "light": "#edf4ff",
-      "dark": "#0a2354"
+      "light": "#e8dcc8",
+      "dark": "#2d271e"
     },
     "cssVar": "--jp-color-accent-subtle"
   },
@@ -1131,11 +1131,11 @@
     "name": "color-accent-subtle-fg",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-800), var(--jp-accent-200))",
-    "description": "Text on tinted brand background.",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-100))",
+    "description": "Text on the quiet tinted background. Use accent-800 / accent-200 with a coloured tint.",
     "resolved": {
-      "light": "#123780",
-      "dark": "#d7e5ff"
+      "light": "#1e1a12",
+      "dark": "#f3ecde"
     },
     "cssVar": "--jp-color-accent-subtle-fg"
   },
@@ -1143,11 +1143,11 @@
     "name": "color-accent-text",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-700), var(--jp-accent-300))",
-    "description": "Brand-coloured text and links.",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-100))",
+    "description": "Link and emphasis text. Ink by default; use accent-700 / accent-300 for coloured links.",
     "resolved": {
-      "light": "#1c4daf",
-      "dark": "#b9d2ff"
+      "light": "#1e1a12",
+      "dark": "#f3ecde"
     },
     "cssVar": "--jp-color-accent-text"
   },
@@ -1156,10 +1156,10 @@
     "tier": "semantic",
     "group": "color",
     "value": "light-dark(var(--jp-accent-600), var(--jp-accent-400))",
-    "description": "Focus ring. Meets 3:1 on every page and panel surface.",
+    "description": "Focus ring, drawn in the accent ramp so changing the accent hue recolours it. Meets 3:1 on every page and panel surface.",
     "resolved": {
-      "light": "#2a66db",
-      "dark": "#7caaff"
+      "light": "#007f7f",
+      "dark": "#14c3c3"
     },
     "cssVar": "--jp-color-ring"
   },
@@ -1170,8 +1170,8 @@
     "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-950))",
     "description": "Scrim behind overlays.",
     "resolved": {
-      "light": "#111213",
-      "dark": "#111213"
+      "light": "#1e1a12",
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-backdrop"
   },
@@ -1195,7 +1195,7 @@
     "description": "Text on solid success.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#111213"
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-success-fg"
   },
@@ -1255,7 +1255,7 @@
     "description": "Text on solid warning.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#111213"
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-warning-fg"
   },
@@ -1315,7 +1315,7 @@
     "description": "Text on solid danger.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#111213"
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-danger-fg"
   },
@@ -1375,7 +1375,7 @@
     "description": "Text on solid info.",
     "resolved": {
       "light": "#ffffff",
-      "dark": "#111213"
+      "dark": "#1e1a12"
     },
     "cssVar": "--jp-color-info-fg"
   },
@@ -1515,7 +1515,7 @@
     "name": "font-sans",
     "tier": "semantic",
     "group": "font",
-    "value": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "value": "\"Inter Tight Variable\", \"Inter Tight\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
     "description": "Interface and body text.",
     "cssVar": "--jp-font-sans"
   },
@@ -1907,7 +1907,7 @@
     "name": "radius",
     "tier": "semantic",
     "group": "radius",
-    "value": "0.5rem",
+    "value": "0.375rem",
     "description": "Base corner radius. Every other radius derives from it.",
     "cssVar": "--jp-radius"
   },
@@ -1955,8 +1955,8 @@
     "name": "density",
     "tier": "semantic",
     "group": "density",
-    "value": "1",
-    "description": "Control height multiplier, and the scale for inset-sm/md/lg paddings. 0.85 is compact, 1.15 is comfortable.",
+    "value": "0.8",
+    "description": "Control height multiplier, and the scale for inset-sm/md/lg paddings. The default 0.8 is compact; 1 is the roomy classic size, 1.2 is airy.",
     "cssVar": "--jp-density"
   },
   {
@@ -2155,7 +2155,7 @@
     "name": "weight-heading",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-weight-semibold)",
+    "value": "var(--jp-weight-bold)",
     "description": "Headings, card titles, dialog titles and stat figures.",
     "cssVar": "--jp-weight-heading"
   },
@@ -2163,7 +2163,7 @@
     "name": "weight-label",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-weight-medium)",
+    "value": "var(--jp-weight-semibold)",
     "description": "Buttons, badges, tags, tabs, nav items and field labels.",
     "cssVar": "--jp-weight-label"
   },
@@ -2171,7 +2171,7 @@
     "name": "weight-strong",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-weight-semibold)",
+    "value": "var(--jp-weight-bold)",
     "description": "Emphasis inside components: table heads, sidebar section titles, alert titles.",
     "cssVar": "--jp-weight-strong"
   },
@@ -2179,7 +2179,7 @@
     "name": "tracking-heading",
     "tier": "semantic",
     "group": "character",
-    "value": "normal",
+    "value": "-0.035em",
     "description": "Letter spacing of headings.",
     "cssVar": "--jp-tracking-heading"
   },
@@ -2187,7 +2187,7 @@
     "name": "tracking-label",
     "tier": "semantic",
     "group": "character",
-    "value": "normal",
+    "value": "0.06em",
     "description": "Letter spacing of labels. Open it up (0.06em) when case-label is uppercase.",
     "cssVar": "--jp-tracking-label"
   },
@@ -2203,7 +2203,7 @@
     "name": "case-label",
     "tier": "semantic",
     "group": "character",
-    "value": "none",
+    "value": "uppercase",
     "description": "text-transform of labels (buttons, badges, tabs, table heads): none or uppercase.",
     "cssVar": "--jp-case-label"
   },
@@ -2211,7 +2211,7 @@
     "name": "scale-heading",
     "tier": "semantic",
     "group": "character",
-    "value": "1",
+    "value": "1.25",
     "description": "Multiplier on Heading and PageHeader sizes. Above 1 widens the contrast between headings and body.",
     "cssVar": "--jp-scale-heading"
   },
@@ -2219,8 +2219,8 @@
     "name": "scale-label",
     "tier": "semantic",
     "group": "character",
-    "value": "1",
-    "description": "Multiplier on label font size. Use about 0.85 with uppercase labels.",
+    "value": "0.82",
+    "description": "Multiplier on label font size. Use about 0.85 with uppercase labels, 1 with sentence case.",
     "cssVar": "--jp-scale-label"
   },
   {
@@ -2291,7 +2291,7 @@
     "name": "card-bg",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-color-surface)",
+    "value": "var(--jp-color-surface-raised)",
     "description": "Fill of cards and stats. A tint gives a colour field.",
     "cssVar": "--jp-card-bg"
   },
@@ -2299,7 +2299,7 @@
     "name": "card-shadow",
     "tier": "semantic",
     "group": "character",
-    "value": "none",
+    "value": "var(--jp-shadow-md)",
     "description": "Resting shadow of outline cards and stats.",
     "cssVar": "--jp-card-shadow"
   },
@@ -2347,7 +2347,7 @@
     "name": "radius-badge",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-radius-full)",
+    "value": "var(--jp-radius-sm)",
     "description": "Badges and stat deltas.",
     "cssVar": "--jp-radius-badge"
   },
@@ -2363,16 +2363,16 @@
     "name": "selected-fg",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-color-accent-subtle-fg)",
-    "description": "Text on the selected item. Pair it with selected-bg.",
+    "value": "light-dark(var(--jp-accent-700), var(--jp-accent-300))",
+    "description": "Text on the selected item. Drawn in the accent ramp, so selection is where the accent hue shows. Pair it with selected-bg.",
     "cssVar": "--jp-selected-fg"
   },
   {
     "name": "selected-indicator",
     "tier": "semantic",
     "group": "character",
-    "value": "var(--jp-color-accent)",
-    "description": "Colour of the active-tab and current-link underline.",
+    "value": "light-dark(var(--jp-accent-600), var(--jp-accent-400))",
+    "description": "Colour of the active-tab and current-link underline. Drawn in the accent ramp.",
     "cssVar": "--jp-selected-indicator"
   },
   {

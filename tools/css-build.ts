@@ -23,6 +23,11 @@ const TARGETS = browserslistToTargets(
   browserslist(["chrome >= 123", "edge >= 123", "firefox >= 120", "safari >= 17.5"]),
 );
 const FONTS = [
+  {
+    file: "inter-tight",
+    pkg: "@fontsource-variable/inter-tight",
+    sheets: ["wght.css", "wght-italic.css"],
+  },
   { file: "inter", pkg: "@fontsource-variable/inter", sheets: ["wght.css", "wght-italic.css"] },
   { file: "jetbrains-mono", pkg: "@fontsource-variable/jetbrains-mono", sheets: ["wght.css"] },
 ];

@@ -105,5 +105,5 @@ export const PROMPT_DOCS: readonly PromptDoc[] = [
 export const TRY_IT_PROMPTS: readonly string[] = [
   "Use the build_page prompt from the jplimack-styles server: a billing settings page with the current plan, a payment method form and an invoice history placeholder.",
   "Add a delete-project confirmation to src/projects/actions.tsx using the library's AlertDialog and a success Toast. Read the component references first, then run styles_validate_usage on what you wrote.",
-  "Create a theme for our brand (accent hue 262, 0.5rem corners), tell me which colour pairs fail contrast, and apply it to the app root.",
+  "Create a theme for our brand (accent hue 262, 0.25rem corners), tell me which colour pairs fail contrast, and apply it to the app root.",
 ];
