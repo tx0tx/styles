@@ -4,7 +4,10 @@ bin/
 coverage/
 .codemogger/
 .cachebro/
-.claude/
+# Claude Code: share rules and skills, keep local settings and worktrees out.
+.claude/*
+!.claude/rules/
+!.claude/skills/
 *.tsbuildinfo
 *.tgz
 *.tmp.css

@@ -1,4 +1,7 @@
-# Plan: @jplimack/styles
+# Plan: @jplimack/styles (archived)
+
+Archived 2026-11-29: superseded by the work graph in `tasks/backlog/`, where every item below was
+imported. Do not add tasks here.
 
 Full plan: `~/.claude/plans/golden-conjuring-map-of-ef4e94f0-4e18-48a8-b9bf-cf00bb7f9a77.md`
 

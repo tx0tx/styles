@@ -159,6 +159,17 @@ clean: ## Remove build output, dependencies and installed tools.
 
 ##@ Quality
 
+# charlotte-backlog comes from Charlotte's repository (`make backlog-install` there).
+BACKLOG ?= charlotte-backlog
+
+.PHONY: backlog-check
+backlog-check: ## Validate the work graph in tasks/backlog (drafts fail until groomed).
+	$(BACKLOG) check
+
+.PHONY: backlog-plan
+backlog-plan: ## Show the work graph's waves, critical path and findings.
+	$(BACKLOG) plan
+
 .PHONY: fmt
 fmt: | $(TRUNK) ## Format everything.
 	$(TRUNK) fmt --all

@@ -15,9 +15,14 @@ lint:
   ignore:
     - linters: [ALL]
       paths:
-        - .claude/**
+        - .claude/worktrees/**
         - "**/*.generated.*"
         - pnpm-lock.yaml
+    - linters: [markdownlint]
+      paths:
+        # Charlotte's work-graph files follow its own format (headings without blank lines);
+        # `charlotte-backlog check` validates structure, and drafts fail it until groomed.
+        - tasks/backlog/**
   enabled:
     - biome@2.6.9
     - actionlint@1.7.11
