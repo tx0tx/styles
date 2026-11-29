@@ -112,6 +112,11 @@
   pointer-events: none;
 }
 
+/* In the whole-gallery mode the light stays put and the page scrolls over it. */
+.g-shell.jp-style-aurora.sl-paint::before {
+  position: fixed;
+}
+
 @keyframes jp-aurora-drift {
   from {
     rotate: -4deg;

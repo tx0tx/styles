@@ -8,7 +8,7 @@ interface StyleState {
   chrome: boolean;
 }
 
-let state: StyleState = { direction: "forge", chrome: false };
+let state: StyleState = { direction: "emberglass", chrome: false };
 const listeners = new Set<() => void>();
 
 function emit(next: StyleState): void {

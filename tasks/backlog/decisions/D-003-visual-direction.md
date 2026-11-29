@@ -12,13 +12,14 @@ blocks: [T-0010]
 Which Style lab direction should be promoted into the library's default tokens and component variables?
 
 ## Options
-- A. Forge — molten, dark-first, ember gradient, Unbounded + Onest.
-- B. Aurora glass — frosted surfaces over a token mesh, Bricolage Grotesque + Onest.
-- C. Machined — tactile bevels, grid paper, Big Shoulders + Martian Mono.
-- D. Neo-brutal pop — ink borders, hard shadows, Familjen Grotesk.
+- A. The Forge + Aurora hybrid — being designed in the Style lab (2026-11-29).
+- B. Forge — molten, dark-first, ember gradient, Unbounded + Onest.
+- C. Aurora glass — frosted surfaces over a token mesh, Bricolage Grotesque + Onest.
+- Dropped by the owner on 2026-11-29: Machined, Neo-brutal pop.
 
 ## Recommendation
-Owner's taste; the Style lab (`#/style-lab/compare`) shows all four on real components with contrast measured.
+Owner's taste. Forge and Aurora glass are the owner's favourites; the hybrid is shown first in the
+Style lab (`#/style-lab`) with contrast measured in light and dark.
 
 ## What it blocks
 T-0010

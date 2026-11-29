@@ -4,10 +4,9 @@ import { href } from "../router.ts";
 import { DIRECTIONS, type DirectionId, FONTS_HREF, findDirection } from "./directions.ts";
 import { Showcase } from "./showcase.tsx";
 import { setChrome, setDirection, useStyleState } from "./style-state.ts";
+import "./emberglass.css";
 import "./forge.css";
 import "./aurora.css";
-import "./machined.css";
-import "./brutal.css";
 import "./style-lab.css";
 
 const FONTS_LINK_ID = "style-lab-fonts";
@@ -32,7 +31,7 @@ interface ParsedRoute {
 /** `/style-lab`, `/style-lab/forge`, `/style-lab/compare/dark` and so on. */
 function parseRoute(route: string): ParsedRoute {
   const [, , first, second] = route.split("/");
-  const direction = first === "compare" ? "compare" : (findDirection(first)?.id ?? "forge");
+  const direction = first === "compare" ? "compare" : (findDirection(first)?.id ?? "emberglass");
   const mode = second === "light" || second === "dark" ? second : undefined;
   return { direction, mode };
 }
@@ -94,8 +93,8 @@ export function StyleLabPage({ route }: { route: string }) {
       <header className="sl-header">
         <h1>Style lab</h1>
         <p className="sl-lead">
-          Four directions for the library, applied to the real components. Pick one, flip light and
-          dark, open the dialog and drawer, then compare all four.
+          Three directions for the library, applied to the real components. Pick one, flip light and
+          dark, open the dialog and drawer, then compare all three.
         </p>
       </header>
       <nav className="sl-switcher" aria-label="Direction">
@@ -119,10 +118,10 @@ export function StyleLabPage({ route }: { route: string }) {
         </Switch>
         <a
           className="sl-compare-link"
-          href={href(selected === "compare" ? "/style-lab/forge" : "/style-lab/compare")}
+          href={href(selected === "compare" ? "/style-lab/emberglass" : "/style-lab/compare")}
           aria-current={selected === "compare" ? "page" : undefined}
         >
-          {selected === "compare" ? "Back to one direction" : "Compare all four"}
+          {selected === "compare" ? "Back to one direction" : "Compare all three"}
         </a>
       </div>
       {active ? <Showcase direction={active} /> : <Compare />}

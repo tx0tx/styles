@@ -1,0 +1,531 @@
+/*
+ * Emberglass: heat rising through frosted glass.
+ *
+ * Forge supplies the ember (magenta to orange primary, glow focus, wide display type).
+ * Aurora supplies the depth (translucent panes, backdrop blur, a slow mesh behind everything).
+ * They meet in one rule: the light is warm and it comes from below. The mesh keeps its embers
+ * low on the page with a cool indigo shadow above, and every pane catches that light as a warm
+ * rim along its bottom edge and a cold hairline along its top. Ember colour itself is
+ * reserved for what is live or actionable; everything else stays smoked plum and quiet.
+ *
+ * Colours are light-dark() pairs: [light, dark]. Light is dawn: blush paper, peach and rose light.
+ */
+.jp-style-emberglass {
+  /* Surfaces: smoked plum glass at night, white frost by day */
+  --jp-color-bg: light-dark(#fcf0f2, #130612);
+  --jp-color-bg-subtle: light-dark(rgb(255 255 255 / 0.42), rgb(28 10 34 / 0.5));
+  --jp-color-bg-muted: light-dark(rgb(150 60 110 / 0.12), rgb(76 34 88 / 0.62));
+  --jp-color-surface: light-dark(rgb(255 255 255 / 0.62), rgb(28 11 34 / 0.54));
+  --jp-color-surface-raised: light-dark(rgb(255 255 255 / 0.8), rgb(40 17 50 / 0.88));
+  --jp-color-field: light-dark(rgb(255 255 255 / 0.74), rgb(14 5 17 / 0.6));
+  --jp-color-fg: light-dark(#25081f, #fef1f4);
+  --jp-color-fg-muted: light-dark(#5b3856, #d2b8cd);
+  --jp-color-fg-subtle: light-dark(#7c5878, #a088a0);
+  --jp-color-border: light-dark(rgb(110 40 90 / 0.16), rgb(255 214 232 / 0.16));
+  --jp-color-border-strong: light-dark(rgb(95 30 80 / 0.66), rgb(255 222 238 / 0.58));
+  --jp-color-backdrop: light-dark(#2a0a24, #07020a);
+
+  /* Ember */
+  --jp-color-accent: light-dark(#f03a4f, #ff5362);
+  --jp-color-accent-hover: light-dark(#f5596b, #ff7a6b);
+  --jp-color-accent-fg: #1a0614;
+  --jp-color-accent-subtle: light-dark(rgb(240 58 79 / 0.13), rgb(120 24 72 / 0.78));
+  --jp-color-accent-subtle-fg: light-dark(#7a0c3c, #ffc4da);
+  --jp-color-accent-text: light-dark(#b3105a, #ff93b8);
+  --jp-color-ring: light-dark(#a63408, #ffe2cc);
+  --jp-focus-halo: light-dark(#d9480f, #ff8a3d);
+  --jp-gradient-accent: linear-gradient(105deg, #f5217f 0%, #ff4d4d 52%, #ff8a1f 100%);
+  --jp-glow: light-dark(rgb(240 58 79 / 0.4), rgb(255 83 98 / 0.55));
+
+  /* Status: solid fills opaque, tints translucent so the glass still reads as glass */
+  --jp-color-success: light-dark(#0b7a53, #3ddc97);
+  --jp-color-success-fg: light-dark(#ffffff, #04170f);
+  --jp-color-success-subtle: light-dark(rgb(210 246 230 / 0.78), rgb(10 62 46 / 0.72));
+  --jp-color-success-subtle-fg: light-dark(#08523a, #9af0cc);
+  --jp-color-success-border: light-dark(rgb(40 160 110 / 0.5), rgb(52 211 153 / 0.42));
+  --jp-color-warning: light-dark(#9a4a05, #ffc247);
+  --jp-color-warning-fg: light-dark(#ffffff, #1d1200);
+  --jp-color-warning-subtle: light-dark(rgb(255 239 200 / 0.8), rgb(80 54 8 / 0.72));
+  --jp-color-warning-subtle-fg: light-dark(#663200, #ffd98a);
+  --jp-color-warning-border: light-dark(rgb(200 130 20 / 0.55), rgb(255 194 71 / 0.42));
+  --jp-color-danger: light-dark(#c62828, #ff6b6b);
+  --jp-color-danger-fg: light-dark(#ffffff, #1a0305);
+  --jp-color-danger-subtle: light-dark(rgb(253 220 220 / 0.8), rgb(84 20 32 / 0.72));
+  --jp-color-danger-subtle-fg: light-dark(#8a1414, #ffb8bf);
+  --jp-color-danger-border: light-dark(rgb(210 80 80 / 0.5), rgb(255 107 107 / 0.42));
+  --jp-color-info: light-dark(#1565c0, #5eb5ff);
+  --jp-color-info-fg: light-dark(#ffffff, #04121f);
+  --jp-color-info-subtle: light-dark(rgb(220 238 255 / 0.8), rgb(12 44 84 / 0.72));
+  --jp-color-info-subtle-fg: light-dark(#0b3a72, #b3dcff);
+  --jp-color-info-border: light-dark(rgb(40 120 200 / 0.5), rgb(94 181 255 / 0.42));
+
+  /* Type: Unbounded only for display roles (headings, figures, button labels); Onest for the rest */
+  --jp-font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-display: "Unbounded", "Onest", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-numeric: var(--jp-font-display);
+  --jp-button-font: var(--jp-font-display);
+  --jp-button-weight: 600;
+
+  /* Shape follows role: capsules act, rounded slots take input, panes are generous */
+  --jp-radius: 1rem;
+  --jp-density: 1.08;
+  --jp-button-radius: 9999px;
+  --jp-badge-radius: 9999px;
+  --jp-tabs-radius: 9999px;
+  --jp-input-radius: 0.875rem;
+  --jp-select-radius: 0.875rem;
+  --jp-checkbox-radius: 0.45rem;
+  --jp-alert-radius: 1.125rem;
+  --jp-card-radius: 1.75rem;
+  --jp-dialog-radius: 2rem;
+  --jp-drawer-radius: 2rem;
+  --jp-toast-radius: 1.25rem;
+  --jp-ring-width: 2px;
+  --jp-ring-offset: 3px;
+
+  /* New tokens: two tiers of frost, the rim, the underglow, the mesh lights */
+  --jp-surface-blur: blur(16px) saturate(1.5);
+  --jp-surface-blur-strong: blur(30px) saturate(1.7);
+  --jp-rim-top: light-dark(rgb(255 255 255 / 0.95), rgb(255 240 246 / 0.34));
+  --jp-rim-heat: light-dark(rgb(255 110 90 / 0.55), rgb(255 110 120 / 0.55));
+  --jp-underglow: light-dark(rgb(240 90 90 / 0.3), rgb(255 80 100 / 0.32));
+  --jp-mesh-1: light-dark(rgb(255 140 165 / 0.66), rgb(232 38 127 / 0.62));
+  --jp-mesh-2: light-dark(rgb(255 192 132 / 0.66), rgb(255 122 31 / 0.5));
+  --jp-mesh-3: light-dark(rgb(198 172 255 / 0.55), rgb(84 54 196 / 0.6));
+  --jp-mesh-4: light-dark(rgb(255 150 190 / 0.55), rgb(220 40 120 / 0.55));
+  --jp-mesh-5: light-dark(rgb(255 170 120 / 0.42), rgb(255 96 60 / 0.34));
+  --jp-mesh-6: light-dark(rgb(205 180 255 / 0.5), rgb(255 110 40 / 0.34));
+
+  --jp-shadow-sm: 0 2px 8px light-dark(rgb(120 30 90 / 0.18), rgb(0 0 0 / 0.4));
+  --jp-shadow-md:
+    0 26px 44px -28px var(--jp-underglow),
+    0 12px 28px -16px light-dark(rgb(90 20 70 / 0.35), rgb(0 0 0 / 0.7));
+  --jp-shadow-lg:
+    0 40px 90px -26px light-dark(rgb(90 20 70 / 0.45), rgb(0 0 0 / 0.85)),
+    0 30px 60px -30px var(--jp-underglow);
+
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+/* The mesh: embers low, indigo shadow high, drifting like heat. One layer, one animation. */
+.jp-style-emberglass.sl-paint {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--jp-color-bg);
+}
+
+.jp-style-emberglass.sl-paint::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background:
+    radial-gradient(46% 38% at 10% 100%, var(--jp-mesh-1), transparent 72%),
+    radial-gradient(42% 34% at 92% 102%, var(--jp-mesh-2), transparent 72%),
+    radial-gradient(38% 40% at 98% 6%, var(--jp-mesh-3), transparent 72%),
+    radial-gradient(44% 34% at 0% 46%, var(--jp-mesh-4), transparent 72%),
+    radial-gradient(40% 30% at 100% 58%, var(--jp-mesh-6), transparent 72%),
+    radial-gradient(28% 20% at 76% 20%, var(--jp-mesh-5), transparent 72%);
+  animation: jp-ember-drift 56s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* In the whole-gallery mode the light stays put and the page scrolls over it. */
+.g-shell.jp-style-emberglass.sl-paint::before {
+  position: fixed;
+}
+
+@keyframes jp-ember-drift {
+  from {
+    rotate: -2deg;
+    scale: 1;
+    translate: -1.5% 1%;
+  }
+  to {
+    rotate: 3deg;
+    scale: 1.1;
+    translate: 2% -2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-style-emberglass.sl-paint::before {
+    animation: none;
+  }
+}
+
+/* Glass: panes that float get strong frost, panes that sit in the page get light frost */
+.jp-style-emberglass :is(.jp-card, .jp-alert, .sl-hero) {
+  -webkit-backdrop-filter: var(--jp-surface-blur);
+  backdrop-filter: var(--jp-surface-blur);
+}
+
+.jp-style-emberglass :is(.jp-dialog, .jp-drawer, .jp-select__popup, .jp-toast) {
+  -webkit-backdrop-filter: var(--jp-surface-blur-strong);
+  backdrop-filter: var(--jp-surface-blur-strong);
+}
+
+.jp-style-emberglass :is(.jp-card, .jp-dialog, .jp-drawer, .jp-toast, .sl-hero) {
+  position: relative;
+  border-color: transparent;
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-style-emberglass :is(.jp-dialog, .jp-drawer) {
+  box-shadow: var(--jp-shadow-lg);
+}
+
+/* The rim: cold hairline on top, warm light along the bottom, painted over the border */
+.jp-style-emberglass :is(.jp-card, .jp-dialog, .jp-drawer, .jp-toast, .sl-hero)::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background:
+    linear-gradient(to bottom, var(--jp-rim-top), transparent 30%),
+    linear-gradient(to top, var(--jp-rim-heat), transparent 58%), var(--jp-color-border);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.jp-style-emberglass .jp-alert {
+  border-color: var(--_line);
+  box-shadow:
+    inset 3px 0 0 var(--_fill),
+    inset 0 1px 0 var(--jp-rim-top);
+}
+
+.jp-style-emberglass .jp-select__popup {
+  border-color: var(--jp-color-border-strong);
+  border-radius: 1.25rem;
+  box-shadow:
+    inset 0 1px 0 var(--jp-rim-top),
+    var(--jp-shadow-lg);
+}
+
+.jp-style-emberglass .jp-select__item {
+  border-radius: 0.75rem;
+}
+
+.jp-style-emberglass .jp-select__item[data-highlighted] {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-style-emberglass :is(.jp-dialog__backdrop, .jp-drawer__backdrop) {
+  background: light-dark(rgb(70 20 55 / 0.3), rgb(7 2 10 / 0.56));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.jp-style-emberglass .jp-card__title,
+.jp-style-emberglass .jp-dialog__title,
+.jp-style-emberglass .jp-drawer__title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.jp-style-emberglass .jp-card__title {
+  font-size: var(--jp-text-md);
+}
+
+.jp-style-emberglass :is(.jp-dialog__title, .jp-drawer__title) {
+  font-size: var(--jp-text-xl);
+}
+
+.jp-style-emberglass .jp-toast__title {
+  font-family: var(--jp-font-sans);
+  font-weight: 600;
+}
+
+/* Buttons: ember is spent on the primary action; the rest is glass */
+.jp-style-emberglass .jp-button {
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    box-shadow var(--jp-duration-normal) var(--jp-ease-out),
+    filter var(--jp-duration-fast) var(--jp-ease-out),
+    translate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-style-emberglass .jp-button[data-variant="solid"][data-tone="accent"] {
+  border-color: transparent;
+  background-image: var(--jp-gradient-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.45),
+    inset 0 -2px 6px rgb(120 0 40 / 0.18),
+    0 10px 28px -10px var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-button[data-variant="solid"][data-tone="accent"]:hover:not(:disabled) {
+  filter: brightness(1.08) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 6px rgb(120 0 40 / 0.18),
+    0 14px 36px -8px var(--jp-glow);
+  translate: 0 -1px;
+}
+
+.jp-style-emberglass .jp-button:active:not(:disabled) {
+  filter: brightness(0.94);
+  translate: 0 1px;
+}
+
+.jp-style-emberglass
+  .jp-button[data-variant="solid"]:is([data-tone="danger"], [data-tone="neutral"]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.28);
+}
+
+.jp-style-emberglass .jp-button:is([data-variant="outline"], [data-variant="soft"]) {
+  background-color: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.06));
+  -webkit-backdrop-filter: var(--jp-surface-blur);
+  backdrop-filter: var(--jp-surface-blur);
+  box-shadow: inset 0 1px 0 var(--jp-rim-top);
+}
+
+.jp-style-emberglass .jp-button[data-variant="soft"] {
+  background-color: var(--_tint);
+  border-color: color-mix(in oklch, var(--_tint-fg) 30%, transparent);
+}
+
+.jp-style-emberglass .jp-button[data-variant="outline"] {
+  border-color: var(--jp-color-border-strong);
+}
+
+.jp-style-emberglass .jp-button[data-variant="outline"]:hover:not(:disabled) {
+  border-color: var(--jp-color-ring);
+  box-shadow:
+    inset 0 1px 0 var(--jp-rim-top),
+    0 8px 22px -12px var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-button[data-variant][data-tone]:disabled {
+  background-color: var(--jp-color-bg-muted);
+  background-image: none;
+  box-shadow: none;
+  color: var(--jp-color-fg-muted);
+  opacity: 1;
+}
+
+/* Focus: an ember halo, clearly visible on glass and on paper */
+.jp-style-emberglass
+  :is(
+    .jp-button,
+    .jp-input,
+    .jp-select,
+    .jp-checkbox__box,
+    .jp-switch__track,
+    .jp-tabs__tab,
+    .jp-dialog__close
+  ):focus-visible,
+.jp-style-emberglass .jp-slider__thumb:has(:focus-visible) {
+  outline: 2px solid var(--jp-color-ring);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px color-mix(in oklch, var(--jp-focus-halo) 28%, transparent),
+    0 0 32px 4px color-mix(in oklch, var(--jp-focus-halo) 50%, transparent);
+}
+
+/* Fields are slots cut into the glass */
+.jp-style-emberglass :is(.jp-input, .jp-select) {
+  padding-inline: 1rem;
+  border-color: var(--jp-color-border-strong);
+  background: var(--jp-color-field);
+  -webkit-backdrop-filter: var(--jp-surface-blur);
+  backdrop-filter: var(--jp-surface-blur);
+  box-shadow: inset 0 2px 5px light-dark(rgb(90 20 70 / 0.12), rgb(0 0 0 / 0.45));
+}
+
+.jp-style-emberglass :is(.jp-input, .jp-select):focus-visible {
+  border-color: var(--jp-color-ring);
+  outline-offset: 1px;
+}
+
+.jp-style-emberglass .jp-field__label,
+.jp-style-emberglass .jp-slider__label,
+.jp-style-emberglass .jp-progress__label {
+  font-weight: 600;
+}
+
+/* Selected state is lit */
+.jp-style-emberglass .jp-checkbox__box {
+  background: var(--jp-color-field);
+}
+
+.jp-style-emberglass .jp-checkbox__box:is([data-checked], [data-indeterminate]),
+.jp-style-emberglass
+  .jp-checkbox__box:is([data-checked], [data-indeterminate]):hover:not([data-disabled]) {
+  border-color: transparent;
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 14px -2px var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-switch__track {
+  background: light-dark(rgb(95 30 80 / 0.36), rgb(255 255 255 / 0.2));
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.jp-style-emberglass .jp-switch__track[data-checked],
+.jp-style-emberglass .jp-switch__track[data-checked]:hover:not([data-disabled]) {
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 16px -3px var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-switch__thumb {
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(60 10 40 / 0.4);
+}
+
+.jp-style-emberglass .jp-slider__track {
+  background: light-dark(rgb(95 30 80 / 0.22), rgb(255 255 255 / 0.16));
+}
+
+.jp-style-emberglass .jp-slider__indicator,
+.jp-style-emberglass .jp-progress__indicator {
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 18px -2px var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-slider__thumb {
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid #ffffff;
+  background: var(--jp-color-accent);
+  box-shadow:
+    0 2px 10px var(--jp-glow),
+    0 0 0 4px color-mix(in oklch, var(--jp-color-accent) 24%, transparent);
+}
+
+.jp-style-emberglass .jp-slider__thumb:hover {
+  border-color: #ffffff;
+}
+
+.jp-style-emberglass .jp-progress__track {
+  background: light-dark(rgb(95 30 80 / 0.16), rgb(255 255 255 / 0.12));
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+.jp-style-emberglass .jp-progress[data-tone="warning"] .jp-progress__indicator {
+  background-image: none;
+  box-shadow: 0 0 14px -2px var(--jp-color-warning);
+}
+
+/* Tabs */
+.jp-style-emberglass .jp-tabs__tab {
+  font-weight: 600;
+}
+
+.jp-style-emberglass .jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 14px 0 var(--jp-glow);
+}
+
+.jp-style-emberglass .jp-tabs[data-variant="pills"] .jp-tabs__indicator {
+  background-image: var(--jp-gradient-accent);
+}
+
+.jp-style-emberglass .jp-badge {
+  font-weight: 600;
+}
+
+.jp-style-emberglass .jp-badge[data-variant="solid"][data-tone="accent"] {
+  background-image: var(--jp-gradient-accent);
+}
+
+/* The gallery's own chrome, when the whole gallery wears this direction */
+.jp-style-emberglass .g-sidebar {
+  -webkit-backdrop-filter: var(--jp-surface-blur);
+  backdrop-filter: var(--jp-surface-blur);
+}
+
+/* Showcase-only pieces: the hero is the one memorable thing */
+.jp-style-emberglass .sl-hero {
+  border-radius: 2.25rem;
+  background:
+    radial-gradient(
+      34rem 16rem at 100% 100%,
+      light-dark(rgb(255 130 90 / 0.34), rgb(255 90 70 / 0.3)),
+      transparent 70%
+    ),
+    radial-gradient(
+      24rem 12rem at 0% 100%,
+      light-dark(rgb(245 33 127 / 0.2), rgb(245 33 127 / 0.2)),
+      transparent 70%
+    ),
+    light-dark(rgb(255 255 255 / 0.5), rgb(28 11 34 / 0.5));
+  box-shadow:
+    0 40px 60px -34px var(--jp-underglow),
+    0 18px 40px -22px light-dark(rgb(90 20 70 / 0.35), rgb(0 0 0 / 0.7));
+}
+
+.jp-style-emberglass .sl-hero__gauge {
+  padding: 1.25rem 1.5rem 1.5rem;
+  border: 1px solid var(--jp-color-border);
+  border-radius: 1.5rem;
+  background: light-dark(rgb(255 255 255 / 0.4), rgb(14 5 17 / 0.4));
+  -webkit-backdrop-filter: var(--jp-surface-blur);
+  backdrop-filter: var(--jp-surface-blur);
+  box-shadow: inset 0 1px 0 var(--jp-rim-top);
+}
+
+/* Live state is the only figure that glows */
+.jp-style-emberglass .sl-hero__number {
+  background-image: linear-gradient(
+    105deg,
+    light-dark(#b80e56, #ff5aa0) 0%,
+    light-dark(#c8400c, #ff9a3d) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px light-dark(rgb(240 58 79 / 0.25), rgb(255 83 98 / 0.45)));
+  font-weight: 600;
+}
+
+/* Showcase type scale, read by style-lab.css */
+.jp-style-emberglass {
+  --sl-hero-size: clamp(2rem, 4vw, 3.5rem);
+  --sl-hero-size-compact: 1.75rem;
+  --sl-hero-weight: 600;
+  --sl-hero-tracking: -0.035em;
+  --sl-hero-leading: 1.04;
+  --sl-title-weight: 500;
+  --sl-title-tracking: -0.01em;
+}
+
+/* Forced colours: drop every decorative paint so system colours carry the meaning */
+@media (forced-colors: active) {
+  .jp-style-emberglass.sl-paint::before,
+  .jp-style-emberglass :is(.jp-card, .jp-dialog, .jp-drawer, .jp-toast, .sl-hero)::before {
+    display: none;
+  }
+
+  .jp-style-emberglass :is(.jp-card, .jp-dialog, .jp-drawer, .jp-toast, .sl-hero) {
+    border-color: CanvasText;
+  }
+
+  .jp-style-emberglass
+    :is(.jp-button, .jp-checkbox__box, .jp-switch__track, .jp-badge, .jp-tabs__indicator) {
+    background-image: none;
+  }
+
+  .jp-style-emberglass .sl-hero__number {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: CanvasText;
+    filter: none;
+  }
+}
