@@ -2,7 +2,7 @@
 id: T-0032
 title: Publish llms.txt with the package
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: []
 derived_from: "T-0032 draft — agents without MCP read an llms.txt summary"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -43,10 +44,10 @@ An agent without MCP can read `node_modules/@jplimack/styles/llms.generated.txt`
 - Charts components — listed like any other, with their own import path (`@jplimack/styles/charts`), because the line uses the manifest's `import` field.
 
 ## Tests to write first
-- AC1 — "llms.txt lists every component with its import" — `packages/styles/src/llms.test.ts`, vitest project `styles` — asserts `text.startsWith("# @jplimack/styles\n\n> ")` is `true`, and for each entry of `manifest.components` (141 today), that `text.split("\n")` has an entry that starts with `` `- **${component.name}**: ` `` and includes `` `\`${component.import}\`` ``. Fails until implemented because `../llms.generated.txt` does not exist (`readFileSync` throws ENOENT).
-- AC2 — "llms.txt lists the semantic tokens and no primitives" — same file — for each token in `tokens.generated.json` with `tier === "semantic"` (115 today) asserts `text` contains `` `\`${token.cssVar}\`` `` (this half is the positive control), and for each with `tier === "primitive"` (130 today) asserts `text` does not contain `` `\`${token.cssVar}\`` ``. Fails until implemented for the same ENOENT reason.
+- AC1 — "llms.txt lists every component with its import" — `packages/styles/src/llms.test.ts`, vitest project `styles` — asserts `text.startsWith("# @jplimack/styles\n\n> ")` is `true`, and for each entry of `manifest.components` (141 today), that `text.split("\n")` has an entry that starts with `` `- **${component.name}**: ` `` and includes `` `\`${component.import}\`` ``. Fails until implemented because `../llms.generated.txt` does not exist, so vitest cannot resolve the `?raw` import and the file fails to load.
+- AC2 — "llms.txt lists the semantic tokens and no primitives" — same file — for each token in `tokens.generated.json` with `tier === "semantic"` (115 today) asserts `text` contains `` `\`${token.cssVar}\`` `` (this half is the positive control), and for each with `tier === "primitive"` (130 today) asserts `text` does not contain `` `\`${token.cssVar}\`` ``. Fails until implemented for the same unresolved-import reason.
 - AC3 — "`make pack-check` budgets and exports llms.txt" — run `make pack-check 2>&1 | tee $TMPDIR/pack.txt; grep -E '^ok   packages/styles/llms.generated.txt: [0-9]+ / 20000 bytes gzipped$' $TMPDIR/pack.txt` — the target exits 0 and the grep finds one line. Fails before the change because `SIZE_BUDGETS` has no `llms.generated.txt` entry, so no such line is printed.
-- AC4 — `make generate-check 2>&1 | grep -q 'packages/styles/llms.generated.txt'` after a hand edit to the `description` in `packages/styles/src/components/badge/badge.meta.ts`, run once, then revert — fails before the change because the file is not generated or in `GENERATED`, so the stat never names it (the exit code alone is already non-zero today via `manifest.generated.json`, so it proves nothing).
+- AC4 — `make generate-check 2>&1 | grep -q 'packages/styles/llms.generated.txt'` after a hand edit to the `description` in `packages/styles/src/components/badge/badge.meta.ts`, run once, then revert — fails before the change because the file is not generated or in `GENERATED`, so the stat never names it (the exit code alone is already non-zero today via `manifest.generated.json`, so it proves nothing). This needs `packages/styles/llms.generated.txt` in the git index: `require-clean-tree` runs `git ls-files --error-unmatch` first, so an untracked file prints no stat at all. Staging is a git write and needs the owner's go-ahead (and an unsandboxed run). Without it, AC4 is reported as "not run: needs the new file staged", and the builder instead records `make -n generate-check | grep -c 'packages/styles/llms.generated.txt'` printing a number above `0` (the recipe names the file once `GENERATED` has it; it prints `0` before the change).
 
 ## Provides
 - `packages/styles/llms.generated.txt`, shipped in the package and exported as `@jplimack/styles/llms.txt`.
@@ -96,7 +97,7 @@ All Definition of Ready items hold.
 
    <next group heading and its lines, for every group>
    ```
-   There is one empty line after every heading and after the last line of each list, and none between lines of one list. The file ends with the last token line plus `\n`.
+   There is one empty line after every heading and after the last line of each list except the very last list, and none between lines of one list. The file ends with the last token line plus a single `\n` (no empty line after it).
 
    A component line is built exactly as
    ```ts
@@ -106,9 +107,9 @@ All Definition of Ready items hold.
    ```
    A token line is `` `- \`${token.cssVar}\`: ${token.description}` `` (no semantic token has an empty description today; one that does gets `` `- \`${token.cssVar}\`` `` with no colon).
    Category order is `CATEGORIES`; skip empty categories; label = copy of `categoryLabel` in `apps/gallery/src/app.tsx` (`category.replace("-", " ")`, first letter upper-cased; no category has two hyphens), e.g. `data-display` → `Data display`. Components within a category in manifest order. "Required" lists required prop names across all parts except `children`, deduplicated, in order of appearance; omit the suffix when none. Token groups in first-appearance order, semantic tier only.
-4. Makefile: add `$(NODE) tools/llms.ts` as the last line of `generate`; add `packages/styles/llms.generated.txt` to `GENERATED`; add `llms.txt` to `ATTW_NON_JS_ENTRYPOINTS`.
-5. `packages/styles/package.json`: add `"llms.generated.txt"` to `files` and `"./llms.txt": "./llms.generated.txt"` to `exports` next to `./manifest.json`.
-6. `tools/pack-check.ts`: add `"packages/styles/llms.generated.txt": 20_000` to `SIZE_BUDGETS`.
-7. Test reads the file with `readFileSync(join(import.meta.dirname, "../llms.generated.txt"), "utf8")` and the JSON with import attributes, like `manifest.test.tsx`: `import manifest from "../manifest.generated.json" with { type: "json" };` and `import tokens from "./tokens/tokens.generated.json" with { type: "json" };`.
-8. Lessons: GNU make 3.81 — keep `generate` one command per line, no `.ONESHELL`. `make generate-check` uses git: the new generated file must be committed with the change.
-9. Gates: `make generate`, `make generate-check` (after staging), `make typecheck`, `make test FILTER=llms`, `make test`, `make pack-check`, `make lint` (unsandboxed).
+4. Makefile (T-0210 edits the same lists in no fixed order, so insert at these anchors and leave every other entry as it is): add `$(NODE) tools/llms.ts` as the last line of `generate`, after `$(NODE) tools/brand.ts`; in `GENERATED`, add the line `	packages/styles/llms.generated.txt` directly after `	packages/styles/manifest.generated.json \`, ending it with ` \`; in `ATTW_NON_JS_ENTRYPOINTS`, insert ` llms.txt` directly after `manifest.json`.
+5. `packages/styles/package.json`: in `files`, add `"llms.generated.txt"` directly after `"manifest.generated.json",`; in `exports`, add `"./llms.txt": "./llms.generated.txt",` on the line directly after `"./manifest.json": "./manifest.generated.json",`.
+6. `tools/pack-check.ts`: add `"packages/styles/llms.generated.txt": 20_000,` to `SIZE_BUDGETS` directly after the `"packages/styles/dist/tokens.css": 6_000,` entry.
+7. Test reads the file with Vite's raw import, `import text from "../llms.generated.txt?raw";` (typed `string` by the `vite/client` reference in `src/test-env.d.ts`; checked 2026-11-29 that vitest returns a `.txt` file's content this way). Do not use `node:fs` or `import.meta.dirname`: `packages/styles/tsconfig.json` loads no Node types (TypeScript 7 defaults `types` to `[]`), so they do not compile under `make typecheck`. Read the JSON with import attributes, like `manifest.test.tsx`: `import manifest from "../manifest.generated.json" with { type: "json" };` and `import tokens from "./tokens/tokens.generated.json" with { type: "json" };`.
+8. Lessons: GNU make 3.81 — keep `generate` one command per line, no `.ONESHELL`. `make generate-check` uses git: the new generated file must be staged or committed with the change, which needs the owner's go-ahead.
+9. Gates: `make generate`, `make typecheck`, `make test FILTER=llms`, `make test`, `make pack-check`, `make lint` (unsandboxed). `make generate-check` only with the owner's go-ahead to stage the generated files; without it, run `make generate` twice, record `shasum packages/styles/llms.generated.txt` after each run and check the two hashes are equal (the generator is deterministic), and report generate-check as not run.

@@ -29,6 +29,7 @@ A developer whose client cannot spawn processes can read on the MCP docs page ho
 ## Out of scope
 - The flag and server — T-0300, T-0301.
 - The VS Code portable config — T-0034 (also edits `guide.ts`; independent sections).
+- Copying `http-constants.ts` into the CLI's gallery bundle: T-0434 lists `packages/mcp/src/http-constants.ts` in its copy set (AC1), so the new `guide.ts` import resolves in the bundle; the file exists before T-0434 starts because T-0434 depends on T-0300, which creates it.
 
 ## Acceptance criteria
 - AC1. Given `mcpHttpSection` from `packages/mcp/src/guide.ts`, when its code blocks are read, then the `sh` block is exactly `npx -y @jplimack/styles-mcp --http --port 3100` built from `MCP_RUN` and `DEFAULT_HTTP_PORT`, and the `json` block parses to `{ mcpServers: { "jplimack-styles": { type: "http", url: "http://127.0.0.1:3100/mcp" } } }` built from `LOOPBACK_HOST`, `DEFAULT_HTTP_PORT` and `MCP_HTTP_PATH`.
@@ -38,7 +39,18 @@ A developer whose client cannot spawn processes can read on the MCP docs page ho
 None: the section is static text; every value in it comes from a constant checked by AC1.
 
 ## Tests to write first
-- AC1 — "the HTTP section uses the server's real port, host and path" — `packages/mcp/src/guide.test.ts`, vitest project `mcp` — takes the code blocks of `mcpHttpSection.blocks` by `language`; asserts the `sh` block's `code` `toBe("npx -y @jplimack/styles-mcp --http --port 3100")`, the `json` block's `filename` `toBe(".mcp.json")` and `JSON.parse` of its `code` `toEqual` the object in AC1 — fails until implemented because `mcpHttpSection` is not exported (the import is `undefined`, so reading `.blocks` throws).
+- AC1 — "the HTTP section uses the server's real port, host and path" — `packages/mcp/src/guide.test.ts`, vitest project `mcp` — takes the code blocks with the helper below; asserts `codeBlock(mcpHttpSection, "sh").code` `toBe("npx -y @jplimack/styles-mcp --http --port 3100")`, `codeBlock(mcpHttpSection, "json").filename` `toBe(".mcp.json")` and `JSON.parse(codeBlock(mcpHttpSection, "json").code)` `toEqual` the object in AC1 — fails until implemented because `mcpHttpSection` is not exported (the import is `undefined`, so reading `.blocks` throws).
+  The helper, added to `guide.test.ts` beside `files` (with `GuideSection` added to its type import from `./guide.ts`; it typechecks under `tsconfig.base.json`):
+  ```ts
+  function codeBlock(section: GuideSection, language: string): Extract<GuideBlock, { kind: "code" }> {
+    const block = section.blocks.find(
+      (entry): entry is Extract<GuideBlock, { kind: "code" }> =>
+        entry.kind === "code" && entry.language === language,
+    );
+    if (!block) throw new Error(`${section.id}: no ${language} code block`);
+    return block;
+  }
+  ```
 - AC2 — "the MCP page documents streamable HTTP" — add to `apps/gallery/src/docs/pages.test.tsx` (vitest project `docs`) a test that renders `const html = renderToString(<McpPage />)` and asserts `html.indexOf('<h3 id="guide-http">Streamable HTTP</h3>')` is greater than `html.indexOf("Connect your tool")` (which is not `-1`) and less than `html.indexOf('id="guide-repo-config"')`, and `html` `toContain("over stdio, or over streamable HTTP with <code>--http</code>")` — fails because the page has no `guide-http` section (`indexOf` returns `-1`) and the prose says only "over stdio (binary".
 
 ## Provides

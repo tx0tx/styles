@@ -2,7 +2,7 @@
 id: T-0025
 title: Make the CopyButton idle-state test independent of timing
 kind: bug
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: []
 derived_from: "lint-fix run 2026-11-29: copy-button.test.tsx 'returns to the idle label after the duration' failed once under full-suite load"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome

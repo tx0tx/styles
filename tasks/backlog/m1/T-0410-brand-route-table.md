@@ -28,7 +28,7 @@ A new brand-book page appears in the gallery's sidebar, search, routing and page
 
 ## Out of scope
 - The content of the new pages beyond their rule lists: Iconography T-0411, Imagery T-0412, Motion T-0413, Layout T-0415, Applications T-0416/T-0417, Downloads T-0418.
-- Moving the Overview from `/` to `/brand`: T-0374 (another slice). Loaders are keyed by page label, not path, so the Overview loader works whichever path `BRAND_PAGES` gives it and the order between T-0374 and this task does not matter here.
+- Moving the Overview from `/` to `/brand`: T-0374, which follows this task (it depends on it). When this task lands the Overview is still at `/`; loaders are keyed by page label, not path, so T-0374 only changes the Overview's `path` in `site-map.ts`.
 - A redirect from the old `#/brand/guidelines` route: it shows the existing "Page not found" view; the gallery is private and unpublished.
 
 ## Acceptance criteria
@@ -119,7 +119,7 @@ All Definition of Ready items hold.
      return load ? [{ ...page, load }] : [];
    });
    ```
-4. `app.tsx`: delete the `lazy` declarations of the six brand page components (`BrandOverview`, `BrandLogoPage`, `BrandColourPage`, `BrandTypographyPage`, `BrandVoicePage`, `BrandGuidelinesPage`) and every branch of `Page` that renders one of them, whatever path that branch tests. Add `import { BRAND_ROUTES } from "./pages/brand-routes.ts";` (sorted with the other imports) and, at module scope, `const BRAND_PAGE_COMPONENTS = new Map(BRAND_ROUTES.map((entry) => [entry.path, lazy(() => entry.load().then((Page) => ({ default: Page })))]));` and in `Page`, after the picker branch: `const BrandPage = BRAND_PAGE_COMPONENTS.get(route); if (BrandPage) return <BrandPage brand={brand} />;`. The sidebar already renders `BRAND_PAGES` (T-0370); do not touch it.
+4. `app.tsx`: delete the `lazy` declarations of the six brand page components (`BrandOverview`, `BrandLogoPage`, `BrandColourPage`, `BrandTypographyPage`, `BrandVoicePage`, `BrandGuidelinesPage`) and every branch of `Page` that renders one of them (the Overview's branch tests `/`; the other five test their `/brand/<page>` paths). Add `import { BRAND_ROUTES } from "./pages/brand-routes.ts";` (sorted with the other imports) and, at module scope, `const BRAND_PAGE_COMPONENTS = new Map(BRAND_ROUTES.map((entry) => [entry.path, lazy(() => entry.load().then((Page) => ({ default: Page })))]));` and in `Page`, after the picker branch: `const BrandPage = BRAND_PAGE_COMPONENTS.get(route); if (BrandPage) return <BrandPage brand={brand} />;`. The sidebar already renders `BRAND_PAGES` (T-0370); do not touch it.
 5. Create the three page files. Each: `import { BrandSection } from "@jplimack/styles"; import type { Brand } from "@jplimack/styles/brand"; import { PageHeader } from "../../ui.tsx";` and, for Iconography:
    ```tsx
    export function BrandIconographyPage({ brand }: { brand: Brand }) {

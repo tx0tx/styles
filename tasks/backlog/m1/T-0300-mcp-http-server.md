@@ -2,7 +2,7 @@
 id: T-0300
 title: Serve the MCP tools over loopback streamable HTTP
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0301, T-0302]
 derived_from: "AGENTS.md#outcomes — agents build correct UI from the MCP server; T-0031 draft"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -49,9 +50,9 @@ Before the work every test fails at import, because `./http.ts` does not exist. 
 
 - AC1 — "lists every documented tool and answers a tool call over HTTP" — `packages/mcp/src/http.test.ts`, vitest project `mcp` — asserts the sorted tool names `toEqual` the sorted `TOOL_DOCS` names, and the `styles_get_component` result text `toContain("# Button")` — fails until implemented because `./http.ts` does not export `startHttpServer`.
 - AC2 — "binds to the loopback address only" — same file — asserts `running.url.hostname` `toBe("127.0.0.1")`, `running.url.pathname` `toBe("/mcp")`, and `running.server.address()` `toMatchObject({ address: "127.0.0.1" })` — fails because `startHttpServer` does not exist; a server that called `listen(port)` without a host would report `::`.
-- AC3 — "refuses a request whose Host header is not loopback" (with the positive-control request in the same test) — same file — asserts `send(running, { host: "evil.example" }).status` `toBe(403)`, then `send(running, { host: \`localhost:${running.url.port}\` })` has status `200` and `JSON.parse(body).result.serverInfo.name` `toBe("jplimack-styles")` — fails because without the host check the forbidden request gets 200, not 403.
-- AC4 — "refuses a cross-origin request" (with positive control) — same file — asserts status `403` with `origin: "https://evil.example"` and `200` with `origin: \`http://localhost:${running.url.port}\`` — fails because without the origin check the first status is 200.
-- AC5 — "rejects GET and unknown paths and sets explicit timeouts" — same file — asserts `send(running, { method: "GET" })` has status `405` and `headers.allow` `toBe("POST")`, `send(running, { path: "/other" })` has status `404`, and `running.server.requestTimeout` / `.headersTimeout` / `.keepAliveTimeout` `toBe` `30_000` / `10_000` / `2_000` (via the exported constants) — fails because the SDK answers GET with 405 and `Allow: GET, POST, DELETE` (or opens an SSE stream), and Node's defaults are 300000 / 60000 / 5000.
+- AC3 — "refuses a request whose Host header is not loopback" (with the positive-control request in the same test) — same file — asserts `(await send(running, { host: "evil.example" })).status` `toBe(403)`, then `const allowed = await send(running, { host: \`localhost:${running.url.port}\` });` and asserts `allowed.status` `toBe(200)` and `JSON.parse(allowed.body).result.serverInfo.name` `toBe("jplimack-styles")` — fails because without the host check the forbidden request gets 200, not 403.
+- AC4 — "refuses a cross-origin request" (with positive control) — same file — asserts `(await send(running, { origin: "https://evil.example" })).status` `toBe(403)` and `(await send(running, { origin: \`http://localhost:${running.url.port}\` })).status` `toBe(200)` — fails because without the origin check the first status is 200.
+- AC5 — "rejects GET and unknown paths and sets explicit timeouts" — same file — asserts, for `const get = await send(running, { method: "GET" });`, `get.status` `toBe(405)` and `get.headers.allow` `toBe("POST")`, and `(await send(running, { path: "/other" })).status` `toBe(404)`, and `running.server.requestTimeout` / `.headersTimeout` / `.keepAliveTimeout` `toBe` `30_000` / `10_000` / `2_000` (via the exported constants) — fails because the SDK answers GET with 405 and `Allow: GET, POST, DELETE` (or opens an SSE stream), and Node's defaults are 300000 / 60000 / 5000.
 
 Write the test helper `send(running: RunningHttpServer, options: { method?: "GET" | "POST"; path?: string; host?: string; origin?: string } = {}): Promise<{ status: number; headers: IncomingHttpHeaders; body: string }>` with `node:http` `request` (fetch cannot set `Host`). Defaults: method `POST`, path `MCP_HTTP_PATH`, host `` `127.0.0.1:${running.url.port}` ``, no `Origin`. It connects to `running.url.hostname:running.url.port`, sets the `Host` header to `options.host`, adds `Origin` only when `options.origin` is a string, and for POST sends `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"t","version":"0"}}}` with headers `Content-Type: application/json` and `Accept: application/json, text/event-stream`. It resolves when the response ends, with `status = res.statusCode ?? 0`.
 
@@ -92,11 +93,10 @@ All Definition of Ready items hold.
 
 ## Build notes
 1. Read `packages/mcp/src/server.ts`, `server.test.ts` (copy its JSON imports and `StylesData` cast), `bin.ts`, and the SDK types at `node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.2_supports-color@7.2.0_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/server/streamableHttp.d.ts` and `webStandardStreamableHttp.d.ts`.
-2. Stateless mode is mandatory: the SDK throws "Stateless transport cannot be reused across requests" if a transport serves two requests. For every POST to `/mcp`:
+2. Stateless mode is mandatory: the SDK throws "Stateless transport cannot be reused across requests" if a transport serves two requests. Omit `sessionIdGenerator`: leaving it out is stateless mode (the SDK 1.32.2 type is `sessionIdGenerator?: () => string`, documented "If not provided, session management is disabled (stateless mode)"). Do not write `sessionIdGenerator: undefined`, even though the SDK's own doc comment shows it: under `exactOptionalPropertyTypes` it is error TS2379. For every POST to `/mcp`:
    ```ts
    const mcp = createStylesServer(data, version);
    const transport = new StreamableHTTPServerTransport({
-     sessionIdGenerator: undefined,
      enableJsonResponse: true,
      maxRequestBodySize: MAX_BODY_BYTES,
    });

@@ -2,7 +2,7 @@
 id: T-0006
 title: Fail pack-check when a JavaScript entry outgrows its gzip budget
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0212]
 derived_from: "interview 2026-11-29: budgets; AGENTS.md Constraints: per-entry JS budgets are provisional until measured"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -102,8 +103,7 @@ directory described under Fixtures.
   `packages/styles/dist/charts/financial/index.generated.js`.
 - The vitest project named `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`), for every `tools/*.test.ts`
   (top level only, so T-0420's `tools/e2e/*.e2e.test.ts` stay out of `make test`). T-0006 is its
-  owner. T-0313, T-0350 and T-0421 also need it and have no edge to T-0006 yet, so until they do,
-  each creates the identical object only if it is absent (Build notes 2); none ever adds a second.
+  only owner; T-0313, T-0350 and T-0421 depend on T-0006 and rely on it without editing it.
 
 ## Relies on
 None: no other task. Uses `typescript-api` (already a root devDependency, `npm:typescript@6.0.3`, used
@@ -162,12 +162,17 @@ All Definition of Ready items hold.
    comment, change the bullet `stylesheets stay within their size budgets` to
    `stylesheets and JavaScript entries stay within their size budgets`.
 5. AGENTS.md, Constraints: replace "per-entry JS budgets are provisional until measured (see the
-   backlog)" with "JS entries (published module graph): main 113 kB, `/charts` 12.5 kB,
-   `/charts/financial` 7.5 kB", writing the budgets set in Build notes 4 in kB with one decimal where
-   it is not whole (12_500 → 12.5 kB).
+   backlog)" with "JS entries (published module graph): main <M> kB, `/charts` <C> kB,
+   `/charts/financial` <F> kB", where `<M>`, `<C>` and `<F>` are the main, charts and
+   charts/financial values you set in `JS_ENTRY_BUDGETS` in Build notes 4, divided by 1000 and written
+   with one decimal only when not whole (113_500 → 113.5, 12_500 → 12.5, 7_000 → 7). Do not copy the
+   2026-11-29 figures: on 2026-11-29 a later dist already measured main 94,233 bytes, which the formula
+   turns into 113_500, not 113_000.
 6. Gates: `make typecheck`, `make test`, `make pack-check` (AC4 output), the AC5 edit-run-revert,
    then `make lint` (needs an unsandboxed run, see `tasks/lessons.md`).
 7. Pitfalls: `make test FILTER=` matches file names, so `FILTER=entry-size` runs only this file.
    Relative imports in `tools/` carry the `.ts` extension. No `os.IsNotExist`-style check-then-open:
    `statSync` with `throwIfNoEntry: false` then read is acceptable here because dist does not change
-   during the run; say so in a comment. Commit as `chore: budget the JavaScript entries in pack-check`.
+   during the run; say so in a comment. With the owner's go-ahead, commit as
+   `chore: budget the JavaScript entries in pack-check`; without it, leave the changes uncommitted and
+   say so in the report.

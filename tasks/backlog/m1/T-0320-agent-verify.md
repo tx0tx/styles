@@ -33,12 +33,12 @@ Anyone can check a TSX page against E-004's bar (clean `styles_validate_usage` f
 ## Acceptance criteria
 Output format (all criteria): on success the CLI prints one line `agent-verify: <file>: ok (<checked joined with ", ">)`, where `<file>` is the path exactly as passed and `<checked>` is the `No problems found in:` list in the server's order; on failure it prints `agent-verify: <file>: failed`, then each problem on its own line indented by two spaces, and exits 1.
 
-- AC1. Given `tools/agent-check/fixtures/valid.page.tsx` (contents in Fixtures), when `node tools/agent-verify.ts tools/agent-check/fixtures/valid.page.tsx` runs, then it exits 0 and prints exactly `agent-verify: tools/agent-check/fixtures/valid.page.tsx: ok (Card, CardHeader, CardTitle, CardContent, Button)`.
+- AC1. Given `tools/agent-check/fixtures/valid.page.tsx` (contents in Fixtures), when `bin/node-v26.13.1-*/bin/node tools/agent-verify.ts tools/agent-check/fixtures/valid.page.tsx` runs, then it exits 0 and prints exactly `agent-verify: tools/agent-check/fixtures/valid.page.tsx: ok (Card, CardHeader, CardTitle, CardContent, Button)`.
 - AC2. Given `invalid-prop.page.tsx` (`<Button variant="primary">`), when it is verified, then it exits 1 and the output contains the server's issue line text `` `variant="primary"` is not valid. Use one of: "solid" ``. Positive control: AC1 through the same command and the same observer exits 0.
 - AC3. Given `invalid-import.page.tsx` (imports from `@jplimack/styles/dist/index.js`), when it is verified, then it exits 1 and the output contains `import "@jplimack/styles/dist/index.js" is not a public entry point`.
 - AC4. Given `invalid-type.page.tsx` (`<Pagination count="ten" />`; `validateUsage` is silent because `count: number` is not a string-literal union), when it is verified, then it exits 1 and the output contains `tsc:4: Type 'string' is not assignable to type 'number'.`
 - AC5. Given `no-components.page.tsx` (no library components), when it is verified, then it exits 1 and the output contains `  no library components found`.
-- AC6. Given `make agent-verify-check`, when it runs, then it runs `tools/agent-verify-check.ts`, which verifies each fixture as a child process and fails (exit 1, naming the fixture) unless the exit status and output match AC1–AC5's expectations exactly; `make ci` and the `matrix.target` list in `.github/workflows/ci.yml` include `agent-verify-check`.
+- AC6. Given `make agent-verify-check`, when it runs, then it runs `tools/agent-verify-check.ts`, which verifies each fixture as a child process and fails (the script exits 1, naming the fixture, so `make agent-verify-check` exits 2) unless the exit status and output match AC1–AC5's expectations exactly; `make ci` and the `matrix.target` list in `.github/workflows/ci.yml` include `agent-verify-check`.
 
 ## Cases not decided here
 - `PAGE` unset — the target fails with `usage: make agent-verify PAGE=<value>` (the Makefile's `require-var` macro).
@@ -60,7 +60,7 @@ Write the five fixtures and `tools/agent-verify-check.ts` (its `CHECKS` table, B
   - `export interface VerifyResult { file: string; ok: boolean; checked: string[]; problems: string[] }`
   - `export async function verifyPage(file: string): Promise<VerifyResult>` (starts the built MCP server over stdio once per call; importing the module has no side effects)
   - `export const ALLOWED_IMPORTS = /^(@jplimack\/styles(\/charts(\/financial)?)?|react|react-dom|lucide-react)$/`
-  - CLI: `node tools/agent-verify.ts <file>`; exit 0 when `ok`, else 1; output format in Acceptance criteria.
+  - CLI: `$(NODE) tools/agent-verify.ts <file>` (run as `make agent-verify PAGE=<file>`, or directly as `bin/node-v26.13.1-*/bin/node tools/agent-verify.ts <file>`); exit 0 when `ok`, else 1; output format in Acceptance criteria.
 - `tools/agent-verify-check.ts` (the fixture table runner) and the five fixtures in `tools/agent-check/fixtures/`.
 - Make targets `agent-verify` (`PAGE=` required; depends on `build`) and `agent-verify-check` (depends on `build`), both in the Quality section; `agent-verify-check` added to `ci` and the CI matrix (AC6).
 
@@ -175,5 +175,5 @@ All Definition of Ready items hold.
    agent-verify-check: build ## Prove agent-verify accepts a good page and rejects bad ones.
    	$(NODE) tools/agent-verify-check.ts
    ```
-   Append `agent-verify-check` to the end of the `ci:` prerequisite list and to the end of `matrix.target` in `.github/workflows/ci.yml`.
+   In the Makefile, add ` agent-verify-check` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order); and add `, agent-verify-check` to the `check` job's `matrix.target` list in `.github/workflows/ci.yml` as the last entry, directly before its closing `]`; leave every other entry as it is.
 6. Gates: `make typecheck`, `make agent-verify-check`, `make test`, `make lint` (unsandboxed).

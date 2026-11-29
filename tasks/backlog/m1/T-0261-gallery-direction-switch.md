@@ -42,7 +42,7 @@ D-015 is answered: option A.
 - Switching direction while a popup is open: the preview re-renders; popups portalled to `document.body` keep the body's direction (`ltr`). Base UI positions them using the provider's direction, and their own text direction comes from the document. Recorded for T-0265 to look at; no criterion here.
 
 ## Tests to write first
-- AC1 — "previews every example in the chosen reading direction" — `apps/gallery/src/pages/component-page.test.tsx` (T-0361 also creates this file and the order between the two is not fixed: create it if absent, otherwise add a `describe("reading direction", …)` block to it), vitest project `docs` — asserts `const previews = container.querySelectorAll(".g-preview"); expect(previews).toHaveLength(4);` and `for (const preview of previews) expect(preview).toHaveAttribute("dir", "rtl");` — fails until implemented because no `.g-preview` has a `dir` attribute (and `make typecheck` rejects the unknown `direction` prop).
+- AC1 — "previews every example in the chosen reading direction" — `apps/gallery/src/pages/component-page.test.tsx` (created by T-0361, a dependency of this task, with its `renderPage(slug: string)` helper and the `scrollIntoView`/`ResizeObserver` stubs; add a `describe("reading direction", () => { … })` block holding this task's tests to the end of the file), vitest project `docs` — asserts `const previews = container.querySelectorAll(".g-preview"); expect(previews).toHaveLength(4);` and `for (const preview of previews) expect(preview).toHaveAttribute("dir", "rtl");` — fails until implemented because no `.g-preview` has a `dir` attribute (and `make typecheck` rejects the unknown `direction` prop).
 - AC2 — "gives the previews the reading direction context" — same file — clicks `screen.getByRole("button", { name: "From start" })` and asserts `expect(await screen.findByRole("dialog")).toHaveAttribute("data-swipe-direction", "right")`; the positive control, in the same test file as a second `it`, renders `direction="ltr"` and asserts `"left"` — the `rtl` case fails until implemented because nothing supplies a `DirectionProvider`, so the drawer reports `"left"`.
 - AC3 — browser check, build notes step 6 (no unit test: `App` imports the `virtual:jp-manifest` Vite module, which no vitest project resolves) — fails before because the top bar has no "Reading direction" select.
 
@@ -53,7 +53,7 @@ D-015 is answered: option A.
 ## Relies on
 - T-0361 — `apps/gallery/src/pages/component-page.test.tsx`, which T-0361 creates; this task adds its tests to that file.
 - T-0260 — `export { DirectionProvider, type DirectionProviderProps, type TextDirection } from "@base-ui/react/direction-provider";` in `packages/styles/src/index.ts`, i.e. `DirectionProvider` and `TextDirection` importable from `@jplimack/styles`.
-- No dependency, shared file: `apps/gallery/src/pages/component-page.test.tsx` is also created by T-0361 (with a `renderPage(slug)` helper); whichever lands second adds to it and passes the other's required props (`direction="ltr"` from this task).
+- Shared file: `apps/gallery/src/pages/component-page.test.tsx` exists before this task starts (T-0361, a dependency, creates it with a `renderPage(slug)` helper). This task adds its tests to it and changes `renderPage` to pass `direction="ltr"`, the prop this task makes required, so T-0361's tests keep compiling.
 
 ## Contract
 None: gallery-internal props only; the library's public API is unchanged by this task.

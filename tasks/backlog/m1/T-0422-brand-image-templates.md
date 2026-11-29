@@ -2,13 +2,13 @@
 id: T-0422
 title: Draw social cards and app icons from a brand as SVG templates
 kind: library
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0052
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
@@ -17,10 +17,11 @@ touches: [packages/styles/src/brand/templates.tsx, packages/styles/src/brand/tem
 reuses: []
 profile: ""
 relates_to: [T-0416]
-derived_from: "Brand-asset plan item (social/OG images, app icons; decomposed parent T-0052, removed after its split) and the Applications page previews (T-0416): both need the same artwork, so it is built once"
-groomed_with: ""
+derived_from: "E-006 (the asset pipeline produces favicons and social images) and the Applications page previews (T-0416): both need the same artwork, so it is built once"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -82,7 +83,10 @@ None: a UI library emits none.
 `jplimack` (`packages/styles/src/brand/jplimack.ts`) and two copies built inline in the test: `noMark` (every logo but the mark) and `wordmarkOnly` (AC5).
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: `packages/styles/src/brand/jplimack-logos.tsx` (server-safe SVG artwork spreading `SVGProps`); this is the first brand template.
+All Definition of Ready items hold.
+
+## Readiness notes
+Preflight 2026-11-29: Build notes 3 to 5 were written out as `templates.tsx` in a scratch copy, typechecked against `tsconfig.base.json` (tsc 7.0.2), and the AC1, AC2, AC3, AC4 and AC5 assertions ran in jsdom against it and passed, including the exact `21.6`, `136.8`, `112.64` and `286.72` strings and the 127-character title. Exemplar: `packages/styles/src/brand/jplimack-logos.tsx` (server-safe SVG artwork spreading `SVGProps`); this is the first brand template.
 
 ## Build notes
 1. Open `packages/styles/src/brand/define.ts`, `jplimack-logos.tsx` (how artwork spreads `SVGProps` onto its `svg`, so it can be nested with `x`, `y`, `width`, `height`), `index.ts`, and `packages/styles/src/components/logo/logo.tsx` (the missing-logo error wording).
@@ -112,5 +116,5 @@ All Definition of Ready items hold. Exemplar: `packages/styles/src/brand/jplimac
 5. `AppIcon`: defaults `padding = 0`, `palette = THEME_PALETTE`. Validate padding first (`if (padding < 0 || padding > MAX_ICON_PADDING) throw new RangeError("AppIcon padding must be between 0 and 0.4");`), then find the mark (`const mark = brand.logos.find((logo) => logo.variant === "mark"); if (!mark) throw new Error(`brand "${brand.name}" has no "mark" logo`);`). Always round computed geometry to two decimals with a named constant: `const PRECISION = 100;` `const inset = Math.round(size * padding * PRECISION) / PRECISION;` `const inner = Math.round((size - 2 * inset) * PRECISION) / PRECISION;`. 180 × 0.12 prints `21.599999999999998` in JavaScript; rounded it is `21.6` (inner `136.8`); 512 × 0.22 rounds to `112.64` (inner `286.72`). These exact attribute strings are asserted in AC4 and relied on by T-0416. Markup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${size} ${size}`} width={size} height={size} {...rest}>{background === undefined ? null : <rect width={size} height={size} fill={background} />}<mark.Artwork x={inset} y={inset} width={inner} height={inner} palette={palette} /></svg>`.
 6. Both root `svg`s need the same `// biome-ignore lint/a11y/noSvgWithoutTitle: named by the caller` comment as `jplimack-logos.tsx`. JSDoc each exported item and each prop.
 7. `index.ts`: add `export { AppIcon, type AppIconProps, ICON_PADDING, SOCIAL_CARD_HEIGHT, SOCIAL_CARD_WIDTH, SocialCard, type SocialCardProps, type TemplatePalette, THEME_TEMPLATE_PALETTE } from "./templates.tsx";` (sorted as Biome sorts).
-8. Gates: `make generate` (brand.generated.json must be unchanged: these are not brand data), `make typecheck`, `make test`, `make pack-check` (the `./brand` entry gains exports; attw must still pass), `make lint` (unsandboxed).
-9. Visual check without the gallery page (that is T-0416): write nothing; the previews arrive with T-0416. Report the `renderToStaticMarkup` output of AC1 so the reviewer can paste it into a browser (it uses `var(--jp-color-*)` fills, so on a bare page the colours are blank; the shapes and line breaks are what to check).
+8. Gates: `make generate` (brand.generated.json must be unchanged: these are not brand data), `make typecheck`, `make test`, `make pack-check` (the `./brand` entry gains exports; attw must still pass), then `make lint`, which needs an unsandboxed run; if that run is refused, report lint as not run and finish with the other gates.
+9. Browser check: None in this task. No route shows the templates until T-0416 adds the Applications page previews, which carry the light and dark check; this task's geometry and line breaks are proven by the AC1, AC2 and AC4 assertions.

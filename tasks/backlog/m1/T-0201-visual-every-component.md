@@ -10,7 +10,7 @@ groups: []
 part_of: E-002
 decomposed_from: T-0012
 implements: []
-depends_on: [T-0013, T-0200, T-0373, T-0374]
+depends_on: [T-0013, T-0200, T-0352, T-0373, T-0374]
 awaits: []
 lanes: []
 touches: [tools/visual, .gitattributes]
@@ -39,7 +39,9 @@ Any unintended visual change to any component's gallery examples fails `make tes
 - AC1. Given the manifest's components (141 on 2026-11-29), when `make test-visual-update` then
   `make test-visual` run, then every component has exactly one baseline in each of
   `tools/visual/__screenshots__/light/`, `dark/` and `forced-colors/` (3 × components files, named
-  `<slug>.png`) and every test passes.
+  `<slug>.png`), every test passes, and no baseline shows the placeholder `Loading example…`
+  (T-0352's Suspense fallback): `capture` waits until the examples section contains no
+  `Loading example…` text before it takes the screenshot.
 - AC2. Given baselines written by AC1, when `make test-visual` runs a second time with no change, then
   it reports zero failures. Positive control: AC3, same run command, reports failures.
 - AC3. Given the soft badge's `background: var(--_tint);` in `badge.css` changed locally to `background: transparent;`, when `make test-visual` runs,
@@ -73,7 +75,9 @@ All in `tools/visual/gallery.spec.ts`, run by `make test-visual`.
   `for (const { slug } of MANIFEST.components) test(slug, ({ page }) => capture(page, slug));` — after
   `make test-visual-update`, `ls tools/visual/__screenshots__/<folder> | wc -l` prints the same number as
   `jq '.components | length' packages/styles/manifest.generated.json` (141 on 2026-11-29) for each of
-  the three folders and `make test-visual` exits 0 — fails before the work because only the three
+  the three folders and `make test-visual` exits 0; inside `capture`, directly after the count
+  assertion, `` await expect(section.getByText("Loading example…"), `${slug}: examples still loading`).toHaveCount(0, { timeout: EXAMPLES_TIMEOUT_MS }); ``
+  makes every recorded baseline one taken after T-0352's lazy examples have loaded — fails before the work because only the three
   `button` baselines exist and only the `button` test is generated.
 - AC2 — the same generated tests, second `make test-visual` run with no change — exits 0 and the
   summary has no `failed` line (Playwright prints only `passed` and `skipped` counts on success) — fails before the work for
@@ -106,8 +110,11 @@ All in `tools/visual/gallery.spec.ts`, run by `make test-visual`.
   `apps/gallery/src/navigation.tsx`, the collapsible sidebar it renders inside `.g-sidebar`. The
   sidebar is hidden but keeps its layout box during captures, so its final shape fixes the examples
   section's width: baselines recorded before T-0373 would all change when it lands.
-- T-0374 — its routes (`/` renders `HomePage`, `/brand` renders `BrandOverview`), the last planned
-  change to the gallery shell before baselines are recorded; component pages stay at
+- T-0352 — the Suspense fallback `<p className="g-meta">Loading example…</p>` that each example in the
+  Examples section shows until its lazily loaded file arrives; `capture` waits until no
+  `Loading example…` text remains in the section (AC1), and the baselines are recorded against the
+  lazy-loaded markup.
+- T-0374 — its routes (`/` renders `HomePage`, `/brand` renders `BrandOverview`); component pages stay at
   `#/components/<slug>`.
 
 ## Contract
@@ -133,14 +140,23 @@ All Definition of Ready items hold.
 ## Build notes
 1. Read `tools/visual/gallery.spec.ts`, `playwright.config.ts` and `serve.ts` from T-0200 first.
 2. Replace the single `button` test with the manifest loop; keep T-0200's AC3 to AC5 tests. Add the
-   orphan test. Give `capture`'s count assertion the AC5 timeout and message.
+   orphan test. Give `capture`'s count assertion the AC5 timeout and message, and add the AC1
+   `Loading example…` assertion directly after it, before the `document.fonts.ready` evaluation.
 3. Delete nothing by hand: run `make test-visual-update` (writes 3 × N PNGs; T-0200's three button
-   baselines are reused), then `make test-visual` twice. Rule for a component that fails either run
-   with no change (it is non-deterministic): the known causes are an animation not covered by
-   `animations: "disabled"`, an example reading `Date` before the clock is set, and an image without
-   `decode`. A cause in the harness is fixed in `capture` or `screenshot.css`; a cause inside a
-   component example is masked with `toHaveScreenshot`'s `mask` option and listed in the report as a
-   follow-up. `maxDiffPixels` stays `0`. Report every such component and its cause.
+   baselines are reused), then `make test-visual` twice. A component that fails either run with no
+   change is non-deterministic; apply the fix named for its cause:
+   - an animation that `animations: "disabled"` does not stop: add a rule for its selector to
+     `tools/visual/screenshot.css` setting `animation: none !important; transition: none !important;`
+     (under the existing `biome-ignore` comment);
+   - an example that reads `Date`: T-0200's `beforeEach` already sets `FIXED_TIME` before `capture`
+     calls `goto`, so treat one that still differs as "any other cause" below;
+   - an `<img>` that paints late: `capture`'s `decode` step already awaits every `document.images`, so
+     treat a late image that still differs as "any other cause" below.
+   Any other cause: add `const MASKS: Record<string, string[]> = {};` above `capture` in
+   `gallery.spec.ts`, add the entry `"<slug>": ["<selector of the changing element>"]`, and change
+   `capture`'s screenshot call to
+   `` await expect(section).toHaveScreenshot(`${slug}.png`, { mask: (MASKS[slug] ?? []).map((selector) => section.locator(selector)) }); ``;
+   list the component, the selector and the cause in the report as a follow-up. `maxDiffPixels` stays `0`. Report every such component and its cause.
 4. Review the baselines like a designer before committing: open a sample of at least 15 PNGs across
    categories in each of the three folders (for example button, card, data-table, dialog, tabs,
    sidebar, navbar, alert, badge, calendar, hero, pricing-table, area-chart, toast, code-block).

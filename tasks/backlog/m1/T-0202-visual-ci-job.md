@@ -63,7 +63,7 @@ runs).
 
 ## Provides
 - `.github/workflows/ci.yml` job `visual` (name `make test-visual`).
-- `Makefile`: `test-visual` in the `ci` target's prerequisites, after `gallery-build`.
+- `Makefile`: `test-visual` in the `ci` target's prerequisites (the last name when this task lands).
 
 ## Relies on
 - T-0200 — `make test-visual` (Docker, `linux/amd64`, pinned image derived from the
@@ -123,8 +123,7 @@ All Definition of Ready items hold.
                playwright-report
              retention-days: 14
    ```
-3. Makefile: in the `ci:` line insert ` test-visual` directly after `gallery-build` (other tasks, such
-   as T-0420's `test-e2e`, may already have added names elsewhere in that line; leave them).
+3. Makefile: add ` test-visual` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order). Do not anchor on `gallery-build`: T-0350 (which lands before this task, through T-0201 → T-0374) has already renamed it to `gallery-budget`.
 4. Gates: `make lint` (actionlint and yamllint run through Trunk; unsandboxed). AC1 and AC2 need
    remote changes: pushing this branch with a PR, pushing a throwaway branch with a draft PR (CI runs
    on `pull_request`, not on branch pushes), and deleting that branch afterwards. Before the first

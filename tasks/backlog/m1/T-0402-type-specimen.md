@@ -2,25 +2,26 @@
 id: T-0402
 title: Add the TypeSpecimen brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/type-specimen]
+touches: [packages/styles/src/components/type-specimen, packages/styles/manifest.generated.json, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css]
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — TypeSpecimen; replaces .g-specimen in apps/gallery/src/pages/brand-pages.tsx"
-groomed_with: ""
+derived_from: "E-006 (brand components for the brand book) — TypeSpecimen; replaces .g-specimen in apps/gallery/src/pages/brand-pages.tsx"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -47,7 +48,7 @@ An app can show a typeface's role, name, font token and a sample set in that fac
 
 ## Provides
 - `TypeSpecimen` from `@jplimack/styles`: `export const TypeSpecimen: ForwardRefExoticComponent<TypeSpecimenProps & RefAttributes<HTMLElement>>`.
-- `export interface TypeSpecimenProps extends Omit<ComponentPropsWithoutRef<"figure">, "role"> { role: "display" | "body" | "mono"; name: string; token: TokenName; sample: string; usage?: string }` — `role` matches `BrandTypeface["role"]` in `packages/styles/src/brand/define.ts`, so `<TypeSpecimen {...face} sample={face.specimen} />` style mapping is direct.
+- `export interface TypeSpecimenProps extends Omit<ComponentPropsWithoutRef<"figure">, "role"> { role: "display" | "body" | "mono"; name: string; token: TokenName; sample: string; usage?: string }` — `role` matches `BrandTypeface["role"]` in `packages/styles/src/brand/define.ts`, so a face maps field by field: `<TypeSpecimen role={face.role} name={face.name} token={face.token} sample={face.specimen} usage={face.usage} />` (do not spread `face`: its `specimen` key would land on the `figure` as an unknown attribute).
 - Classes `.jp-type-specimen`, `__sample`, `__caption`, `__name`, `__token`, `__usage`; `data-role`; CSS variable `--jp-type-specimen-font`.
 - Stylesheet `@jplimack/styles/css/type-specimen.css`.
 
@@ -69,6 +70,9 @@ None.
 
 ## Readiness
 All Definition of Ready items hold.
+
+## Readiness notes
+Exemplar: `packages/styles/src/components/aspect-ratio/*` (server-safe component with a custom property set from a prop) and `badge/*`. Preflight 2026-11-29: the Build notes 3 component was typechecked against `tsconfig.base.json` (tsc 7.0.2).
 
 ## Build notes
 1. Read: the component contract, `packages/styles/src/components/badge/badge.tsx`, `packages/styles/src/tokens/index.ts` (`token`, `TokenName`), the current gallery version in `apps/gallery/src/pages/brand-pages.tsx` (`BrandTypographyPage`, the `.g-specimen*` rules in `apps/gallery/src/gallery.css` lines 530-555) — copy its look, then express it in tokens.
@@ -93,7 +97,10 @@ All Definition of Ready items hold.
    - `[data-role="mono"] .jp-type-specimen__sample { font-size: var(--jp-text-2xl); line-height: var(--jp-leading-2xl); }`
    - `__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--jp-space-2) var(--jp-space-3); font-family: var(--jp-font-sans); font-size: var(--jp-text-sm); line-height: var(--jp-leading-sm); }`, `__name { font-weight: var(--jp-weight-label); }`, `__token { font-family: var(--jp-font-mono); font-size: var(--jp-text-xs); color: var(--jp-color-fg-muted); }`, `__usage { flex-basis: 100%; color: var(--jp-color-fg-muted); }`.
 5. Meta: `name: "TypeSpecimen"`, `category: "brand"`, `parts: ["TypeSpecimen"]`, description "A typeface shown with its role, name, font token and a sample line set in it. Use one per face in a brand book's typography section.", a11y ["Renders a <figure> whose <figcaption> names the face, so the sample is announced with its caption.", "`role` here is the typeface's job, not an ARIA role; the element keeps its native figure role."], cssVars `--jp-type-specimen-font`: "Font stack of the sample. Set from `token`.", usage do ["Pass the font token, not a font name, so a theme that swaps the face updates the specimen."], dont ["Don't use a specimen for running text; it is set large on purpose."], `related: ["Heading", "Text", "Badge"]`, `playground: { props: { role: "body", name: "Inter Tight", token: "font-sans", sample: "Every screen should make the next action obvious." } }`.
-6. Examples (3): `Display`, `Body`, `Mono` — copy the three entries of `typography` in `packages/styles/src/brand/jplimack.ts` (name, token, usage, `specimen` as `sample`).
-7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
+6. Examples (3), literal props (do not import brand data into examples; these are the three `typography` entries of `packages/styles/src/brand/jplimack.ts`):
+   - `Display`: `<TypeSpecimen role="display" name="Inter Tight" token="font-display" sample="Software that stays out of your way." usage="Headlines and heroes. Bold, with tight tracking." />`
+   - `Body`: `<TypeSpecimen role="body" name="Inter Tight" token="font-sans" sample="Every screen should make the next action obvious." usage="Interface and body text. Regular for reading; labels are semibold, small and uppercase." />`
+   - `Mono`: `<TypeSpecimen role="mono" name="JetBrains Mono" token="font-mono" sample="make ci  ·  0.1.0  ·  1,284.50" usage="Code, identifiers and figures that need to line up." />`
+7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/type-specimen and switch the scheme with the `ThemeToggle` in the gallery header. In light, the `Display` example's sample (`.jp-type-specimen__sample`) is near-black bold Inter Tight with tight tracking on the paper page and the top rule is a thin warm-grey line; in dark the sample is off-white on the dark page and the rule is still visible. In both, at preview width "Phone · 375" the display sample wraps without horizontal overflow, the `Mono` sample is set in JetBrains Mono, and in each caption the `--jp-font-*` code sits on the same baseline as the name.
 9. Pitfall: `role` is omitted from the native figure props, so `...rest` never sets an ARIA role; do not add `role={role}` to the figure.

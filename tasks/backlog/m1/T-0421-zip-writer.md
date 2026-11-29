@@ -50,7 +50,7 @@ A build tool can pack a list of named files into a standard, reproducible zip ar
 - `tools/zip.ts`: `export interface ZipEntry { name: string; data: string | Uint8Array }` and `export function zip(entries: readonly ZipEntry[]): Buffer` — deflate-compressed, deterministic (AC2), rejects duplicate or unsafe names (AC3).
 
 ## Relies on
-- T-0006 — the vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`, top level only so `tools/e2e/` stays out of `make test`). T-0006, T-0313, T-0350 and this task have no fixed order, so this task creates that exact project when absent (Build notes 2); T-0006 owns it. No dependency edge: whichever lands first creates it.
+- T-0006 — the vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`, top level only so `tools/e2e/` stays out of `make test`). T-0006 is the only owner and lands first (`depends_on`); this task reuses the project and does not edit `vitest.config.ts` (Build notes 2).
 
 Uses `deflateRawSync` and `crc32` from `node:zlib` (Node ≥ 22.2; the repo requires ≥ 24).
 

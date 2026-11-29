@@ -2,13 +2,13 @@
 id: T-0430
 title: Create the @jplimack/styles-cli package with the jp-styles command
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0118
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
@@ -17,10 +17,11 @@ touches: [packages/cli, Makefile, tools/pack-check.ts, vitest.config.ts, release
 reuses: []
 profile: ""
 relates_to: [T-0300, T-0303]
-derived_from: "tasks/backlog/m0/T-0118-jp-styles-cli-theme-build-gallery-with-a.md — 'jp-styles CLI … ships in @jplimack/styles-mcp or a new package — decide'. Decided: a new package (reasons in Contract)."
-groomed_with: ""
+derived_from: "E-006 and the imported plan item for a jp-styles CLI (theme build, a gallery in the app's own theme and brand), which left open whether it ships in @jplimack/styles-mcp or a new package. Decided: a new package (reasons in Contract)."
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -28,14 +29,14 @@ An app developer who installs `@jplimack/styles-cli` gets a `jp-styles` command 
 
 ## Out of scope
 - The commands: `theme build` (T-0431), `gallery` (T-0435).
-- The MCP server's own bin `jp-styles-mcp` (unchanged), page recipes (T-0303 to T-0309, from T-0030), HTTP transport (T-0300 to T-0302, from T-0031), the brand asset pipeline (T-0420 to T-0427), visual regression (T-0200 to T-0202): the other parts of the original T-0118 line, owned there.
+- The MCP server's own bin `jp-styles-mcp` (unchanged), page recipes (T-0303 to T-0309), HTTP transport (T-0300 to T-0302), the brand asset pipeline (T-0420 to T-0427), visual regression (T-0200 to T-0202): each owned by the tasks named.
 
 ## Acceptance criteria
 - AC1. Given `const commands = { "theme build": { usage: "theme build <theme.ts>", summary: "Write a theme", run: async () => 0 } }` and `run(["--help"], io, "0.2.0", commands)` or `run([], io, "0.2.0", commands)` from `packages/cli/src/cli.ts`, when it runs, then it returns `0` and `io.stdout` receives exactly these lines, in order: `Usage: jp-styles <command> [options]`, `""`, `Commands:`, `  theme build <theme.ts>       Write a theme` (usage padded to 28), `""`, `Options:`, `  -h, --help                   Show this help`, `  -v, --version                Print the version`.
 - AC2. Given `run(["--version"], io, "0.2.0")` (or `-v`), when it runs, then it returns `0` and stdout receives exactly `["0.2.0"]`.
 - AC3. Given `run(["frobnicate"], io, "0.2.0")`, or `run(["constructor"], io, "0.2.0")` (an `Object.prototype` key), when it runs, then it returns `2`, `io.stderr` receives `jp-styles: unknown command "<name>"` and then the usage lines, and `io.stdout` receives nothing. Positive control: AC1's call, with the same `io` helper, writes to `io.stdout`.
 - AC4. Given `commands = { theme: commandA, "theme build": commandB }`, when `run(["theme", "build", "x.ts"], io, "0.2.0", commands)` runs, then `commandB.run` receives `(["x.ts"], io)`, `commandA.run` is not called, and `run` returns what `commandB.run` returned (`0`). Positive control: `run(["theme", "x.ts"], io, "0.2.0", commands)` calls `commandA.run` with `["x.ts"]`.
-- AC5. Given `make pack-check`, when it runs, then it packs `dist/jplimack-styles-cli-0.2.0.tgz`, publint passes on it, `tools/pack-check.ts` reports no problem for `@jplimack/styles-cli` (its `bin` target `dist/bin.js` exists), and `node packages/cli/dist/bin.js --version` prints `0.2.0`.
+- AC5. Given `make pack-check`, when it runs, then it packs `dist/jplimack-styles-cli-0.2.0.tgz`, publint passes on it, `tools/pack-check.ts` reports no problem for `@jplimack/styles-cli` (its `bin` target `dist/bin.js` exists), and `bin/node-v26.13.1-*/bin/node packages/cli/dist/bin.js --version` prints `0.2.0`.
 
 ## Cases not decided here
 - `--help` after a command name (`jp-styles theme build --help`): each command handles it (T-0431, T-0435 state it).
@@ -47,7 +48,7 @@ All in `packages/cli/src/cli.test.ts` (new vitest project `cli`), with a helper 
 - AC2 — "prints the version" — `it.each([["--version"], ["-v"]])`; asserts `run([flag], io, "0.2.0")` resolves to `0` and `stdout` equals `["0.2.0"]`.
 - AC3 — "rejects an unknown command" — `it.each(["frobnicate", "constructor"])` with the AC1 `commands`; asserts the result `2`, `stderr[0]` equals `` `jp-styles: unknown command "${name}"` ``, `stderr.slice(1)` equals `USAGE`, and `stdout` equals `[]`.
 - AC4 — "matches two-word commands first" — `commandA` and `commandB` are `Command`s whose `run` is `vi.fn(async () => 0)`; asserts `commandB.run` toHaveBeenCalledWith `["x.ts"]` and the `io`, `commandA.run` not called, result `0`; then the positive-control call and `commandA.run` toHaveBeenCalledWith `["x.ts"]`.
-- AC5 — command check recorded in the report: `make pack-check` exits 0 and prints no `error:` line naming `@jplimack/styles-cli`, `ls dist/jplimack-styles-cli-0.2.0.tgz` succeeds, and `node packages/cli/dist/bin.js --version` prints `0.2.0` — fails before: the package does not exist.
+- AC5 — command check recorded in the report: `make pack-check` exits 0 and prints no `error:` line naming `@jplimack/styles-cli`, `ls dist/jplimack-styles-cli-0.2.0.tgz` succeeds, and `bin/node-v26.13.1-*/bin/node packages/cli/dist/bin.js --version` prints `0.2.0` — fails before: the package does not exist.
 
 ## Provides
 - Workspace package `packages/cli`, name `@jplimack/styles-cli`, version equal to `packages/styles/package.json`'s `version` when the task is built (`0.2.0` today; read it with `jq -r .version packages/styles/package.json`, and use that value wherever this task says `0.2.0`) (linked with `styles` and `styles-mcp` by release-please), `bin: { "jp-styles": "./dist/bin.js" }`, dependency `@jplimack/styles: workspace:*`, published to GitHub Packages like the others.
@@ -68,7 +69,7 @@ None.
 New published package `@jplimack/styles-cli` with bin `jp-styles`. Decided here, not in `@jplimack/styles-mcp`: the MCP package is started by agents through their MCP config on every session, so it must stay small and fast to install, while the gallery command (T-0435) needs Vite and the whole library source; the two also have different users (agents vs developers). No new dependency in this task (only the workspace library). Release: linked versions keep all three packages on one version. Consistent with ADR-0003: the library stays one package; tool packages ship beside it with a linked version, as the MCP server already does.
 
 ## Measurement
-- Benchmark: `jp-styles --help` under 200 ms cold (provisional: no evidence yet).
+- Benchmark: `jp-styles --help` under 200 ms cold (provisional: no evidence yet), measured after `make build` with `time bin/node-v26.13.1-*/bin/node packages/cli/dist/bin.js --help` (the `real` figure, first run after the build); record it in the evidence.
 - Eval gate: None: not applicable.
 
 ## Telemetry
@@ -78,7 +79,10 @@ None: a CLI for local use emits none.
 None.
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: `packages/mcp` (package layout, `packages/mcp/src/bin.ts` as the pattern, tsconfigs, release wiring); this is the first CLI, and T-0431 and T-0435 follow its `Command` shape.
+All Definition of Ready items hold.
+
+## Readiness notes
+Preflight 2026-11-29: the Build notes 4 `run` and Build notes 5 `bin.ts` were typechecked against `tsconfig.base.json` (tsc 7.0.2) in an ESM scratch package, and `run(["--help"], …)` with the AC1 `commands` printed exactly the eight AC1 lines; `run(["constructor"], …)` returned `2`. Exemplar: `packages/mcp` (package layout, `packages/mcp/src/bin.ts` as the pattern, tsconfigs, release wiring); this is the first CLI, and T-0431 and T-0435 follow its `Command` shape.
 
 ## Build notes
 1. Copy the shape of `packages/mcp`: `package.json`, `tsconfig.json`, `tsconfig.build.json`, `src/bin.ts`. Read `Makefile` (`STYLES`, `MCP`, `build`, `pack`, `pack-check`, `release-dry-run`, `publish`), `tools/pack-check.ts` (`PACKAGES`), `vitest.config.ts` (the `mcp` project with its alias), `release-please-config.json`, `.release-please-manifest.json`.
@@ -109,5 +113,5 @@ All Definition of Ready items hold. Exemplar: `packages/mcp` (package layout, `p
 8. `vitest.config.ts`: add a project `{ resolve: { alias: { "@jplimack/styles/create-theme": join(import.meta.dirname, "packages/styles/src/theme/create-theme.ts") } }, test: { name: "cli", environment: "node", include: ["packages/cli/src/**/*.test.ts"] } }`.
 9. `release-please-config.json`: add `"packages/cli": { "release-type": "node", "component": "styles-cli", "changelog-path": "CHANGELOG.md" }` and `"styles-cli"` to the linked-versions `components`. `.release-please-manifest.json`: add `"packages/cli": "<the library's current version>"`. This registers a new package at the existing linked version; it bumps nothing.
 10. `make install` (unsandboxed: links the new workspace package and updates `pnpm-lock.yaml`).
-11. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, `make lint` (unsandboxed). `make install` and `make lint` need an unsandboxed run; when it is refused, stop and report that the package could not be linked (nothing else can be verified without it).
+11. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, then `make lint` (unsandboxed). If the unsandboxed `make install` in step 10 is refused, stop there and report that the package could not be linked (nothing else can be verified without it). If only the unsandboxed `make lint` is refused, report lint as not run and finish with the other gates.
 12. Pitfall: the `dist/jplimack-styles-mcp-*.tgz` publint glob already exists; the CLI's tarball name `jplimack-styles-cli-*` does not collide with `jplimack-styles-[0-9]*`.

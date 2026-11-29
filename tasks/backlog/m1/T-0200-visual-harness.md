@@ -143,7 +143,7 @@ binary and no network; baselines are plain PNGs committed to git.
    (`base: "./"`), `apps/gallery/src/router.ts` (hash routes), `apps/gallery/src/pages/component-page.tsx`
    (examples section) and `renovate.json5`.
 2. Do not add a dependency: T-0420 already pinned `@playwright/test`. Confirm that
-   `node -p 'require("./package.json").devDependencies["@playwright/test"]'` prints `1.65.1`, and that
+   `jq -r '.devDependencies["@playwright/test"]' package.json` prints `1.65.1`, and that
    `docker info` succeeds (unsandboxed). When Docker is not installed or its daemon is not running,
    stop here and report AC1 to AC5 as not run because Docker is unavailable; the owner installs Docker
    Desktop.

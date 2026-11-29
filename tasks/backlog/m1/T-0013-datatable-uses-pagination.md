@@ -2,7 +2,7 @@
 id: T-0013
 title: Page DataTable with the shared Pagination component
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -13,14 +13,15 @@ implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/data-table]
+touches: [packages/styles/src/components/data-table, packages/styles/manifest.generated.json]
 reuses: []
 profile: ""
 relates_to: [T-0201]
 derived_from: "tasks/backlog/m1/T-0013 draft: DataTable pages with the shared Pagination component instead of its built-in pager"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -31,9 +32,8 @@ A DataTable user jumps straight to any page with the same numbered Pagination co
 - Link-mode paging (`getHref`) for DataTable: DataTable pages client-side state only.
 - Server-side paging (row count from the server): not supported today and not added here.
 - Moving the page-size select into Pagination: it stays DataTable's own control.
-- Visual-regression baselines for data-table: T-0201 takes them, and runs after this task (edge
-  `T-0201 → T-0013` proposed by the 2026-11-29 fix pass), so `tools/visual/` does not exist when this
-  task is built and no baseline is updated here.
+- Visual-regression baselines for data-table: T-0201 takes them, and depends on this task, so
+  `tools/visual/` does not exist when this task is built and no baseline is updated here.
 
 ## Acceptance criteria
 - AC1. Given 7 members with `defaultPagination={{ pageIndex: 0, pageSize: 3 }}`, when DataTable
@@ -64,8 +64,9 @@ Pagination (`pagination.test.tsx`, `getPaginationRange`); `virtualize` already t
 (existing test "keeps the header sticky and does not render a pager").
 
 ## Tests to write first
-All in `packages/styles/src/components/data-table/data-table.test.tsx`, `describe("DataTable paging")`,
-vitest project `styles`, `make test FILTER=data-table`. "Inside the DataTable root" means
+All in `packages/styles/src/components/data-table/data-table.test.tsx`, vitest project `styles`,
+`make test FILTER=data-table`. AC1, AC2, AC3, AC5 and AC6 are in `describe("DataTable paging")`; AC4
+is the existing test in `describe("DataTable empty and loading states")`. "Inside the DataTable root" means
 `within(container)` with `const { container } = render(...)`; the test renders nothing else.
 `paged` is the describe block's existing `const paged = { pageIndex: 0, pageSize: 3 };`. Write AC1 first.
 - AC1 — new `shows numbered page buttons in one Pagination landmark` — asserts
@@ -83,8 +84,9 @@ vitest project `styles`, `make test FILTER=data-table`. "Inside the DataTable ro
   and `"Previous page"` once (keeping its `names()` assertions after each click), then assert
   `screen.getByText("Page 2 of 3")` is in the document and `"Page 2"` has
   `toHaveAttribute("aria-current", "page")`. Fails before because no button is named "Next page".
-- AC4 — rewrite the existing `translates built-in strings through labels`: add
-  `defaultPagination={paged}` and set `labels` to
+- AC4 — rewrite the existing `translates built-in strings through labels` (it stays in
+  `describe("DataTable empty and loading states")`, where `paged` is not in scope): add
+  `defaultPagination={{ pageIndex: 0, pageSize: 3 }}` and set `labels` to
   `{ selectAll: "Alle auswählen", pagination: "Seiten", previousPage: "Zurück", nextPage: "Weiter", pageButton: (page) => \`Seite ${page}\`, pageStatus: (page, count) => \`Seite ${page} von ${count}\` }`;
   assert the checkbox named `"Alle auswählen"`, `screen.getByRole("navigation", { name: "Seiten" })`,
   buttons named `"Zurück"`, `"Weiter"`, `"Seite 1"`, `"Seite 2"`, `"Seite 3"`, and the text
@@ -192,17 +194,19 @@ All Definition of Ready items hold.
    the current page carries aria-current."
 7. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`, `make lint` (unsandboxed).
 8. Browser check, `make gallery` → http://localhost:5173/#/components/data-table. Look at the pager
-   row under the first paged example's table (`.jp-data-table__pager`). At desktop width it is one
-   row, end-aligned: "Rows per page" select, "Page 1 of N", then the `nav.jp-pagination` control; at
+   row under the first example's table, `InvoicesWithSearchAndSelection` (12 invoices, 5 per page,
+   `.jp-data-table__pager`). At desktop width it is one
+   row, end-aligned: "Rows per page" select, "Page 1 of 3", then the `nav.jp-pagination` control; at
    the 375 px preview width it wraps onto two lines with no overlap. The control's buttons are the
    same height as the `sm` select. In light: the "Page 1" button has the solid accent fill with
    light text and every other control (previous, other page numbers, next) has no fill and dark text;
    "Previous page" is dimmed as disabled. In dark (ThemeToggle in the top bar): the same layout, the
    "Page 1" button has the solid accent fill, the others have no fill and light text on the dark
    surface. Tab through in either scheme: the select, then "Page 1", "Page 2", "Page 3"
-   (or as many as the example has) and "Next page" ("Previous page" is disabled and skipped), each with
+   and "Next page" ("Previous page" is disabled and skipped), each with
    a visible focus ring.
 9. Pitfalls (component contract): `useDefaults("Pagination")` inside Pagination means an app's
     `StylesProvider` defaults for Pagination now also apply inside DataTable — intended, mention it in
-    the commit body. Do not nest two `<nav>` elements (that is why the wrapper becomes a `div`).
+    the commit body (commit only with the owner's go-ahead; without it, leave the change uncommitted
+    and say so in the report). Do not nest two `<nav>` elements (that is why the wrapper becomes a `div`).
     Popups (the page-size select) are invisible to the axe suite; the existing select test covers it.

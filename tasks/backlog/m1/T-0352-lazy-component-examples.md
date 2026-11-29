@@ -29,14 +29,14 @@ Opening one component page downloads that component's examples only, instead of 
 ## Out of scope
 - The `import * as Library from "@jplimack/styles"` lookup of playground roots, which stays until T-0362 replaces it with per-entry loading.
 - Composed playground files: T-0361 reuses `lazyExport` for them.
-- The full manifest: T-0353.
+- The full manifest: T-0353, which lands after this task (it depends on it) and then bundles `component-page.tsx` into a `component-route-*.js` chunk; this task's Measurement reads `component-page-*.js` while that chunk still exists.
 
 ## Acceptance criteria
 - AC1. Given `lazyExport("a", load, "Basic", Missing)` where `load` resolves to `{ Basic: () => <p>basic</p> }`, when the returned component renders inside `<Suspense fallback={null}>`, then the text `basic` appears.
 - AC2. Given `load` resolves to a module without `Basic`, or with `Basic: "not a component"`, when the component renders, then `Missing` (which renders `<p>missing</p>`) renders instead: the text `missing` appears and `basic` does not. Positive control: AC1's module with the export renders `basic`, not `missing`.
 - AC3. Given `load` rejects with `new Error("boom")`, when the component renders inside the gallery `ErrorBoundary` from `apps/gallery/src/ui.tsx`, then an element with `role="alert"` and text `This preview failed to render: boom` appears.
 - AC4. Given two calls `lazyExport("c", load, "Basic", Missing)` with the same key and name, when compared, then they return the same object (`toBe`), and after both render, `load` has been called exactly once. Positive control: `lazyExport("c", load, "Other", Missing)` returns a different object.
-- AC5. Given `GALLERY_RULES.lazyChunks` extended with `button.examples` and `line-chart.examples`, when `make gallery-budget` runs, then it exits 0 with `initialJs` unchanged (examples left the first load in T-0351; this task shrinks the component page chunk). Positive control: before the glob is made non-eager, the same command exits 1 with `error: lazy chunk button.examples was not emitted`.
+- AC5. Given `GALLERY_RULES.lazyChunks` extended with `button.examples` and `line-chart.examples`, when `make gallery-budget` runs, then it exits 0 with `initialJs` unchanged (examples left the first load in T-0351; this task shrinks the component page chunk). Positive control: before the glob is made non-eager, the same command exits 2 (the script exits 1; make prints `Error 1` and exits 2) with `error: lazy chunk button.examples was not emitted`.
 - AC6. Given the dev gallery (http://localhost:5173), when `#/components/button`, `#/components/dialog` and `#/components/line-chart` are opened in light and in dark, then every example's Preview tab shows the rendered example inside `.g-preview` (each shows `Loading example…` until its file arrives), in the scheme's colours (light: paper background, dark ink; dark: dark background, light text; the line chart's series stays visible in both), with no console errors; and switching from `#/components/button` to `#/components/dialog` shows Dialog's examples ("Delete project" trigger in the first preview), not Button's.
 
 ## Cases not decided here

@@ -40,7 +40,7 @@ metadata: { executor: "haiku" }
 - AC5. Given `rules.lazyChunks = ["component-page"]` and an asset `assets/component-page-Ab1_x.js` that `index.html` lists as a modulepreload, when `checkGallery` runs, then `problems` equals `["component-page loads on first paint but must load on demand"]`.
 - AC6. Given `rules.lazyChunks = ["component-page"]` and an asset `assets/component-page-Ab1_x.js` that `index.html` does not list, when `checkGallery` runs, then `problems` equals `[]`.
 - AC7. Given `rules.forbiddenInInitial = ["partDocs"]`, when an initial script's text contains `partDocs`, then `problems` equals `['initial JavaScript contains "partDocs"']`. Positive control: the same text placed only in a non-initial asset gives `problems` equal to `[]`.
-- AC8. Given the current tree, when `make gallery-budget` runs, then it builds the gallery, prints one line per budget in the form `ok   initial JavaScript: <n> / <budget> bytes gzipped` and `ok   initial CSS: <n> / <budget> bytes gzipped`, then `gallery-budget: first load is within budget`, and exits 0. Positive control: with `GALLERY_RULES.initialJs` temporarily set to `1` it exits 1 and prints a stderr line starting `error: initial JavaScript is` (manual check, reverted before commit).
+- AC8. Given the current tree, when `make gallery-budget` runs, then it builds the gallery, prints one line per budget in the form `ok   initial JavaScript: <n> / <budget> bytes gzipped` and `ok   initial CSS: <n> / <budget> bytes gzipped`, then `gallery-budget: first load is within budget`, and exits 0. Positive control: with `GALLERY_RULES.initialJs` temporarily set to `1` it exits 2 (the script exits 1; make prints `Error 1` and exits 2) and prints a stderr line starting `error: initial JavaScript is` (manual check, reverted before commit).
 
 ## Cases not decided here
 - An `index.html` with no module script (a broken build): `initialAssets` returns `scripts: []` and `checkGallery` reports `no initial script found in index.html` — extra test `reports a build with no entry script`.
@@ -57,7 +57,7 @@ All in `tools/initial-assets.test.ts`, vitest project `tools`, run with `make te
 - AC5 — `reports a lazy chunk that loads on first paint` — `expect(report.problems).toEqual(["component-page loads on first paint but must load on demand"])`.
 - AC6 — `accepts a lazy chunk that loads on demand` — `expect(report.problems).toEqual([])`.
 - AC7 — `reports a forbidden marker in an initial script` — `expect(report.problems).toEqual(['initial JavaScript contains "partDocs"'])`; plus `ignores a forbidden marker in a lazy chunk` — `expect(report.problems).toEqual([])`.
-- AC8 — run `make gallery-budget` (exit 0, the two `ok` lines), then the `initialJs: 1` edit (exit 1, `error: initial JavaScript is` on stderr), both recorded in the report; not automated because it needs a full build. Fails before this task because the make target does not exist (`make: *** No rule to make target 'gallery-budget'`).
+- AC8 — run `make gallery-budget` (exit 0, the two `ok` lines), then the `initialJs: 1` edit (make exits 2 because the script exits 1; `error: initial JavaScript is` on stderr), both recorded in the report; not automated because it needs a full build. Fails before this task because the make target does not exist (`make: *** No rule to make target 'gallery-budget'`).
 - Extra (Cases not decided) — `reports a build with no entry script` (`expect(report.problems).toContain("no initial script found in index.html")`) and `reports an initial asset that was not built` (`expect(report.problems).toContain("index.html references assets/x.js but it was not built")`).
 
 ## Provides
@@ -69,11 +69,9 @@ All in `tools/initial-assets.test.ts`, vitest project `tools`, run with `make te
   - `export function checkGallery(html: string, assets: ReadonlyMap<string, string>, rules: GalleryRules): GalleryReport` — `assets` maps a dist-relative path such as `assets/index-a.js` to its text; sizes are `gzipSync(Buffer.from(text)).length`.
 - `tools/gallery-budget.ts`: the script; exports nothing; holds `const GALLERY_RULES: GalleryRules` with `lazyChunks: []` and `forbiddenInInitial: []`, which T-0351, T-0352, T-0353, T-0372 and T-0374 append to.
 - Make target `gallery-budget` (depends on `gallery-build`), listed under `##@ Quality` in `make help`; `ci` runs it in place of `gallery-build`, and the CI `gallery` job runs it.
-- Vitest project `tools` (`environment: "node"`, `include: ["tools/*.test.ts"]` — top level only, so T-0420's `tools/e2e/*.e2e.test.ts` stays out of `make test`). Shared: T-0006, T-0313 and T-0421 need the identical project and have no order with this task, so whichever lands first creates it and the others reuse it (Build notes 2).
 
 ## Relies on
 - T-0006 — the vitest project named `tools` that runs `tools/*.test.ts`.
-- None: reads the existing `apps/gallery/dist` produced by the existing `make gallery-build`.
 
 ## Contract
 None: build tooling only; no package export, prop, token or CSS variable changes.
@@ -106,7 +104,7 @@ All Definition of Ready items hold. The budget figure is provisional (D-025, whi
    gallery-budget: gallery-build ## Fail if the gallery's first load grows past its gzip budget.
    	$(NODE) tools/gallery-budget.ts
    ```
-   In the `ci:` prerequisites replace `gallery-build` with `gallery-budget`.
+   In the `ci:` prerequisites replace the one name `gallery-build` with `gallery-budget`, in place; leave every other name on that line as it is (other tasks add names there in no fixed order, always as the last name, never anchored on `gallery-build`).
 10. `.github/workflows/ci.yml`, job `gallery`: change `name: make gallery-build` to `name: make gallery-budget` and the step `run: make gallery-build` to `run: make gallery-budget` (it builds first, so the artifact upload still finds `apps/gallery/dist`). Do not change pins or other jobs (the Makefile and CI must call the same target).
 11. Gates: `make typecheck` (the tools tsconfig includes the new files), `make test`, `make gallery-budget`, and `make lint` (needs an unsandboxed run; when it cannot run, say so in the report and list it as not run).
 12. Pitfalls: GNU make 3.81 (no `.ONESHELL`); recipe lines are tabs. `make test FILTER=initial-assets` filters by file name.

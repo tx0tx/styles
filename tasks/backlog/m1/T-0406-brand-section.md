@@ -2,25 +2,26 @@
 id: T-0406
 title: Add the BrandSection brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/brand-section]
+touches: [packages/styles/src/components/brand-section, packages/styles/manifest.generated.json, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css]
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — BrandSection; replaces the gallery Section (apps/gallery/src/ui.tsx) on brand-book pages"
-groomed_with: ""
+derived_from: "E-006 (brand components for the brand book) — BrandSection; replaces the gallery Section (apps/gallery/src/ui.tsx) on brand-book pages"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -32,7 +33,7 @@ An app can divide a brand book or guidelines page into linkable, labelled sectio
 - Replacing the gallery's `Section` on docs pages: not planned; T-0407 swaps it on brand pages only.
 
 ## Acceptance criteria
-- AC1. Given `<BrandSection id="clear-space" title="Clear space">…</BrandSection>`, when it renders, then the root is `<section class="jp-brand-section" aria-labelledby="clear-space">` and its first child is an `h2` with `id="clear-space"` and text "Clear space", followed by the children inside `.jp-brand-section__body`.
+- AC1. Given `<BrandSection id="clear-space" title="Clear space"><p>Body</p></BrandSection>`, when it renders, then the root is `<section class="jp-brand-section" aria-labelledby="clear-space">` and its first child is an `h2` with `id="clear-space"` and text "Clear space", followed by the children inside `.jp-brand-section__body`.
 - AC2. Given `level={3}`, when it renders, then the heading is an `h3` (and no `h2` exists).
 - AC3. Given `description="Values follow the theme editor."`, when it renders, then `.jp-brand-section__description` holds that text right after the heading; without it there is no such element. Positive control: the first render's query is non-null.
 
@@ -69,6 +70,9 @@ None.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Exemplar: `packages/styles/src/components/card/*` (server-safe component) and `apps/gallery/src/docs/guide-view.tsx` `GuideSectionView` (a `section` named by its heading through `aria-labelledby`). Preflight 2026-11-29: the Build notes 3 component was typechecked against `tsconfig.base.json` (tsc 7.0.2).
+
 ## Build notes
 1. Read: the component contract; `apps/gallery/src/ui.tsx` `Section` and `.g-section` in `apps/gallery/src/gallery.css` (the look to match); `packages/styles/src/components/heading/heading.css` (heading character tokens).
 2. `make -o node_modules/.install-stamp new-component NAME=brand-section CATEGORY=brand`. Run every make target in these notes with `-o node_modules/.install-stamp`: dependencies are already installed and the sandbox blocks the install step.
@@ -95,5 +99,5 @@ All Definition of Ready items hold.
    - `WithDescription`: `<BrandSection id="ramps" title="Ramps" description="Each ramp is generated from one hue."><p>Change --jp-accent-hue and all twelve accent steps follow.</p></BrandSection>`.
    - `Nested`: `<BrandSection id="logos" title="Logos">` containing `<BrandSection id="primary-lockup" title="Primary lockup" level={3}><p>The default. Use it wherever there is room: site headers, documents, slides.</p></BrandSection>` and `<BrandSection id="mark" title="Mark" level={3}><p>For small or square spaces: favicons, app icons, avatars, tight headers.</p></BrandSection>`.
    Every id in this file is unique (`story`, `ramps`, `logos`, `primary-lockup`, `mark`), because the gallery component page renders all examples on one page.
-7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
+7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/brand-section and switch the scheme with the `ThemeToggle` in the gallery header. In the `WithDescription` example, light: a thin warm-grey rule across the top, the "Ramps" heading in ink in the heading face, and the description in muted ink below it, no wider than 40rem (`--jp-container-sm`); dark: the same in off-white and muted off-white on the dark page, with the top rule still visible. In `Nested` the two `h3` headings are visibly smaller than the `h2` in both schemes. Then, in DevTools, add `--jp-case-heading: uppercase` to the `:root` styles: every `.jp-brand-section__heading` turns uppercase (it follows the token).

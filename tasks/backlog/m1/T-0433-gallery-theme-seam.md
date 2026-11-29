@@ -67,7 +67,7 @@ None for published packages. Gallery start-up contract: `JP_GALLERY_THEME`, `mak
 None: a UI library emits none.
 
 ## Fixtures
-`apps/gallery/test-fixtures/acme-theme.css`, written once by: `node --input-type=module -e 'import { writeFileSync } from "node:fs"; import { createTheme } from "./packages/styles/src/theme/create-theme.ts"; writeFileSync("apps/gallery/test-fixtures/acme-theme.css", createTheme({ name: "acme", hues: { accent: { hue: 30 } }, radius: "0.75rem" }).css);'` run from the repo root. It is test data, committed, not a `*.generated.*` file.
+`apps/gallery/test-fixtures/acme-theme.css`, written once by: `bin/node-v26.13.1-*/bin/node --input-type=module -e 'import { writeFileSync } from "node:fs"; import { createTheme } from "./packages/styles/src/theme/create-theme.ts"; writeFileSync("apps/gallery/test-fixtures/acme-theme.css", createTheme({ name: "acme", hues: { accent: { hue: 30 } }, radius: "0.75rem" }).css);'` run from the repo root. It is test data, committed, not a `*.generated.*` file.
 
 ## Readiness
 All Definition of Ready items hold. Exemplar: T-0432 (`vite-plugin-brand.ts` and its test).

@@ -2,25 +2,26 @@
 id: T-0250
 title: Keep combobox-style examples labelled while their list is open
 kind: bug
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-003
-decomposed_from: T-0020
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/combobox, packages/styles/src/components/multi-select]
+touches: [packages/styles/src/components/combobox, packages/styles/src/components/multi-select, packages/styles/manifest.generated.json]
 reuses: []
 profile: ""
 relates_to: []
 derived_from: "E-003; found by the S2 grooming probe of the decomposed draft (open every popup trigger, axe on document.body)"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -117,7 +118,30 @@ All Definition of Ready items hold.
      aria-describedby="combobox-invalid-help"
    />
    ```
-   Change the other two the same way, adding only the `id` on the `<label>` and the `aria-labelledby` prop; every other prop stays as it is.
+   The other two become (written as Biome formats them: the one-line forms would pass 100 columns):
+   ```tsx
+   <label id="combobox-country-label" htmlFor="combobox-country" style={label}>
+     Country
+   </label>
+   <Combobox
+     id="combobox-country"
+     aria-labelledby="combobox-country-label"
+     items={countries}
+     placeholder="Search countries"
+   />
+   ```
+   ```tsx
+   <label id="multi-select-labels-label" htmlFor="multi-select-labels" style={label}>
+     Labels
+   </label>
+   <MultiSelect
+     id="multi-select-labels"
+     aria-labelledby="multi-select-labels-label"
+     items={labels}
+     placeholder="Add labels"
+   />
+   ```
+   Every other line of the three examples stays as it is. (Checked 2026-11-29 in a scratch copy: with these three edits, AC1 and both AC2 tests pass; without them all three fail as stated.)
 4. Replace the first `a11y` entry in `combobox.meta.ts` with exactly:
    `"Needs a label: give the visible <label> an id and pass it as aria-labelledby (keep htmlFor so clicking the label focuses the input), or pass aria-label. Base UI hides everything outside the combobox from assistive technology while the list is open, so a label linked only by htmlFor loses its name then."`
    Replace the first `a11y` entry in `multi-select.meta.ts` with exactly:

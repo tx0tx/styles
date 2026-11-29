@@ -2,7 +2,7 @@
 id: T-0021
 title: Announce tooltip text to screen readers
 kind: bug
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -13,14 +13,15 @@ implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/tooltip]
+touches: [packages/styles/src/components/tooltip, packages/styles/manifest.generated.json]
 reuses: []
 profile: ""
 relates_to: [T-0252]
 derived_from: "ADR-0002 consequence: Base UI 1.9 links no tooltip text through aria-describedby, so the library must add it"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -62,7 +63,7 @@ All in `packages/styles/src/components/tooltip/tooltip.test.tsx`, inside the exi
 - Base UI `Tooltip.Root` controlled props `open` and `onOpenChange(open, eventDetails)` (documented in `packages/styles/node_modules/@base-ui/react/docs/react/components/tooltip.md`, Root API table).
 
 ## Contract
-No public API change: `TooltipProps`, `TooltipTriggerProps` and `TooltipContentProps` keep every prop with the same meaning. Rendered output changes: an open popup gains `role="tooltip"` and an `id`; an open trigger gains `aria-describedby`. Not breaking: no export, prop, class or CSS variable is renamed or removed. Commit as `fix(tooltip): describe the trigger with the tooltip text`.
+No public API change: `TooltipProps`, `TooltipTriggerProps` and `TooltipContentProps` keep every prop with the same meaning. Rendered output changes: an open popup gains `role="tooltip"` and an `id`; an open trigger gains `aria-describedby`. Not breaking: no export, prop, class or CSS variable is renamed or removed. With the owner's go-ahead, commit as `fix(tooltip): describe the trigger with the tooltip text`; without it, leave the change uncommitted and say so in the report.
 
 ## Measurement
 - Benchmark: None: a few lines in an existing client component.

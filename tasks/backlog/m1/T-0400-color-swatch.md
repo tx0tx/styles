@@ -2,25 +2,26 @@
 id: T-0400
 title: Add the ColorSwatch brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/color-swatch]
+touches: [packages/styles/src/components/color-swatch, packages/styles/manifest.generated.json, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css]
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — ColorSwatch; replaces Swatch and .g-chip in apps/gallery/src/pages/brand-pages.tsx"
-groomed_with: ""
+derived_from: "E-006 (brand components for the brand book) — ColorSwatch; replaces Swatch and .g-chip in apps/gallery/src/pages/brand-pages.tsx"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -73,6 +74,9 @@ None: tests and examples use literal props.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Exemplar: `packages/styles/src/components/aspect-ratio/*` (server-safe component with a custom property set from a prop). Preflight 2026-11-29: the component, example and test snippets were typechecked against `tsconfig.base.json` (tsc 7.0.2) and the AC1 and AC2 assertions run in jsdom against a scratch build of the markup in Build notes 3. `related` names `Palette`, which T-0401 (depending on this task) adds; until it lands the gallery's Related link for it has no page.
+
 ## Build notes
 1. Read first: `.claude/skills/new-component/references/contract.md`, `packages/styles/src/components/aspect-ratio/aspect-ratio.tsx` (the `withCustomProperties` pattern for a custom property set from a prop), `packages/styles/src/components/badge/*` (a server-safe component), `packages/styles/src/components/logo/logo.meta.ts` (category `brand`).
 2. `ls packages/styles/src/components` (no `color-swatch` yet), then `make -o node_modules/.install-stamp new-component NAME=color-swatch CATEGORY=brand`. Run every make target in these notes with `-o node_modules/.install-stamp`: dependencies are already installed and the sandbox blocks the install step.
@@ -104,8 +108,8 @@ All Definition of Ready items hold.
    - `__body { display: grid; gap: var(--jp-space-1); min-inline-size: 0; }`, `__name { font-weight: var(--jp-weight-label); }`, `__code, __values code { font-family: var(--jp-font-mono); font-size: var(--jp-text-xs); color: var(--jp-color-fg-muted); overflow-wrap: anywhere; }`, `__values { display: grid; gap: var(--jp-space-0-5); margin: 0; }`, `__values > div { display: flex; gap: var(--jp-space-2); }`, `__values dt { color: var(--jp-color-fg-muted); }`, `__values dd { margin: 0; }`, `__usage { margin: 0; color: var(--jp-color-fg-muted); }`.
    - `@media (forced-colors: active) { .jp-color-swatch__chip { forced-color-adjust: none; } }` (the chip is the content; forced colours would erase it).
 5. `color-swatch.meta.ts`: `name: "ColorSwatch"`, `category: "brand"`, `parts: ["ColorSwatch"]`, description "One colour as a chip with its name, token, resolved values and usage. Use it in brand books and token docs; group several with Palette.", a11y: ["The chip is decorative (`aria-hidden`); the name, code and values carry the information as text.", "Pass resolved values as text so they are read and can be copied; colour alone conveys nothing to a screen reader.", "In forced-colours mode the chip keeps its real colour (`forced-color-adjust: none`)."], `cssVars` (copy the aspect-ratio wording style): `--jp-color-swatch-value` "The chip colour. Set by the `color` prop.", `--jp-color-swatch-height` "Chip height. Defaults to --jp-space-20, or --jp-space-12 when compact.", `--jp-color-swatch-radius` "Chip corner radius. Defaults to --jp-radius-md, or --jp-radius-sm when compact."; usage do ["Pass the token as `color` (`var(--jp-color-accent)`) so the chip follows light, dark and custom themes."], dont ["Don't use a swatch as a colour picker; it is not interactive."]; `related: ["Palette", "Logo"]`; `playground: { props: { color: "var(--jp-color-accent)", name: "Accent", code: "--jp-color-accent", style: { maxWidth: "14rem" } } }`.
-6. `color-swatch.examples.tsx` (4 examples, no props, realistic content): `BrandColour` (`color="var(--jp-color-fg)" name="Ink" code="--jp-color-fg" values={[{ label: "Light", value: "#1e1a12" }, { label: "Dark", value: "#f3ecde" }]}` and `usage="Body text, headings, the primary button, links and the logo mark. Ink is the brand's main colour."`; the hex values are `color-fg`'s `resolved` entry in `packages/styles/src/tokens/tokens.generated.json`), `TokenOnly` (`color="var(--jp-color-bg)" name="Paper" code="--jp-color-bg"`, nothing else), `Compact` (three `size="compact"` swatches side by side in a `<div style={{ display: "flex", gap: "var(--jp-space-3)" }}>`, each `color={`var(--jp-accent-${step})`} name={String(step)} code={`--jp-accent-${step}`}` for `step` of `[300, 500, 700]`; a ramp is the one place a primitive step is the content, not styling), `StatusColour` (`color="var(--jp-color-danger)" name="Danger" code="--jp-color-danger" values={[{ label: "Light", value: "#c52b30" }, { label: "Dark", value: "#e9504d" }]} usage="Errors, losses and destructive actions."`). Hex values in examples are display text, not styling.
+6. `color-swatch.examples.tsx` (4 examples, no props, realistic content): `BrandColour` (`color="var(--jp-color-fg)" name="Ink" code="--jp-color-fg" values={[{ label: "Light", value: "#1e1a12" }, { label: "Dark", value: "#f3ecde" }]}` and `usage="Body text, headings, the primary button, links and the logo mark. Ink is the brand's main colour."`; the hex values are `color-fg`'s `resolved` entry in `packages/styles/src/tokens/tokens.generated.json`), `TokenOnly` (`color="var(--jp-color-bg)" name="Paper" code="--jp-color-bg"`, nothing else), `Compact` (three `size="compact"` swatches side by side in a `<div style={{ display: "flex", gap: "var(--jp-space-3)" }}>`, rendered as `{[300, 500, 700].map((step) => (<ColorSwatch key={step} size="compact" color={`var(--jp-accent-${step})`} name={String(step)} code={`--jp-accent-${step}`} />))}`; a ramp is the one place a primitive step is the content, not styling), `StatusColour` (`color="var(--jp-color-danger)" name="Danger" code="--jp-color-danger" values={[{ label: "Light", value: "#c52b30" }, { label: "Dark", value: "#e9504d" }]} usage="Errors, losses and destructive actions."`). Hex values in examples are display text, not styling.
 7. `index.ts`: `export { ColorSwatch, type ColorSwatchProps, type ColorSwatchValue } from "./color-swatch.tsx";`
-8. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
+8. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 9. Browser check: `make gallery`, open http://localhost:5173/#/components/color-swatch and switch the scheme with the `ThemeToggle` in the gallery header. Look at the `TokenOnly` example's chip (`.jp-color-swatch__chip`): in light it is warm off-white (`#faf6ee`) and in dark near-black (`#1e1a12`), and in both its 1 px border is visible against the page. The `BrandColour` chip is near-black in light and off-white in dark. With the preview width set to "Phone · 375", the `--jp-color-fg` code wraps inside the card instead of overflowing, and the three `Compact` chips sit side by side in one row. No gradients or shadows in either scheme.
-10. Pitfalls: the generated axe suite runs every example (keep `dl` children valid: only `div` wrapping `dt`+`dd`); `color` must be omitted from the div props (`Omit<…, "color">`) or TypeScript rejects the interface; `exactOptionalPropertyTypes` means you must not pass `values={undefined}` explicitly.
+10. Pitfalls: the generated axe suite runs every example (keep `dl` children valid: only `div` wrapping `dt`+`dd`); `color` must be omitted from the div props (`Omit<ComponentPropsWithoutRef<"div">, "color">`) or TypeScript rejects the interface; `exactOptionalPropertyTypes` means you must not pass `values={undefined}` explicitly.

@@ -2,13 +2,13 @@
 id: T-0414
 title: Let a brand state its layout and spacing rules
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0051
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
@@ -17,10 +17,11 @@ touches: [packages/styles/src/brand/define.ts, packages/styles/src/brand/jplimac
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0051-brand-pages.md — Layout and spacing page, 'data from defineBrand'; Brand has no layout field today (packages/styles/src/brand/define.ts)"
-groomed_with: ""
+derived_from: "E-006 (every brand-book page renders from defineBrand data) — the Layout and spacing page (T-0415) needs data, and Brand has no layout field today (packages/styles/src/brand/define.ts)"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -67,6 +68,9 @@ None: a UI library emits none.
 
 ## Readiness
 All Definition of Ready items hold.
+
+## Readiness notes
+Exemplar: the existing `motion` field (`define.ts` `motion: string[]`, `jplimack.ts` `motion`, and its `## Motion` block in `format.ts` `guidelines`), which this copies. Preflight 2026-11-29: `tools/brand.ts` spreads the whole brand into `brand.generated.json`, so `layout` reaches it with no generator change; `format.ts` line 112 holds the `guidelines` array; the `styles_get_brand` tool accepts `section: "guidelines"` (`server.ts:363`).
 
 ## Build notes
 1. Open `packages/styles/src/brand/define.ts` (`Brand`, after `motion: string[];`), `packages/styles/src/brand/jplimack.ts` (after the `motion` array), `packages/mcp/src/format.ts` (`formatBrand`, the `guidelines` entry around line 112), `packages/mcp/src/server.test.ts` (line ~154).

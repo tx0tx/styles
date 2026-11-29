@@ -2,25 +2,26 @@
 id: T-0404
 title: Add the ClearSpace brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/clear-space]
+touches: [packages/styles/src/components/clear-space, packages/styles/manifest.generated.json, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css]
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — ClearSpace; replaces .g-clear-space in apps/gallery/src/pages/brand-pages.tsx"
-groomed_with: ""
+derived_from: "E-006 (brand components for the brand book) — ClearSpace; replaces .g-clear-space in apps/gallery/src/pages/brand-pages.tsx"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -69,6 +70,9 @@ None.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Exemplar: `packages/styles/src/components/aspect-ratio/*` (server-safe component with a custom property set from a prop). Preflight 2026-11-29: the Build notes 3 component was typechecked against `tsconfig.base.json` (tsc 7.0.2), and the AC2 `space=""` assertion was run in jsdom against that markup.
+
 ## Build notes
 1. Read: the component contract; the gallery version (`apps/gallery/src/pages/brand-pages.tsx` "Clear space" section and `.g-clear-space*` in `apps/gallery/src/gallery.css` lines 454-476). Do NOT copy its `repeating-linear-gradient` hatch: the owner rejects gradients; the zone is a dashed outline on a flat tint.
 2. `make -o node_modules/.install-stamp new-component NAME=clear-space CATEGORY=brand`. Run every make target in these notes with `-o node_modules/.install-stamp`: dependencies are already installed and the sandbox blocks the install step.
@@ -90,6 +94,9 @@ All Definition of Ready items hold.
    - `__caption { color: var(--jp-color-fg-muted); font-family: var(--jp-font-sans); font-size: var(--jp-text-sm); line-height: var(--jp-leading-sm); text-align: center; }`
    - `@media (forced-colors: active) { .jp-clear-space__artwork { outline: var(--jp-border-width) solid CanvasText; } }` (the artwork's edge is drawn with box-shadow, which forced colours removes).
 5. Meta: `name: "ClearSpace"`, `category: "brand"`, `parts: ["ClearSpace"]`, description "Shows the protected empty zone around a logo, drawn to scale with a dashed outline. Use it in brand books next to the clear-space rule.", a11y ["Renders a <figure>; give the artwork inside an accessible name, or hide it and let the caption describe the rule.", "The zone is decorative; state the rule in `caption` or nearby text."], cssVars `--jp-clear-space-size` "Width of the zone. Set by `space`; defaults to --jp-space-6.", usage do ["Set `space` from the artwork's own size, e.g. half the rendered mark height."], dont ["Don't use ClearSpace as a general frame for images."], `related: ["Logo"]`, no playground (the content is the child).
-6. Examples (3): `MarkClearSpace` (`<Logo variant="mark" height="3rem" label="JPlimack mark" />` with `space="1.5rem"` and caption "Keep empty space equal to half the mark's height on every side."), `LockupClearSpace` (primary logo, height 2rem, `space="1rem"`), `DefaultSpace` (wordmark, no `space`). Import `Logo` from `../logo/logo.tsx`.
-7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
+6. Examples (3). Import `Logo` from `../logo/logo.tsx`.
+   - `MarkClearSpace`: `<ClearSpace space="1.5rem" caption="Keep empty space equal to half the mark's height on every side."><Logo variant="mark" height="3rem" label="JPlimack mark" /></ClearSpace>`
+   - `LockupClearSpace`: `<ClearSpace space="1rem" caption="The primary lockup keeps half its height clear."><Logo variant="primary" height="2rem" label="JPlimack" /></ClearSpace>`
+   - `DefaultSpace`: `<ClearSpace><Logo variant="wordmark" height="2rem" label="JPlimack wordmark" /></ClearSpace>` (no `space`, no caption).
+7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/clear-space and switch the scheme with the `ThemeToggle` in the gallery header. In the `MarkClearSpace` example, light: a pale tinted stage, inside it a dashed darker-grey outline (`.jp-clear-space__zone`), a slightly darker flat zone, and the mark on a paper-coloured box 1.5rem in from the outline on every side; dark: the same structure in dark tints, with the dashed outline still clearly visible against the stage. No hatching or gradient in either scheme. In DevTools Rendering, set "Emulate CSS media feature forced-colors" to `active`: the artwork box keeps a visible solid edge.

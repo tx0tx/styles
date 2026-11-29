@@ -2,7 +2,7 @@
 id: T-0420
 title: Run browser suites against a pinned Playwright Chromium
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0200]
 derived_from: "Brand-asset plan item (decomposed parent T-0052, removed after its split into T-0420 to T-0427): rasterise with Playwright, a plan-approved dependency; T-0200's visual regression uses the same `@playwright/test` pin"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -70,7 +71,10 @@ None: a UI library emits none.
 None: the test builds its SVG inline.
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: the first browser-tool task; T-0423 to T-0427 follow its `tools/e2e` layout.
+All Definition of Ready items hold.
+
+## Readiness notes
+Exemplar: the first browser-tool task; T-0423 to T-0427 follow its `tools/e2e` layout.
 
 ## Build notes
 1. Read `Makefile` (sections `##@ Testing` and `##@ Tools`, the `ci` target), `vitest.config.ts`, `.github/workflows/ci.yml` (the `check` matrix), `tasks/lessons.md` (installs need an unsandboxed run).
@@ -90,7 +94,7 @@ All Definition of Ready items hold. Exemplar: the first browser-tool task; T-042
    test-e2e: build playwright-install ## Run the browser suites in Chromium. Scope with FILTER=chromium.
    	JP_E2E=1 $(PNPM) exec vitest run --project e2e $(FILTER)
    ```
-   Change the `ci:` line to `ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers test-e2e gallery-build ## Run everything CI runs.`. GNU make 3.81 supports `export VAR := value`.
+   In the Makefile, add ` test-e2e` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order). GNU make 3.81 supports `export VAR := value`.
 4. `vitest.config.ts`: add `const E2E_TIMEOUT_MS = 60_000;` after the imports, and append this element as the last entry of `projects`:
    ```ts
    ...(process.env.JP_E2E === "1"
@@ -140,6 +144,6 @@ All Definition of Ready items hold. Exemplar: the first browser-tool task; T-042
      });
    });
    ```
-6. `.github/workflows/ci.yml`: change the `check` job's matrix to `target: [lint, generate-check, typecheck, test, test-react18, pack-check, mcp-inspect, test-consumers, test-e2e]`. No other CI change: the `bin` cache already covers `bin/ms-playwright`, and `--with-deps` installs Chromium's libraries on the runner.
+6. `.github/workflows/ci.yml`: add `, test-e2e` to the `check` job's `matrix.target` list as the last entry, directly before its closing `]`; leave every other entry as it is. No other CI change: the `bin` cache already covers `bin/ms-playwright`, and `--with-deps` installs Chromium's libraries on the runner.
 7. Gates: `make typecheck` (`tools/tsconfig.json` includes `tools/e2e`), `make test` (must not run e2e), `make test-e2e` (unsandboxed), `make lint` (unsandboxed; actionlint checks the workflow). Pushing to see CI run needs the owner's go-ahead; without it, AC4 is proven by the greps only and the report says CI was not run.
 8. Pitfall: the `bin` cache key is the Makefile hash; a Renovate bump of `@playwright/test` changes only the lockfile, so a cached `bin/` holds the old Chromium and `playwright install` adds the new one beside it. That is correct, not a bug.

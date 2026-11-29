@@ -8,12 +8,12 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-003
-decomposed_from: T-0024
+decomposed_from: ""
 implements: []
-depends_on: []
+depends_on: [T-0006]
 awaits: []
 lanes: []
-touches: [packages/styles/src/logical-properties.test.ts, packages/styles/src/components/dialog/dialog.css, packages/styles/src/components/tabs/tabs.css]
+touches: [tools/logical-properties.test.ts, packages/styles/src/components/dialog/dialog.css, packages/styles/src/components/tabs/tabs.css]
 reuses: []
 profile: ""
 relates_to: [T-0263, T-0265]
@@ -41,20 +41,21 @@ metadata: { executor: "sonnet" }
 ## Cases not decided here
 - A new component that legitimately needs a physical side: it adds an entry to `PHYSICAL_BY_DESIGN` with a `reason`, in its own change; reviewers judge the reason.
 - `:dir(rtl)` blocks that use physical properties on purpose: none exist today; they would need an entry too.
-- Comments containing `{` or `}`: comments are stripped before parsing (AC1 fixture has none; build notes step 3 strips them).
+- Comments containing `{` or `}`: comments are stripped before parsing (AC1 fixture has none; the parser in build notes step 2 strips them).
 
 ## Tests to write first
-- AC1 — "finds physical declarations inside rules and at-rules" — `packages/styles/src/logical-properties.test.ts` (new), project `styles` — `expect(physicalDeclarations(FIXTURE)).toEqual([{ selector: ".a", property: "margin-left" }, { selector: ".a", property: "text-align" }, { selector: ".b", property: "right" }])` — fails until implemented because `physicalDeclarations` does not exist.
+- AC1 — "finds physical declarations inside rules and at-rules" — `tools/logical-properties.test.ts` (new), vitest project `tools` (T-0006), run with `make test FILTER=logical-properties` — `expect(physicalDeclarations(FIXTURE)).toEqual([{ selector: ".a", property: "margin-left" }, { selector: ".a", property: "text-align" }, { selector: ".b", property: "right" }])` — fails before because the step-2 stub of `physicalDeclarations` returns `[]`.
 - AC2 — "uses logical properties wherever direction matters" — same file — `expect(unlisted).toEqual([])`, where `unlisted` is every found `{ file, selector, property }` with no `PHYSICAL_BY_DESIGN` entry of equal `file`, `selector` and `property` — fails until the CSS is fixed with exactly `[{ file: "dialog/dialog.css", selector: ".jp-dialog__close", property: "right" }, { file: "tabs/tabs.css", selector: '.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator', property: "right" }, { file: "tabs/tabs.css", selector: '.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator', property: "left" }]`.
-- AC3 — "keeps no stale physical-by-design entries" — same file — `expect(staleEntries(PHYSICAL_BY_DESIGN, found)).toEqual([])`, and the positive control `expect(staleEntries([NOPE], found)).toEqual([NOPE])` with `NOPE = { file: "tabs/tabs.css", selector: ".nope", property: "left", reason: "control" }` — fails until implemented because `staleEntries` does not exist.
+- AC3 — "keeps no stale physical-by-design entries" — same file — `expect(staleEntries(PHYSICAL_BY_DESIGN, found)).toEqual([])`, and the positive control `expect(staleEntries([NOPE], found)).toEqual([NOPE])` with `NOPE = { file: "tabs/tabs.css", selector: ".nope", property: "left", reason: "control" }` — fails before because the step-2 stub of `staleEntries` returns every entry, so `staleEntries(PHYSICAL_BY_DESIGN, found)` is not `[]`.
 - AC4 — "places the dialog close button and the vertical tabs indicator by logical sides" — same file — `expect(css["dialog/dialog.css"]).toMatch(/\.jp-dialog__close \{[^}]*inset-inline-end: var\(--jp-space-4\);/)` and `expect(css["tabs/tabs.css"]).toMatch(/\[data-orientation="vertical"\] \.jp-tabs__indicator \{[^}]*inset-inline-end: 0;[^}]*inset-inline-start: auto;/)` — fails until implemented because both rules still use `right`/`left`.
 
 ## Provides
-- `packages/styles/src/logical-properties.test.ts` with module-private `physicalDeclarations(css: string): Array<{ selector: string; property: string }>`, `staleEntries(entries: PhysicalByDesign[], found: Array<{ file: string; selector: string; property: string }>): PhysicalByDesign[]`, and `PHYSICAL_BY_DESIGN: PhysicalByDesign[]` where `interface PhysicalByDesign { file: string; selector: string; property: string; reason: string }`.
+- `tools/logical-properties.test.ts` with module-private `physicalDeclarations(css: string): Array<{ selector: string; property: string }>`, `staleEntries(entries: PhysicalByDesign[], found: Array<{ file: string; selector: string; property: string }>): PhysicalByDesign[]`, and `PHYSICAL_BY_DESIGN: PhysicalByDesign[]` where `interface PhysicalByDesign { file: string; selector: string; property: string; reason: string }`.
 - Dialog's close button and vertical underline Tabs indicator placed by logical properties.
 
 ## Relies on
-- None: no task dependency. Reads component CSS with Vite's `import.meta.glob("./components/*/*.css", { query: "?raw", import: "default", eager: true })`, the same API `manifest.test.tsx` uses for examples.
+- T-0006 — the vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`), which runs `tools/*.test.ts` under `make test`. The test lives in `tools/` because it reads the stylesheets from disk with `node:fs`: vitest replaces every imported CSS file, including raw and glob imports, with an empty string (checked 2026-11-29: `import x from "./dialog.css?raw"` gives `""`), and `packages/styles/tsconfig.json` loads no Node types (TypeScript 7 defaults `types` to `[]`), so `node:fs` does not compile under `packages/styles/src`. `tools/tsconfig.json` has `"types": ["node"]`.
+- `COMPONENTS_DIR: string` and `componentSlugs(): string[]` from `tools/lib.ts` (exist).
 
 ## Contract
 None: no class, token or CSS variable changes. In left-to-right layouts nothing moves; in right-to-left the dialog close button moves to the inline end (left) and the vertical Tabs underline indicator to the inline end (left).
@@ -70,30 +71,96 @@ None: a UI library emits none.
 Inline CSS string in the test (AC1); the real component stylesheets (AC2, AC3).
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: none of the same shape (first static CSS guard); the glob copies `packages/styles/src/manifest.test.tsx`.
+All Definition of Ready items hold. Exemplar: none of the same shape (first static CSS guard).
 
 ## Build notes
-1. Read `packages/styles/src/manifest.test.tsx` (glob pattern), `components/dialog/dialog.css` (`.jp-dialog__close`, about line 114), `components/tabs/tabs.css` (lines 86-112), and the contract rule 18.
-2. Write the test file first. Load the stylesheets once at module level:
+1. Read `tools/lib.ts` (`COMPONENTS_DIR`, `componentSlugs`), `components/dialog/dialog.css` (`.jp-dialog__close`, about line 114), `components/tabs/tabs.css` (lines 86-112), and the contract rule 18. Confirm T-0006 has landed: `grep -n 'name: "tools"' vitest.config.ts` prints a line; stop and report if it does not.
+2. Write `tools/logical-properties.test.ts` first, in this order (the constants and functions come before the module-level `css` and `found`, which call them at import time):
    ```ts
-   const css: Record<string, string> = Object.fromEntries(
-     Object.entries(
-       import.meta.glob<string>("./components/*/*.css", { query: "?raw", import: "default", eager: true }),
-     ).map(([path, text]) => [path.replace("./components/", ""), text]),
-   );
-   const found = Object.entries(css).flatMap(([file, text]) =>
-     physicalDeclarations(text).map((d) => ({ file, ...d })),
-   );
-   ```
-   `FIXTURE` is the AC1 CSS string verbatim. `staleEntries` returns the entries for which no `found` item has equal `file`, `selector` and `property`. Run `make test FILTER=logical-properties` and see AC1, AC3 (missing functions) and then AC2, AC4 fail as listed.
-3. Parser (strip comments, then walk characters):
-   ```ts
+   import { readFileSync } from "node:fs";
+   import { join } from "node:path";
+   import { describe, expect, it } from "vitest";
+   import { COMPONENTS_DIR, componentSlugs } from "./lib.ts";
+
+   interface PhysicalByDesign {
+     file: string;
+     selector: string;
+     property: string;
+     reason: string;
+   }
+
+   interface Declaration {
+     selector: string;
+     property: string;
+   }
+
    const PHYSICAL_PROPERTY =
      /^(?:(?:margin|padding|border|scroll-margin|scroll-padding)-(?:left|right)(?:-(?:width|style|color))?|left|right|border-(?:top|bottom)-(?:left|right)-radius)$/;
    const PHYSICAL_KEYWORD_PROPERTY = /^(?:text-align|float|clear)$/;
    const PHYSICAL_KEYWORD = /^(?:left|right)\b/;
+
+   /** Every declaration of a physical left or right side, with the selector of the rule it is in. */
+   function physicalDeclarations(css: string): Declaration[] {
+     const source = css.replace(/\/\*[\s\S]*?\*\//g, "");
+     const selectors: string[] = [];
+     const found: Declaration[] = [];
+     let buffer = "";
+     const flush = () => {
+       const text = buffer.trim();
+       buffer = "";
+       const colon = text.indexOf(":");
+       if (colon < 0) return;
+       const property = text.slice(0, colon).trim().toLowerCase();
+       const value = text.slice(colon + 1).trim();
+       const physical =
+         PHYSICAL_PROPERTY.test(property) ||
+         (PHYSICAL_KEYWORD_PROPERTY.test(property) && PHYSICAL_KEYWORD.test(value));
+       if (physical) found.push({ selector: selectors.at(-1) ?? "", property });
+     };
+     for (const char of source) {
+       if (char === "{") {
+         selectors.push(buffer.trim().replace(/\s+/g, " "));
+         buffer = "";
+       } else if (char === ";") {
+         flush();
+       } else if (char === "}") {
+         flush();
+         selectors.pop();
+       } else {
+         buffer += char;
+       }
+     }
+     return found;
+   }
+
+   function staleEntries(
+     entries: PhysicalByDesign[],
+     found: Array<Declaration & { file: string }>,
+   ): PhysicalByDesign[] {
+     return entries.filter(
+       (entry) =>
+         !found.some(
+           (item) =>
+             item.file === entry.file &&
+             item.selector === entry.selector &&
+             item.property === entry.property,
+         ),
+     );
+   }
+
+   // Read from disk: vitest replaces imported CSS, `?raw` included, with an empty string.
+   const css: Record<string, string> = Object.fromEntries(
+     componentSlugs().map((slug) => [
+       `${slug}/${slug}.css`,
+       readFileSync(join(COMPONENTS_DIR, slug, `${slug}.css`), "utf8"),
+     ]),
+   );
+   const found = Object.entries(css).flatMap(([file, text]) =>
+     physicalDeclarations(text).map((declaration) => ({ file, ...declaration })),
+   );
    ```
-   Walk the comment-free CSS keeping a selector stack: on `{` push the trimmed, whitespace-collapsed text since the last `{`, `}` or `;`; on `;` or `}` treat the buffered text as a declaration (`property: value`, split on the first `:`) belonging to the top of the stack, then on `}` pop. A declaration is physical when its lower-cased property matches `PHYSICAL_PROPERTY`, or matches `PHYSICAL_KEYWORD_PROPERTY` with a value matching `PHYSICAL_KEYWORD`.
+   then `PHYSICAL_BY_DESIGN` (step 4), `FIXTURE` (the AC1 CSS string verbatim), `NOPE`, and one `describe("component stylesheets", …)` holding the four tests above. To see the tests fail first, write the four tests and the `css`/`found` lines with `physicalDeclarations` and `staleEntries` stubbed as `function physicalDeclarations(_css: string): Declaration[] { return []; }` and `function staleEntries(entries: PhysicalByDesign[], _found: Array<Declaration & { file: string }>): PhysicalByDesign[] { return entries; }`; run `make test FILTER=logical-properties` and see AC1 and AC3 fail on the stubs and AC4 fail on `right`/`left` (AC2 passes on the empty stub; it fails once the real parser is in, step 3). (This code was typechecked with `tools/tsconfig.json`'s settings and run on 2026-11-29: it finds exactly the 21 declarations listed in step 4.)
+3. Replace the two stubs with the real `physicalDeclarations` and `staleEntries` above, and run `make test FILTER=logical-properties` again: AC1 passes, AC2 fails with exactly the three entries in its test line.
 4. `PHYSICAL_BY_DESIGN` entries (selector text exactly as written in the file, whitespace collapsed), each with its reason:
    - `tabs/tabs.css`: `.jp-tabs[data-variant="underline"] .jp-tabs__indicator` `left`, and `.jp-tabs[data-variant="pills"] .jp-tabs__indicator` `left` — "Base UI's --active-tab-left is an offset from the physical left edge, in both directions".
    - `drawer/drawer.css`: `.jp-drawer[data-swipe-direction="left"]` `border-right-width`; `.jp-drawer[data-swipe-direction="right"]` `border-left-width`; `.jp-drawer[data-swipe-direction="up"]` `border-bottom-left-radius` and `border-bottom-right-radius`; `.jp-drawer[data-swipe-direction="down"]` `border-top-left-radius` and `border-top-right-radius` — "swipe direction is already resolved from side and reading direction in drawer.tsx (swipeDirectionFor)".
@@ -102,4 +169,4 @@ All Definition of Ready items hold. Exemplar: none of the same shape (first stat
    Run AC2: the only unlisted findings must be the three in AC2's test line (grooming re-ran this exact parser over the stylesheets on 2026-11-29: 21 declarations, the 18 above plus those three). Anything else means a stylesheet changed since grooming: stop and report it rather than adding it to the list.
 5. Fix the two: in `dialog.css` replace `right: var(--jp-space-4);` with `inset-inline-end: var(--jp-space-4);`. In `tabs.css`, in `.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator`, replace `right: 0;` and `left: auto;` with `inset-inline-end: 0;` and `inset-inline-start: auto;` (the more specific vertical rule overrides the base rule's `left: 0` in left-to-right, and in right-to-left both resolve to the left edge).
 6. Browser check: `make gallery`, once with the top-bar theme toggle on light and once on dark. http://localhost:5173/#/components/dialog: open the `Confirmation` example's dialog; the close button (X) sits in the top-right corner, `var(--jp-space-4)` from the top and right edges, as before the change. http://localhost:5173/#/components/tabs, the `Vertical` example (underline variant by default): the 2 px indicator bar sits on the right edge of the tab list, next to the panel, as before. Then in DevTools set `dir="rtl"` on that example's `.g-preview` element (Elements panel, edit attribute) and on `<html>` for the dialog (`document.documentElement.dir = "rtl"` in the console, since the dialog is portalled to `body`): the close button moves to the top-left corner and the tabs indicator to the left edge of the tab list.
-7. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`.
+7. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`.

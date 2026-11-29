@@ -2,7 +2,7 @@
 id: T-0022
 title: Link field hints and errors in server-rendered HTML
 kind: bug
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -13,14 +13,15 @@ implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/field]
+touches: [packages/styles/src/components/field, packages/styles/manifest.generated.json]
 reuses: []
 profile: ""
 relates_to: []
 derived_from: "E-003 outcome: every component renders on the server; grooming probe 2026-11-29: renderToString of Field examples WithError and WithLibraryControls emits no aria-describedby"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -49,7 +50,7 @@ All in `packages/styles/src/components/field/field.test.tsx`, inside the existin
 - AC1 — "links the hint and the error in the server-rendered HTML" — element `<WithError />` (imported from `./field.examples.tsx`); `const input = doc.querySelector("input");` asserts `input?.getAttribute("aria-describedby")` is `` `${input?.id}-hint ${input?.id}-error` `` and that `doc.getElementById(input?.id + "-hint")` and `doc.getElementById(input?.id + "-error")` are both not `null`. Fails before because the attribute is `null` (probe: `renderToString(<WithError />)` emits an `<input>` with `id="_R_0_"` and no `aria-describedby`).
 - AC2 — "links the hint of a library control on the server" — element `<WithLibraryControls />`; `const hint = Array.from(doc.querySelectorAll("p")).find((p) => p.textContent === "Between 1 and 500.");` then `const control = doc.getElementById(hint?.id.replace(/-hint$/, "") ?? "");` asserts `control?.getAttribute("aria-describedby")` is `hint?.id` (a string ending `-hint`). Fails before because the attribute is `null` (probe: `WithLibraryControls` emits no `aria-describedby` on the NumberInput).
 - AC3 — "omits aria-describedby on the server when there is nothing to describe" — two elements rendered separately: `<Field>{(control) => (<><FieldLabel>Username</FieldLabel><Input {...control} /></>)}</Field>` and the same with `<FieldError>Already taken.</FieldError>` added and no `invalid`; for each asserts `doc.querySelector("input")?.hasAttribute("aria-describedby")` is `false`. Regression guard: it passes before the work (no attribute is ever rendered on the server); its positive control is AC1's same observer, which fails before. It fails after the work only if the scan over-reports (for example counts a `FieldError` while valid).
-- AC4 — "hydrates the server HTML without a mismatch" — inline `function Username({ invalid }: { invalid: boolean })` with the same markup as `WithError` but `<Field invalid={invalid}>`. `const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});` and `const onRecoverableError = vi.fn();`. Half one: hydrate `renderToString(<Username invalid />)` with `<Username invalid />`; asserts `consoleError` and `onRecoverableError` each `not.toHaveBeenCalled()`. Half two (positive control, second container, after `consoleError.mockClear()` and `onRecoverableError.mockClear()`): hydrate the same HTML with `<Username invalid={false} />`; asserts `consoleError.mock.calls.length + onRecoverableError.mock.calls.length` is greater than `0`. Regression guard: both halves pass before the work (neither side renders the attribute today); it fails after the work if the scan's result differs between the server and the first client render (for example one that reads registration state).
+- AC4 — "hydrates the server HTML without a mismatch" — inline `function Username({ invalid }: { invalid: boolean })` with the same markup as `WithError` but `<Field invalid={invalid}>`. `const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});` and `const onRecoverableError = vi.fn();`. Half one: hydrate `renderToString(<Username invalid />)` with `<Username invalid />`; asserts `consoleError` and `onRecoverableError` each `not.toHaveBeenCalled()`. Half two (positive control, second container, after `consoleError.mockClear()` and `onRecoverableError.mockClear()`): hydrate HTML freshly parsed from `renderToString(<Username invalid />)` (not the first half's document, whose nodes were moved) with `<Username invalid={false} />`; asserts `consoleError.mock.calls.length + onRecoverableError.mock.calls.length` is greater than `0`. Regression guard: both halves pass before the work (neither side renders the attribute today); it fails after the work if the scan's result differs between the server and the first client render (for example one that reads registration state).
 - AC5 — "still links a hint rendered by a custom component after mounting" — inline `function Hint() { return <FieldHint>Letters only.</FieldHint>; }` inside `<Field>{(control) => (<><FieldLabel>Username</FieldLabel><Input {...control} /><Hint /></>)}</Field>`, rendered with `render`; asserts `screen.getByRole("textbox", { name: "Username" })` has `toHaveAccessibleDescription("Letters only.")`. Regression guard: passes before the work; it fails after the work only if the effect registration is removed while adding the scan.
 
 ## Provides
@@ -78,7 +79,7 @@ All Definition of Ready items hold.
 
 ## Build notes
 1. Read `packages/styles/src/components/field/field.tsx` (whole file), `field.test.tsx`, `field.examples.tsx`, `field.meta.ts`.
-2. Write the tests first. New imports in `field.test.tsx`: `act` added to the `@testing-library/react` import (its `act` works on React 18 and 19), `vi` added to the `vitest` import, `import { hydrateRoot } from "react-dom/client";`, `import { renderToString } from "react-dom/server";`, `import { WithError, WithLibraryControls } from "./field.examples.tsx";`. Parse server HTML with `new DOMParser().parseFromString(html, "text/html")` (never `innerHTML`, contract rule 13). For AC4, per half: `const container = document.createElement("div"); document.body.append(container); container.append(...Array.from(doc.body.childNodes));`, then `let root: Root | undefined; await act(async () => { root = hydrateRoot(container, element, { onRecoverableError }); });` (`import type { Root } from "react-dom/client";`), and at the end `act(() => { root?.unmount(); }); container.remove();`. Run `make test FILTER=field` and see AC1 and AC2 fail.
+2. Write the tests first. New imports in `field.test.tsx`: `act` added to the `@testing-library/react` import (its `act` works on React 18 and 19), `vi` added to the `vitest` import, `import { hydrateRoot } from "react-dom/client";`, `import { renderToString } from "react-dom/server";`, `import { WithError, WithLibraryControls } from "./field.examples.tsx";`. Parse server HTML with `new DOMParser().parseFromString(html, "text/html")` (never `innerHTML`, contract rule 13). For AC4, each half parses its own document from a fresh `renderToString(<Username invalid />)` (appending moves the nodes out of a parsed document, so one parse cannot feed both halves; the second half would then hydrate an empty container and its positive control would pass for the wrong reason): `const doc = new DOMParser().parseFromString(renderToString(<Username invalid />), "text/html"); const container = document.createElement("div"); document.body.append(container); container.append(...Array.from(doc.body.childNodes));`, then `let root: Root | undefined; await act(async () => { root = hydrateRoot(container, element, { onRecoverableError }); });` (`import type { Root } from "react-dom/client";`), and at the end `act(() => { root?.unmount(); }); container.remove();`. Run `make test FILTER=field` and see AC1 and AC2 fail.
 3. Implement in `field.tsx`:
    - Add `Children`, `Fragment` and `isValidElement` to the existing `react` import.
    - Above `FieldError`, add `function hasErrorContent(content: ReactNode): boolean { return content !== undefined && content !== null && content !== false; }` and in `FieldError` replace the `visible` expression with `field?.invalid === true && hasErrorContent(content)`.

@@ -2,7 +2,7 @@
 id: T-0023
 title: Give every test inert layout observers from the shared setup
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0264]
 derived_from: "CLAUDE.md gotcha: jsdom lacks IntersectionObserver, ResizeObserver and scrollIntoView; component tests stub them locally"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -47,7 +48,7 @@ The generated suite and every component test run observer-based components, such
 Run each file with `make test FILTER=<file name part>` (`test-setup`, `carousel`, `command-palette`). Write AC1 first.
 - AC1 — "gives jsdom inert observers and scrollIntoView" — `packages/styles/src/test-setup.test.ts` (new), project `styles`, imports `describe, expect, it` from `"vitest"`. Asserts `typeof window.IntersectionObserver`, `typeof window.ResizeObserver` and `typeof Element.prototype.scrollIntoView` each `toBe("function")`; then for `const observer = new window.ResizeObserver(() => {})` and `const intersection = new window.IntersectionObserver(() => {})` with `const target = document.createElement("div")`, asserts `observer.observe(target)`, `observer.unobserve(target)`, `observer.disconnect()` and the same three on `intersection` each `toBeUndefined()`, and `intersection.takeRecords()` `toEqual([])`. Fails before because `typeof window.IntersectionObserver` is `"undefined"` in jsdom.
 - AC2 — the existing `moves to the next and previous slide with the buttons` in `carousel.test.tsx`, unchanged, run after deleting the `NoopObserver` class and the two `vi.stubGlobal` lines from its `beforeEach`. Its assertions are `current()` `toBe(0)`, then `toBe(1)` after "Next slide", then `toBe(0)` after "Previous slide". Fails before (with the stubs deleted and no shared stub) because Embla stays inactive (`REQUIRED_OBSERVERS` missing), so after "Next slide" `current()` is still `0`; the whole file must then pass.
-- AC3 — new "renders every slide and stays put without observers" in `carousel.test.tsx`: first line `vi.stubGlobal("IntersectionObserver", undefined);`, renders `<Gallery />`, asserts `screen.getAllByRole("button", { name: /Go to slide/ })` has length `4`, clicks "Next slide", asserts `current()` `toBe(0)`. Fails before because the guard `name in globalThis` is true for a global stubbed to `undefined`, so Embla calls `new IntersectionObserver(...)` and the render throws `TypeError`.
+- AC3 — new "renders every slide and stays put without observers" in `carousel.test.tsx`: first line `vi.stubGlobal("IntersectionObserver", undefined);`, renders `<Gallery />`, asserts `screen.getAllByRole("button", { name: /Go to slide/ })` has length `4`, clicks "Next slide", asserts `current()` `toBe(0)`. It passes while no shared stub exists (jsdom has no `ResizeObserver`, so the guard is false anyway); it fails once Build notes 3 adds the shared stubs and before Build notes 4 changes the guard, because `name in globalThis` is true for a global stubbed to `undefined`, so Embla calls `new IntersectionObserver(...)` and the test fails with `TypeError: IntersectionObserver is not a constructor` (checked 2026-11-29 in a scratch copy: that is the only failing test in the four files at that point).
 - AC4 — the existing tests of `command-palette.test.tsx`, unchanged, run after deleting the whole `beforeAll` block (and `beforeAll` from the `vitest` import); passes when every test in the file passes. Fails before (with the block deleted and no shared stub) because cmdk calls `scrollIntoView` and `new ResizeObserver`, which throw `TypeError` in jsdom (comment in that file).
 
 ## Provides
@@ -76,7 +77,7 @@ All Definition of Ready items hold.
 
 ## Build notes
 1. Read `tools/test-setup.ts`, `carousel.tsx` (lines 27 and 145-157), `carousel.test.tsx` (lines 1-50), `command-palette.test.tsx` (lines 1-30), `sticky.test.tsx` (whole). Pattern: the existing `window.matchMedia` stub at the end of `tools/test-setup.ts`.
-2. Write AC1's test file and AC3's test first; delete the local stubs named in AC2 and AC4; run `make test FILTER=test-setup`, `FILTER=carousel`, `FILTER=command-palette` and see the failures above.
+2. Write AC1's test file and AC3's test first; delete the local stubs named in AC2 and AC4; run `make test FILTER=test-setup`, `FILTER=carousel`, `FILTER=command-palette` and see AC1, AC2 and AC4 fail as above (AC3 passes at this point; see its test).
 3. In `tools/test-setup.ts`, after the `matchMedia` block:
    ```ts
    // jsdom implements none of these. Components that measure layout get inert stand-ins so they mount as in a
@@ -95,6 +96,7 @@ All Definition of Ready items hold.
      window.ResizeObserver = InertObserver as unknown as typeof ResizeObserver;
    if (!Element.prototype.scrollIntoView) Element.prototype.scrollIntoView = () => {};
    ```
+   Run `make test FILTER=carousel` and see AC3 fail with `TypeError: IntersectionObserver is not a constructor` while every other carousel test passes.
 4. In `carousel.tsx` change the `active` option to `REQUIRED_OBSERVERS.every((name) => typeof globalThis[name] === "function")` and keep its comment. In `carousel.test.tsx` delete the `NoopObserver` class, the two `vi.stubGlobal` lines in `beforeEach` and the comment's "and needs the three observers, none of which jsdom provides. Stubbing them gives" wording (reword the comment to "Embla measures slides with offset* properties, which jsdom reports as 0. These spies give it a 300px track (a flex container, so as wide as the viewport) holding four 300px slides that overflow it."), add AC3's test, add `afterEach(() => vi.unstubAllGlobals());` at the top level after `beforeEach` (as `sticky.test.tsx` does), and add `afterEach` to the `vitest` import.
 5. In `sticky.test.tsx`, the test "renders without IntersectionObserver" now runs with the shared stub present: add `vi.stubGlobal("IntersectionObserver", undefined);` as its first line so it still tests what its name says (`sticky.tsx:27` checks `typeof IntersectionObserver === "undefined"`).
 6. In `CLAUDE.md` (Gotchas; the bullet that starts "jsdom lacks", lines 28-29, wrapped across two lines) replace only its first sentence "jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; component tests stub them locally." with "jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; `tools/test-setup.ts` gives every test inert versions. Stub your own only when a test needs the observer to report something."

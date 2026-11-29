@@ -2,25 +2,26 @@
 id: T-0405
 title: Add the AssetDownload brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: []
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/asset-download]
+touches: [packages/styles/src/components/asset-download, packages/styles/manifest.generated.json, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css]
 reuses: []
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — AssetDownload; replaces the SVG download buttons in BrandLogoPage, apps/gallery/src/pages/brand-pages.tsx"
-groomed_with: ""
+derived_from: "E-006 (brand components for the brand book) — AssetDownload; replaces the SVG download buttons in BrandLogoPage, apps/gallery/src/pages/brand-pages.tsx"
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: []
 ---
 
 ## Outcome
@@ -42,7 +43,7 @@ An app can offer one brand file for download with its name, format and size, usi
 
 ## Tests to write first
 - AC1 — "links the file with a download name and describes it" — `packages/styles/src/components/asset-download/asset-download.test.tsx` (vitest `styles`; write this one first) — renders the AC1 props; with `const link = screen.getByRole("link")` asserts `link.className` contains `"jp-asset-download"`, `link.getAttribute("href")` equals `"/brand/mark.svg"`, `link.getAttribute("download")` equals `"jplimack-mark.svg"`, and `link.textContent` equals `"Mark, for light backgroundsSVG64 × 64Download"` — fails before the work because the scaffold renders a div, so `getByRole("link")` throws.
-- AC2 — "translates the action label" — same file — with `actionLabel="Télécharger"` asserts `container.querySelector(".jp-asset-download__action")?.textContent` equals `"Télécharger"` and `screen.queryByText(/Download/)` is null; positive control in the same test: the AC1 props' render gives `"Download"` from the same `.jp-asset-download__action` query — fails before the work because there is no `.jp-asset-download__action`.
+- AC2 — "translates the action label" — same file — renders the AC1 props plus `actionLabel="Télécharger"` and asserts `container.querySelector(".jp-asset-download__action")?.textContent` equals `"Télécharger"` and `screen.queryByText(/Download/)` is null; only after those two assertions, as the positive control in the same test, renders the AC1 props without `actionLabel` and asserts that render's own `container.querySelector(".jp-asset-download__action")?.textContent` equals `"Download"` (rendering the control first would put "Download" on the screen and break the `queryByText` assertion) — fails before the work because there is no `.jp-asset-download__action`.
 - AC3 — "shows a decorative preview only when given" — same file — with `preview={<svg />}` asserts `container.querySelector(".jp-asset-download__preview")?.getAttribute("aria-hidden")` equals `"true"` and `container.querySelector(".jp-asset-download__preview svg")` is non-null; without `preview` the first query is null — fails before the work because the preview query returns null in the `preview` render.
 
 ## Provides
@@ -70,6 +71,9 @@ None.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Exemplar: `packages/styles/src/components/link/*` (anchor styling and focus ring) and `badge/*` (server-safe). Preflight 2026-11-29: the Build notes 3 component and the `LogoFile` example were typechecked against `tsconfig.base.json` (tsc 7.0.2).
+
 ## Build notes
 1. Read: the component contract (rule 6 focus-visible; rule 12 translatable strings), `packages/styles/src/components/link/link.tsx` and `link.css` (anchor styling and focus ring), `packages/styles/src/internal/icons.tsx` (`ArrowDownIcon`).
 2. `make -o node_modules/.install-stamp new-component NAME=asset-download CATEGORY=brand`. Run every make target in these notes with `-o node_modules/.install-stamp`: dependencies are already installed and the sandbox blocks the install step.
@@ -94,6 +98,10 @@ All Definition of Ready items hold.
    - `__action { display: inline-flex; flex: none; align-items: center; gap: var(--jp-space-1); color: var(--jp-color-accent-text); font-weight: var(--jp-weight-label); }` and `__action svg { inline-size: 1em; block-size: 1em; }`
    - `accent-text` on `surface` is a required AA pair.
 5. Meta: `name: "AssetDownload"`, `category: "brand"`, `parts: ["AssetDownload"]`, description "A link that downloads one brand file (logo, icon, social image, archive) and states its format and size.", a11y ["A real <a download>: keyboard and screen readers treat it as a link; its name reads the label, format, detail and action in order.", "The preview is hidden from assistive technology; the label must describe the file.", "Browsers only honour `download` for same-origin and data: URLs; others open in the tab."], cssVars `--jp-asset-download-radius` "Corner radius. Defaults to --jp-radius-md.", usage do ["Say which background a logo file is for in `label`."], dont ["Don't use it for actions that are not a file download; use Button."], `related: ["Link", "Button", "Logo"]`, `playground: { props: { href: "#", filename: "jplimack-mark.svg", label: "Mark, for light backgrounds", format: "SVG", detail: "64 × 64" } }`.
-6. Examples (4): `LogoFile` (preview `<Logo variant="mark" height="2rem" label="" />`, label "Mark, for light backgrounds", format "SVG", detail "64 × 64", href `"#mark-light"`), `SocialImage` (label "Social card", format "PNG", detail "1200 × 630 · 48 kB"), `Archive` (label "Every brand asset", format "ZIP", detail "14 files · 310 kB"), `NoDetail` (label "Favicon", format "ICO"). Hrefs in examples are fragment links (`#…`) so the generated tests never fetch.
-7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
-8. Browser check: `make gallery`, open http://localhost:5173/#/components/asset-download and switch the scheme with the `ThemeToggle` in the gallery header. Light: each `a.jp-asset-download` is a white card with a thin border, the label in ink, the format and detail in muted ink, and "Download" with its arrow in the accent text colour; dark: the same on the dark surface, with every text still readable. In both schemes, Tab moves to each example link and shows a focus outline in `--jp-color-ring`; hovering darkens only the border; at preview width "Phone · 375" the `SocialImage` label wraps while "Download" stays at the end of the row. In the Elements panel, the `LogoFile` preview's `Logo` (rendered with `label=""`) has `aria-hidden="true"`.
+6. Examples (4), each one link; hrefs are fragment links so the generated tests never fetch. Import `Logo` from `../logo/logo.tsx`.
+   - `LogoFile`: `<AssetDownload href="#mark-light" filename="jplimack-mark.svg" label="Mark, for light backgrounds" format="SVG" detail="64 × 64" preview={<Logo variant="mark" height="2rem" label="" />} />`
+   - `SocialImage`: `<AssetDownload href="#social-card" filename="jplimack-social-card.png" label="Social card" format="PNG" detail="1200 × 630 · 48 kB" />`
+   - `Archive`: `<AssetDownload href="#brand-assets" filename="jplimack-brand-assets.zip" label="Every brand asset" format="ZIP" detail="14 files · 310 kB" />`
+   - `NoDetail`: `<AssetDownload href="#favicon" filename="favicon.ico" label="Favicon" format="ICO" />`
+7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
+8. Browser check: `make gallery`, open http://localhost:5173/#/components/asset-download and switch the scheme with the `ThemeToggle` in the gallery header. Light: each `a.jp-asset-download` is a white card with a thin border, the label in ink, the format and detail in muted ink, and "Download" with its arrow in the accent text colour; dark: the same on the dark surface, with every text still readable. In both schemes, Tab moves to each example link and shows a focus outline in `--jp-color-ring`; hovering darkens only the border; at preview width "Phone · 375" no example overflows horizontally, a label that does not fit (the `LogoFile` one, "Mark, for light backgrounds", next to its preview) wraps inside the card, and "Download" stays at the end of the row on one line. In the Elements panel, the `LogoFile` preview's `Logo` (rendered with `label=""`) has `aria-hidden="true"`.

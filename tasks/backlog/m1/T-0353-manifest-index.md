@@ -10,7 +10,7 @@ groups: []
 part_of: E-005
 decomposed_from: T-0042
 implements: []
-depends_on: [T-0350, T-0351]
+depends_on: [T-0303, T-0350, T-0351, T-0352]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/manifest-index.ts, apps/gallery/src/manifest-index.test.ts, apps/gallery/vite-plugin-manifest.ts, apps/gallery/src/env.d.ts, apps/gallery/src/app.tsx, apps/gallery/src/pages/component-route.tsx, apps/gallery/src/docs/recipe-route.tsx, tools/gallery-budget.ts]
@@ -33,7 +33,7 @@ The gallery's first load carries only each component's slug, name, category and 
 ## Acceptance criteria
 - AC1. Given a `Manifest` with two components carrying `partDocs`, `examples`, `import`, `css` and `playground`, and one recipe carrying `components` and `code`, when `toManifestIndex(manifest)` runs, then it returns `{ package, components, recipes }` where each component has exactly the keys `slug`, `name`, `category`, `description` and each recipe exactly `slug`, `title`, `description`, both in the manifest's order.
 - AC2. Given empty `components` and `recipes` arrays, when `toManifestIndex` runs, then it returns `{ package: "@jplimack/styles", components: [], recipes: [] }`.
-- AC3. Given `GALLERY_RULES.forbiddenInInitial` extended with `partDocs`, and `lazyChunks` with `component-page` replaced by `component-route` and `recipes-page` replaced by `recipe-route`, when `make gallery-budget` runs, then it exits 0 and `initialJs` is lowered by the ratchet rule. Positive control: before `app.tsx` stops importing `virtual:jp-manifest`, it exits 1 with `error: initial JavaScript contains "partDocs"`.
+- AC3. Given `GALLERY_RULES.forbiddenInInitial` extended with `partDocs`, and `lazyChunks` with `component-page` replaced by `component-route` and `recipes-page` replaced by `recipe-route`, when `make gallery-budget` runs, then it exits 0 and `initialJs` is lowered by the ratchet rule. Positive control: before `app.tsx` stops importing `virtual:jp-manifest` and before the two route files exist, it exits 2 (the script exits 1; make prints `Error 1` and exits 2) and prints, in this order, `error: lazy chunk component-route was not emitted`, `error: lazy chunk recipe-route was not emitted` and `error: initial JavaScript contains "partDocs"`.
 - AC4. Given the dev gallery (`make gallery`, http://localhost:5173) at `#/components/badge`, when the `description` in `packages/styles/src/components/badge/badge.meta.ts` is edited (append ` Edited.`), then after the automatic reload the lead paragraph under the `h1` on the Badge page shows the new text, in light and in dark (both virtual modules are invalidated); the edit is reverted afterwards. Positive control: `#/components/nope` still shows the `h1` "Page not found", and `#/docs/recipes/settings` still renders the settings recipe while `#/docs/recipes/nope` shows "Page not found".
 
 ## Cases not decided here
@@ -43,7 +43,7 @@ None: the index is a projection of every component and recipe; empty is AC2; the
 Both in `apps/gallery/src/manifest-index.test.ts`, vitest project `docs`, run with `make test FILTER=manifest-index`; both first fail on the import of `./manifest-index.ts`, which does not exist.
 - AC1 — `keeps only the fields the shell needs` — `expect(toManifestIndex(fixture)).toEqual({ package: "@jplimack/styles", components: [{ slug, name, category, description } for each fixture component, in order], recipes: [{ slug, title, description }] })`, written out as literals.
 - AC2 — `returns an empty index for an empty manifest` — `expect(toManifestIndex({ package: "@jplimack/styles", components: [], recipes: [] })).toEqual({ package: "@jplimack/styles", components: [], recipes: [] })`.
-- AC3 — extend `forbiddenInInitial` and swap the two `lazyChunks` names first, then `make gallery-budget` — fails with `error: initial JavaScript contains "partDocs"` until `app.tsx` imports only `virtual:jp-manifest-index`; afterwards exits 0; ratchet `initialJs` and quote both figures.
+- AC3 — extend `forbiddenInInitial` and swap the two `lazyChunks` names first, then `make gallery-budget` — fails with the three AC3 positive-control lines (`error: lazy chunk component-route was not emitted`, `error: lazy chunk recipe-route was not emitted`, `error: initial JavaScript contains "partDocs"`) until the route files exist and `app.tsx` imports only `virtual:jp-manifest-index`; afterwards exits 0; ratchet `initialJs` and quote both figures.
 - AC4 — browser check with the dev server, light and dark, recorded in the report.
 
 ## Provides
@@ -59,7 +59,9 @@ Both in `apps/gallery/src/manifest-index.test.ts`, vitest project `docs`, run wi
 
 ## Relies on
 - T-0350 — `GALLERY_RULES.forbiddenInInitial`, `GALLERY_RULES.lazyChunks`, the `gallery-budget` target and the ratchet rule.
-- T-0351 — `ComponentPage`, `RecipesIndexPage` and `RecipePage` loaded with `React.lazy` from `app.tsx`, and `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in `apps/gallery/src/docs/recipe-routes.ts`; this task switches those lazy imports to `ComponentRoute` and `RecipeRoute`. `RecipeDoc` and `Manifest.recipes` come from T-0303, a dependency of T-0305, which T-0351 depends on.
+- T-0351 — `ComponentPage`, `RecipesIndexPage` and `RecipePage` loaded with `React.lazy` from `app.tsx`, and `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in `apps/gallery/src/docs/recipe-routes.ts`; this task switches those lazy imports to `ComponentRoute` and `RecipeRoute`. `RecipeDoc` and `Manifest.recipes` come from T-0303 (below).
+- T-0303 — `RecipeDoc` (`slug`, `title`, `description`, `components`, `code`) and `Manifest.recipes: RecipeDoc[]` in `packages/styles/src/internal/define.ts`, exported from `@jplimack/styles`, which the AC1 fixture and `toManifestIndex` use.
+- T-0352 — the gzip measurement of `apps/gallery/dist/assets/component-page-*.js` (T-0352 Measurement), taken before this task makes `component-page.tsx` reachable only through `component-route.tsx`, after which no `component-page-*.js` chunk is emitted; and the non-eager examples glob in `component-page.tsx`, which this task leaves as it is.
 
 ## Contract
 None: gallery-internal; the published manifest is unchanged.

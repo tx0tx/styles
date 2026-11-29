@@ -42,7 +42,7 @@ None: the four exempting conditions and the failing one are all in AC1 and AC2.
 All in `tools/playground-source.test.ts` (created by T-0360), vitest project `tools`, run with `make test FILTER=playground-source`. Each new test first fails because `bareRootPlayground` is not exported from `./playground-source.ts`.
 - AC1 — `flags a multi-part bare-root playground` — `expect(bareRootPlayground("drawer", drawer, false)).toBe("drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children")`.
 - AC2 — `accepts a playground file` (`bareRootPlayground("drawer", drawer, true)`), `accepts playground children` (`{ ...drawer, playground: { children: "Open" } }`), `accepts a single-part component` (`{ ...drawer, parts: ["Drawer"] }`), `accepts a component without a playground` (`drawer` without its `playground` key) — each `expect(…).toBeUndefined()`.
-- AC3 — `make generate` (exit 0), then the rename control (exit 1 with `error: drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children`), recorded in the report; before this task the rename control exits 0, because nothing checks for the file.
+- AC3 — `make generate` (exit 0), then the rename control (make exits 2 because the generator exits 1, with `error: drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children`), recorded in the report; before this task the rename control exits 0, because nothing checks for the file.
 
 ## Provides
 - `tools/playground-source.ts`: `export function bareRootPlayground(slug: string, meta: ComponentMeta, hasPlaygroundFile: boolean): string | undefined`.
