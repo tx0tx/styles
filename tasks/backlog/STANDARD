@@ -4,11 +4,7 @@
 # A path starting with ~/ is read from the home directory. These are Charlotte's Definition of
 # Ready and grooming skill, installed at user scope; replace the first line with
 # .claude/rules/definition-of-ready.md if this repository keeps its own.
-~/.claude/skills/charlotte-groom/references/definition-of-ready.md
-~/.claude/skills/charlotte-groom/SKILL.md
-~/.claude/skills/charlotte-groom/references/files.md
-~/.claude/skills/charlotte-groom/references/loop.md
-~/.claude/skills/charlotte-groom/references/agents-and-limits.md
-~/.claude/skills/charlotte-groom/references/decompose.md
-~/.claude/skills/charlotte-groom/references/decompose-after-the-tree.md
-~/.claude/skills/charlotte-groom/references/repository-map.md
+# This repository keeps its own copies (copied from Charlotte on 2026-11-29), so the standard
+# does not break when Charlotte's user-scope skills move.
+.claude/rules/definition-of-ready.md
+.claude/rules/definition-of-done.md

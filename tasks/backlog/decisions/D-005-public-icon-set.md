@@ -5,7 +5,7 @@ type: decision
 state: answered
 answer: "A (owner delegated: go with recommendations, 2026-11-29)"
 who: user
-blocks: [T-0014]
+blocks: [T-0310]
 ---
 
 ## Question
