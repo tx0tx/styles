@@ -27,7 +27,8 @@ archived checklist, already imported. Lessons are in `tasks/lessons.md`, decisio
   `packages/styles/src/manifest.test.tsx`, so there is no per-component filter.
 - jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; component tests stub them
   locally. Open popups are invisible to the generated axe suite: test them in behaviour tests.
-- Local Node 25 triggers engine warnings from vitest and jsdom; CI runs the `.node-version` release.
+- Node comes from `.node-version`, installed into `bin/` by make (checksum-verified); the system `node`
+  is never used, so a broken Homebrew Node does not matter here.
 - `make backlog-*` runs `charlotte-backlog` from PATH; Go installs it to `~/go/bin`, so add that to
   PATH or pass `BACKLOG=~/go/bin/charlotte-backlog`.
 - Parallel component builders work in git worktrees under `.claude/worktrees/`: see the

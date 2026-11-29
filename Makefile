@@ -4,12 +4,23 @@ SHELL := /usr/bin/env bash
 .SHELLFLAGS := -euo pipefail -c
 .DEFAULT_GOAL := help
 
-NODE ?= node
-NPM ?= npm
 NODE_MIN_MAJOR := 24
 
 # Tools are installed here at pinned versions and never taken from PATH.
 LOCALBIN ?= $(CURDIR)/bin
+
+# Node is pinned by .node-version (which Renovate updates) and installed into
+# LOCALBIN from nodejs.org with its published SHA-256 checked, so every machine
+# and CI run the same Node whatever the system has.
+NODE_VERSION := $(shell cat $(CURDIR)/.node-version)
+NODE_OS := $(shell uname -s | tr '[:upper:]' '[:lower:]')
+NODE_ARCH := $(subst x86_64,x64,$(subst aarch64,arm64,$(shell uname -m)))
+NODE_DIST := node-v$(NODE_VERSION)-$(NODE_OS)-$(NODE_ARCH)
+NODE_DIR := $(LOCALBIN)/$(NODE_DIST)
+NODE ?= $(NODE_DIR)/bin/node
+NPM ?= $(NODE_DIR)/bin/npm
+# pnpm, Trunk and package scripts start node from PATH, so the pinned one goes first.
+export PATH := $(NODE_DIR)/bin:$(PATH)
 
 # renovate: datasource=npm depName=pnpm
 PNPM_VERSION ?= 12.23.0
@@ -91,7 +102,7 @@ help: ## Show this help.
 		/^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) }' $(MAKEFILE_LIST)
 
 .PHONY: check-node
-check-node: ## Verify the Node.js version is supported.
+check-node: | $(NODE) ## Verify the pinned Node.js is installed and supported.
 	@major="$$($(NODE) -p 'process.versions.node.split(".")[0]')"; \
 	[ "$$major" -ge $(NODE_MIN_MAJOR) ] || { \
 		echo "Node >= $(NODE_MIN_MAJOR) required, found $$($(NODE) -v)"; exit 1; \
@@ -243,11 +254,23 @@ RENOVATE_VERSION ?= 45.4.0
 $(LOCALBIN):
 	mkdir -p "$@"
 
-$(PNPM): | $(LOCALBIN)
+# Downloads the official Node build and checks it against nodejs.org's SHASUMS256.txt.
+$(NODE): | $(LOCALBIN)
+	@echo "installing Node $(NODE_VERSION) ($(NODE_OS)-$(NODE_ARCH))"
+	@tmp="$$(mktemp -d "$(LOCALBIN)/node-download.XXXXXX")" && \
+	trap 'rm -rf "$$tmp"' EXIT && \
+	base="https://nodejs.org/dist/v$(NODE_VERSION)" && \
+	curl -fsSL --max-time 300 -o "$$tmp/$(NODE_DIST).tar.gz" "$$base/$(NODE_DIST).tar.gz" && \
+	curl -fsSL --max-time 60 -o "$$tmp/SHASUMS256.txt" "$$base/SHASUMS256.txt" && \
+	( cd "$$tmp" && grep " $(NODE_DIST).tar.gz$$" SHASUMS256.txt | shasum -a 256 -c - >/dev/null ) && \
+	tar -xzf "$$tmp/$(NODE_DIST).tar.gz" -C "$(LOCALBIN)" && \
+	[ -x "$@" ] || { echo "Node $(NODE_VERSION) install failed"; exit 1; }
+
+$(PNPM): | $(NODE)
 	$(call npm-install-tool,$(PNPM),pnpm,$(PNPM_VERSION),pnpm)
 
-$(TRUNK): | $(LOCALBIN)
+$(TRUNK): | $(NODE)
 	$(call npm-install-tool,$(TRUNK),@trunkio/launcher,$(TRUNK_LAUNCHER_VERSION),trunk)
 
 .PHONY: tools
-tools: $(PNPM) $(TRUNK) ## Install all pinned tools into LOCALBIN.
+tools: $(NODE) $(PNPM) $(TRUNK) ## Install all pinned tools (Node, pnpm, Trunk) into LOCALBIN.

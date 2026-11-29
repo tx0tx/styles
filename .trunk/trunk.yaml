@@ -25,6 +25,9 @@ lint:
         - tasks/backlog/**
         # release-please writes the changelogs.
         - "**/CHANGELOG.md"
+        # Copied verbatim from Charlotte; kept identical to the source.
+        - .claude/rules/definition-of-done.md
+        - .claude/rules/definition-of-ready.md
   enabled:
     - biome@2.6.9
     - actionlint@1.7.11
