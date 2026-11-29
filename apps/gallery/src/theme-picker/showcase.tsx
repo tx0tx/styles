@@ -46,7 +46,8 @@ import {
   useToast,
 } from "@jplimack/styles";
 import { useState } from "react";
-import type { Direction } from "./directions.ts";
+import type { Picks } from "./candidates.ts";
+import { themeScopeProps } from "./theme-spec.ts";
 
 const ENVIRONMENTS = [
   { value: "production", label: "Production" },
@@ -116,7 +117,7 @@ function ToastButton() {
 
 function Overlays({ container }: { container: HTMLElement | null }) {
   return (
-    <div className="sl-row">
+    <div className="pk-row">
       <Dialog>
         <DialogTrigger render={<Button variant="outline" tone="neutral" />}>
           Open dialog
@@ -145,7 +146,7 @@ function Overlays({ container }: { container: HTMLElement | null }) {
             <DrawerDescription>Choose when we email you about releases.</DrawerDescription>
           </DrawerHeader>
           <DrawerBody>
-            <div className="sl-stack">
+            <div className="pk-stack">
               <Switch defaultChecked>Deploy finished</Switch>
               <Switch>Build failed</Switch>
               <Switch defaultChecked>Weekly summary</Switch>
@@ -162,38 +163,34 @@ function Overlays({ container }: { container: HTMLElement | null }) {
   );
 }
 
-function Hero({ compact }: { compact: boolean }) {
+function ReleaseHeader({ compact }: { compact: boolean }) {
   return (
-    <section className="sl-hero" aria-labelledby={compact ? undefined : "sl-hero-title"}>
-      <div className="sl-hero__copy">
-        <Badge tone="accent" variant="soft" dot>
-          Release 4.12
-        </Badge>
-        <h2 className="sl-hero__title" id={compact ? undefined : "sl-hero-title"}>
-          Ready for production
-        </h2>
-        <p className="sl-hero__lead">
-          All 212 checks passed. Two services still wait for a person to approve the rollout.
-        </p>
-        <div className="sl-row">
-          <Button size="lg">Deploy to production</Button>
-          <Button size="lg" variant="outline" tone="neutral">
+    <section className="pk-header" aria-labelledby={compact ? undefined : "pk-header-title"}>
+      <Badge tone="accent" variant="soft" dot>
+        Release 4.12
+      </Badge>
+      <h2 className="pk-header__title" id={compact ? undefined : "pk-header-title"}>
+        Ready for production
+      </h2>
+      <p className="pk-header__lead">
+        All 212 checks passed. Two services still wait for a person to approve the rollout, and 14
+        of 16 regions are already green.
+      </p>
+      {compact ? null : (
+        <div className="pk-row">
+          <Button>Deploy to production</Button>
+          <Button variant="outline" tone="neutral">
             Preview changes
           </Button>
         </div>
-      </div>
-      <div className="sl-hero__gauge">
-        <span className="sl-hero__number">87%</span>
-        <Progress value={87} label="Rollout health" size="lg" />
-        <p className="sl-hero__caption">14 of 16 regions are green.</p>
-      </div>
+      )}
     </section>
   );
 }
 
 function ButtonRow() {
   return (
-    <div className="sl-row">
+    <div className="pk-row">
       <Button>Deploy</Button>
       <Button variant="soft">Schedule</Button>
       <Button variant="outline" tone="neutral">
@@ -213,12 +210,12 @@ function ButtonRow() {
 
 function Stats({ count }: { count: number }) {
   return (
-    <div className="sl-grid sl-grid--stats">
+    <div className="pk-grid pk-grid--stats">
       {STATS.slice(0, count).map((stat) => (
-        <Card key={stat.label} variant="outline" className="sl-stat">
+        <Card key={stat.label} variant="outline" className="pk-stat">
           <CardContent>
-            <p className="sl-stat__label">{stat.label}</p>
-            <p className="sl-stat__value">{stat.value}</p>
+            <p className="pk-stat__label">{stat.label}</p>
+            <p className="pk-stat__value">{stat.value}</p>
             <Badge tone={stat.tone} variant="soft" size="sm">
               {stat.trend} vs last week
             </Badge>
@@ -238,7 +235,7 @@ function FormCard({ container, compact }: { container: HTMLElement | null; compa
         <CardDescription>Applies to the next release of api-gateway.</CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="sl-stack sl-stack--form">
+        <div className="pk-stack pk-stack--form">
           <Field>
             {(control) => (
               <>
@@ -262,13 +259,15 @@ function FormCard({ container, compact }: { container: HTMLElement | null; compa
               </>
             )}
           </Field>
-          <Slider
-            label="Traffic share"
-            showValue
-            defaultValue={35}
-            format={{ style: "unit", unit: "percent" }}
-          />
-          <div className="sl-stack">
+          {compact ? null : (
+            <Slider
+              label="Traffic share"
+              showValue
+              defaultValue={35}
+              format={{ style: "unit", unit: "percent" }}
+            />
+          )}
+          <div className="pk-stack">
             <Checkbox defaultChecked>Run database migrations first</Checkbox>
             {compact ? null : <Checkbox>Notify the on-call channel</Checkbox>}
             <Switch defaultChecked>Roll back automatically on errors</Switch>
@@ -287,12 +286,12 @@ function FormCard({ container, compact }: { container: HTMLElement | null; compa
 
 function DeployList() {
   return (
-    <ul className="sl-list" aria-label="Recent deploys">
+    <ul className="pk-list" aria-label="Recent deploys">
       {DEPLOYS.map((deploy) => (
-        <li key={deploy.id} className="sl-list__row">
-          <span className="sl-list__name">{deploy.name}</span>
-          <span className="sl-list__detail">{deploy.detail}</span>
-          <span className="sl-list__time">{deploy.time}</span>
+        <li key={deploy.id} className="pk-list__row">
+          <span className="pk-list__name">{deploy.name}</span>
+          <span className="pk-list__detail">{deploy.detail}</span>
+          <span className="pk-list__time">{deploy.time}</span>
           <Badge tone={deploy.tone} variant="soft" size="sm" dot>
             {deploy.status}
           </Badge>
@@ -302,7 +301,7 @@ function DeployList() {
   );
 }
 
-function ActivityCard() {
+function ActivityCard({ compact }: { compact: boolean }) {
   return (
     <Card variant="outline">
       <CardContent>
@@ -318,10 +317,12 @@ function ActivityCard() {
           <TabsPanel value="checks">212 of 212 checks passed in 6m 40s.</TabsPanel>
           <TabsPanel value="people">Mara, Teo, Ines and Ravi can approve this release.</TabsPanel>
         </Tabs>
-        <div className="sl-progress-stack">
-          <Progress value={64} label="Build cache warmed" showValue />
-          <Progress value={92} tone="warning" label="Storage used" showValue />
-        </div>
+        {compact ? null : (
+          <div className="pk-progress-stack">
+            <Progress value={64} label="Build cache warmed" showValue />
+            <Progress value={92} tone="warning" label="Storage used" showValue />
+          </div>
+        )}
       </CardContent>
     </Card>
   );
@@ -335,7 +336,7 @@ function Alerts({ count }: { count: number }) {
     { tone: "danger", title: "Build failed", text: "web-dashboard exited with code 1." },
   ] as const;
   return (
-    <div className="sl-grid sl-grid--alerts">
+    <div className="pk-grid pk-grid--alerts">
       {alerts.slice(0, count).map((alert) => (
         <Alert key={alert.tone} tone={alert.tone}>
           <AlertTitle>{alert.title}</AlertTitle>
@@ -348,7 +349,7 @@ function Alerts({ count }: { count: number }) {
 
 function Badges() {
   return (
-    <div className="sl-row">
+    <div className="pk-row">
       <Badge>Draft</Badge>
       <Badge tone="accent">New</Badge>
       <Badge tone="success" dot>
@@ -377,52 +378,43 @@ function Badges() {
 }
 
 function SectionTitle({ children }: { children: string }) {
-  return <h3 className="sl-section-title">{children}</h3>;
+  return <h3 className="pk-section-title">{children}</h3>;
 }
 
 export interface ShowcaseProps {
-  direction: Direction;
-  /** The smaller composition used in the four-up comparison. */
+  picks: Picks;
+  /** The smaller composition used when two themes sit side by side. */
   compact?: boolean;
-  /** Paints the direction's page background. Off when an ancestor already does. */
-  paint?: boolean;
 }
 
-/** The same product screen, built only from library components, wearing one direction. */
-export function Showcase({ direction, compact = false, paint = true }: ShowcaseProps) {
+/** The same product screen, built only from library components, wearing one theme. */
+export function Showcase({ picks, compact = false }: ShowcaseProps) {
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
-  const classes = [
-    direction.className,
-    paint ? "sl-paint" : "",
-    "sl-stage",
-    compact ? "sl-stage--compact" : "",
-  ];
+  const scope = themeScopeProps(picks);
   return (
     <ToastProvider>
-      <div className={classes.filter(Boolean).join(" ")} data-direction={direction.id}>
-        <Hero compact={compact} />
-        <SectionTitle>Buttons</SectionTitle>
-        <ButtonRow />
-        <SectionTitle>This week</SectionTitle>
-        <Stats count={compact ? 2 : 3} />
-        <div className={compact ? "sl-stack sl-stack--wide" : "sl-grid sl-grid--split"}>
-          <FormCard container={portalRoot} compact={compact} />
-          <ActivityCard />
+      {/* Everything, overlays included, lives inside the scope so it inherits the theme. */}
+      <div {...scope} className={`pk-scope ${scope.className}`}>
+        <div className={compact ? "pk-stage pk-stage--compact" : "pk-stage"}>
+          <ReleaseHeader compact={compact} />
+          <ButtonRow />
+          <Badges />
+          <Stats count={compact ? 2 : 3} />
+          <div className={compact ? "pk-stack pk-stack--wide" : "pk-grid pk-grid--split"}>
+            <FormCard container={portalRoot} compact={compact} />
+            <ActivityCard compact={compact} />
+          </div>
+          <Alerts count={compact ? 1 : 4} />
+          {compact ? null : (
+            <>
+              <SectionTitle>Overlays</SectionTitle>
+              <Overlays container={portalRoot} />
+            </>
+          )}
         </div>
-        <SectionTitle>Alerts</SectionTitle>
-        <Alerts count={compact ? 2 : 4} />
-        <SectionTitle>Badges and tags</SectionTitle>
-        <Badges />
-        {compact ? null : (
-          <>
-            <SectionTitle>Overlays</SectionTitle>
-            <Overlays container={portalRoot} />
-          </>
-        )}
+        <div ref={setPortalRoot} className="pk-portal" />
+        {compact ? null : <Toaster container={portalRoot} />}
       </div>
-      {/* Overlays render here so they inherit the direction without being clipped by the stage. */}
-      <div ref={setPortalRoot} className={`${direction.className} sl-portal`} />
-      {compact ? null : <Toaster container={portalRoot} />}
     </ToastProvider>
   );
 }

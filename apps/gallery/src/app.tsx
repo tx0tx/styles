@@ -26,10 +26,10 @@ import {
 import { ComponentPage } from "./pages/component-page.tsx";
 import { TokensPage } from "./pages/tokens-page.tsx";
 import { href, useRoute } from "./router.ts";
-import { findDirection } from "./style-lab/directions.ts";
-import { StyleLabPage } from "./style-lab/style-lab-page.tsx";
-import { useStyleState } from "./style-lab/style-state.ts";
 import { ThemeEditor } from "./theme-editor.tsx";
+import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
+import { ThemePickerPage } from "./theme-picker/theme-picker-page.tsx";
+import { useApplyPickerTheme } from "./theme-picker/use-applied-theme.ts";
 import { ErrorBoundary } from "./ui.tsx";
 
 const brand = jplimack;
@@ -89,10 +89,10 @@ function Navigation({ route, components }: { route: string; components: Componen
       <ul>
         <li>
           <a
-            href={href("/style-lab")}
-            aria-current={route.startsWith("/style-lab") ? "page" : undefined}
+            href={href(PICKER_ROUTE)}
+            aria-current={route.startsWith(PICKER_ROUTE) ? "page" : undefined}
           >
-            Style lab
+            Theme picker
           </a>
         </li>
       </ul>
@@ -131,7 +131,7 @@ function Navigation({ route, components }: { route: string; components: Componen
 }
 
 function Page({ route, previewWidth }: { route: string; previewWidth: string }) {
-  if (route.startsWith("/style-lab")) return <StyleLabPage route={route} />;
+  if (route.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
   if (route === "/") return <BrandOverview brand={brand} />;
   if (route === "/brand/logo") return <BrandLogoPage brand={brand} />;
   if (route === "/brand/colour") return <BrandColourPage brand={brand} />;
@@ -163,11 +163,9 @@ export function App() {
   const [query, setQuery] = useState("");
   const [previewWidth, setPreviewWidth] = useState("100%");
   const [editorOpen, setEditorOpen] = useState(false);
-  const styleState = useStyleState();
-  const chromeDirection =
-    styleState.chrome && !route.startsWith("/style-lab/compare")
-      ? findDirection(styleState.direction)
-      : undefined;
+  useApplyPickerTheme();
+  // Picks live in the query, so a pick must not look like a page change.
+  const path = route.split("?")[0] ?? route;
 
   const needle = query.trim().toLowerCase();
   const components = manifest.components.filter(
@@ -187,13 +185,10 @@ export function App() {
     }
     document.getElementById("main")?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [route]);
+  }, [path]);
 
   return (
-    <div
-      className={chromeDirection ? `g-shell ${chromeDirection.className} sl-paint` : "g-shell"}
-      data-editor-open={editorOpen ? "" : undefined}
-    >
+    <div className="g-shell" data-editor-open={editorOpen ? "" : undefined}>
       <a className="g-skip" href="#main">
         Skip to content
       </a>
@@ -209,7 +204,7 @@ export function App() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
-        <Navigation route={route} components={components} />
+        <Navigation route={path} components={components} />
       </div>
       <div className="g-main">
         <header className="g-topbar">
@@ -236,7 +231,7 @@ export function App() {
           </div>
         </header>
         <main id="main" className="g-content" tabIndex={-1}>
-          <ErrorBoundary key={route}>
+          <ErrorBoundary key={path}>
             <Page route={route} previewWidth={previewWidth} />
           </ErrorBoundary>
         </main>
