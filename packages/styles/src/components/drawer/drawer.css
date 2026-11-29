@@ -53,7 +53,7 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  border: 0 solid var(--jp-color-border);
+  border: 0 solid var(--jp-card-border-color);
   background: var(--jp-color-surface-raised);
   color: var(--jp-color-fg);
   box-shadow: var(--jp-shadow-lg);
@@ -98,21 +98,21 @@
 }
 
 .jp-drawer[data-swipe-direction="left"] {
-  border-right-width: var(--jp-border-width);
+  border-right-width: var(--jp-card-border-width);
 }
 
 .jp-drawer[data-swipe-direction="right"] {
-  border-left-width: var(--jp-border-width);
+  border-left-width: var(--jp-card-border-width);
 }
 
 .jp-drawer[data-swipe-direction="up"] {
-  border-bottom-width: var(--jp-border-width);
+  border-bottom-width: var(--jp-card-border-width);
   border-bottom-left-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
   border-bottom-right-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
 }
 
 .jp-drawer[data-swipe-direction="down"] {
-  border-top-width: var(--jp-border-width);
+  border-top-width: var(--jp-card-border-width);
   border-top-left-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
   border-top-right-radius: var(--jp-drawer-radius, var(--jp-radius-lg));
 }
@@ -149,16 +149,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--jp-space-1);
-  padding-block: var(--jp-space-6) 0;
-  padding-inline: var(--jp-space-6) var(--jp-space-12);
+  padding-block: var(--jp-inset-lg) var(--jp-panel-header-pad-end);
+  padding-inline: var(--jp-inset-lg) var(--jp-space-12);
+  background: var(--jp-panel-header-bg);
+  color: var(--jp-panel-header-fg);
+}
+
+.jp-drawer__header .jp-drawer__description {
+  color: var(--jp-panel-header-muted);
 }
 
 .jp-drawer__title {
   margin: 0;
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
   line-height: var(--jp-leading-lg);
+  text-transform: var(--jp-case-heading);
 }
 
 .jp-drawer__description {
@@ -170,7 +178,7 @@
 
 .jp-drawer__body {
   flex: 1;
-  padding: var(--jp-space-4) var(--jp-space-6);
+  padding: var(--jp-inset-md) var(--jp-inset-lg);
   overflow-y: auto;
   overscroll-behavior: contain;
   font-size: var(--jp-text-sm);
@@ -182,7 +190,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--jp-space-3);
-  padding: var(--jp-space-4) var(--jp-space-6) var(--jp-space-6);
+  padding: var(--jp-inset-md) var(--jp-inset-lg) var(--jp-inset-lg);
 }
 
 .jp-drawer__close {

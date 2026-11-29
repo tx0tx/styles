@@ -64,11 +64,11 @@
   gap: var(--jp-space-2);
 }
 
-/* Start screen */
+/* Start screen: six live previews in a 3 x 2 grid */
 .pk-starts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: var(--jp-space-4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--jp-space-6);
   margin-top: var(--jp-space-6);
 }
 
@@ -76,6 +76,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   overflow: hidden;
   border: var(--jp-border-width) solid var(--jp-color-border-strong);
   border-radius: var(--jp-radius-lg);
@@ -84,6 +85,7 @@
 
 .pk-start:hover {
   border-color: var(--jp-color-fg);
+  box-shadow: 0 0 0 1px var(--jp-color-fg);
 }
 
 .pk-start:has(.pk-start__button:focus-visible) {
@@ -95,9 +97,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--jp-space-1);
-  padding: var(--jp-space-4);
+  padding: var(--jp-space-3) var(--jp-space-4);
   border: 0;
-  background: none;
+  border-bottom: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-surface);
   color: var(--jp-color-fg);
   font: inherit;
   text-align: start;
@@ -108,6 +111,7 @@
   outline: none;
 }
 
+/* The whole tile is the target: the preview is inert and sits under this layer. */
 .pk-start__button::after {
   content: "";
   position: absolute;
@@ -125,31 +129,18 @@
 }
 
 .pk-start__preview {
-  margin-top: auto;
-  border-top: var(--jp-border-width) solid var(--jp-color-border);
-}
-
-.pk-start__sample {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--jp-space-2);
-  padding: var(--jp-space-4);
 }
 
-.pk-start__title {
-  font-family: var(--jp-font-display);
-  font-size: var(--jp-text-2xl);
-  font-weight: var(--jp-weight-semibold);
-  letter-spacing: -0.01em;
-  line-height: var(--jp-leading-2xl);
+/* A preview shorter than its card still paints the theme to the card's edge. */
+.pk-start__preview > .pk-scope {
+  flex: 1;
 }
 
-.pk-start__figures {
-  color: var(--jp-color-fg-muted);
-  font-family: var(--pk-figures, var(--jp-font-sans));
-  font-size: var(--jp-text-sm);
-  font-variant-numeric: tabular-nums;
+.pk-plain {
+  margin-top: var(--jp-space-6);
 }
 
 /* Progress */
@@ -310,16 +301,16 @@
   font-size: var(--jp-text-lg);
 }
 
-/* Themed regions */
+/*
+ * Themed regions. The scope paints the page the way a consumer's <body> would; everything inside
+ * is library components wearing the theme's character tokens, so layout is the only thing
+ * written here. Gaps follow --jp-density through the library's inset tokens.
+ */
 .pk-scope {
   background: var(--jp-color-bg);
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
-}
-
-.g-content .pk-scope p {
-  max-width: none;
-  margin: 0;
+  font-weight: var(--jp-weight-body);
 }
 
 .pk-portal {
@@ -327,165 +318,44 @@
 }
 
 .pk-stage {
-  --_gap: calc(var(--jp-space-5) * var(--jp-density));
-
   display: flex;
   flex-direction: column;
-  gap: var(--_gap);
-  padding: calc(var(--jp-space-8) * var(--jp-density));
-}
-
-.pk-stage--compact {
-  --_gap: calc(var(--jp-space-4) * var(--jp-density));
-
-  padding: calc(var(--jp-space-5) * var(--jp-density));
-}
-
-.pk-stage--compact .jp-card {
-  --jp-card-padding: calc(var(--jp-space-4) * var(--jp-density));
-}
-
-.pk-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: calc(var(--jp-space-3) * var(--jp-density));
-}
-
-.g-content .pk-stage h2.pk-header__title {
-  margin: 0;
-  font-family: var(--jp-font-display);
-  font-size: var(--jp-text-3xl);
-  font-weight: var(--jp-weight-semibold);
-  letter-spacing: -0.015em;
-  line-height: var(--jp-leading-3xl);
-  text-wrap: balance;
-}
-
-.g-content .pk-stage p.pk-header__lead {
-  max-width: 34rem;
-  color: var(--jp-color-fg-muted);
-  line-height: var(--jp-leading-md);
+  gap: calc(var(--jp-inset-md) * 1.25);
+  padding: var(--jp-inset-lg);
 }
 
 .pk-stack {
   display: grid;
-  gap: var(--jp-space-3);
+  gap: var(--jp-inset-sm);
   justify-items: start;
 }
 
 .pk-stack--wide {
   justify-items: stretch;
-  gap: var(--_gap);
+  gap: calc(var(--jp-inset-md) * 1.25);
 }
 
 .pk-stack--form {
-  gap: calc(var(--jp-space-5) * var(--jp-density));
+  gap: var(--jp-inset-md);
   justify-items: stretch;
 }
 
 .pk-grid {
   display: grid;
-  gap: var(--jp-space-4);
+  gap: var(--jp-inset-md);
 }
 
 .pk-grid--stats {
-  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 }
 
 .pk-grid--alerts {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
 .pk-grid--split {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: start;
-}
-
-.g-content .pk-stage h3.pk-section-title {
-  margin: var(--jp-space-2) 0 0;
-  font-family: var(--jp-font-display);
-  font-size: var(--jp-text-lg);
-}
-
-.g-content .pk-stat p {
-  margin: 0;
-}
-
-.pk-stat__label {
-  color: var(--jp-color-fg-muted);
-  font-size: var(--jp-text-sm);
-}
-
-.g-content .pk-stat p.pk-stat__value {
-  margin-block: var(--jp-space-1) var(--jp-space-2);
-  font-family: var(--pk-figures, var(--jp-font-sans));
-  font-size: var(--jp-text-3xl);
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--jp-weight-semibold);
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.pk-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pk-list__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto;
-  align-items: center;
-  gap: var(--jp-space-3);
-  padding: calc(var(--jp-space-3) * var(--jp-density)) 0;
-  border-top: var(--jp-border-width) solid var(--jp-color-border);
-  font-size: var(--jp-text-sm);
-}
-
-.pk-list__row:first-child {
-  border-top: 0;
-}
-
-.pk-list__name {
-  overflow: hidden;
-  font-weight: var(--jp-weight-semibold);
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pk-list__detail,
-.pk-list__time {
-  color: var(--jp-color-fg-muted);
-  font-size: var(--jp-text-xs);
-}
-
-.pk-list__time {
-  font-family: var(--pk-figures, var(--jp-font-sans));
-  font-variant-numeric: tabular-nums;
-}
-
-.pk-stage--compact .pk-list__row {
-  grid-template-columns: minmax(0, 1fr) auto auto;
-}
-
-.pk-stage--compact .pk-list__detail {
-  display: none;
-}
-
-.pk-progress-stack {
-  display: grid;
-  gap: var(--jp-space-4);
-  margin-top: var(--jp-space-5);
-}
-
-/* Overlays render inside .g-content, so undo its heading rules for the toast title. */
-.pk-portal .jp-toast__title {
-  font-family: var(--jp-font-sans);
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-semibold);
-  letter-spacing: 0;
-  line-height: var(--jp-leading-sm);
 }
 
 /* Results */
@@ -639,7 +509,14 @@
   }
 }
 
+@media (max-width: 80rem) {
+  .pk-starts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 64rem) {
+  .pk-starts,
   .pk-duel,
   .pk-exports {
     grid-template-columns: 1fr;

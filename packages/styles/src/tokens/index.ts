@@ -3,6 +3,7 @@ export {
   CONTRAST_PAIRS,
   HUES,
   type HueName,
+  NON_TEXT_CONTRAST_PAIRS,
   PREFIX,
   RAMP_STEPS,
   type RampStep,

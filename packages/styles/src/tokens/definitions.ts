@@ -107,13 +107,13 @@ export const SEMANTIC_COLORS: Record<string, SemanticColor> = {
   fg: { value: ["neutral-950", "neutral-50"], description: "Primary text." },
   "fg-muted": { value: ["neutral-600", "neutral-400"], description: "Secondary text." },
   "fg-subtle": {
-    value: ["neutral-500", "neutral-500"],
-    description: "Placeholder and disabled text.",
+    value: ["neutral-600", "neutral-400"],
+    description: "Placeholder and disabled text. Meets 4.5:1 on every page and panel surface.",
   },
   border: { value: ["neutral-200", "neutral-800"], description: "Default borders and dividers." },
   "border-strong": {
-    value: ["neutral-400", "neutral-600"],
-    description: "Input borders and emphasis.",
+    value: ["neutral-500", "neutral-500"],
+    description: "Input borders and emphasis. Meets 3:1 on every page and panel surface.",
   },
   accent: { value: ["accent-600", "accent-500"], description: "Solid brand fill." },
   "accent-hover": { value: ["accent-700", "accent-400"], description: "Hovered solid brand fill." },
@@ -127,7 +127,10 @@ export const SEMANTIC_COLORS: Record<string, SemanticColor> = {
     value: ["accent-700", "accent-300"],
     description: "Brand-coloured text and links.",
   },
-  ring: { value: ["accent-500", "accent-400"], description: "Focus ring." },
+  ring: {
+    value: ["accent-600", "accent-400"],
+    description: "Focus ring. Meets 3:1 on every page and panel surface.",
+  },
   backdrop: { value: ["neutral-950", "neutral-950"], description: "Scrim behind overlays." },
   ...statusColors("success"),
   ...statusColors("warning"),
@@ -150,6 +153,10 @@ export const CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = 
   ["accent-subtle-fg", "accent-subtle"],
   ["accent-text", "bg"],
   ["accent-text", "surface"],
+  ["fg-subtle", "bg"],
+  ["fg-subtle", "bg-subtle"],
+  ["fg-subtle", "surface"],
+  ["fg-subtle", "surface-raised"],
   ...STATUSES.flatMap(
     (s) =>
       [
@@ -157,6 +164,14 @@ export const CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = 
         [`${s}-subtle-fg`, `${s}-subtle`],
       ] as const,
   ),
+];
+
+const PANEL_SURFACES = ["bg", "bg-subtle", "bg-muted", "surface", "surface-raised"] as const;
+
+/** Control borders and the focus ring must reach 3:1 (WCAG 1.4.11) on every surface they sit on. */
+export const NON_TEXT_CONTRAST_PAIRS: ReadonlyArray<readonly [fg: string, bg: string]> = [
+  ...PANEL_SURFACES.map((surface) => ["border-strong", surface] as const),
+  ...[...PANEL_SURFACES, "accent-subtle"].map((surface) => ["ring", surface] as const),
 ];
 
 /** Categorical chart colours as `[hue, light step, dark step]`. Order maximises adjacent contrast. */
@@ -184,6 +199,20 @@ export const FONTS: Record<string, ScalarToken> = {
     description: "Interface and body text.",
   },
   "font-display": { value: "var(--jp-font-sans)", description: "Headlines and heroes." },
+  "font-heading": {
+    value: "var(--jp-font-display)",
+    description:
+      "Headings, page titles and card, dialog and drawer titles. Follows font-display unless set.",
+  },
+  "font-label": {
+    value: "var(--jp-font-sans)",
+    description: "Buttons, badges, tags, tabs, table heads and field labels.",
+  },
+  "font-numeric": {
+    value: "inherit",
+    description:
+      "Figures in stats and numeric table cells. inherit keeps the surrounding font; set a mono face for tabular figures.",
+  },
   "font-serif": {
     value: 'ui-serif, Georgia, Cambria, "Times New Roman", serif',
     description: "Long-form accents.",
@@ -233,7 +262,8 @@ export const SCALARS: Record<string, ScalarToken> = {
   "radius-full": { value: "9999px", description: "Pills and avatars." },
   density: {
     value: "1",
-    description: "Control height multiplier. 0.85 is compact, 1.15 is comfortable.",
+    description:
+      "Control height multiplier, and the scale for inset-sm/md/lg paddings. 0.85 is compact, 1.15 is comfortable.",
   },
   "control-sm": { value: "calc(2rem * var(--jp-density))", description: "Small control height." },
   "control-md": {
@@ -267,6 +297,127 @@ export const SCALARS: Record<string, ScalarToken> = {
   "container-md": { value: "48rem", description: "Forms and articles." },
   "container-lg": { value: "64rem", description: "Default page width." },
   "container-xl": { value: "80rem", description: "Wide dashboards." },
+};
+
+/**
+ * Character tokens: the knobs that make one component set read as different products. Every
+ * default reproduces the library's base look; a theme changes weight, case, rules, card
+ * construction and selection emphasis without touching component CSS.
+ */
+export const CHARACTER: Record<string, ScalarToken> = {
+  "weight-body": { value: "var(--jp-weight-regular)", description: "Body text weight." },
+  "weight-heading": {
+    value: "var(--jp-weight-semibold)",
+    description: "Headings, card titles, dialog titles and stat figures.",
+  },
+  "weight-label": {
+    value: "var(--jp-weight-medium)",
+    description: "Buttons, badges, tags, tabs, nav items and field labels.",
+  },
+  "weight-strong": {
+    value: "var(--jp-weight-semibold)",
+    description: "Emphasis inside components: table heads, sidebar section titles, alert titles.",
+  },
+  "tracking-heading": { value: "normal", description: "Letter spacing of headings." },
+  "tracking-label": {
+    value: "normal",
+    description: "Letter spacing of labels. Open it up (0.06em) when case-label is uppercase.",
+  },
+  "case-heading": {
+    value: "none",
+    description: "text-transform of headings: none or uppercase.",
+  },
+  "case-label": {
+    value: "none",
+    description:
+      "text-transform of labels (buttons, badges, tabs, table heads): none or uppercase.",
+  },
+  "scale-heading": {
+    value: "1",
+    description:
+      "Multiplier on Heading and PageHeader sizes. Above 1 widens the contrast between headings and body.",
+  },
+  "scale-label": {
+    value: "1",
+    description: "Multiplier on label font size. Use about 0.85 with uppercase labels.",
+  },
+  "heading-color": { value: "var(--jp-color-fg)", description: "Colour of headings." },
+  "border-width-control": {
+    value: "var(--jp-border-width)",
+    description: "Border width of buttons, inputs, selects, textareas and toggles.",
+  },
+  "rule-width": {
+    value: "var(--jp-border-width)",
+    description: "Emphasis rules: table header underline, navbar and sidebar edges, tab tracks.",
+  },
+  "rule-color": { value: "var(--jp-color-border)", description: "Colour of emphasis rules." },
+  "rule-style": {
+    value: "solid",
+    description: "Line style of rules and row dividers: solid, dotted or dashed.",
+  },
+  "indicator-width": {
+    value: "2px",
+    description: "Thickness of the active-tab and current-link underline.",
+  },
+  "card-border-color": {
+    value: "var(--jp-color-border)",
+    description: "Border colour of outline cards, stats, tables, dialogs and drawers.",
+  },
+  "card-border-width": {
+    value: "var(--jp-border-width)",
+    description: "Border width of cards, stats, tables, alerts, dialogs and drawers.",
+  },
+  "card-bg": {
+    value: "var(--jp-color-surface)",
+    description: "Fill of cards and stats. A tint gives a colour field.",
+  },
+  "card-shadow": {
+    value: "none",
+    description: "Resting shadow of outline cards and stats.",
+  },
+  "panel-header-bg": {
+    value: "transparent",
+    description: "Fill behind card, dialog and drawer headers. A solid colour makes a header band.",
+  },
+  "panel-header-fg": {
+    value: "inherit",
+    description: "Title colour in panel headers. Pair it with panel-header-bg.",
+  },
+  "panel-header-muted": {
+    value: "var(--jp-color-fg-muted)",
+    description: "Description colour in panel headers. Pair it with panel-header-bg.",
+  },
+  "panel-header-pad-end": {
+    value: "0",
+    description: "Padding under a panel header. Give a header band room below its text.",
+  },
+  "radius-button": { value: "var(--jp-radius-md)", description: "Buttons and toggles." },
+  "radius-badge": { value: "var(--jp-radius-full)", description: "Badges and stat deltas." },
+  "selected-bg": {
+    value: "var(--jp-color-accent-subtle)",
+    description:
+      "Fill of the selected or current item in navs, sidebars and toggles. Tint is quiet; the solid accent is loud.",
+  },
+  "selected-fg": {
+    value: "var(--jp-color-accent-subtle-fg)",
+    description: "Text on the selected item. Pair it with selected-bg.",
+  },
+  "selected-indicator": {
+    value: "var(--jp-color-accent)",
+    description: "Colour of the active-tab and current-link underline.",
+  },
+  "inset-sm": {
+    value: "calc(var(--jp-space-3) * var(--jp-density))",
+    description: "Compact padding that follows density: table rows, alerts, list rows.",
+  },
+  "inset-md": {
+    value: "calc(var(--jp-space-4) * var(--jp-density))",
+    description: "Standard padding that follows density: table cells, stats, dialog bodies.",
+  },
+  "inset-lg": {
+    value: "calc(var(--jp-space-6) * var(--jp-density))",
+    description: "Generous padding that follows density: cards, dialogs and drawers.",
+  },
 };
 
 export const BREAKPOINTS: Record<string, string> = {

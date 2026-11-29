@@ -2,7 +2,7 @@
 id: T-0029
 title: Make card border, shadow and fill themeable tokens
 kind: feature
-state: draft
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 A theme can choose hairline, flat or soft elevation through createTheme without component overrides.
+
+## Evidence
+- Character token layer and contrast fixes, 2026-11-29: `NON_TEXT_CONTRAST_PAIRS` and the new token tests in `packages/styles/src/theme/theme.test.tsx`; make test (1865), test-consumers, pack-check and lint passed before commit.

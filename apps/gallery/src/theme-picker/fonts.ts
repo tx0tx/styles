@@ -4,11 +4,11 @@ import { fontsHref } from "./theme-spec.ts";
 const FONTS_LINK_ID = "theme-picker-fonts";
 
 /**
- * Keeps one Google Fonts stylesheet in the head, listing only the families the given pairings
+ * Keeps one Google Fonts stylesheet in the head, listing only the families the given type candidates
  * use. The picker is the only page that adds it; a shipped theme would install `@fontsource`.
  */
-export function useGoogleFonts(pairingIds: readonly string[]): void {
-  const href = fontsHref(pairingIds);
+export function useGoogleFonts(typeIds: readonly string[]): void {
+  const href = fontsHref(typeIds);
   useEffect(() => {
     if (!href) return;
     let link = document.getElementById(FONTS_LINK_ID) as HTMLLinkElement | null;

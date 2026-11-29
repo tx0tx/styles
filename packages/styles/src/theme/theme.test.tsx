@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { ThemeToggle } from "../components/theme-toggle/theme-toggle.tsx";
-import { CONTRAST_PAIRS } from "../tokens/definitions.ts";
+import { CONTRAST_PAIRS, NON_TEXT_CONTRAST_PAIRS } from "../tokens/definitions.ts";
 import { contrastRatio } from "./color.ts";
 import { checkContrast, createTheme } from "./create-theme.ts";
 import { resolveSemantic } from "./resolve.ts";
@@ -19,6 +19,66 @@ describe("default tokens", () => {
       ),
     })).filter(({ ratio }) => ratio < 4.5);
     expect(failures).toEqual([]);
+  });
+});
+
+describe("default control tokens", () => {
+  const ratio = (scheme: "light" | "dark", foreground: string, background: string) =>
+    contrastRatio(resolveSemantic(foreground, scheme), resolveSemantic(background, scheme));
+
+  it.each(["light", "dark"] as const)(
+    "draws control borders at 3:1 or more on every surface in %s",
+    (scheme) => {
+      const surfaces = ["bg", "bg-subtle", "bg-muted", "surface", "surface-raised"];
+      const weakest = Math.min(
+        ...surfaces.map((surface) => ratio(scheme, "border-strong", surface)),
+      );
+      expect(weakest).toBeGreaterThanOrEqual(3);
+    },
+  );
+
+  it.each(["light", "dark"] as const)("keeps placeholder text at 4.5:1 or more in %s", (scheme) => {
+    const surfaces = ["bg", "bg-subtle", "surface", "surface-raised"];
+    const weakest = Math.min(...surfaces.map((surface) => ratio(scheme, "fg-subtle", surface)));
+    expect(weakest).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(["light", "dark"] as const)(
+    "keeps the focus ring at 3:1 or more on every surface token in %s",
+    (scheme) => {
+      const failures = NON_TEXT_CONTRAST_PAIRS.filter(([foreground]) => foreground === "ring")
+        .map(([foreground, background]) => ({
+          pair: `${foreground} on ${background}`,
+          ratio: ratio(scheme, foreground, background),
+        }))
+        .filter((entry) => entry.ratio < 3);
+      expect(failures).toEqual([]);
+    },
+  );
+
+  it("keeps the ring above 3:1 for any accent hue", () => {
+    const hues = Array.from({ length: 24 }, (_, index) => index * 15);
+    const failing = hues.filter((hue) =>
+      checkContrast({ accent: { hue, chroma: 1.3 } }).some((issue) => issue.foreground === "ring"),
+    );
+    expect(failing).toEqual([]);
+  });
+});
+
+describe("character tokens", () => {
+  it("accepts overrides for character tokens and typed font options", () => {
+    const theme = createTheme({
+      name: "swiss",
+      fonts: { heading: "Inter Tight", numeric: "monospace" },
+      tokens: { "weight-heading": "800", "case-label": "uppercase", "rule-width": "3px" },
+    });
+    expect(theme.style).toMatchObject({
+      "--jp-font-heading": "Inter Tight",
+      "--jp-font-numeric": "monospace",
+      "--jp-weight-heading": "800",
+      "--jp-case-label": "uppercase",
+      "--jp-rule-width": "3px",
+    });
   });
 });
 

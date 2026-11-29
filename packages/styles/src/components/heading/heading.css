@@ -1,8 +1,10 @@
 .jp-heading {
   margin: 0;
-  color: var(--jp-color-fg);
-  font-family: var(--jp-font-display);
-  font-weight: var(--jp-heading-weight, var(--jp-weight-semibold));
+  color: var(--jp-heading-color);
+  font-family: var(--jp-font-heading);
+  font-weight: var(--jp-heading-weight, var(--jp-weight-heading));
+  letter-spacing: var(--jp-tracking-heading);
+  text-transform: var(--jp-case-heading);
 }
 
 .jp-heading[data-balance] {
@@ -10,46 +12,46 @@
 }
 
 .jp-heading[data-size="md"] {
-  font-size: var(--jp-text-md);
-  line-height: var(--jp-leading-md);
+  font-size: calc(var(--jp-text-md) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-md) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="lg"] {
-  font-size: var(--jp-text-lg);
-  line-height: var(--jp-leading-lg);
+  font-size: calc(var(--jp-text-lg) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-lg) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="xl"] {
-  font-size: var(--jp-text-xl);
-  line-height: var(--jp-leading-xl);
+  font-size: calc(var(--jp-text-xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="2xl"] {
-  font-size: var(--jp-text-2xl);
-  line-height: var(--jp-leading-2xl);
+  font-size: calc(var(--jp-text-2xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-2xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="3xl"] {
-  font-size: var(--jp-text-3xl);
-  line-height: var(--jp-leading-3xl);
+  font-size: calc(var(--jp-text-3xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-3xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="4xl"] {
-  font-size: var(--jp-text-4xl);
-  line-height: var(--jp-leading-4xl);
+  font-size: calc(var(--jp-text-4xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-4xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="5xl"] {
-  font-size: var(--jp-text-5xl);
-  line-height: var(--jp-leading-5xl);
+  font-size: calc(var(--jp-text-5xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-5xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="6xl"] {
-  font-size: var(--jp-text-6xl);
-  line-height: var(--jp-leading-6xl);
+  font-size: calc(var(--jp-text-6xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-6xl) * var(--jp-scale-heading));
 }
 
 .jp-heading[data-size="7xl"] {
-  font-size: var(--jp-text-7xl);
-  line-height: var(--jp-leading-7xl);
+  font-size: calc(var(--jp-text-7xl) * var(--jp-scale-heading));
+  line-height: calc(var(--jp-leading-7xl) * var(--jp-scale-heading));
 }

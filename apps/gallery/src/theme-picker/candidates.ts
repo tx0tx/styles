@@ -1,20 +1,11 @@
-import type { TokenName } from "@jplimack/styles/tokens";
-
-/** A ramp reference such as `neutral-100`; resolved per scheme into a `light-dark()` pair. */
-export type RampRef =
-  `${"neutral" | "accent" | "success" | "warning" | "danger" | "info"}-${number}`;
-export type SchemePair = readonly [light: RampRef, dark: RampRef];
-export type ColourOverrides = Partial<Record<TokenName, SchemePair>>;
-export type ScalarOverrides = Partial<Record<TokenName, string>>;
-
 export const AXIS_IDS = [
-  "pairing",
-  "neutral",
-  "accent",
-  "radius",
+  "mood",
+  "type",
+  "shape",
+  "structure",
+  "accentUse",
   "density",
-  "elevation",
-  "surface",
+  "accent",
 ] as const;
 export type AxisId = (typeof AXIS_IDS)[number];
 
@@ -38,59 +29,93 @@ export interface Axis {
 
 export const AXES: readonly Axis[] = [
   {
-    id: "pairing",
-    title: "Typeface",
-    question: "Which typeface reads better?",
+    id: "mood",
+    title: "Mood",
+    question: "Which mood?",
     candidates: [
-      { id: "inter", label: "Inter", detail: "The library default. Neutral and very legible." },
-      { id: "geist", label: "Geist", detail: "Geist with Geist Mono. Exact, a little technical." },
+      { id: "paper", label: "Ink on paper", detail: "White page, black ink. Nothing else." },
+      { id: "midnight", label: "Midnight", detail: "Blue-black product UI with crisp lines." },
+      { id: "mono", label: "Monochrome", detail: "Grey-black and off-white. Colour is rationed." },
       {
-        id: "plex",
-        label: "IBM Plex Sans",
-        detail: "Plex Sans with Plex Mono. Figures set in mono.",
-      },
-      {
-        id: "source-serif",
-        label: "Source Serif 4",
-        detail: "Serif headings over Public Sans. Editorial.",
-      },
-      {
-        id: "instrument",
-        label: "Instrument Sans",
-        detail: "Humanist and slightly narrow. Friendly without being soft.",
+        id: "warm",
+        label: "Warm colour field",
+        detail: "Ivory and umber. Room for colour fields.",
       },
     ],
   },
   {
-    id: "neutral",
-    title: "Neutrals",
-    question: "Which temperature of grey?",
+    id: "type",
+    title: "Type",
+    question: "Which type personality?",
     candidates: [
-      { id: "cool", label: "Cool", detail: "Slate-blue greys." },
-      { id: "neutral", label: "Neutral", detail: "Almost no tint." },
-      { id: "warm", label: "Warm", detail: "Stone greys with a trace of yellow." },
+      {
+        id: "grotesk",
+        label: "Heavy grotesk",
+        detail: "Inter Tight. Tight, bold, uppercase labels.",
+      },
+      {
+        id: "serif",
+        label: "Editorial serif",
+        detail: "Newsreader headings, large scale, Public Sans controls.",
+      },
+      {
+        id: "mono",
+        label: "Mono-forward",
+        detail: "IBM Plex Mono for headings, labels and figures.",
+      },
+      {
+        id: "humanist",
+        label: "Humanist sans",
+        detail: "Instrument Sans. Friendly, slightly narrow.",
+      },
+      {
+        id: "neutral",
+        label: "Neutral sans",
+        detail: "Geist with Geist Mono figures. Exact and quiet.",
+      },
     ],
   },
   {
-    id: "accent",
-    title: "Accent",
-    question: "Which accent?",
+    id: "shape",
+    title: "Shape",
+    question: "Which shape?",
     candidates: [
-      { id: "blue", label: "Blue", detail: "The library default." },
-      { id: "indigo", label: "Indigo", detail: "Violet-leaning, held back." },
-      { id: "green", label: "Green", detail: "A deep, calm green." },
-      { id: "ink", label: "Ink", detail: "No hue. Colour is left to status." },
+      { id: "square", label: "Square", detail: "No rounding anywhere." },
+      { id: "soft", label: "Soft", detail: "6 px corners. Crisp but kind." },
+      { id: "round", label: "Round", detail: "14 px corners, pill buttons and badges." },
     ],
   },
   {
-    id: "radius",
-    title: "Corners",
-    question: "Which corners?",
+    id: "structure",
+    title: "Structure",
+    question: "How do surfaces separate?",
     candidates: [
-      { id: "square", label: "Square", detail: "2 px base radius." },
-      { id: "crisp", label: "Crisp", detail: "6 px base radius." },
-      { id: "medium", label: "Medium", detail: "8 px base radius. The default." },
-      { id: "round", label: "Round", detail: "14 px base radius." },
+      { id: "flat", label: "Flat", detail: "Tonal fills, no borders, no shadows." },
+      { id: "heavy", label: "Heavy rules", detail: "2 px ink borders and 3 px rules." },
+      { id: "layered", label: "Layered", detail: "Raised cards with a hairline and a shadow." },
+      { id: "ruled", label: "Ruled", detail: "Strong 1 px borders and dotted row dividers." },
+    ],
+  },
+  {
+    id: "accentUse",
+    title: "Accent use",
+    question: "How loud is the accent?",
+    candidates: [
+      {
+        id: "quiet",
+        label: "Quiet",
+        detail: "Solid on the main action, tint on selection, nothing else.",
+      },
+      {
+        id: "bold",
+        label: "Colour fields",
+        detail: "Tinted cards, solid header bands, solid selection.",
+      },
+      {
+        id: "signal",
+        label: "Signal only",
+        detail: "Buttons are ink. The accent marks state: focus and selection.",
+      },
     ],
   },
   {
@@ -98,29 +123,22 @@ export const AXES: readonly Axis[] = [
     title: "Density",
     question: "How much room?",
     candidates: [
-      { id: "dense", label: "Dense", detail: "Controls 15% shorter, tighter cards." },
-      { id: "regular", label: "Regular", detail: "The default." },
-      { id: "roomy", label: "Roomy", detail: "Controls 10% taller, looser cards." },
+      { id: "dense", label: "Dense", detail: "Controls 20% shorter, tight rows and cards." },
+      { id: "standard", label: "Standard", detail: "The library default." },
+      { id: "airy", label: "Airy", detail: "Controls 20% taller, loose rows and cards." },
     ],
   },
   {
-    id: "elevation",
-    title: "Elevation",
-    question: "How do surfaces separate?",
+    id: "accent",
+    title: "Accent colour",
+    question: "Which accent colour?",
     candidates: [
-      { id: "hairline", label: "Hairlines", detail: "1 px borders, no blur." },
-      { id: "soft", label: "Soft shadows", detail: "Borderless cards lifted by a shadow." },
-      { id: "flat", label: "Flat", detail: "Tonal fills, no borders, no shadows." },
-    ],
-  },
-  {
-    id: "surface",
-    title: "Surface",
-    question: "Which page surface?",
-    candidates: [
-      { id: "white", label: "White", detail: "Page and cards share one colour." },
-      { id: "paper", label: "Paper", detail: "A tinted page with lighter cards." },
-      { id: "tinted", label: "Tinted", detail: "A darker page and recessed panels." },
+      { id: "red", label: "Red", detail: "A clear signal red." },
+      { id: "orange", label: "Orange", detail: "Vermilion, burnt in light mode." },
+      { id: "green", label: "Green", detail: "A deep, calm green." },
+      { id: "teal", label: "Teal", detail: "Blue-green, sea rather than sky." },
+      { id: "blue", label: "Blue", detail: "The library default." },
+      { id: "violet", label: "Violet", detail: "Blue-leaning purple." },
     ],
   },
 ];
@@ -137,155 +155,27 @@ export function findCandidate(axis: AxisId, id: string): Candidate {
   return candidate;
 }
 
-export interface PairingSpec {
-  fonts: { sans?: string; display?: string; mono?: string };
-  /** Google Fonts `family=` values, loaded only by the picker. */
-  google: readonly string[];
-  /** Figures are set in the mono face. */
-  monoFigures: boolean;
-  /** `@fontsource` packages a consumer would install. */
-  fontsource: readonly string[];
-}
-
-const SANS_FALLBACK = "ui-sans-serif, system-ui, -apple-system, sans-serif";
-const MONO_FALLBACK = "ui-monospace, SFMono-Regular, Menlo, monospace";
-const SERIF_FALLBACK = "ui-serif, Georgia, Cambria, serif";
-
-export const PAIRINGS: Record<string, PairingSpec> = {
-  inter: { fonts: {}, google: [], monoFigures: false, fontsource: [] },
-  geist: {
-    fonts: {
-      sans: `'Geist', ${SANS_FALLBACK}`,
-      mono: `'Geist Mono', ${MONO_FALLBACK}`,
-    },
-    google: ["Geist:wght@400..700", "Geist+Mono:wght@400..600"],
-    monoFigures: false,
-    fontsource: ["@fontsource-variable/geist", "@fontsource-variable/geist-mono"],
-  },
-  plex: {
-    fonts: {
-      sans: `'IBM Plex Sans', ${SANS_FALLBACK}`,
-      mono: `'IBM Plex Mono', ${MONO_FALLBACK}`,
-    },
-    google: ["IBM+Plex+Sans:wght@400;500;600;700", "IBM+Plex+Mono:wght@400;500;600"],
-    monoFigures: true,
-    fontsource: ["@fontsource/ibm-plex-sans", "@fontsource/ibm-plex-mono"],
-  },
-  "source-serif": {
-    fonts: {
-      sans: `'Public Sans', ${SANS_FALLBACK}`,
-      display: `'Source Serif 4', ${SERIF_FALLBACK}`,
-    },
-    google: ["Source+Serif+4:opsz,wght@8..60,400..700", "Public+Sans:wght@400..700"],
-    monoFigures: false,
-    fontsource: ["@fontsource-variable/source-serif-4", "@fontsource-variable/public-sans"],
-  },
-  instrument: {
-    fonts: { sans: `'Instrument Sans', ${SANS_FALLBACK}` },
-    google: ["Instrument+Sans:wght@400..700"],
-    monoFigures: false,
-    fontsource: ["@fontsource-variable/instrument-sans"],
-  },
-};
-
-export interface HueSpec {
-  hue: number;
-  chroma: number;
-}
-
-/** Neutral hue and chroma multiplier. The library default is hue 260, chroma 0.06. */
-export const NEUTRALS: Record<string, HueSpec> = {
-  cool: { hue: 252, chroma: 0.18 },
-  neutral: { hue: 260, chroma: 0.06 },
-  warm: { hue: 78, chroma: 0.17 },
-};
-
-export interface AccentSpec {
-  hue: HueSpec;
-  /** Extra token overrides, for an accent that is not a hue. */
-  tokens: ColourOverrides;
-}
-
-export const ACCENTS: Record<string, AccentSpec> = {
-  blue: { hue: { hue: 262, chroma: 1 }, tokens: {} },
-  indigo: { hue: { hue: 280, chroma: 0.85 }, tokens: {} },
-  green: { hue: { hue: 160, chroma: 0.72 }, tokens: {} },
-  ink: {
-    hue: { hue: 262, chroma: 1 },
-    tokens: {
-      "color-accent": ["neutral-900", "neutral-50"],
-      "color-accent-hover": ["neutral-700", "neutral-200"],
-      "color-accent-fg": ["neutral-0", "neutral-950"],
-      "color-accent-subtle": ["neutral-100", "neutral-800"],
-      "color-accent-subtle-fg": ["neutral-800", "neutral-100"],
-      "color-accent-text": ["neutral-900", "neutral-100"],
-      "color-ring": ["neutral-700", "neutral-300"],
-    },
-  },
-};
-
-export const RADII: Record<string, string> = {
-  square: "0.125rem",
-  crisp: "0.375rem",
-  medium: "0.5rem",
-  round: "0.875rem",
-};
-
-export const DENSITIES: Record<string, number> = { dense: 0.85, regular: 1, roomy: 1.1 };
-
-export const ELEVATIONS: Record<string, ScalarOverrides> = {
-  hairline: {
-    "shadow-sm": "none",
-    "shadow-md": "0 0 0 1px var(--jp-color-border-strong)",
-    "shadow-lg": "0 0 0 1px var(--jp-color-border-strong)",
-  },
-  soft: {},
-  flat: {
-    "shadow-sm": "none",
-    "shadow-md": "0 0 0 1px var(--jp-color-border)",
-    "shadow-lg": "0 0 0 1px var(--jp-color-border)",
-  },
-};
-
-export const SURFACES: Record<string, ColourOverrides> = {
-  white: {},
-  paper: {
-    "color-bg": ["neutral-50", "neutral-950"],
-    "color-bg-subtle": ["neutral-100", "neutral-900"],
-  },
-  tinted: {
-    "color-bg": ["neutral-100", "neutral-900"],
-    "color-bg-subtle": ["neutral-200", "neutral-950"],
-    "color-bg-muted": ["neutral-200", "neutral-700"],
-    "color-surface": ["neutral-50", "neutral-800"],
-    "color-fg-muted": ["neutral-700", "neutral-300"],
-    "color-border": ["neutral-300", "neutral-700"],
-  },
-};
-
-/**
- * Applied to every theme. The default `border-strong` (neutral-400) is 2.3:1 on white, short of
- * the 3:1 WCAG asks of a control boundary, and the default focus ring is 3.4:1 on white and
- * dips below 3:1 on tinted pages.
- */
-export const BASELINE_TOKENS: ColourOverrides = {
-  "color-border-strong": ["neutral-500", "neutral-500"],
-  "color-ring": ["accent-600", "accent-400"],
-};
-
 export const BASE_ID = "base";
-export const PRESET_IDS = ["precise", "editorial", "instrument", "warm"] as const;
+export const PRESET_IDS = [
+  "swiss",
+  "midnight",
+  "editorial",
+  "terminal",
+  "signal",
+  "studio",
+] as const;
 export type PresetId = (typeof PRESET_IDS)[number];
 export type BaseId = typeof BASE_ID | PresetId;
 
+/** The plain starting point: a sensible combination, not any one personality. */
 export const BASE_PICKS: Picks = {
-  pairing: "inter",
-  neutral: "neutral",
+  mood: "paper",
+  type: "neutral",
+  shape: "soft",
+  structure: "layered",
+  accentUse: "quiet",
+  density: "standard",
   accent: "blue",
-  radius: "medium",
-  density: "regular",
-  elevation: "hairline",
-  surface: "white",
 };
 
 export interface Preset {
@@ -298,68 +188,100 @@ export interface Preset {
 }
 
 export const PRESETS: Record<PresetId, Preset> = {
-  precise: {
-    id: "precise",
-    name: "Precise",
-    tagline: "Quiet and exact. Cool greys, hairlines, one indigo.",
+  swiss: {
+    id: "swiss",
+    name: "Swiss",
+    tagline: "White, black ink, one red. Heavy type and thick rules.",
     rationale:
-      "Geist has the even colour and tight metrics of a tool built by engineers. Cool greys and a held-back indigo stay out of the way, and hairlines separate surfaces without adding weight.",
+      "Inter Tight in bold with tight tracking and small uppercase labels gives the page a poster voice. Square corners, 2 px ink borders and 3 px rules do the structuring; red appears only on the main action and the current item.",
     picks: {
-      pairing: "geist",
-      neutral: "cool",
-      accent: "indigo",
-      radius: "crisp",
-      density: "regular",
-      elevation: "hairline",
-      surface: "white",
+      mood: "paper",
+      type: "grotesk",
+      shape: "square",
+      structure: "heavy",
+      accentUse: "quiet",
+      density: "standard",
+      accent: "red",
+    },
+  },
+  midnight: {
+    id: "midnight",
+    name: "Midnight",
+    tagline: "Blue-black product UI. Layered panels, one violet.",
+    rationale:
+      "Geist is exact and recedes, which suits a tool that lives on screen all day. Raised panels with hairlines read as depth without effects, and the violet is the only chroma in a blue-black field.",
+    picks: {
+      mood: "midnight",
+      type: "neutral",
+      shape: "soft",
+      structure: "layered",
+      accentUse: "quiet",
+      density: "standard",
+      accent: "violet",
     },
   },
   editorial: {
     id: "editorial",
     name: "Editorial",
-    tagline: "Typographic. Serif headings, wide margins, flat surfaces.",
+    tagline: "Ivory page, large serif headings, quiet flat surfaces.",
     rationale:
-      "Source Serif 4 gives headings an authored voice while Public Sans keeps controls plain. Roomy spacing and flat tonal surfaces let the type do the work, so nothing competes with the words.",
+      "Newsreader at a 1.45 scale puts the weight in the headline while Public Sans keeps controls plain. Flat tonal panels, square corners and roomy spacing leave the words as the only loud thing on the page.",
     picks: {
-      pairing: "source-serif",
-      neutral: "neutral",
+      mood: "warm",
+      type: "serif",
+      shape: "square",
+      structure: "flat",
+      accentUse: "quiet",
+      density: "airy",
       accent: "blue",
-      radius: "medium",
-      density: "roomy",
-      elevation: "flat",
-      surface: "paper",
     },
   },
-  instrument: {
-    id: "instrument",
-    name: "Instrument",
-    tagline: "Dense and tonal. Mono figures, colour only for status.",
+  terminal: {
+    id: "terminal",
+    name: "Terminal",
+    tagline: "Dense, mono-forward, square. Ink and one green signal.",
     rationale:
-      "IBM Plex Sans with Plex Mono figures reads like a gauge. Square corners, short controls and recessed panels pack information in, and an ink accent leaves colour free to mean success, warning or failure.",
+      "IBM Plex Mono carries headings, labels and every figure, so columns align without effort. Strong 1 px borders, dotted dividers and short controls pack in information; green marks only focus and selection.",
     picks: {
-      pairing: "plex",
-      neutral: "neutral",
-      accent: "ink",
-      radius: "square",
+      mood: "mono",
+      type: "mono",
+      shape: "square",
+      structure: "ruled",
+      accentUse: "signal",
       density: "dense",
-      elevation: "hairline",
-      surface: "tinted",
+      accent: "green",
     },
   },
-  warm: {
-    id: "warm",
-    name: "Warm",
-    tagline: "Crafted and friendly. Paper tones, round corners, deep green.",
+  signal: {
+    id: "signal",
+    name: "Signal",
+    tagline: "White, grey panels, black pills. Orange only for state.",
     rationale:
-      "Instrument Sans has a humanist warmth without turning childish. Stone greys on a paper page, generous corners, soft shadows and a deep green accent feel hand-finished rather than engineered.",
+      "Ink buttons on tonal flat panels keep the screen almost colourless, so the one orange that appears on focus and selection is read as meaning. Geist Mono figures and pill controls give it an instrument feel.",
     picks: {
-      pairing: "instrument",
-      neutral: "warm",
-      accent: "green",
-      radius: "round",
-      density: "roomy",
-      elevation: "soft",
-      surface: "paper",
+      mood: "paper",
+      type: "neutral",
+      shape: "round",
+      structure: "flat",
+      accentUse: "signal",
+      density: "airy",
+      accent: "orange",
+    },
+  },
+  studio: {
+    id: "studio",
+    name: "Studio",
+    tagline: "Warm paper, teal colour fields, soft shapes.",
+    rationale:
+      "Instrument Sans is friendly without turning childish. Tinted cards and a solid teal header band give the page confident blocks of colour, and round shapes with raised panels keep it approachable.",
+    picks: {
+      mood: "warm",
+      type: "humanist",
+      shape: "round",
+      structure: "layered",
+      accentUse: "bold",
+      density: "standard",
+      accent: "teal",
     },
   },
 };

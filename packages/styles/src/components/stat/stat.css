@@ -4,10 +4,11 @@
   justify-content: space-between;
   gap: var(--jp-space-4);
   box-sizing: border-box;
-  padding: var(--jp-stat-padding, var(--jp-space-4));
-  border: var(--jp-border-width) solid var(--jp-color-border);
+  padding: var(--jp-stat-padding, var(--jp-inset-md));
+  border: var(--jp-card-border-width) solid var(--jp-card-border-color);
   border-radius: var(--jp-stat-radius, var(--jp-radius-lg));
-  background: var(--jp-color-surface);
+  background: var(--jp-card-bg);
+  box-shadow: var(--jp-card-shadow);
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
 }
@@ -28,13 +29,19 @@
 
 .jp-stat__label {
   color: var(--jp-color-fg-muted);
-  font-size: var(--jp-text-sm);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
 }
 
 .jp-stat__value {
+  font-family: var(--jp-font-numeric);
   font-size: var(--jp-text-3xl);
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
   line-height: var(--jp-leading-3xl);
   font-variant-numeric: tabular-nums;
 }
@@ -58,11 +65,12 @@
   align-items: center;
   gap: var(--jp-space-1);
   padding: var(--jp-space-0-5) var(--jp-space-2);
-  border-radius: var(--jp-radius-full);
+  border-radius: var(--jp-radius-badge);
   background: var(--_tint);
   color: var(--_tint-fg);
+  font-family: var(--jp-font-numeric);
   font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-weight: var(--jp-weight-label);
   line-height: var(--jp-leading-sm);
   font-variant-numeric: tabular-nums;
 }

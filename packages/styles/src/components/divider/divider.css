@@ -1,5 +1,5 @@
 .jp-divider {
-  --_color: var(--jp-divider-color, var(--jp-color-border));
+  --_color: var(--jp-divider-color, var(--jp-rule-color));
 
   flex-shrink: 0;
   box-sizing: border-box;
@@ -14,12 +14,12 @@
 
 .jp-divider[data-orientation="horizontal"]:not([data-labelled]) {
   inline-size: 100%;
-  block-size: var(--jp-border-width);
+  block-size: var(--jp-rule-width);
 }
 
 .jp-divider[data-orientation="vertical"]:not([data-labelled]) {
   align-self: stretch;
-  inline-size: var(--jp-border-width);
+  inline-size: var(--jp-rule-width);
   min-block-size: 1em;
 }
 
@@ -40,11 +40,11 @@
 }
 
 .jp-divider[data-orientation="horizontal"] > .jp-divider__line {
-  block-size: var(--jp-border-width);
+  block-size: var(--jp-rule-width);
 }
 
 .jp-divider[data-orientation="vertical"] > .jp-divider__line {
-  inline-size: var(--jp-border-width);
+  inline-size: var(--jp-rule-width);
 }
 
 @media (forced-colors: active) {

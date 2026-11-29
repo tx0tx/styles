@@ -15,14 +15,16 @@
   box-sizing: border-box;
   min-height: var(--_height);
   padding: 0 var(--_pad);
-  border: var(--jp-border-width) solid transparent;
-  border-radius: var(--jp-button-radius, var(--jp-radius-md));
+  border: var(--jp-border-width-control) solid transparent;
+  border-radius: var(--jp-button-radius, var(--jp-radius-button));
   background: transparent;
   color: inherit;
-  font-family: var(--jp-button-font, var(--jp-font-sans));
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-button-weight, var(--jp-weight-medium));
+  font-family: var(--jp-button-font, var(--jp-font-label));
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-button-weight, var(--jp-weight-label));
+  letter-spacing: var(--jp-tracking-label);
   line-height: var(--jp-leading-sm);
+  text-transform: var(--jp-case-label);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -56,14 +58,14 @@
   --_height: var(--jp-control-sm);
   --_pad: var(--jp-space-3);
 
-  font-size: var(--jp-text-xs);
+  font-size: calc(var(--jp-text-xs) * var(--jp-scale-label));
 }
 
 .jp-button[data-size="lg"] {
   --_height: var(--jp-control-lg);
   --_pad: var(--jp-space-6);
 
-  font-size: var(--jp-text-md);
+  font-size: calc(var(--jp-text-md) * var(--jp-scale-label));
 }
 
 .jp-button[data-tone="neutral"] {

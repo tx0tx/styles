@@ -1047,11 +1047,11 @@
     "name": "color-fg-subtle",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-500), var(--jp-neutral-500))",
-    "description": "Placeholder and disabled text.",
+    "value": "light-dark(var(--jp-neutral-600), var(--jp-neutral-400))",
+    "description": "Placeholder and disabled text. Meets 4.5:1 on every page and panel surface.",
     "resolved": {
-      "light": "#888c93",
-      "dark": "#888c93"
+      "light": "#6b6f75",
+      "dark": "#a7abb1"
     },
     "cssVar": "--jp-color-fg-subtle"
   },
@@ -1071,11 +1071,11 @@
     "name": "color-border-strong",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-neutral-400), var(--jp-neutral-600))",
-    "description": "Input borders and emphasis.",
+    "value": "light-dark(var(--jp-neutral-500), var(--jp-neutral-500))",
+    "description": "Input borders and emphasis. Meets 3:1 on every page and panel surface.",
     "resolved": {
-      "light": "#a7abb1",
-      "dark": "#6b6f75"
+      "light": "#888c93",
+      "dark": "#888c93"
     },
     "cssVar": "--jp-color-border-strong"
   },
@@ -1155,10 +1155,10 @@
     "name": "color-ring",
     "tier": "semantic",
     "group": "color",
-    "value": "light-dark(var(--jp-accent-500), var(--jp-accent-400))",
-    "description": "Focus ring.",
+    "value": "light-dark(var(--jp-accent-600), var(--jp-accent-400))",
+    "description": "Focus ring. Meets 3:1 on every page and panel surface.",
     "resolved": {
-      "light": "#4886fe",
+      "light": "#2a66db",
       "dark": "#7caaff"
     },
     "cssVar": "--jp-color-ring"
@@ -1526,6 +1526,30 @@
     "value": "var(--jp-font-sans)",
     "description": "Headlines and heroes.",
     "cssVar": "--jp-font-display"
+  },
+  {
+    "name": "font-heading",
+    "tier": "semantic",
+    "group": "font",
+    "value": "var(--jp-font-display)",
+    "description": "Headings, page titles and card, dialog and drawer titles. Follows font-display unless set.",
+    "cssVar": "--jp-font-heading"
+  },
+  {
+    "name": "font-label",
+    "tier": "semantic",
+    "group": "font",
+    "value": "var(--jp-font-sans)",
+    "description": "Buttons, badges, tags, tabs, table heads and field labels.",
+    "cssVar": "--jp-font-label"
+  },
+  {
+    "name": "font-numeric",
+    "tier": "semantic",
+    "group": "font",
+    "value": "inherit",
+    "description": "Figures in stats and numeric table cells. inherit keeps the surrounding font; set a mono face for tabular figures.",
+    "cssVar": "--jp-font-numeric"
   },
   {
     "name": "font-serif",
@@ -1932,7 +1956,7 @@
     "tier": "semantic",
     "group": "density",
     "value": "1",
-    "description": "Control height multiplier. 0.85 is compact, 1.15 is comfortable.",
+    "description": "Control height multiplier, and the scale for inset-sm/md/lg paddings. 0.85 is compact, 1.15 is comfortable.",
     "cssVar": "--jp-density"
   },
   {
@@ -2118,6 +2142,262 @@
     "value": "80rem",
     "description": "Wide dashboards.",
     "cssVar": "--jp-container-xl"
+  },
+  {
+    "name": "weight-body",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-weight-regular)",
+    "description": "Body text weight.",
+    "cssVar": "--jp-weight-body"
+  },
+  {
+    "name": "weight-heading",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-weight-semibold)",
+    "description": "Headings, card titles, dialog titles and stat figures.",
+    "cssVar": "--jp-weight-heading"
+  },
+  {
+    "name": "weight-label",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-weight-medium)",
+    "description": "Buttons, badges, tags, tabs, nav items and field labels.",
+    "cssVar": "--jp-weight-label"
+  },
+  {
+    "name": "weight-strong",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-weight-semibold)",
+    "description": "Emphasis inside components: table heads, sidebar section titles, alert titles.",
+    "cssVar": "--jp-weight-strong"
+  },
+  {
+    "name": "tracking-heading",
+    "tier": "semantic",
+    "group": "character",
+    "value": "normal",
+    "description": "Letter spacing of headings.",
+    "cssVar": "--jp-tracking-heading"
+  },
+  {
+    "name": "tracking-label",
+    "tier": "semantic",
+    "group": "character",
+    "value": "normal",
+    "description": "Letter spacing of labels. Open it up (0.06em) when case-label is uppercase.",
+    "cssVar": "--jp-tracking-label"
+  },
+  {
+    "name": "case-heading",
+    "tier": "semantic",
+    "group": "character",
+    "value": "none",
+    "description": "text-transform of headings: none or uppercase.",
+    "cssVar": "--jp-case-heading"
+  },
+  {
+    "name": "case-label",
+    "tier": "semantic",
+    "group": "character",
+    "value": "none",
+    "description": "text-transform of labels (buttons, badges, tabs, table heads): none or uppercase.",
+    "cssVar": "--jp-case-label"
+  },
+  {
+    "name": "scale-heading",
+    "tier": "semantic",
+    "group": "character",
+    "value": "1",
+    "description": "Multiplier on Heading and PageHeader sizes. Above 1 widens the contrast between headings and body.",
+    "cssVar": "--jp-scale-heading"
+  },
+  {
+    "name": "scale-label",
+    "tier": "semantic",
+    "group": "character",
+    "value": "1",
+    "description": "Multiplier on label font size. Use about 0.85 with uppercase labels.",
+    "cssVar": "--jp-scale-label"
+  },
+  {
+    "name": "heading-color",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-fg)",
+    "description": "Colour of headings.",
+    "cssVar": "--jp-heading-color"
+  },
+  {
+    "name": "border-width-control",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-border-width)",
+    "description": "Border width of buttons, inputs, selects, textareas and toggles.",
+    "cssVar": "--jp-border-width-control"
+  },
+  {
+    "name": "rule-width",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-border-width)",
+    "description": "Emphasis rules: table header underline, navbar and sidebar edges, tab tracks.",
+    "cssVar": "--jp-rule-width"
+  },
+  {
+    "name": "rule-color",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-border)",
+    "description": "Colour of emphasis rules.",
+    "cssVar": "--jp-rule-color"
+  },
+  {
+    "name": "rule-style",
+    "tier": "semantic",
+    "group": "character",
+    "value": "solid",
+    "description": "Line style of rules and row dividers: solid, dotted or dashed.",
+    "cssVar": "--jp-rule-style"
+  },
+  {
+    "name": "indicator-width",
+    "tier": "semantic",
+    "group": "character",
+    "value": "2px",
+    "description": "Thickness of the active-tab and current-link underline.",
+    "cssVar": "--jp-indicator-width"
+  },
+  {
+    "name": "card-border-color",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-border)",
+    "description": "Border colour of outline cards, stats, tables, dialogs and drawers.",
+    "cssVar": "--jp-card-border-color"
+  },
+  {
+    "name": "card-border-width",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-border-width)",
+    "description": "Border width of cards, stats, tables, alerts, dialogs and drawers.",
+    "cssVar": "--jp-card-border-width"
+  },
+  {
+    "name": "card-bg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-surface)",
+    "description": "Fill of cards and stats. A tint gives a colour field.",
+    "cssVar": "--jp-card-bg"
+  },
+  {
+    "name": "card-shadow",
+    "tier": "semantic",
+    "group": "character",
+    "value": "none",
+    "description": "Resting shadow of outline cards and stats.",
+    "cssVar": "--jp-card-shadow"
+  },
+  {
+    "name": "panel-header-bg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "transparent",
+    "description": "Fill behind card, dialog and drawer headers. A solid colour makes a header band.",
+    "cssVar": "--jp-panel-header-bg"
+  },
+  {
+    "name": "panel-header-fg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "inherit",
+    "description": "Title colour in panel headers. Pair it with panel-header-bg.",
+    "cssVar": "--jp-panel-header-fg"
+  },
+  {
+    "name": "panel-header-muted",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-fg-muted)",
+    "description": "Description colour in panel headers. Pair it with panel-header-bg.",
+    "cssVar": "--jp-panel-header-muted"
+  },
+  {
+    "name": "panel-header-pad-end",
+    "tier": "semantic",
+    "group": "character",
+    "value": "0",
+    "description": "Padding under a panel header. Give a header band room below its text.",
+    "cssVar": "--jp-panel-header-pad-end"
+  },
+  {
+    "name": "radius-button",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-radius-md)",
+    "description": "Buttons and toggles.",
+    "cssVar": "--jp-radius-button"
+  },
+  {
+    "name": "radius-badge",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-radius-full)",
+    "description": "Badges and stat deltas.",
+    "cssVar": "--jp-radius-badge"
+  },
+  {
+    "name": "selected-bg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-accent-subtle)",
+    "description": "Fill of the selected or current item in navs, sidebars and toggles. Tint is quiet; the solid accent is loud.",
+    "cssVar": "--jp-selected-bg"
+  },
+  {
+    "name": "selected-fg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-accent-subtle-fg)",
+    "description": "Text on the selected item. Pair it with selected-bg.",
+    "cssVar": "--jp-selected-fg"
+  },
+  {
+    "name": "selected-indicator",
+    "tier": "semantic",
+    "group": "character",
+    "value": "var(--jp-color-accent)",
+    "description": "Colour of the active-tab and current-link underline.",
+    "cssVar": "--jp-selected-indicator"
+  },
+  {
+    "name": "inset-sm",
+    "tier": "semantic",
+    "group": "character",
+    "value": "calc(var(--jp-space-3) * var(--jp-density))",
+    "description": "Compact padding that follows density: table rows, alerts, list rows.",
+    "cssVar": "--jp-inset-sm"
+  },
+  {
+    "name": "inset-md",
+    "tier": "semantic",
+    "group": "character",
+    "value": "calc(var(--jp-space-4) * var(--jp-density))",
+    "description": "Standard padding that follows density: table cells, stats, dialog bodies.",
+    "cssVar": "--jp-inset-md"
+  },
+  {
+    "name": "inset-lg",
+    "tier": "semantic",
+    "group": "character",
+    "value": "calc(var(--jp-space-6) * var(--jp-density))",
+    "description": "Generous padding that follows density: cards, dialogs and drawers.",
+    "cssVar": "--jp-inset-lg"
   },
   {
     "name": "breakpoint-sm",

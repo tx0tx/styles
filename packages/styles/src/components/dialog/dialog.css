@@ -31,7 +31,7 @@
   width: 100%;
   max-width: var(--_width);
   max-height: calc(100dvh - var(--jp-space-8));
-  border: var(--jp-border-width) solid var(--jp-color-border);
+  border: var(--jp-card-border-width) solid var(--jp-card-border-color);
   border-radius: var(--jp-dialog-radius, var(--jp-radius-lg));
   background: var(--jp-color-surface-raised);
   color: var(--jp-color-fg);
@@ -67,15 +67,25 @@
   display: flex;
   flex-direction: column;
   gap: var(--jp-space-1);
-  padding: var(--jp-space-6) var(--jp-space-12) 0 var(--jp-space-6);
+  padding: var(--jp-inset-lg) var(--jp-space-12) var(--jp-panel-header-pad-end) var(--jp-inset-lg);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--jp-panel-header-bg);
+  color: var(--jp-panel-header-fg);
+}
+
+.jp-dialog__header .jp-dialog__description {
+  color: var(--jp-panel-header-muted);
 }
 
 .jp-dialog__title {
   margin: 0;
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
   line-height: var(--jp-leading-lg);
+  text-transform: var(--jp-case-heading);
 }
 
 .jp-dialog__description {
@@ -87,7 +97,7 @@
 
 .jp-dialog__body {
   flex: 1;
-  padding: var(--jp-space-4) var(--jp-space-6);
+  padding: var(--jp-inset-md) var(--jp-inset-lg);
   overflow-y: auto;
   font-size: var(--jp-text-sm);
   line-height: var(--jp-leading-sm);
@@ -98,7 +108,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--jp-space-3);
-  padding: 0 var(--jp-space-6) var(--jp-space-6);
+  padding: 0 var(--jp-inset-lg) var(--jp-inset-lg);
 }
 
 .jp-dialog__close {

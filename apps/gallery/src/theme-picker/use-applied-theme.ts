@@ -9,20 +9,18 @@ import { themeScopeProps } from "./theme-spec.ts";
  */
 export function useApplyPickerTheme(): void {
   const { picks, chrome } = useAppliedTheme();
-  useGoogleFonts(chrome ? [picks.pairing] : []);
+  useGoogleFonts(chrome ? [picks.type] : []);
 
   useEffect(() => {
     if (!chrome) return;
     const root = document.documentElement;
-    const { className, style, "data-elevation": elevation } = themeScopeProps(picks);
+    const { className, style } = themeScopeProps(picks);
     const properties = Object.entries(style);
     for (const [name, value] of properties) root.style.setProperty(name, String(value));
     root.classList.add(className);
-    root.dataset.elevation = elevation;
     return () => {
       for (const [name] of properties) root.style.removeProperty(name);
       root.classList.remove(className);
-      delete root.dataset.elevation;
     };
   }, [picks, chrome]);
 }

@@ -1,8 +1,8 @@
 .jp-table-scroll {
   overflow: auto;
-  border: var(--jp-border-width) solid var(--jp-color-border);
+  border: var(--jp-card-border-width) solid var(--jp-card-border-color);
   border-radius: var(--jp-table-radius, var(--jp-radius-md));
-  background: var(--jp-color-surface);
+  background: var(--jp-card-bg);
 }
 
 .jp-table-scroll:focus-visible {
@@ -11,8 +11,8 @@
 }
 
 .jp-table {
-  --_pad-block: var(--jp-table-cell-padding-block, var(--jp-space-3));
-  --_pad-inline: var(--jp-table-cell-padding-inline, var(--jp-space-4));
+  --_pad-block: var(--jp-table-cell-padding-block, var(--jp-inset-sm));
+  --_pad-inline: var(--jp-table-cell-padding-inline, var(--jp-inset-md));
 
   inline-size: 100%;
   border-collapse: separate;
@@ -44,7 +44,7 @@
 .jp-table__head,
 .jp-table__cell {
   padding: var(--_pad-block) var(--_pad-inline);
-  border-block-end: var(--jp-border-width) solid var(--jp-color-border);
+  border-block-end: var(--jp-border-width) var(--jp-rule-style) var(--jp-color-border);
   text-align: start;
   vertical-align: middle;
 }
@@ -52,14 +52,26 @@
 .jp-table__head {
   background: var(--jp-color-bg-subtle);
   color: var(--jp-color-fg-muted);
-  font-weight: var(--jp-weight-semibold);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-strong);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   white-space: nowrap;
+}
+
+.jp-table__header .jp-table__head {
+  border-block-end: var(--jp-rule-width) solid var(--jp-rule-color);
 }
 
 /* A row header in the body reads as part of the data, not as a column title. */
 .jp-table__body > .jp-table__row > .jp-table__head {
   background: transparent;
   color: var(--jp-color-fg);
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .jp-table__body > .jp-table__row:last-child > .jp-table__cell,
@@ -89,6 +101,7 @@
 
 .jp-table__head[data-numeric],
 .jp-table__cell[data-numeric] {
+  font-family: var(--jp-font-numeric);
   font-variant-numeric: tabular-nums;
 }
 

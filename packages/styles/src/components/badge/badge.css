@@ -11,10 +11,12 @@
   box-sizing: border-box;
   padding: var(--jp-space-0-5) var(--jp-space-2);
   border: var(--jp-border-width) solid transparent;
-  border-radius: var(--jp-badge-radius, var(--jp-radius-full));
-  font-family: var(--jp-font-sans);
-  font-size: var(--jp-text-xs);
-  font-weight: var(--jp-weight-medium);
+  border-radius: var(--jp-badge-radius, var(--jp-radius-badge));
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-xs) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-xs);
   white-space: nowrap;
 }

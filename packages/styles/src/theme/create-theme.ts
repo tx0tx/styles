@@ -1,9 +1,15 @@
-import { CONTRAST_PAIRS, type HueName, PREFIX } from "../tokens/definitions.ts";
+import {
+  CONTRAST_PAIRS,
+  type HueName,
+  NON_TEXT_CONTRAST_PAIRS,
+  PREFIX,
+} from "../tokens/definitions.ts";
 import type { TokenName } from "../tokens/tokens.generated.ts";
 import { hexLuminance, luminanceContrast, relativeLuminance } from "./color.ts";
 import { type HueOverrides, resolveSemantic, type Scheme } from "./resolve.ts";
 
 const WCAG_AA_TEXT = 4.5;
+const WCAG_NON_TEXT = 3;
 const SCHEMES: readonly Scheme[] = ["light", "dark"];
 
 export type TokenOverride = string | { light: string; dark: string };
@@ -17,7 +23,18 @@ export interface ThemeOptions {
   radius?: string;
   /** Control height multiplier. `0.85` is compact, `1.15` is comfortable. */
   density?: number;
-  fonts?: { sans?: string; display?: string; serif?: string; mono?: string };
+  fonts?: {
+    sans?: string;
+    display?: string;
+    serif?: string;
+    mono?: string;
+    /** Headings; follows `display` when omitted. */
+    heading?: string;
+    /** Buttons, badges, tabs and table heads; follows `sans` when omitted. */
+    label?: string;
+    /** Figures in stats and tables; inherits the surrounding font when omitted. */
+    numeric?: string;
+  };
   /** Override any token. A `{ light, dark }` pair becomes `light-dark()`. Hex colours are contrast-checked. */
   tokens?: Partial<Record<TokenName, TokenOverride>>;
   /** Component-tier or custom variables, e.g. `{ "--jp-button-radius": "9999px" }`. */
@@ -45,7 +62,7 @@ export interface Theme {
   style: Record<string, string>;
   /** A complete stylesheet for the theme class and any scheme scopes nested inside it. */
   css: string;
-  /** Colour pairs that fail WCAG AA. Empty when the theme is accessible. Non-hex overrides are not scored. */
+  /** Colour pairs that fail WCAG (AA text, 3:1 borders and focus ring). Empty when the theme is accessible. Non-hex overrides are not scored. */
   contrastIssues: ContrastIssue[];
 }
 
@@ -68,7 +85,8 @@ function semanticLuminance(
 }
 
 /**
- * Scores every required foreground/background pair in both schemes.
+ * Scores every required foreground/background pair in both schemes: text at 4.5:1, control
+ * borders and the focus ring at 3:1.
  * Hue overrides keep each ramp's lightness, so they stay accessible by
  * construction; explicit hex token overrides are where failures come from.
  */
@@ -77,15 +95,17 @@ export function checkContrast(
   tokens: TokenOverrides = {},
 ): ContrastIssue[] {
   const issues: ContrastIssue[] = [];
+  const checks = [
+    ...CONTRAST_PAIRS.map((pair) => [...pair, WCAG_AA_TEXT] as const),
+    ...NON_TEXT_CONTRAST_PAIRS.map((pair) => [...pair, WCAG_NON_TEXT] as const),
+  ];
   for (const scheme of SCHEMES) {
-    for (const [foreground, background] of CONTRAST_PAIRS) {
+    for (const [foreground, background, required] of checks) {
       const foregroundLuminance = semanticLuminance(foreground, scheme, hues, tokens);
       const backgroundLuminance = semanticLuminance(background, scheme, hues, tokens);
       if (foregroundLuminance === undefined || backgroundLuminance === undefined) continue;
       const ratio = luminanceContrast(foregroundLuminance, backgroundLuminance);
-      if (ratio < WCAG_AA_TEXT) {
-        issues.push({ scheme, foreground, background, ratio, required: WCAG_AA_TEXT });
-      }
+      if (ratio < required) issues.push({ scheme, foreground, background, ratio, required });
     }
   }
   return issues;
@@ -137,6 +157,9 @@ export function createTheme(options: ThemeOptions): Theme {
   set("font-display", options.fonts?.display);
   set("font-serif", options.fonts?.serif);
   set("font-mono", options.fonts?.mono);
+  set("font-heading", options.fonts?.heading);
+  set("font-label", options.fonts?.label);
+  set("font-numeric", options.fonts?.numeric);
   for (const [name, value] of Object.entries(options.tokens ?? {})) {
     if (value !== undefined) set(name, formatOverride(value));
   }

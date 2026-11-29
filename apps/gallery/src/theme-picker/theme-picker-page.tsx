@@ -1,18 +1,18 @@
 import { Badge, Button, Switch, useTheme } from "@jplimack/styles";
-import { type ReactNode, useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { CodeBlock } from "../ui.tsx";
 import {
   AXES,
   BASE_ID,
   type BaseId,
   findCandidate,
-  PAIRINGS,
   type Picks,
   PRESET_IDS,
   PRESETS,
   type PresetId,
   picksFor,
 } from "./candidates.ts";
+import { TYPES } from "./character-specs.ts";
 import { contrastReport, failures } from "./contrast.ts";
 import { useGoogleFonts } from "./fonts.ts";
 import {
@@ -31,38 +31,19 @@ import {
 } from "./picker-state.ts";
 import { setChrome, setPicks, useAppliedTheme } from "./picker-store.ts";
 import { Showcase } from "./showcase.tsx";
-import { exportCss, exportTypeScript, labNotes, themeScopeProps } from "./theme-spec.ts";
+import { exportCss, exportTypeScript, fontPackages } from "./theme-spec.ts";
 import "./picker.css";
-import "./lab-overrides.css";
 
 const SIDE_KEYS: Record<string, Side> = { ArrowLeft: "a", ArrowRight: "b" };
 
-function pairingsFor(picks: Picks, extra: readonly Picks[] = []): string[] {
-  return [picks, ...extra].map((entry) => entry.pairing);
+function typesFor(picks: Picks, extra: readonly Picks[] = []): string[] {
+  return [picks, ...extra].map((entry) => entry.type);
 }
 
 function typingTarget(target: EventTarget | null): boolean {
   return (
     target instanceof HTMLElement &&
     (target.isContentEditable || ["INPUT", "SELECT", "TEXTAREA"].includes(target.tagName))
-  );
-}
-
-/** A themed region, painted with the theme's page colour. */
-function Scoped({
-  picks,
-  children,
-  className,
-}: {
-  picks: Picks;
-  children: ReactNode;
-  className?: string;
-}) {
-  const scope = themeScopeProps(picks);
-  return (
-    <div {...scope} className={`pk-scope ${scope.className} ${className ?? ""}`.trim()}>
-      {children}
-    </div>
   );
 }
 
@@ -103,7 +84,7 @@ function Choice({ side, label, detail, picks, onChoose }: ChoiceProps) {
         </span>
       </button>
       <div className="pk-choice__preview" inert aria-hidden="true">
-        <Showcase picks={picks} compact />
+        <Showcase picks={picks} size="compact" />
       </div>
     </div>
   );
@@ -120,25 +101,15 @@ function StartTile({
   tagline: string;
   onStart: (id: BaseId) => void;
 }) {
-  const picks = picksFor(id);
   return (
     <div className="pk-start">
       <button type="button" className="pk-start__button" onClick={() => onStart(id)}>
         <span className="pk-start__name">Start from {name}</span>
         <span className="pk-start__tagline">{tagline}</span>
       </button>
-      <Scoped picks={picks} className="pk-start__preview">
-        <div inert aria-hidden="true" className="pk-start__sample">
-          <span className="pk-start__title">{name}</span>
-          <span className="pk-start__figures">128 deploys</span>
-          <span className="pk-row">
-            <Button size="sm">Deploy</Button>
-            <Badge tone="success" dot size="sm">
-              Live
-            </Badge>
-          </span>
-        </div>
-      </Scoped>
+      <div className="pk-start__preview" inert aria-hidden="true">
+        <Showcase picks={picksFor(id)} size="tile" />
+      </div>
     </div>
   );
 }
@@ -147,20 +118,14 @@ function StartScreen({ onStart }: { onStart: (id: BaseId) => void }) {
   return (
     <section aria-labelledby="pk-start-title">
       <h2 id="pk-start-title" className="pk-section-title">
-        Start from a preset or from neutral
+        Six themes, one product screen
       </h2>
       <p className="pk-muted">
-        Seven rounds follow, one question each: typeface, neutrals, accent, corners, density,
-        elevation and surface. Every round shows the same screen twice and you keep the one you
-        prefer. Skip any round to keep what you have.
+        Pick the one closest to what you want, then {AXES.length} rounds follow: mood, type, shape,
+        structure, accent use, density and accent colour. Every round shows the same screen twice
+        and you keep the one you prefer. Skip any round to keep what you have.
       </p>
       <div className="pk-starts">
-        <StartTile
-          id={BASE_ID}
-          name="Neutral"
-          tagline="The library defaults: Inter, blue, hairlines."
-          onStart={onStart}
-        />
         {PRESET_IDS.map((id) => (
           <StartTile
             key={id}
@@ -170,6 +135,11 @@ function StartScreen({ onStart }: { onStart: (id: BaseId) => void }) {
             onStart={onStart}
           />
         ))}
+      </div>
+      <div className="pk-plain">
+        <Button variant="outline" tone="neutral" onClick={() => onStart(BASE_ID)}>
+          Start from a plain base instead
+        </Button>
       </div>
     </section>
   );
@@ -327,12 +297,11 @@ function ContrastTable({ picks }: { picks: Picks }) {
             <tr key={row.id}>
               <th scope="row">
                 {row.foreground} on {row.background}
-                {row.kind === "advisory" ? " (placeholder text)" : ""}
               </th>
               <td>{row.required}:1</td>
               <td>{row.light.toFixed(2)}</td>
               <td>{row.dark.toFixed(2)}</td>
-              <td>{row.pass ? "Pass" : row.kind === "advisory" ? "Advisory" : "Fail"}</td>
+              <td>{row.pass ? "Pass" : "Fail"}</td>
             </tr>
           ))}
         </tbody>
@@ -370,7 +339,7 @@ interface ResultsProps {
 
 function ResultsScreen({ picks, compare, onCompare, onUndo, onRestart }: ResultsProps) {
   const { chrome } = useAppliedTheme();
-  const notes = labNotes(picks);
+  const packages = fontPackages(picks);
   const preset = compare ? PRESETS[compare] : undefined;
   return (
     <section aria-labelledby="pk-results-title">
@@ -424,11 +393,11 @@ function ResultsScreen({ picks, compare, onCompare, onUndo, onRestart }: Results
             <div className="pk-duel">
               <div className="pk-compare">
                 <h3 className="pk-block__title">Yours</h3>
-                <Showcase picks={picks} compact />
+                <Showcase picks={picks} size="compact" />
               </div>
               <div className="pk-compare">
                 <h3 className="pk-block__title">{preset.name}</h3>
-                <Showcase picks={preset.picks} compact />
+                <Showcase picks={preset.picks} size="compact" />
               </div>
             </div>
           ) : (
@@ -440,20 +409,20 @@ function ResultsScreen({ picks, compare, onCompare, onUndo, onRestart }: Results
         <CodeBlock code={exportTypeScript(picks)} label="theme.ts" />
         <CodeBlock code={exportCss(picks)} label="theme.css" />
       </div>
-      {notes.length > 0 ? (
-        <div className="pk-block">
-          <h3 className="pk-block__title">Picker-only styling</h3>
-          <p className="pk-muted">
-            The preview applies these on top of the exported theme because the library has no token
-            for them yet.
-          </p>
-          <ul className="pk-notes">
-            {notes.map((note) => (
-              <li key={note}>{note}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
+      <div className="pk-block">
+        <h3 className="pk-block__title">Fonts to install</h3>
+        <p className="pk-muted">
+          The picker loads these from Google Fonts. In an app, install{" "}
+          {packages.map((name, index) => (
+            <span key={name}>
+              {index > 0 ? ", " : ""}
+              <code>{name}</code>
+            </span>
+          ))}{" "}
+          and import them once. Nothing else in this preview is picker-only: the exported theme
+          carries every character token.
+        </p>
+      </div>
       <ContrastTable picks={picks} />
     </section>
   );
@@ -485,21 +454,19 @@ export function ThemePickerPage({ route }: { route: string }) {
     setPicks(progress.picks);
   }, [progress.picks]);
 
-  const fontPairings = useMemo(() => {
-    if (state.base === null) {
-      return [...PRESET_IDS.map((id) => PRESETS[id].picks.pairing)];
-    }
+  const fontTypes = useMemo(() => {
+    if (state.base === null) return PRESET_IDS.map((id) => PRESETS[id].picks.type);
     const extra: Picks[] = [];
-    if (progress.match?.axis === "pairing") {
+    if (progress.match?.axis === "type") {
       extra.push(
-        { ...progress.picks, pairing: progress.match.a },
-        { ...progress.picks, pairing: progress.match.b },
+        { ...progress.picks, type: progress.match.a },
+        { ...progress.picks, type: progress.match.b },
       );
     }
     if (compare) extra.push(PRESETS[compare].picks);
-    return pairingsFor(progress.picks, extra);
+    return typesFor(progress.picks, extra);
   }, [state.base, progress, compare]);
-  useGoogleFonts(fontPairings.filter((id) => id in PAIRINGS));
+  useGoogleFonts(fontTypes.filter((id) => id in TYPES));
 
   const go = (next: PickerState, nextCompare?: PresetId) => {
     window.location.hash = `#${encodeRoute(next, nextCompare)}`;

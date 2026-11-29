@@ -61,7 +61,7 @@
 
 .jp-alert-dialog__title {
   margin: 0;
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
   font-weight: var(--jp-weight-semibold);
   line-height: var(--jp-leading-lg);

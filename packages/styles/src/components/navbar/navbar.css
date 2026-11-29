@@ -5,7 +5,7 @@
   box-sizing: border-box;
   min-block-size: var(--jp-navbar-height, var(--jp-space-16));
   padding-inline: var(--jp-space-4);
-  border-block-end: var(--jp-border-width) solid var(--jp-color-border);
+  border-block-end: var(--jp-rule-width) solid var(--jp-rule-color);
   background: var(--jp-color-surface);
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
@@ -23,9 +23,11 @@
   align-items: center;
   border-radius: var(--jp-navbar-radius, var(--jp-radius-md));
   color: inherit;
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
+  text-transform: var(--jp-case-heading);
   line-height: var(--jp-leading-lg);
   text-decoration: none;
 }
@@ -55,8 +57,11 @@
   padding-inline: var(--jp-space-3);
   border-radius: var(--jp-navbar-radius, var(--jp-radius-md));
   color: var(--jp-color-fg-muted);
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
   text-decoration: none;
   transition:
@@ -71,8 +76,8 @@
 
 /* Declared after :hover with equal specificity so the current page still reads as current under the pointer. */
 .jp-navbar__link[aria-current="page"] {
-  background: var(--jp-color-accent-subtle);
-  color: var(--jp-color-accent-subtle-fg);
+  background: var(--jp-selected-bg);
+  color: var(--jp-selected-fg);
 }
 
 .jp-navbar__brand:focus-visible,

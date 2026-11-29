@@ -10,13 +10,15 @@
   min-block-size: var(--_height);
   min-inline-size: var(--_height);
   padding: 0 var(--_pad);
-  border: var(--jp-border-width) solid transparent;
-  border-radius: var(--jp-toggle-radius, var(--jp-radius-md));
+  border: var(--jp-border-width-control) solid transparent;
+  border-radius: var(--jp-toggle-radius, var(--jp-radius-button));
   background: transparent;
   color: var(--jp-color-fg-muted);
-  font-family: var(--jp-font-sans);
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
   white-space: nowrap;
   cursor: pointer;
@@ -58,8 +60,8 @@
 /* Hover excludes pressed above, so the pressed fill is never replaced under the pointer. */
 .jp-toggle[data-pressed] {
   border-color: transparent;
-  background: var(--jp-color-accent-subtle);
-  color: var(--jp-color-accent-subtle-fg);
+  background: var(--jp-selected-bg);
+  color: var(--jp-selected-fg);
 }
 
 .jp-toggle[data-disabled] {

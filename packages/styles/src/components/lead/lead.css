@@ -2,6 +2,7 @@
   margin: 0;
   color: var(--jp-color-fg-muted);
   font-family: var(--jp-font-sans);
+  font-weight: var(--jp-weight-body);
   font-size: var(--jp-lead-size, var(--jp-text-xl));
   line-height: var(--jp-leading-xl);
   text-wrap: pretty;

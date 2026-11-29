@@ -39,7 +39,7 @@
   gap: var(--jp-space-4);
   padding-block: var(--jp-space-5);
   color: var(--jp-color-fg);
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
   font-weight: var(--jp-weight-medium);
   line-height: var(--jp-leading-lg);

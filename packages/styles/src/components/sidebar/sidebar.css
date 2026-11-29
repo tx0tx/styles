@@ -8,7 +8,7 @@
   padding: var(--jp-space-3);
   overflow-x: hidden;
   overflow-y: auto;
-  border-inline-end: var(--jp-border-width) solid var(--jp-color-border);
+  border-inline-end: var(--jp-rule-width) solid var(--jp-rule-color);
   background: var(--jp-color-surface);
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
@@ -61,8 +61,11 @@
   background: transparent;
   color: var(--jp-color-fg-subtle);
   font: inherit;
-  font-size: var(--jp-text-xs);
-  font-weight: var(--jp-weight-semibold);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-xs) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-strong);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-xs);
   text-align: start;
 }
@@ -122,8 +125,11 @@
   background: transparent;
   color: var(--jp-color-fg-muted);
   font: inherit;
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
   text-align: start;
   text-decoration: none;
@@ -140,8 +146,8 @@
 
 /* After :hover at equal specificity, so the current page still reads as current under the pointer. */
 .jp-sidebar__link[aria-current="page"] {
-  background: var(--jp-color-accent-subtle);
-  color: var(--jp-color-accent-subtle-fg);
+  background: var(--jp-selected-bg);
+  color: var(--jp-selected-fg);
 }
 
 .jp-sidebar__link:focus-visible,
@@ -198,7 +204,7 @@
   gap: var(--jp-space-2);
   margin-block-start: auto;
   padding-block-start: var(--jp-space-3);
-  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+  border-block-start: var(--jp-rule-width) solid var(--jp-rule-color);
 }
 
 @media (forced-colors: active) {

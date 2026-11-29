@@ -33,7 +33,7 @@
 
 .jp-prose :where(h1, h2, h3, h4, h5, h6) {
   margin-block: var(--jp-space-8) var(--jp-space-3);
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-weight: var(--jp-weight-semibold);
   text-wrap: balance;
 }

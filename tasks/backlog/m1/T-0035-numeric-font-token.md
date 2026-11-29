@@ -1,8 +1,8 @@
 ---
-id: T-0030
+id: T-0035
 title: Add a numeric font token for figures
 kind: feature
-state: draft
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 A theme can set the face used for stat values and table figures separately from body text.
+
+## Evidence
+- Character token layer, 2026-11-29: `font-numeric` and the density-scaled `inset-*` tokens in `packages/styles/src/tokens/definitions.ts`; make test (1865), test-consumers, pack-check and lint passed before commit.

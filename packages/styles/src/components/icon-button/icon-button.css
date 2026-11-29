@@ -2,7 +2,7 @@
 .jp-button.jp-icon-button {
   inline-size: var(--_height);
   padding: 0;
-  border-radius: var(--jp-icon-button-radius, var(--jp-radius-md));
+  border-radius: var(--jp-icon-button-radius, var(--jp-radius-button));
   font-size: var(--jp-text-lg);
 }
 

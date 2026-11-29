@@ -1,12 +1,12 @@
 .jp-card {
-  --_pad: var(--jp-card-padding, var(--jp-space-6));
+  --_pad: var(--jp-card-padding, var(--jp-inset-lg));
 
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  border: var(--jp-border-width) solid transparent;
+  border: var(--jp-card-border-width) solid transparent;
   border-radius: var(--jp-card-radius, var(--jp-radius-lg));
-  background: var(--jp-color-surface);
+  background: var(--jp-card-bg);
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
 }
@@ -16,7 +16,7 @@
 }
 
 .jp-card[data-padding="sm"] {
-  --_pad: var(--jp-space-4);
+  --_pad: var(--jp-inset-md);
 }
 
 .jp-card[data-padding="lg"] {
@@ -24,7 +24,8 @@
 }
 
 .jp-card[data-variant="outline"] {
-  border-color: var(--jp-color-border);
+  border-color: var(--jp-card-border-color);
+  box-shadow: var(--jp-card-shadow);
 }
 
 .jp-card[data-variant="elevated"] {
@@ -57,15 +58,25 @@
   display: flex;
   flex-direction: column;
   gap: var(--jp-space-1);
-  padding: var(--_pad) var(--_pad) 0;
+  padding: var(--_pad) var(--_pad) var(--jp-panel-header-pad-end);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--jp-panel-header-bg);
+  color: var(--jp-panel-header-fg);
+}
+
+.jp-card__header .jp-card__description {
+  color: var(--jp-panel-header-muted);
 }
 
 .jp-card__title {
   margin: 0;
-  font-family: var(--jp-font-display);
+  font-family: var(--jp-font-heading);
   font-size: var(--jp-text-lg);
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
   line-height: var(--jp-leading-lg);
+  text-transform: var(--jp-case-heading);
 }
 
 .jp-card__description {

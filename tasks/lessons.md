@@ -12,3 +12,4 @@
 - The user-level review hook reviews the staged index before the Bash command runs, so `git add && git commit` in one command reviews the old index. Stage in one command, commit in the next.
 - The strict review finds a few new issues on each pass; fix them and rerun rather than skip it.
 - Never type a destructive command as a placeholder. A stray `git checkout -- .` during a merge would have discarded uncommitted work; it only failed because a file was unmerged.
+- Before adding a backlog task, take the next free ID from `ls tasks/backlog/*/` — two tasks once got IDs that were already taken.

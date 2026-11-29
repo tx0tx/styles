@@ -29,10 +29,13 @@
 
 .jp-page-header__title {
   margin: 0;
-  font-family: var(--jp-font-display, var(--jp-font-sans));
-  font-size: var(--jp-text-3xl);
-  font-weight: var(--jp-weight-semibold);
-  line-height: var(--jp-leading-3xl);
+  color: var(--jp-heading-color);
+  font-family: var(--jp-font-heading);
+  font-size: calc(var(--jp-text-3xl) * var(--jp-scale-heading));
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
+  line-height: calc(var(--jp-leading-3xl) * var(--jp-scale-heading));
+  text-transform: var(--jp-case-heading);
 }
 
 .jp-page-header__description {

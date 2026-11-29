@@ -23,6 +23,8 @@ lint:
         # Charlotte's work-graph files follow its own format (headings without blank lines);
         # `charlotte-backlog check` validates structure, and drafts fail it until groomed.
         - tasks/backlog/**
+        # release-please writes the changelogs.
+        - "**/CHANGELOG.md"
   enabled:
     - biome@2.6.9
     - actionlint@1.7.11

@@ -2,7 +2,7 @@
 id: T-0028
 title: Keep the focus ring at 3:1 on tinted surfaces
 kind: bug
-state: draft
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 The default focus ring meets 3:1 on every surface token, including tinted pages.
+
+## Evidence
+- Character token layer and contrast fixes, 2026-11-29: `NON_TEXT_CONTRAST_PAIRS` and the new token tests in `packages/styles/src/theme/theme.test.tsx`; make test (1865), test-consumers, pack-check and lint passed before commit.

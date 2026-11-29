@@ -22,11 +22,11 @@
 }
 
 .jp-tabs[data-variant="underline"] .jp-tabs__list {
-  box-shadow: inset 0 calc(var(--jp-border-width) * -1) var(--jp-color-border);
+  box-shadow: inset 0 calc(var(--jp-rule-width) * -1) var(--jp-rule-color);
 }
 
 .jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__list {
-  box-shadow: inset calc(var(--jp-border-width) * -1) 0 var(--jp-color-border);
+  box-shadow: inset calc(var(--jp-rule-width) * -1) 0 var(--jp-rule-color);
 }
 
 .jp-tabs[data-variant="pills"] .jp-tabs__list {
@@ -48,8 +48,11 @@
   background: transparent;
   color: var(--jp-color-fg-muted);
   font: inherit;
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
   white-space: nowrap;
   cursor: pointer;
@@ -85,8 +88,8 @@
   bottom: 0;
   left: 0;
   width: var(--active-tab-width);
-  height: 2px;
-  background: var(--jp-color-accent);
+  height: var(--jp-indicator-width);
+  background: var(--jp-selected-indicator);
   translate: var(--active-tab-left) 0;
 }
 
@@ -95,7 +98,7 @@
   right: 0;
   bottom: auto;
   left: auto;
-  width: 2px;
+  width: var(--jp-indicator-width);
   height: var(--active-tab-height);
   translate: 0 var(--active-tab-top);
 }

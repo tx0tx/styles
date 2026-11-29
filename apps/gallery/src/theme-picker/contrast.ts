@@ -1,12 +1,17 @@
-import { contrastRatio } from "@styles-src/theme/color.ts";
+import { hexLuminance, luminanceContrast, relativeLuminance } from "@styles-src/theme/color.ts";
 import { type HueOverrides, resolveRamp } from "@styles-src/theme/resolve.ts";
-import { CONTRAST_PAIRS, SEMANTIC_COLORS } from "@styles-src/tokens/definitions.ts";
+import {
+  CONTRAST_PAIRS,
+  NON_TEXT_CONTRAST_PAIRS,
+  SEMANTIC_COLORS,
+} from "@styles-src/tokens/definitions.ts";
 import type { Picks } from "./candidates.ts";
-import { ACCENTS, NEUTRALS } from "./candidates.ts";
+import { ACCENTS, type Pair } from "./character-specs.ts";
 import { colourOverrides } from "./theme-spec.ts";
 
 const TEXT_MINIMUM = 4.5;
 const NON_TEXT_MINIMUM = 3;
+const MAX_ALIAS_DEPTH = 4;
 
 type Scheme = "light" | "dark";
 
@@ -14,49 +19,83 @@ export interface ContrastRow {
   id: string;
   foreground: string;
   background: string;
-  kind: "text" | "non-text" | "advisory";
+  kind: "text" | "non-text";
   required: number;
   light: number;
   dark: number;
   pass: boolean;
 }
 
-/** Pairs beyond the library's own list: control boundaries and the focus ring need 3:1. */
-const NON_TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
-  ["ring", "bg"],
-  ["ring", "surface"],
-  ["border-strong", "bg"],
-  ["border-strong", "surface"],
-  ["border-strong", "surface-raised"],
+/** Defaults for the character colours a theme may leave alone, as aliases. */
+const CHARACTER_DEFAULTS: Record<string, Pair> = {
+  "card-bg": ["@surface", "@surface"],
+  "selected-bg": ["@accent-subtle", "@accent-subtle"],
+  "selected-fg": ["@accent-subtle-fg", "@accent-subtle-fg"],
+  "selected-indicator": ["@accent", "@accent"],
+};
+
+/** Pairs this picker adds: what sits on cards, selection, panel headers, and the selection mark. */
+const CHARACTER_TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ["fg", "card-bg"],
+  ["fg-muted", "card-bg"],
+  ["fg-subtle", "card-bg"],
+  ["selected-fg", "selected-bg"],
+  ["panel-header-fg", "panel-header-bg"],
+  ["panel-header-muted", "panel-header-bg"],
+];
+const CHARACTER_NON_TEXT_PAIRS: ReadonlyArray<readonly [string, string]> = [
+  ["border-strong", "card-bg"],
+  ["selected-indicator", "bg"],
+  ["selected-indicator", "surface"],
 ];
 
-/** Informational: placeholder text is not in the library's required list but should be legible. */
-const ADVISORY_PAIRS: ReadonlyArray<readonly [string, string]> = [["fg-subtle", "bg"]];
-
 function hueOverrides(picks: Picks): HueOverrides {
-  const neutral = NEUTRALS[picks.neutral];
-  const accent = ACCENTS[picks.accent]?.hue;
-  return { ...(neutral ? { neutral } : {}), ...(accent ? { accent } : {}) };
+  const accent = ACCENTS[picks.accent];
+  return accent ? { accent } : {};
 }
 
-function colour(name: string, scheme: Scheme, picks: Picks, overrides: HueOverrides) {
-  const replaced: Record<string, readonly [string, string] | undefined> = colourOverrides(picks);
-  const pair = replaced[`color-${name}`] ?? SEMANTIC_COLORS[name]?.value;
-  if (!pair) throw new Error(`unknown colour "${name}"`);
-  return resolveRamp(pair[scheme === "light" ? 0 : 1], overrides);
+class Resolver {
+  private readonly overrides: Record<string, Pair>;
+  private readonly hues: HueOverrides;
+
+  constructor(picks: Picks) {
+    this.overrides = colourOverrides(picks);
+    this.hues = hueOverrides(picks);
+  }
+
+  has(name: string): boolean {
+    return name in this.overrides || name in SEMANTIC_COLORS || name in CHARACTER_DEFAULTS;
+  }
+
+  private pair(name: string): Pair {
+    const pair = this.overrides[name] ?? SEMANTIC_COLORS[name]?.value ?? CHARACTER_DEFAULTS[name];
+    if (!pair) throw new Error(`unknown colour "${name}"`);
+    return pair;
+  }
+
+  luminance(name: string, scheme: Scheme, depth = 0): number {
+    if (depth > MAX_ALIAS_DEPTH) throw new Error(`alias loop at "${name}"`);
+    const value = this.pair(name)[scheme === "light" ? 0 : 1];
+    if (value.startsWith("#")) {
+      const luminance = hexLuminance(value);
+      if (luminance === undefined) throw new Error(`"${value}" is not a hex colour`);
+      return luminance;
+    }
+    if (value.startsWith("@")) return this.luminance(value.slice(1), scheme, depth + 1);
+    return relativeLuminance(resolveRamp(value, this.hues));
+  }
 }
 
 function row(
+  resolver: Resolver,
   foreground: string,
   background: string,
   kind: ContrastRow["kind"],
-  picks: Picks,
 ): ContrastRow {
-  const overrides = hueOverrides(picks);
   const ratio = (scheme: Scheme) =>
-    contrastRatio(
-      colour(foreground, scheme, picks, overrides),
-      colour(background, scheme, picks, overrides),
+    luminanceContrast(
+      resolver.luminance(foreground, scheme),
+      resolver.luminance(background, scheme),
     );
   const required = kind === "non-text" ? NON_TEXT_MINIMUM : TEXT_MINIMUM;
   const light = ratio("light");
@@ -73,20 +112,21 @@ function row(
   };
 }
 
-/** Every required pair, plus focus ring and control borders, scored in both schemes. */
+/** Every required pair, plus the focus ring, control borders and this picker's character pairs. */
 export function contrastReport(picks: Picks): ContrastRow[] {
+  const resolver = new Resolver(picks);
+  const present = ([foreground, background]: readonly [string, string]) =>
+    resolver.has(foreground) && resolver.has(background);
   return [
-    ...CONTRAST_PAIRS.map(([foreground, background]) => row(foreground, background, "text", picks)),
-    ...NON_TEXT_PAIRS.map(([foreground, background]) =>
-      row(foreground, background, "non-text", picks),
-    ),
-    ...ADVISORY_PAIRS.map(([foreground, background]) =>
-      row(foreground, background, "advisory", picks),
+    ...CONTRAST_PAIRS.map(([fg, bg]) => row(resolver, fg, bg, "text")),
+    ...NON_TEXT_CONTRAST_PAIRS.map(([fg, bg]) => row(resolver, fg, bg, "non-text")),
+    ...CHARACTER_TEXT_PAIRS.filter(present).map(([fg, bg]) => row(resolver, fg, bg, "text")),
+    ...CHARACTER_NON_TEXT_PAIRS.filter(present).map(([fg, bg]) =>
+      row(resolver, fg, bg, "non-text"),
     ),
   ];
 }
 
-/** Rows that must pass. Advisory rows never fail a theme. */
 export function failures(rows: readonly ContrastRow[]): ContrastRow[] {
-  return rows.filter((entry) => entry.kind !== "advisory" && !entry.pass);
+  return rows.filter((entry) => !entry.pass);
 }

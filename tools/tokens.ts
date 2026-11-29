@@ -12,6 +12,7 @@ import {
 } from "../packages/styles/src/theme/resolve.ts";
 import {
   BREAKPOINTS,
+  CHARACTER,
   CHART_COLORS,
   FONT_WEIGHTS,
   FONTS,
@@ -138,6 +139,15 @@ for (const [name, scalar] of Object.entries(SCALARS)) {
     name,
     tier: "semantic",
     group: name.split("-")[0] ?? name,
+    value: scalar.value,
+    description: scalar.description,
+  });
+}
+for (const [name, scalar] of Object.entries(CHARACTER)) {
+  add({
+    name,
+    tier: "semantic",
+    group: "character",
     value: scalar.value,
     description: scalar.description,
   });

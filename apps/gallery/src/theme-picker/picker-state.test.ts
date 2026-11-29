@@ -14,7 +14,7 @@ import {
   start,
   undo,
 } from "./picker-state.ts";
-import { buildThemeOptions } from "./theme-spec.ts";
+import { buildThemeOptions, exportCss } from "./theme-spec.ts";
 
 const started = start(initialState, BASE_ID);
 
@@ -26,36 +26,37 @@ function play(state: PickerState, answers: readonly ("a" | "b" | "keep")[]): Pic
 }
 
 describe("choosing a side", () => {
-  it("starts the first round with the first two typefaces", () => {
+  it("starts the first round with the first two moods", () => {
     const { match } = replay(started);
-    expect(match).toMatchObject({ axis: "pairing", a: "inter", b: "geist", number: 1, of: 4 });
+    expect(match).toMatchObject({ axis: "mood", a: "paper", b: "midnight", number: 1, of: 3 });
   });
 
   it("keeps A and puts the winner at the back of the knockout", () => {
     const { match } = replay(play(started, ["a"]));
-    expect(match).toMatchObject({ axis: "pairing", a: "plex", b: "source-serif", number: 2 });
+    expect(match).toMatchObject({ axis: "mood", a: "mono", b: "warm", number: 2 });
   });
 
   it("updates the theme options with the knockout winner", () => {
-    // inter v geist -> geist; plex v source-serif -> source-serif; instrument v geist -> geist;
-    // source-serif v geist -> source-serif.
-    const state = play(started, ["b", "b", "b", "a"]);
+    // paper v midnight -> midnight; mono v warm -> warm; midnight v warm -> warm
+    const state = play(started, ["b", "b", "b"]);
     const progress = replay(state);
-    expect(progress.picks.pairing).toBe("source-serif");
-    expect(progress.match?.axis).toBe("neutral");
-    expect(buildThemeOptions(progress.picks).fonts?.display).toContain("Source Serif 4");
+    expect(progress.picks.mood).toBe("warm");
+    expect(progress.match?.axis).toBe("type");
+    expect(buildThemeOptions(progress.picks).tokens?.["color-bg"]).toMatchObject({
+      light: "#faf6ee",
+    });
   });
 
   it("changes the options when B is chosen instead of A", () => {
-    const first = replay(play(started, ["a", "a", "a", "a"])).picks;
-    const second = replay(play(started, ["b", "b", "b", "b"])).picks;
+    const first = replay(play(started, ["a", "a", "a"])).picks;
+    const second = replay(play(started, ["b", "b", "b"])).picks;
     expect(buildThemeOptions(first)).not.toEqual(buildThemeOptions(second));
   });
 
   it("ends the round early when the current choice is kept", () => {
     const progress = replay(play(started, ["keep"]));
-    expect(progress.picks.pairing).toBe(BASE_PICKS.pairing);
-    expect(progress.match?.axis).toBe("neutral");
+    expect(progress.picks.mood).toBe(BASE_PICKS.mood);
+    expect(progress.match?.axis).toBe("type");
   });
 
   it("completes after every round and ignores further answers", () => {
@@ -65,8 +66,8 @@ describe("choosing a side", () => {
   });
 
   it("starts from a preset's choices", () => {
-    const progress = replay(start(initialState, "warm"));
-    expect(progress.picks).toEqual(PRESETS.warm.picks);
+    const progress = replay(start(initialState, "studio"));
+    expect(progress.picks).toEqual(PRESETS.studio.picks);
   });
 
   it("shows the results early on request", () => {
@@ -83,8 +84,8 @@ describe("undo", () => {
 
   it("reopens a round that was skipped part way through", () => {
     const state = play(started, ["b", "keep"]);
-    expect(replay(state).match?.axis).toBe("neutral");
-    expect(replay(undo(state)).match).toMatchObject({ axis: "pairing", number: 2 });
+    expect(replay(state).match?.axis).toBe("type");
+    expect(replay(undo(state)).match).toMatchObject({ axis: "mood", number: 2 });
   });
 
   it("leaves the results before taking back an answer", () => {
@@ -100,15 +101,15 @@ describe("undo", () => {
 describe("the route", () => {
   it("round-trips a state with answers, results and a compared preset", () => {
     const state: PickerState = {
-      base: "precise",
+      base: "swiss",
       answers: ["a", "b", "keep", "b"],
       finished: true,
     };
-    expect(decodeRoute(encodeRoute(state, "warm"))).toEqual({ state, compare: "warm" });
+    expect(decodeRoute(encodeRoute(state, "studio"))).toEqual({ state, compare: "studio" });
   });
 
   it("restores the same picks after a reload", () => {
-    const state = play(start(initialState, "instrument"), ["b", "a", "keep", "b", "b"]);
+    const state = play(start(initialState, "terminal"), ["b", "a", "keep", "b", "b"]);
     const restored = decodeRoute(encodeRoute(state)).state;
     expect(replay(restored).picks).toEqual(replay(state).picks);
   });
@@ -133,15 +134,38 @@ describe("accessibility", () => {
     expect(failures(contrastReport(picks)).map((row) => row.id)).toEqual([]);
   });
 
-  it("every candidate of every axis passes on top of the base", () => {
-    const failing = AXES.flatMap((axis) =>
-      axis.candidates.flatMap((candidate) => {
-        const picks = { ...BASE_PICKS, [axis.id]: candidate.id };
-        return failures(contrastReport(picks)).map(
-          (row) => `${axis.id}=${candidate.id}: ${row.id}`,
-        );
-      }),
+  it("every candidate of every axis passes on top of every preset", () => {
+    const failing = PRESET_IDS.flatMap((preset) =>
+      AXES.flatMap((axis) =>
+        axis.candidates.flatMap((candidate) => {
+          const picks = { ...PRESETS[preset].picks, [axis.id]: candidate.id };
+          return failures(contrastReport(picks)).map(
+            (row) => `${preset} + ${axis.id}=${candidate.id}: ${row.id}`,
+          );
+        }),
+      ),
     );
     expect(failing).toEqual([]);
+  });
+});
+
+describe("the six presets", () => {
+  it("differ from each other on at least four of the seven axes", () => {
+    for (const a of PRESET_IDS) {
+      for (const b of PRESET_IDS) {
+        if (a >= b) continue;
+        const differing = AXES.filter(
+          (axis) => PRESETS[a].picks[axis.id] !== PRESETS[b].picks[axis.id],
+        );
+        expect(differing.length, `${a} vs ${b}`).toBeGreaterThanOrEqual(4);
+      }
+    }
+  });
+
+  it("export character tokens that reproduce the look", () => {
+    const css = exportCss(PRESETS.swiss.picks);
+    expect(css).toContain("--jp-rule-width: 3px");
+    expect(css).toContain("--jp-case-label: uppercase");
+    expect(css).toContain("--jp-font-label:");
   });
 });

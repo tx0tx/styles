@@ -8,8 +8,11 @@
 
 .jp-field__label {
   color: var(--jp-color-fg);
-  font-size: var(--jp-text-sm);
-  font-weight: var(--jp-weight-medium);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
 }
 

@@ -9,8 +9,8 @@
   align-items: flex-start;
   gap: var(--jp-space-3);
   box-sizing: border-box;
-  padding: var(--jp-space-3) var(--jp-space-4);
-  border: var(--jp-border-width) solid var(--_line);
+  padding: var(--jp-inset-sm) var(--jp-inset-md);
+  border: var(--jp-card-border-width) solid var(--_line);
   border-radius: var(--jp-alert-radius, var(--jp-radius-lg));
   background: var(--_tint);
   color: var(--_tint-fg);
@@ -79,7 +79,7 @@
 }
 
 .jp-alert__title {
-  font-weight: var(--jp-weight-semibold);
+  font-weight: var(--jp-weight-strong);
 }
 
 .jp-alert__title + .jp-alert__description {

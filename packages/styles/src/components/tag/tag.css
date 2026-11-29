@@ -13,13 +13,15 @@
   border-radius: var(--jp-tag-radius, var(--jp-radius-md));
   background: var(--_tint);
   color: var(--_tint-fg);
-  font-family: var(--jp-font-sans);
-  font-size: var(--jp-text-sm);
+  font-family: var(--jp-font-label);
+  font-size: calc(var(--jp-text-sm) * var(--jp-scale-label));
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
   line-height: var(--jp-leading-sm);
 }
 
 .jp-tag[data-size="sm"] {
-  font-size: var(--jp-text-xs);
+  font-size: calc(var(--jp-text-xs) * var(--jp-scale-label));
   line-height: var(--jp-leading-xs);
 }
 

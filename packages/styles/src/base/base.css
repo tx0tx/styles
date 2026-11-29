@@ -14,6 +14,7 @@
   color: var(--jp-color-fg);
   font-family: var(--jp-font-sans);
   font-size: var(--jp-text-md);
+  font-weight: var(--jp-weight-body);
   line-height: var(--jp-leading-md);
   -webkit-font-smoothing: antialiased;
 }

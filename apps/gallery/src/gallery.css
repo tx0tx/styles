@@ -129,7 +129,7 @@
   padding: var(--jp-space-10) var(--jp-space-8) var(--jp-space-24);
 }
 
-.g-content h1 {
+.g-content h1:where(:not(.pk-scope *)) {
   margin: 0;
   font-family: var(--jp-font-display);
   font-size: var(--jp-text-4xl);
@@ -138,7 +138,7 @@
   line-height: var(--jp-leading-4xl);
 }
 
-.g-content h2 {
+.g-content h2:where(:not(.pk-scope *)) {
   margin: 0 0 var(--jp-space-4);
   font-family: var(--jp-font-display);
   font-size: var(--jp-text-2xl);
@@ -147,18 +147,18 @@
   line-height: var(--jp-leading-2xl);
 }
 
-.g-content h3 {
+.g-content h3:where(:not(.pk-scope *)) {
   margin: 0 0 var(--jp-space-2);
   font-size: var(--jp-text-md);
   font-weight: var(--jp-weight-semibold);
 }
 
-.g-content p {
+.g-content p:where(:not(.pk-scope *)) {
   margin: 0 0 var(--jp-space-4);
   max-width: 42rem;
 }
 
-.g-content a {
+.g-content a:where(:not(.pk-scope *)) {
   color: var(--jp-color-accent-text);
   text-underline-offset: 0.2em;
 }
