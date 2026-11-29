@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0](https://github.com/jplimack/styles/compare/styles-mcp-v0.1.0...styles-mcp-v0.2.0) (2026-11-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* the accent colour tokens now resolve to ink by default; the accent hue drives selection and focus. Apply the classic preset to keep the old look, or override the accent tokens as the Theming docs describe.
+
+### Features
+
+* make the warm ink theme the default and ship theme presets ([002ecd7](https://github.com/jplimack/styles/commit/002ecd730485c63060acc68d06223682f001f897))
+
 ## 0.1.0 (2026-11-29)
 
 
