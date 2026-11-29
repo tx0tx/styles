@@ -2,7 +2,7 @@
 id: T-0010
 title: Promote the chosen visual direction into the library
 kind: feature
-state: draft
+state: done
 size: M
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 The library's default tokens and component variables give every component the chosen look in light and dark.
+
+## Evidence
+- commit 002ecd7 (feat!: make the warm ink theme the default and ship theme presets), released as 0.2.0 (styles-v0.2.0), 2026-11-29.

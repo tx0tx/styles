@@ -2,8 +2,8 @@
 id: D-002
 title: Which app adopts the library first?
 type: decision
-state: open
-answer: ""
+state: answered
+answer: "frank (dashboard): the smallest UI (8 TSX files, no copied UI kit), so it proves install, theming and release cheapest. Chosen by the groomer; the owner delegated the choice on 2026-11-29."
 who: user
 blocks: [T-0005]
 ---

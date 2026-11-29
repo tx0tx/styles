@@ -2,7 +2,7 @@
 id: T-0011
 title: Ship the direction's typefaces as font entry points
 kind: chore
-state: draft
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 Apps import the chosen display and body faces from @jplimack/styles/fonts/*.css.
+
+## Evidence
+- commit 002ecd7 ships `@jplimack/styles/fonts/inter-tight.css`; released as 0.2.0, 2026-11-29.
