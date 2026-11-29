@@ -9,56 +9,33 @@ Themeable React components, design tokens, fonts and a brand book, shared across
 
 ## Use it in an app
 
-Add to the app's `.npmrc` (the packages are private, on GitHub Packages):
-
-```ini
-@jplimack:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-
-`NODE_AUTH_TOKEN` is a GitHub token with `read:packages`. Then:
+The packages are private, on GitHub Packages. Create a GitHub token (classic) with `read:packages`, expose it as `NODE_AUTH_TOKEN`, point the `@jplimack` scope at the registry in `.npmrc`, then:
 
 ```sh
 pnpm add @jplimack/styles
 ```
 
-```tsx
-// app/layout.tsx
-import "@jplimack/styles/fonts/inter.css";
-import "@jplimack/styles/styles.css";
-import { ThemeProvider, ThemeScript } from "@jplimack/styles";
-```
+The full instructions live in the gallery's **Docs** section (run `make gallery`):
 
-Tailwind apps need a specific import order; working setups for Tailwind 3, Tailwind 4 and no Tailwind are in [`fixtures/`](fixtures) and are built in CI.
+- **Getting started**: token, `.npmrc`, install, first component.
+- **Using it in a project**: stylesheet setup for Tailwind 4, Tailwind 3, no Tailwind and existing shadcn apps, plus Next.js and Vite.
+- **Theming**: CSS variables, scoped themes, `createTheme`, `StylesProvider`, dark mode.
+- **Examples**: copyable compositions, tested for accessibility.
+- **MCP server**: connect Claude Code, Claude Desktop, Cursor or VS Code.
 
-### Make it yours
+Working setups for each Tailwind version are in [`fixtures/`](fixtures) and are built in CI.
 
-```css
-:root {
-  --jp-accent-hue: 150; /* brand colour */
-  --jp-radius: 0.75rem; /* corner radius */
-}
-```
-
-Or generate a theme in TypeScript with `createTheme()`, or interactively in the gallery's theme editor. To override a derived token directly, use `:root, [data-theme] { ... }` so it also holds inside scheme-scoped sections.
-
-Renovate in a consuming repo needs access to the registry:
-
-```json5
-{
-  hostRules: [{ matchHost: "npm.pkg.github.com", hostType: "npm", encrypted: { token: "<encrypted token>" } }],
-}
-```
+The setup text is written once, as data in [`packages/mcp/src/guide.ts`](packages/mcp/src/guide.ts). The gallery pages and the MCP `styles_get_setup_guide` tool both render it, so edit it there and not here.
 
 ## Use it from an agent
 
-```json
-{
-  "mcpServers": {
-    "jplimack-styles": { "command": "npx", "args": ["-y", "@jplimack/styles-mcp"] }
-  }
-}
+```sh
+claude mcp add --transport stdio --scope project \
+  --env NODE_AUTH_TOKEN='${NODE_AUTH_TOKEN}' \
+  jplimack-styles -- npx -y @jplimack/styles-mcp
 ```
+
+Configuration for other tools, and the list of tools the server exposes, is on the gallery's MCP server page.
 
 ## Work on it
 

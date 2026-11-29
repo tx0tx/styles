@@ -9,3 +9,5 @@
 - Class names containing `jp-theme-` are reserved for theme scopes; a component using one gets its tokens reset.
 - `make test FILTER=` filters test file names. Component examples all run from `manifest.test.tsx`, so there is no per-component filter.
 - Parallel builders work in `.claude/worktrees/<batch>` with `PNPM` pointing at the main checkout's `bin/`; installs and git need an unsandboxed run, everything else runs sandboxed.
+- The user-level review hook reviews the staged index before the Bash command runs, so `git add && git commit` in one command reviews the old index. Stage in one command, commit in the next.
+- The strict review finds a few new issues on each pass; fix them and rerun rather than skip it.

@@ -5,6 +5,7 @@ import { manifestPlugin } from "./vite-plugin-manifest.ts";
 
 const repoRoot = join(import.meta.dirname, "../..");
 const stylesSrc = join(repoRoot, "packages/styles/src");
+const mcpSrc = join(repoRoot, "packages/mcp/src");
 
 export default defineConfig({
   // Relative asset paths, so the built site works from any sub-path or a file server.
@@ -25,6 +26,7 @@ export default defineConfig({
       },
       { find: /^@jplimack\/styles$/, replacement: join(stylesSrc, "index.ts") },
       { find: "@styles-src", replacement: stylesSrc },
+      { find: "@mcp-src", replacement: mcpSrc },
     ],
   },
   server: { fs: { allow: [repoRoot] } },

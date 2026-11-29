@@ -1,0 +1,29 @@
+import { render } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { axeViolations } from "../../../../tools/axe.ts";
+import { ExamplesPage } from "./examples-page.tsx";
+import { GettingStartedPage } from "./getting-started-page.tsx";
+import { McpPage } from "./mcp-page.tsx";
+import { ProjectPage } from "./project-page.tsx";
+import { ThemingPage } from "./theming-page.tsx";
+
+const PAGES = [
+  ["getting started", GettingStartedPage],
+  ["using it in a project", ProjectPage],
+  ["theming", ThemingPage],
+  ["examples", ExamplesPage],
+  ["MCP server", McpPage],
+] as const;
+
+describe.each(PAGES)("%s page", (_name, Page) => {
+  it("renders on the server", () => {
+    expect(renderToString(<Page />)).toContain("<h1>");
+  });
+
+  it("has one h1 and no accessibility violations", async () => {
+    const { container } = render(<Page />);
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

@@ -11,7 +11,8 @@
       "@jplimack/styles/brand": ["../../packages/styles/src/brand/index.ts"],
       "@jplimack/styles/tokens": ["../../packages/styles/src/tokens/index.ts"],
       "@jplimack/styles/tokens.json": ["../../packages/styles/src/tokens/tokens.generated.json"],
-      "@styles-src/*": ["../../packages/styles/src/*"]
+      "@styles-src/*": ["../../packages/styles/src/*"],
+      "@mcp-src/*": ["../../packages/mcp/src/*"]
     }
   },
   "include": ["src", "vite.config.ts", "vite-plugin-manifest.ts"]

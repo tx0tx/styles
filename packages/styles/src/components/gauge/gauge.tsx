@@ -87,6 +87,7 @@ export const Gauge = forwardRef<HTMLDivElement, GaugeProps>(function Gauge(
   const fill = fractionOf(value);
 
   return (
+    // biome-ignore lint/a11y/useSemanticElements: a native meter cannot contain the SVG arc it draws
     <div
       ref={ref}
       role="meter"

@@ -647,3 +647,27 @@
     padding-inline: var(--jp-space-4);
   }
 }
+
+/* Docs */
+.g-subsection {
+  margin-top: var(--jp-space-8);
+}
+
+.g-steps {
+  display: grid;
+  gap: var(--jp-space-2);
+  max-width: 42rem;
+  margin: 0 0 var(--jp-space-4);
+  padding-left: var(--jp-space-5);
+}
+
+.g-example-live {
+  padding: var(--jp-space-6);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-bg);
+}
+
+.g-table td q {
+  quotes: none;
+}

@@ -10,6 +10,11 @@ import {
 } from "@jplimack/styles";
 import { jplimack } from "@jplimack/styles/brand";
 import { useEffect, useRef, useState } from "react";
+import { ExamplesPage } from "./docs/examples-page.tsx";
+import { GettingStartedPage } from "./docs/getting-started-page.tsx";
+import { McpPage } from "./docs/mcp-page.tsx";
+import { ProjectPage } from "./docs/project-page.tsx";
+import { ThemingPage } from "./docs/theming-page.tsx";
 import {
   BrandColourPage,
   BrandGuidelinesPage,
@@ -25,6 +30,14 @@ import { ThemeEditor } from "./theme-editor.tsx";
 import { ErrorBoundary } from "./ui.tsx";
 
 const brand = jplimack;
+
+const DOCS_PAGES = [
+  { path: "/docs/getting-started", label: "Getting started" },
+  { path: "/docs/project", label: "Using it in a project" },
+  { path: "/docs/theming", label: "Theming" },
+  { path: "/docs/examples", label: "Examples" },
+  { path: "/docs/mcp", label: "MCP server" },
+];
 
 const BRAND_PAGES = [
   { path: "/", label: "Overview" },
@@ -61,6 +74,14 @@ function Navigation({ route, components }: { route: string; components: Componen
   })).filter((group) => group.items.length > 0);
   return (
     <nav className="g-nav" aria-label="Gallery">
+      <h2>Docs</h2>
+      <ul>
+        {DOCS_PAGES.map((page) => (
+          <li key={page.path}>
+            <NavLink path={page.path} label={page.label} current={route} />
+          </li>
+        ))}
+      </ul>
       <h2>Brand book</h2>
       <ul>
         {BRAND_PAGES.map((page) => (
@@ -102,6 +123,11 @@ function Page({ route, previewWidth }: { route: string; previewWidth: string }) 
   if (route === "/brand/typography") return <BrandTypographyPage brand={brand} />;
   if (route === "/brand/voice") return <BrandVoicePage brand={brand} />;
   if (route === "/brand/guidelines") return <BrandGuidelinesPage brand={brand} />;
+  if (route === "/docs/getting-started") return <GettingStartedPage />;
+  if (route === "/docs/project") return <ProjectPage />;
+  if (route === "/docs/theming") return <ThemingPage />;
+  if (route === "/docs/examples") return <ExamplesPage />;
+  if (route === "/docs/mcp") return <McpPage />;
   if (route === "/foundations/tokens") return <TokensPage />;
   const slug = /^\/components\/([a-z0-9-]+)$/.exec(route)?.[1];
   const component = manifest.components.find((candidate) => candidate.slug === slug);

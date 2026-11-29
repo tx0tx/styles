@@ -63,6 +63,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["packages/mcp/src/guide.ts", "packages/mcp/src/guide.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noTemplateCurlyInString": "off"
+          }
+        }
+      }
     }
   ],
   "vcs": {

@@ -47,4 +47,4 @@ A generated manifest (each component's meta, prop types extracted with the TypeS
 
 - C1. Generated files are current — enforced by: `make generate-check`.
 - C2. Every prop is documented — enforced by: `manifest.test.tsx` "documents every prop".
-- C3. Docs tool list matches the server — unenforced until the docs pages land with their tool-docs test.
+- C3. Docs tool list matches the server — enforced by: `packages/mcp/src/tool-docs.test.ts`.

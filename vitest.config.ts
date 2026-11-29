@@ -14,6 +14,24 @@ export default defineConfig({
         },
       },
       {
+        // The docs examples import the public entry point, as a consumer would; the pages read the MCP data modules.
+        resolve: {
+          alias: [
+            {
+              find: /^@jplimack\/styles$/,
+              replacement: join(import.meta.dirname, "packages/styles/src/index.ts"),
+            },
+            { find: "@mcp-src", replacement: join(import.meta.dirname, "packages/mcp/src") },
+          ],
+        },
+        test: {
+          name: "docs",
+          environment: "jsdom",
+          include: ["apps/gallery/src/docs/**/*.test.{ts,tsx}"],
+          setupFiles: ["./tools/test-setup.ts"],
+        },
+      },
+      {
         // Test the server against library source, not a possibly stale build.
         resolve: {
           alias: {
