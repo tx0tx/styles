@@ -1,0 +1,32 @@
+/* Page-level defaults. Zero specificity, so anything a consumer writes wins. */
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([class^="jp-"], [class*=" jp-"]),
+  :where([class^="jp-"], [class*=" jp-"])::before,
+  :where([class^="jp-"], [class*=" jp-"])::after {
+    /* biome-ignore lint/complexity/noImportantStyles: a reduced-motion preference must beat component rules */
+    animation-duration: 1ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a looping 1ms animation would strobe */
+    animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: a reduced-motion preference must beat component rules */
+    transition-duration: 1ms !important;
+  }
+}

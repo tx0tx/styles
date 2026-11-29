@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "rewriteRelativeImportExtensions": false,
+    "moduleResolution": "Bundler",
+    "types": ["vite/client"],
+    "paths": {
+      "@jplimack/styles": ["../../packages/styles/src/index.ts"],
+      "@jplimack/styles/brand": ["../../packages/styles/src/brand/index.ts"],
+      "@jplimack/styles/tokens": ["../../packages/styles/src/tokens/index.ts"],
+      "@jplimack/styles/tokens.json": ["../../packages/styles/src/tokens/tokens.generated.json"],
+      "@styles-src/*": ["../../packages/styles/src/*"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "vite-plugin-manifest.ts"]
+}

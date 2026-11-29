@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.generated.css linguist-generated=true
+*.generated.json linguist-generated=true
+*.generated.ts linguist-generated=true
+pnpm-lock.yaml linguist-generated=true
+.codemogger/** linguist-generated=true
+.cachebro/** linguist-generated=true
+
+*.woff2 binary
+*.png binary

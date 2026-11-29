@@ -1,0 +1,1070 @@
+{
+  "package": "@jplimack/styles",
+  "components": [
+    {
+      "name": "Badge",
+      "category": "data-display",
+      "description": "A short, non-interactive label for a status, category or count. Use it beside the thing it describes.",
+      "a11y": [
+        "Colour is never the only signal: the badge text must state the status in words.",
+        "Renders a <span> with no role. For a live-updating status, wrap it in an element with role=\"status\".",
+        "All tone and variant combinations meet WCAG AA contrast in both colour schemes."
+      ],
+      "cssVars": {
+        "--jp-badge-radius": "Corner radius. Defaults to a full pill."
+      },
+      "usage": {
+        "do": [
+          "Keep the label to one or two words.",
+          "Use `dot` for live states such as Online or Recording."
+        ],
+        "dont": [
+          "Don't make a badge clickable; use a Button or a link instead."
+        ]
+      },
+      "related": [
+        "Button"
+      ],
+      "playground": {
+        "children": "Active"
+      },
+      "slug": "badge",
+      "import": "import { Badge } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/badge.css",
+      "partDocs": [
+        {
+          "name": "Badge",
+          "element": "span",
+          "props": [
+            {
+              "name": "dot",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Shows a leading dot, for live or status indicators."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Text and padding size."
+            },
+            {
+              "name": "tone",
+              "type": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+              "required": false,
+              "default": "\"neutral\"",
+              "description": "Colour meaning. Pair status tones with text that states the status."
+            },
+            {
+              "name": "variant",
+              "type": "\"solid\" | \"soft\" | \"outline\"",
+              "required": false,
+              "default": "\"soft\"",
+              "description": "Visual weight."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Tones",
+          "title": "Tones",
+          "code": "import { Badge } from \"@jplimack/styles\";\n\nconst row = { display: \"flex\", gap: \"0.5rem\", flexWrap: \"wrap\", alignItems: \"center\" } as const;\n\nexport function Tones() {\n  return (\n    <div style={row}>\n      <Badge>Draft</Badge>\n      <Badge tone=\"accent\">New</Badge>\n      <Badge tone=\"success\">Paid</Badge>\n      <Badge tone=\"warning\">Pending</Badge>\n      <Badge tone=\"danger\">Failed</Badge>\n      <Badge tone=\"info\">Beta</Badge>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Variants",
+          "title": "Variants",
+          "code": "import { Badge } from \"@jplimack/styles\";\n\nconst row = { display: \"flex\", gap: \"0.5rem\", flexWrap: \"wrap\", alignItems: \"center\" } as const;\n\nexport function Variants() {\n  return (\n    <div style={row}>\n      <Badge tone=\"success\" variant=\"solid\">\n        Solid\n      </Badge>\n      <Badge tone=\"success\" variant=\"soft\">\n        Soft\n      </Badge>\n      <Badge tone=\"success\" variant=\"outline\">\n        Outline\n      </Badge>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "WithDot",
+          "title": "With dot",
+          "code": "import { Badge } from \"@jplimack/styles\";\n\nconst row = { display: \"flex\", gap: \"0.5rem\", flexWrap: \"wrap\", alignItems: \"center\" } as const;\n\nexport function WithDot() {\n  return (\n    <div style={row}>\n      <Badge tone=\"success\" dot>\n        Online\n      </Badge>\n      <Badge tone=\"danger\" dot>\n        Recording\n      </Badge>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Badge } from \"@jplimack/styles\";\n\nconst row = { display: \"flex\", gap: \"0.5rem\", flexWrap: \"wrap\", alignItems: \"center\" } as const;\n\nexport function Sizes() {\n  return (\n    <div style={row}>\n      <Badge size=\"sm\">Small</Badge>\n      <Badge size=\"md\">Medium</Badge>\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Button",
+      "category": "actions",
+      "description": "Triggers an action such as submitting a form or opening a dialog. For navigation, keep the Button look and pass a link through `render`.",
+      "a11y": [
+        "Renders a native <button type=\"button\">, so Enter and Space activate it and it is focusable by default.",
+        "`loading` sets aria-busy and aria-disabled and blocks clicks while keeping the button focusable, so focus is not lost mid-action.",
+        "An icon-only button needs an `aria-label`.",
+        "The focus ring uses --jp-color-ring and is visible in both colour schemes."
+      ],
+      "cssVars": {
+        "--jp-button-radius": "Corner radius. Defaults to --jp-radius-md.",
+        "--jp-button-font": "Font family. Defaults to --jp-font-sans.",
+        "--jp-button-weight": "Font weight. Defaults to --jp-weight-medium."
+      },
+      "usage": {
+        "do": [
+          "Use one solid accent button per view for the primary action.",
+          "Use tone=\"danger\" for destructive actions and confirm them with a Dialog.",
+          "Use render={<a href=... />} or a router Link when the button navigates."
+        ],
+        "dont": [
+          "Don't disable a button without explaining why nearby; prefer validation messages."
+        ]
+      },
+      "related": [
+        "Badge",
+        "Dialog"
+      ],
+      "playground": {
+        "children": "Save changes"
+      },
+      "slug": "button",
+      "import": "import { Button } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/button.css",
+      "partDocs": [
+        {
+          "name": "Button",
+          "element": "button",
+          "props": [
+            {
+              "name": "endIcon",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Icon after the label."
+            },
+            {
+              "name": "fullWidth",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Stretches to the container width."
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Shows a spinner, sets `aria-busy` and blocks clicks while keeping focus."
+            },
+            {
+              "name": "render",
+              "type": "useRender.RenderProp",
+              "required": false,
+              "description": "Replace the rendered element, e.g. `render={<a href=\"/pricing\" />}` or a router link."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Control height."
+            },
+            {
+              "name": "startIcon",
+              "type": "ReactNode",
+              "required": false,
+              "description": "Icon before the label."
+            },
+            {
+              "name": "tone",
+              "type": "\"accent\" | \"neutral\" | \"danger\"",
+              "required": false,
+              "default": "\"accent\"",
+              "description": "Colour meaning."
+            },
+            {
+              "name": "variant",
+              "type": "\"solid\" | \"soft\" | \"outline\" | \"ghost\" | \"link\"",
+              "required": false,
+              "default": "\"solid\"",
+              "description": "Visual weight. Use one `solid` per view for the primary action."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Variants",
+          "title": "Variants",
+          "code": "import { Button } from \"@jplimack/styles\";\n\nexport function Variants() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\", flexWrap: \"wrap\", alignItems: \"center\" }}>\n      <Button>Solid</Button>\n      <Button variant=\"soft\">Soft</Button>\n      <Button variant=\"outline\">Outline</Button>\n      <Button variant=\"ghost\">Ghost</Button>\n      <Button variant=\"link\">Link</Button>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Tones",
+          "title": "Tones",
+          "code": "import { Button } from \"@jplimack/styles\";\n\nexport function Tones() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\", flexWrap: \"wrap\", alignItems: \"center\" }}>\n      <Button tone=\"accent\">Save changes</Button>\n      <Button tone=\"neutral\">Continue</Button>\n      <Button tone=\"danger\">Delete project</Button>\n      <Button tone=\"danger\" variant=\"soft\">\n        Remove\n      </Button>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Button } from \"@jplimack/styles\";\n\nexport function Sizes() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\", flexWrap: \"wrap\", alignItems: \"center\" }}>\n      <Button size=\"sm\">Small</Button>\n      <Button size=\"md\">Medium</Button>\n      <Button size=\"lg\">Large</Button>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Loading",
+          "title": "Loading",
+          "code": "import { useState } from \"react\";\nimport { Button } from \"@jplimack/styles\";\n\nexport function Loading() {\n  const [loading, setLoading] = useState(false);\n  return (\n    <Button\n      loading={loading}\n      onClick={() => {\n        setLoading(true);\n        window.setTimeout(() => setLoading(false), 1500);\n      }}\n    >\n      {loading ? \"Saving\" : \"Save\"}\n    </Button>\n  );\n}\n"
+        },
+        {
+          "name": "AsLink",
+          "title": "As link",
+          "code": "import { Button } from \"@jplimack/styles\";\n\nexport function AsLink() {\n  return (\n    <Button variant=\"outline\" render={<a href=\"#pricing\" />}>\n      View pricing\n    </Button>\n  );\n}\n"
+        },
+        {
+          "name": "Disabled",
+          "title": "Disabled",
+          "code": "import { Button } from \"@jplimack/styles\";\n\nexport function Disabled() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\" }}>\n      <Button disabled>Solid</Button>\n      <Button disabled variant=\"outline\">\n        Outline\n      </Button>\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Card",
+      "category": "data-display",
+      "description": "A surface that groups related content and actions: a summary, a form section, a list item with detail.",
+      "parts": [
+        "Card",
+        "CardHeader",
+        "CardTitle",
+        "CardDescription",
+        "CardContent",
+        "CardFooter"
+      ],
+      "a11y": [
+        "CardTitle renders a real heading; set `level` so it fits the page outline.",
+        "Card has no role. When the card is a landmark, render it inside <section aria-labelledby> or <article>.",
+        "For a fully clickable card, put one link in the title and set `interactive`; do not nest buttons inside a link."
+      ],
+      "cssVars": {
+        "--jp-card-radius": "Corner radius. Defaults to --jp-radius-lg.",
+        "--jp-card-padding": "Inner spacing used when `padding` is `md`."
+      },
+      "usage": {
+        "do": [
+          "Use `elevated` for content that floats above the page, `filled` for quiet grouping."
+        ],
+        "dont": [
+          "Don't nest cards more than one level deep."
+        ]
+      },
+      "related": [
+        "Badge",
+        "Button"
+      ],
+      "playground": {
+        "props": {
+          "style": {
+            "padding": "1.5rem",
+            "maxWidth": "20rem"
+          }
+        },
+        "children": "A surface for related content."
+      },
+      "slug": "card",
+      "import": "import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/card.css",
+      "partDocs": [
+        {
+          "name": "Card",
+          "element": "div",
+          "props": [
+            {
+              "name": "interactive",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Adds hover and focus styling. Use when the whole card is a link or button."
+            },
+            {
+              "name": "padding",
+              "type": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Inner spacing applied to the header, content and footer."
+            },
+            {
+              "name": "variant",
+              "type": "\"outline\" | \"elevated\" | \"filled\"",
+              "required": false,
+              "default": "\"outline\"",
+              "description": "`outline` draws a border, `elevated` adds a shadow, `filled` uses a recessed background."
+            }
+          ]
+        },
+        {
+          "name": "CardHeader",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "CardTitle",
+          "element": "h3",
+          "props": [
+            {
+              "name": "level",
+              "type": "2 | 3 | 4 | 5 | 6",
+              "required": false,
+              "default": "3",
+              "description": "Heading level, chosen to fit the page outline."
+            }
+          ]
+        },
+        {
+          "name": "CardDescription",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "CardContent",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "CardFooter",
+          "element": "div",
+          "props": []
+        }
+      ],
+      "examples": [
+        {
+          "name": "Basic",
+          "title": "Basic",
+          "code": "import { Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@jplimack/styles\";\n\nexport function Basic() {\n  return (\n    <Card style={{ maxWidth: \"24rem\" }}>\n      <CardHeader>\n        <CardTitle>Team plan</CardTitle>\n        <CardDescription>Shared workspaces and priority support.</CardDescription>\n      </CardHeader>\n      <CardContent>Up to 25 members, unlimited projects and 90 days of history.</CardContent>\n      <CardFooter>\n        <Button>Upgrade</Button>\n        <Button variant=\"ghost\">Compare plans</Button>\n      </CardFooter>\n    </Card>\n  );\n}\n"
+        },
+        {
+          "name": "Variants",
+          "title": "Variants",
+          "code": "import { Card, CardContent } from \"@jplimack/styles\";\n\nexport function Variants() {\n  return (\n    <div\n      style={{\n        display: \"grid\",\n        gap: \"1rem\",\n        gridTemplateColumns: \"repeat(auto-fit, minmax(12rem, 1fr))\",\n      }}\n    >\n      <Card variant=\"outline\">\n        <CardContent>Outline</CardContent>\n      </Card>\n      <Card variant=\"elevated\">\n        <CardContent>Elevated</CardContent>\n      </Card>\n      <Card variant=\"filled\">\n        <CardContent>Filled</CardContent>\n      </Card>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Interactive",
+          "title": "Interactive",
+          "code": "import { Badge, Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@jplimack/styles\";\n\nexport function Interactive() {\n  return (\n    <Card interactive style={{ maxWidth: \"24rem\" }}>\n      <CardHeader>\n        <CardTitle>\n          <a href=\"#q3-report\" style={{ color: \"inherit\", textDecoration: \"none\" }}>\n            Q3 revenue report\n          </a>\n        </CardTitle>\n        <CardDescription>Updated two hours ago</CardDescription>\n      </CardHeader>\n      <CardContent>\n        <Badge tone=\"success\">On track</Badge>\n      </CardContent>\n    </Card>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "category": "overlays",
+      "description": "A modal window that asks for a decision or a short task, such as a confirmation or a small form. The page behind is inert until it closes.",
+      "parts": [
+        "Dialog",
+        "DialogTrigger",
+        "DialogContent",
+        "DialogHeader",
+        "DialogTitle",
+        "DialogDescription",
+        "DialogBody",
+        "DialogFooter",
+        "DialogClose"
+      ],
+      "a11y": [
+        "Focus moves into the dialog when it opens, is trapped while it is open and returns to the trigger when it closes.",
+        "Escape and a click on the backdrop close it.",
+        "DialogTitle is required: it names the dialog. DialogDescription is announced when the dialog opens.",
+        "The close button's name comes from `closeLabel`; translate it with the rest of the UI.",
+        "Background content is hidden from assistive technology while a modal dialog is open."
+      ],
+      "cssVars": {
+        "--jp-dialog-radius": "Corner radius. Defaults to --jp-radius-lg."
+      },
+      "usage": {
+        "do": [
+          "Put the primary action last in DialogFooter.",
+          "Use tone=\"danger\" on the confirming Button for destructive actions."
+        ],
+        "dont": [
+          "Don't open a dialog without a user action.",
+          "Don't use a dialog for long, multi-step flows; use a page."
+        ]
+      },
+      "related": [
+        "Button"
+      ],
+      "slug": "dialog",
+      "import": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/dialog.css",
+      "partDocs": [
+        {
+          "name": "Dialog",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": "A DialogTrigger and a DialogContent."
+            },
+            {
+              "name": "defaultOpen",
+              "type": "boolean",
+              "required": false,
+              "description": "Initial open state when uncontrolled."
+            },
+            {
+              "name": "modal",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "description": "Whether the rest of the page is inert while the dialog is open."
+            },
+            {
+              "name": "onOpenChange",
+              "type": "(open: boolean) => void",
+              "required": false,
+              "description": "Called when the dialog opens or closes."
+            },
+            {
+              "name": "open",
+              "type": "boolean",
+              "required": false,
+              "description": "Controlled open state."
+            }
+          ]
+        },
+        {
+          "name": "DialogTrigger",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "useRender.RenderProp",
+              "required": false,
+              "description": "The element that opens the dialog, usually `render={<Button />}`."
+            }
+          ]
+        },
+        {
+          "name": "DialogContent",
+          "element": "div",
+          "props": [
+            {
+              "name": "closeLabel",
+              "type": "string",
+              "required": false,
+              "default": "\"Close\"",
+              "description": "Accessible name of the close button. Translate it with the rest of the UI."
+            },
+            {
+              "name": "container",
+              "type": "HTMLElement | null",
+              "required": false,
+              "default": "document.body",
+              "description": "Element the dialog is rendered into. Pass one inside a themed subtree so the dialog inherits that theme."
+            },
+            {
+              "name": "showClose",
+              "type": "boolean",
+              "required": false,
+              "default": "true",
+              "description": "Shows a close button in the top corner."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\" | \"full\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Maximum width."
+            }
+          ]
+        },
+        {
+          "name": "DialogHeader",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DialogTitle",
+          "element": "h2",
+          "props": []
+        },
+        {
+          "name": "DialogDescription",
+          "element": "p",
+          "props": []
+        },
+        {
+          "name": "DialogBody",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DialogFooter",
+          "element": "div",
+          "props": []
+        },
+        {
+          "name": "DialogClose",
+          "element": "button",
+          "props": [
+            {
+              "name": "render",
+              "type": "useRender.RenderProp",
+              "required": false,
+              "description": "The element that closes the dialog, usually `render={<Button variant=\"ghost\" />}`."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Confirmation",
+          "title": "Confirmation",
+          "code": "import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from \"@jplimack/styles\";\n\nexport function Confirmation() {\n  return (\n    <Dialog>\n      <DialogTrigger render={<Button tone=\"danger\" variant=\"outline\" />}>\n        Delete project\n      </DialogTrigger>\n      <DialogContent size=\"sm\">\n        <DialogHeader>\n          <DialogTitle>Delete this project?</DialogTitle>\n          <DialogDescription>\n            This removes the project and its 14 deployments. You can't undo this.\n          </DialogDescription>\n        </DialogHeader>\n        <DialogFooter style={{ paddingTop: \"1.5rem\" }}>\n          <DialogClose render={<Button variant=\"ghost\" tone=\"neutral\" />}>Cancel</DialogClose>\n          <DialogClose render={<Button tone=\"danger\" />}>Delete project</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}\n"
+        },
+        {
+          "name": "WithForm",
+          "title": "With form",
+          "code": "import { useState } from \"react\";\nimport { Button, Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Input } from \"@jplimack/styles\";\n\nexport function WithForm() {\n  const [open, setOpen] = useState(false);\n  return (\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogTrigger render={<Button />}>Invite teammate</DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Invite a teammate</DialogTitle>\n          <DialogDescription>They'll get an email with a link to join.</DialogDescription>\n        </DialogHeader>\n        <form\n          onSubmit={(event) => {\n            event.preventDefault();\n            setOpen(false);\n          }}\n        >\n          <DialogBody>\n            <label\n              htmlFor=\"dialog-invite-email\"\n              style={{ display: \"grid\", gap: \"0.375rem\", fontWeight: 500 }}\n            >\n              Email\n              <Input\n                id=\"dialog-invite-email\"\n                type=\"email\"\n                required\n                placeholder=\"name@company.com\"\n              />\n            </label>\n          </DialogBody>\n          <DialogFooter>\n            <DialogClose render={<Button variant=\"ghost\" tone=\"neutral\" />}>Cancel</DialogClose>\n            <Button type=\"submit\">Send invite</Button>\n          </DialogFooter>\n        </form>\n      </DialogContent>\n    </Dialog>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from \"@jplimack/styles\";\n\nexport function Sizes() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\", flexWrap: \"wrap\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Dialog key={size}>\n          <DialogTrigger render={<Button variant=\"outline\" />}>Open {size}</DialogTrigger>\n          <DialogContent size={size}>\n            <DialogHeader>\n              <DialogTitle>Size {size}</DialogTitle>\n              <DialogDescription>\n                The dialog grows to this width when space allows.\n              </DialogDescription>\n            </DialogHeader>\n            <DialogBody>Content goes here.</DialogBody>\n          </DialogContent>\n        </Dialog>\n      ))}\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Input",
+      "category": "forms",
+      "description": "A single-line text field for names, emails, search terms and other short values. It is a native <input>, so every input attribute works.",
+      "a11y": [
+        "Needs a label: a <label htmlFor> pointing at the input's id, or `aria-label` when no visible label fits.",
+        "`invalid` sets aria-invalid. Link the error text with aria-describedby so it is announced.",
+        "Placeholder text is not a label and meets contrast only as a hint; never put required information there.",
+        "Use the right `type` and `autoComplete` so mobile keyboards and password managers behave."
+      ],
+      "cssVars": {
+        "--jp-input-radius": "Corner radius. Defaults to --jp-radius-md."
+      },
+      "usage": {
+        "do": [
+          "Set `type=\"email\"`, `inputMode` and `autoComplete` to match the data."
+        ],
+        "dont": [
+          "Don't use it for long text; use a textarea."
+        ]
+      },
+      "related": [
+        "Select",
+        "Button"
+      ],
+      "playground": {
+        "props": {
+          "placeholder": "you@example.com",
+          "aria-label": "Email"
+        }
+      },
+      "slug": "input",
+      "import": "import { Input } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/input.css",
+      "partDocs": [
+        {
+          "name": "Input",
+          "element": "input",
+          "props": [
+            {
+              "name": "htmlSize",
+              "type": "number",
+              "required": false,
+              "description": "The native `size` attribute (visible width in characters)."
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Marks the value as invalid: sets `aria-invalid` and the danger border."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Control height."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Basic",
+          "title": "Basic",
+          "code": "import { Input } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"20rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"input-email\" style={label}>\n        Email\n      </label>\n      <Input id=\"input-email\" type=\"email\" placeholder=\"you@example.com\" autoComplete=\"email\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Input } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"20rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\nexport function Sizes() {\n  return (\n    <div style={{ ...field, gap: \"0.75rem\" }}>\n      <Input size=\"sm\" aria-label=\"Small\" placeholder=\"Small\" />\n      <Input size=\"md\" aria-label=\"Medium\" placeholder=\"Medium\" />\n      <Input size=\"lg\" aria-label=\"Large\" placeholder=\"Large\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Invalid",
+          "title": "Invalid",
+          "code": "import { Input } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"20rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\nexport function Invalid() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"input-username\" style={label}>\n        Username\n      </label>\n      <Input\n        id=\"input-username\"\n        invalid\n        defaultValue=\"jp limack\"\n        aria-describedby=\"input-username-error\"\n      />\n      <span\n        id=\"input-username-error\"\n        style={{ fontSize: \"0.75rem\", color: \"var(--jp-color-danger-subtle-fg)\" }}\n      >\n        Usernames can't contain spaces.\n      </span>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Disabled",
+          "title": "Disabled",
+          "code": "import { Input } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"20rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\nexport function Disabled() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"input-plan\" style={label}>\n        Plan\n      </label>\n      <Input id=\"input-plan\" disabled defaultValue=\"Enterprise\" />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Logo",
+      "category": "brand",
+      "description": "The brand logo as inline SVG. It draws with theme tokens, so it follows light, dark and any custom theme without separate image files.",
+      "a11y": [
+        "Exposed as a single image named after the brand. Override with `label`.",
+        "Pass label=\"\" when the logo sits next to the brand name in text, so the name is not announced twice.",
+        "When the logo is a home link, put it inside the <a>; the link takes its name from the logo."
+      ],
+      "usage": {
+        "do": [
+          "Use `primary` when there is room and `mark` for small or square spaces.",
+          "Use `mono` on coloured backgrounds, set to a text colour with enough contrast.",
+          "Keep clear space of half the mark's height around the logo."
+        ],
+        "dont": [
+          "Don't stretch, recolour or add effects to the logo.",
+          "Don't render it below the minimum width in the brand book."
+        ]
+      },
+      "related": [
+        "Button"
+      ],
+      "playground": {},
+      "slug": "logo",
+      "import": "import { Logo } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/logo.css",
+      "partDocs": [
+        {
+          "name": "Logo",
+          "element": "span",
+          "props": [
+            {
+              "name": "brand",
+              "type": "Brand",
+              "required": false,
+              "description": "The brand to draw. Defaults to the library's brand; pass your own `defineBrand()` result."
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "required": false,
+              "default": "\"2rem\"",
+              "description": "Rendered height as any CSS length. Width follows the artwork."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": "Accessible name. Defaults to the brand name. Pass `\"\"` when the logo is decorative."
+            },
+            {
+              "name": "mono",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Draws the whole logo in the current text colour, for single-colour contexts."
+            },
+            {
+              "name": "variant",
+              "type": "LogoVariant",
+              "required": false,
+              "default": "\"primary\"",
+              "description": "Which version of the logo to show."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Variants",
+          "title": "Variants",
+          "code": "import { Logo } from \"@jplimack/styles\";\n\nexport function Variants() {\n  return (\n    <div style={{ display: \"flex\", gap: \"2rem\", flexWrap: \"wrap\", alignItems: \"center\" }}>\n      <Logo variant=\"primary\" />\n      <Logo variant=\"mark\" />\n      <Logo variant=\"wordmark\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Logo } from \"@jplimack/styles\";\n\nexport function Sizes() {\n  return (\n    <div style={{ display: \"flex\", gap: \"2rem\", flexWrap: \"wrap\", alignItems: \"center\" }}>\n      <Logo height=\"1.25rem\" />\n      <Logo height=\"2rem\" />\n      <Logo height=\"3.5rem\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Mono",
+          "title": "Mono",
+          "code": "import { Logo } from \"@jplimack/styles\";\n\nexport function Mono() {\n  return (\n    <div\n      style={{\n        display: \"inline-flex\",\n        padding: \"1.5rem 2rem\",\n        borderRadius: \"var(--jp-radius-lg)\",\n        background: \"var(--jp-color-accent)\",\n        color: \"var(--jp-color-accent-fg)\",\n      }}\n    >\n      <Logo mono />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "AsHomeLink",
+          "title": "As home link",
+          "code": "import { Logo } from \"@jplimack/styles\";\n\nexport function AsHomeLink() {\n  return (\n    <a href=\"#home\" style={{ display: \"inline-flex\" }}>\n      <Logo variant=\"mark\" label=\"JPlimack home\" />\n    </a>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Select",
+      "category": "forms",
+      "description": "Picks one option from a list that opens on demand. Data-driven: pass `items` and it renders the options, groups and selected label.",
+      "a11y": [
+        "Needs a label: point a <label htmlFor> at the select's `id`, or pass `aria-label`.",
+        "Arrow keys move through options, typing jumps to a match, Enter or Space selects and Escape closes.",
+        "The trigger exposes its expanded state and the list uses listbox semantics.",
+        "`invalid` sets aria-invalid; link the error text with aria-describedby.",
+        "Pass `name` to submit the value with a native form."
+      ],
+      "cssVars": {
+        "--jp-select-radius": "Corner radius of the trigger and popup. Defaults to --jp-radius-md."
+      },
+      "usage": {
+        "do": [
+          "Use for five or more options, or when space is tight.",
+          "Group long lists with `{ label, options }`."
+        ],
+        "dont": [
+          "Don't use for navigation or actions; use a menu.",
+          "Don't use for two or three options; use radios or a segmented control."
+        ]
+      },
+      "related": [
+        "Input"
+      ],
+      "slug": "select",
+      "import": "import { Select } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/select.css",
+      "partDocs": [
+        {
+          "name": "Select",
+          "props": [
+            {
+              "name": "items",
+              "type": "Array<SelectOption | SelectOptionGroup>",
+              "required": true,
+              "description": "Options to choose from. Mix plain options and `{ label, options }` groups."
+            },
+            {
+              "name": "aria-describedby",
+              "type": "string",
+              "required": false,
+              "description": "Id of help or error text."
+            },
+            {
+              "name": "aria-label",
+              "type": "string",
+              "required": false,
+              "description": "Accessible name when there is no visible label."
+            },
+            {
+              "name": "aria-labelledby",
+              "type": "string",
+              "required": false,
+              "description": "Id of the element that labels the select."
+            },
+            {
+              "name": "className",
+              "type": "string",
+              "required": false,
+              "description": "Class for the trigger."
+            },
+            {
+              "name": "container",
+              "type": "HTMLElement | null",
+              "required": false,
+              "default": "document.body",
+              "description": "Element the popup is rendered into. Pass one inside a themed subtree so the popup inherits that theme."
+            },
+            {
+              "name": "defaultValue",
+              "type": "string | null",
+              "required": false,
+              "description": "Initial value when uncontrolled."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Prevents interaction and dims the control."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Id of the trigger, so a `<label htmlFor>` can point at it."
+            },
+            {
+              "name": "invalid",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Marks the value as invalid: sets `aria-invalid` and the danger border."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Field name submitted with a form."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string | null) => void",
+              "required": false,
+              "description": "Called with the new value when the user picks an option."
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "required": false,
+              "description": "Text shown while nothing is selected."
+            },
+            {
+              "name": "required",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Requires a value before the surrounding form submits."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\" | \"lg\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Control height."
+            },
+            {
+              "name": "value",
+              "type": "string | null",
+              "required": false,
+              "description": "Controlled value. `null` means nothing is selected."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Basic",
+          "title": "Basic",
+          "code": "import { Select } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"16rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst plans = [\n  { value: \"free\", label: \"Free\" },\n  { value: \"team\", label: \"Team\" },\n  { value: \"enterprise\", label: \"Enterprise\" },\n];\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"select-plan\" style={label}>\n        Plan\n      </label>\n      <Select id=\"select-plan\" items={plans} placeholder=\"Choose a plan\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Controlled",
+          "title": "Controlled",
+          "code": "import { useState } from \"react\";\nimport { Select } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"16rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst plans = [\n  { value: \"free\", label: \"Free\" },\n  { value: \"team\", label: \"Team\" },\n  { value: \"enterprise\", label: \"Enterprise\" },\n];\n\nexport function Controlled() {\n  const [value, setValue] = useState<string | null>(\"team\");\n  return (\n    <div style={field}>\n      <Select aria-label=\"Plan\" items={plans} value={value} onValueChange={setValue} />\n      <span style={{ fontSize: \"0.75rem\", color: \"var(--jp-color-fg-muted)\" }}>\n        Selected: {value ?? \"none\"}\n      </span>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Grouped",
+          "title": "Grouped",
+          "code": "import { Select } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"16rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nexport function Grouped() {\n  return (\n    <div style={field}>\n      <Select\n        aria-label=\"Time zone\"\n        placeholder=\"Choose a time zone\"\n        items={[\n          {\n            label: \"Americas\",\n            options: [\n              { value: \"pt\", label: \"Pacific Time\" },\n              { value: \"et\", label: \"Eastern Time\" },\n            ],\n          },\n          {\n            label: \"Europe\",\n            options: [\n              { value: \"gmt\", label: \"Greenwich Mean Time\" },\n              { value: \"cet\", label: \"Central European Time\" },\n            ],\n          },\n        ]}\n      />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Select } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"16rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst plans = [\n  { value: \"free\", label: \"Free\" },\n  { value: \"team\", label: \"Team\" },\n  { value: \"enterprise\", label: \"Enterprise\" },\n];\n\nexport function Sizes() {\n  return (\n    <div style={{ ...field, gap: \"0.75rem\" }}>\n      <Select size=\"sm\" aria-label=\"Small\" items={plans} defaultValue=\"free\" />\n      <Select size=\"md\" aria-label=\"Medium\" items={plans} defaultValue=\"team\" />\n      <Select size=\"lg\" aria-label=\"Large\" items={plans} defaultValue=\"enterprise\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "DisabledOption",
+          "title": "Disabled option",
+          "code": "import { Select } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"16rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nexport function DisabledOption() {\n  return (\n    <div style={field}>\n      <Select\n        aria-label=\"Region\"\n        defaultValue=\"us\"\n        items={[\n          { value: \"us\", label: \"United States\" },\n          { value: \"eu\", label: \"European Union\" },\n          { value: \"ap\", label: \"Asia Pacific (coming soon)\", disabled: true },\n        ]}\n      />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "category": "navigation",
+      "description": "Switches between views of related content in place. Each Tab's `value` matches a TabsPanel's `value`.",
+      "parts": [
+        "Tabs",
+        "TabsList",
+        "Tab",
+        "TabsPanel"
+      ],
+      "a11y": [
+        "Implements the WAI-ARIA tabs pattern: role=tablist, tab and tabpanel with the right aria-selected and aria-controls.",
+        "Arrow keys move between tabs; Home and End jump to the first and last; Tab moves into the active panel.",
+        "Give TabsList an `aria-label` that says what the tabs switch between.",
+        "Tabs change content, not the URL. For page-level navigation use links in a nav."
+      ],
+      "cssVars": {
+        "--jp-tabs-radius": "Corner radius of the pills track. Defaults to --jp-radius-md."
+      },
+      "usage": {
+        "do": [
+          "Keep labels to one or two words.",
+          "Use `pills` for filters and view switchers, `underline` for page sections."
+        ],
+        "dont": [
+          "Don't use more tabs than fit on one line; move extras into a Select or menu."
+        ]
+      },
+      "related": [
+        "Select"
+      ],
+      "slug": "tabs",
+      "import": "import { Tabs, TabsList, Tab, TabsPanel } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/tabs.css",
+      "partDocs": [
+        {
+          "name": "Tabs",
+          "element": "div",
+          "props": [
+            {
+              "name": "defaultValue",
+              "type": "string",
+              "required": false,
+              "description": "Initially active tab when uncontrolled."
+            },
+            {
+              "name": "onValueChange",
+              "type": "(value: string) => void",
+              "required": false,
+              "description": "Called with the new value when the user changes tab."
+            },
+            {
+              "name": "orientation",
+              "type": "\"horizontal\" | \"vertical\"",
+              "required": false,
+              "default": "\"horizontal\"",
+              "description": "Layout direction. Arrow keys follow it."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "description": "Controlled value of the active tab."
+            },
+            {
+              "name": "variant",
+              "type": "\"underline\" | \"pills\"",
+              "required": false,
+              "default": "\"underline\"",
+              "description": "`underline` suits page sections; `pills` suits filters and compact toolbars."
+            }
+          ]
+        },
+        {
+          "name": "TabsList",
+          "element": "div",
+          "props": [
+            {
+              "name": "children",
+              "type": "ReactNode",
+              "required": false,
+              "description": "The Tab elements."
+            }
+          ]
+        },
+        {
+          "name": "Tab",
+          "element": "button",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "Matches the `value` of the panel this tab shows."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Prevents selecting this tab."
+            }
+          ]
+        },
+        {
+          "name": "TabsPanel",
+          "element": "div",
+          "props": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "Matches the `value` of the tab that shows this panel."
+            },
+            {
+              "name": "keepMounted",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Keep the panel in the DOM while hidden, to preserve its state."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Underline",
+          "title": "Underline",
+          "code": "import { Tab, Tabs, TabsList, TabsPanel } from \"@jplimack/styles\";\n\nexport function Underline() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList aria-label=\"Project sections\">\n        <Tab value=\"overview\">Overview</Tab>\n        <Tab value=\"activity\">Activity</Tab>\n        <Tab value=\"settings\">Settings</Tab>\n      </TabsList>\n      <TabsPanel value=\"overview\">Summary of the project and its current status.</TabsPanel>\n      <TabsPanel value=\"activity\">Recent commits, comments and deployments.</TabsPanel>\n      <TabsPanel value=\"settings\">Name, visibility and danger zone.</TabsPanel>\n    </Tabs>\n  );\n}\n"
+        },
+        {
+          "name": "Pills",
+          "title": "Pills",
+          "code": "import { Tab, Tabs, TabsList, TabsPanel } from \"@jplimack/styles\";\n\nexport function Pills() {\n  return (\n    <Tabs defaultValue=\"month\" variant=\"pills\">\n      <TabsList aria-label=\"Date range\">\n        <Tab value=\"week\">Week</Tab>\n        <Tab value=\"month\">Month</Tab>\n        <Tab value=\"year\">Year</Tab>\n      </TabsList>\n      <TabsPanel value=\"week\">Last 7 days</TabsPanel>\n      <TabsPanel value=\"month\">Last 30 days</TabsPanel>\n      <TabsPanel value=\"year\">Last 12 months</TabsPanel>\n    </Tabs>\n  );\n}\n"
+        },
+        {
+          "name": "Vertical",
+          "title": "Vertical",
+          "code": "import { Tab, Tabs, TabsList, TabsPanel } from \"@jplimack/styles\";\n\nexport function Vertical() {\n  return (\n    <Tabs defaultValue=\"profile\" orientation=\"vertical\">\n      <TabsList aria-label=\"Account settings\">\n        <Tab value=\"profile\">Profile</Tab>\n        <Tab value=\"billing\">Billing</Tab>\n        <Tab value=\"team\" disabled>\n          Team\n        </Tab>\n      </TabsList>\n      <TabsPanel value=\"profile\">Name, photo and contact details.</TabsPanel>\n      <TabsPanel value=\"billing\">Plan, invoices and payment method.</TabsPanel>\n      <TabsPanel value=\"team\">Members and roles.</TabsPanel>\n    </Tabs>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "ThemeToggle",
+      "category": "utilities",
+      "description": "A three-way switch for light, dark or the system colour scheme. It reads and sets the mode through ThemeProvider, which remembers the choice.",
+      "a11y": [
+        "Built from native radio inputs in a fieldset, so arrow keys move between options and the group is announced with its legend.",
+        "Each option has a text name even when only icons show; override them with `labels` to translate.",
+        "Must be rendered under ThemeProvider."
+      ],
+      "usage": {
+        "do": [
+          "Place it in the header or a settings page.",
+          "Add <ThemeScript /> to <head> so the saved choice applies before first paint."
+        ],
+        "dont": [
+          "Don't offer only light and dark; `auto` respects the visitor's system setting."
+        ]
+      },
+      "related": [
+        "Button"
+      ],
+      "slug": "theme-toggle",
+      "import": "import { ThemeToggle } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/theme-toggle.css",
+      "partDocs": [
+        {
+          "name": "ThemeToggle",
+          "element": "fieldset",
+          "props": [
+            {
+              "name": "labels",
+              "type": "Partial<ThemeToggleLabels>",
+              "required": false,
+              "description": "Accessible names for the group and each option. Translate with the rest of the UI."
+            },
+            {
+              "name": "showLabels",
+              "type": "boolean",
+              "required": false,
+              "default": "false",
+              "description": "Shows the option names next to the icons."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Basic",
+          "title": "Basic",
+          "code": "import { ThemeProvider, ThemeToggle } from \"@jplimack/styles\";\n\nexport function Basic() {\n  return (\n    <ThemeProvider storageKey=\"jp-example-theme\">\n      <ThemeToggle />\n    </ThemeProvider>\n  );\n}\n"
+        },
+        {
+          "name": "WithLabels",
+          "title": "With labels",
+          "code": "import { ThemeProvider, ThemeToggle } from \"@jplimack/styles\";\n\nexport function WithLabels() {\n  return (\n    <ThemeProvider storageKey=\"jp-example-theme\">\n      <ThemeToggle showLabels />\n    </ThemeProvider>\n  );\n}\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+.jp-input {
+  --_height: var(--jp-control-md);
+
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--_height);
+  padding: 0 var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border-strong);
+  border-radius: var(--jp-input-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-input::placeholder {
+  color: var(--jp-color-fg-subtle);
+  opacity: 1;
+}
+
+.jp-input:hover:not(:disabled) {
+  border-color: var(--jp-color-fg-muted);
+}
+
+.jp-input:focus-visible {
+  border-color: var(--jp-color-ring);
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -1px;
+}
+
+.jp-input:disabled {
+  background: var(--jp-color-bg-subtle);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-input[aria-invalid="true"],
+.jp-input[aria-invalid="true"]:hover:not(:disabled) {
+  border-color: var(--jp-color-danger);
+}
+
+.jp-input[aria-invalid="true"]:focus-visible {
+  outline-color: var(--jp-color-danger);
+}
+
+.jp-input[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+
+  padding: 0 var(--jp-space-2);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-input[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+
+  padding: 0 var(--jp-space-4);
+  font-size: var(--jp-text-md);
+}

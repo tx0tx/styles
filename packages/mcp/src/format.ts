@@ -1,0 +1,140 @@
+import type { BrandData, ComponentDoc, PartDoc, TokenRecord } from "@jplimack/styles";
+
+function escapeCell(text: string): string {
+  return text.replace(/\|/g, "\\|");
+}
+
+function propsTable(part: PartDoc): string {
+  const native = part.element ? `Also accepts every \`<${part.element}>\` attribute.` : "";
+  if (part.props.length === 0) return `### ${part.name}\n\nNo props of its own. ${native}`.trim();
+  const rows = part.props.map(
+    (prop) =>
+      `| \`${prop.name}\`${prop.required ? " (required)" : ""} | \`${escapeCell(prop.type)}\` | ${prop.default ? `\`${escapeCell(prop.default)}\`` : "–"} | ${escapeCell(prop.description)} |`,
+  );
+  return [
+    `### ${part.name}`,
+    "",
+    ...(native ? [native, ""] : []),
+    "| Prop | Type | Default | Description |",
+    "| --- | --- | --- | --- |",
+    ...rows,
+  ].join("\n");
+}
+
+function bullets(items: string[] | undefined): string {
+  return (items ?? []).map((item) => `- ${item}`).join("\n");
+}
+
+/** A complete reference for one component, written for an agent about to use it. */
+export function formatComponent(component: ComponentDoc): string {
+  const sections = [
+    `# ${component.name}`,
+    component.description,
+    `Category: ${component.category}`,
+    `\`\`\`tsx\n${component.import}\n\`\`\``,
+    `Styles: import \`@jplimack/styles/styles.css\` once in the app, or \`${component.css}\` for this component alone.`,
+    "## Props",
+    ...component.partDocs.map(propsTable),
+    "## Examples",
+    ...component.examples.map(
+      (example) => `### ${example.title}\n\n\`\`\`tsx\n${example.code.trimEnd()}\n\`\`\``,
+    ),
+    "## Accessibility",
+    bullets(component.a11y),
+  ];
+  if (component.usage?.do?.length) sections.push("## Do", bullets(component.usage.do));
+  if (component.usage?.dont?.length) sections.push("## Don't", bullets(component.usage.dont));
+  if (component.cssVars) {
+    sections.push(
+      "## CSS variables",
+      Object.entries(component.cssVars)
+        .map(([name, purpose]) => `- \`${name}\`: ${purpose}`)
+        .join("\n"),
+    );
+  }
+  if (component.related?.length) sections.push(`Related: ${component.related.join(", ")}`);
+  return sections.join("\n\n");
+}
+
+export function formatComponentList(components: ComponentDoc[]): string {
+  if (components.length === 0) return "No components match.";
+  return components
+    .map((component) => `- **${component.name}** (${component.category}): ${component.description}`)
+    .join("\n");
+}
+
+export function formatToken(token: TokenRecord): string {
+  const resolved = token.resolved
+    ? ` Light ${token.resolved.light}, dark ${token.resolved.dark}.`
+    : "";
+  return `- \`${token.cssVar}\` (${token.tier}, ${token.group}): ${token.description}${resolved} Value: \`${token.value}\``;
+}
+
+type BrandSection = "overview" | "logo" | "colour" | "typography" | "guidelines";
+
+export function formatBrand(brand: BrandData, section: BrandSection | "all"): string {
+  const parts: Record<BrandSection, string> = {
+    overview: [
+      `# ${brand.name}`,
+      `_${brand.tagline}_`,
+      brand.story,
+      "## Values",
+      brand.values.map((value) => `- **${value.title}**: ${value.description}`).join("\n"),
+    ].join("\n\n"),
+    logo: [
+      "## Logo",
+      `Render it with \`<Logo variant="${brand.logos[0]?.variant ?? "primary"}" />\` from \`@jplimack/styles\`; it follows the theme. Variants: ${brand.logos.map((logo) => `"${logo.variant}"`).join(", ")}.`,
+      brand.logos
+        .map(
+          (logo) =>
+            `- **${logo.label}** (\`variant="${logo.variant}"\`, minimum width ${logo.minWidth}px): ${logo.usage}`,
+        )
+        .join("\n"),
+      `Clear space: ${brand.logoRules.clearSpace}`,
+      "Never:",
+      bullets(brand.logoRules.misuse),
+    ].join("\n\n"),
+    colour: [
+      "## Colour",
+      "Use the tokens, never the raw values, so light, dark and custom themes keep working.",
+      brand.colors
+        .map((color) => `- **${color.name}** \`var(--jp-${color.token})\`: ${color.usage}`)
+        .join("\n"),
+    ].join("\n\n"),
+    typography: [
+      "## Typography",
+      brand.typography
+        .map(
+          (face) => `- **${face.role}**: ${face.name}, \`var(--jp-${face.token})\`. ${face.usage}`,
+        )
+        .join("\n"),
+    ].join("\n\n"),
+    guidelines: [
+      "## Iconography",
+      bullets(brand.iconography),
+      "## Imagery",
+      bullets(brand.imagery),
+      "## Motion",
+      bullets(brand.motion),
+    ].join("\n\n"),
+  };
+  const notice = brand.placeholder
+    ? "> Note: this brand's logo artwork and copy are placeholders until final assets are supplied.\n\n"
+    : "";
+  const body = section === "all" ? Object.values(parts).join("\n\n") : parts[section];
+  return notice + body;
+}
+
+export function formatVoice(brand: BrandData): string {
+  return [
+    `# ${brand.name} voice and tone`,
+    brand.voice.summary,
+    ...brand.voice.principles.map(
+      (principle) =>
+        `## ${principle.title}\n\n${principle.description}\n\n- Write: "${principle.do}"\n- Not: "${principle.dont}"`,
+    ),
+    "## Vocabulary",
+    `- Prefer: ${brand.voice.vocabulary.prefer.join(", ")}`,
+    `- Avoid: ${brand.voice.vocabulary.avoid.join(", ")}`,
+  ].join("\n\n");
+}

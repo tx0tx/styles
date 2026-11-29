@@ -1,0 +1,144 @@
+.jp-button {
+  --_fill: var(--jp-color-accent);
+  --_fill-hover: var(--jp-color-accent-hover);
+  --_on-fill: var(--jp-color-accent-fg);
+  --_tint: var(--jp-color-accent-subtle);
+  --_tint-fg: var(--jp-color-accent-subtle-fg);
+  --_text: var(--jp-color-accent-text);
+  --_height: var(--jp-control-md);
+  --_pad: var(--jp-space-4);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  min-height: var(--_height);
+  padding: 0 var(--_pad);
+  border: var(--jp-border-width) solid transparent;
+  border-radius: var(--jp-button-radius, var(--jp-radius-md));
+  background: transparent;
+  color: inherit;
+  font-family: var(--jp-button-font, var(--jp-font-sans));
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-button-weight, var(--jp-weight-medium));
+  line-height: var(--jp-leading-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-button:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-button:disabled,
+.jp-button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.jp-button:disabled {
+  opacity: 0.5;
+}
+
+.jp-button[data-full-width] {
+  display: flex;
+  width: 100%;
+}
+
+.jp-button[data-size="sm"] {
+  --_height: var(--jp-control-sm);
+  --_pad: var(--jp-space-3);
+
+  font-size: var(--jp-text-xs);
+}
+
+.jp-button[data-size="lg"] {
+  --_height: var(--jp-control-lg);
+  --_pad: var(--jp-space-6);
+
+  font-size: var(--jp-text-md);
+}
+
+.jp-button[data-tone="neutral"] {
+  --_fill: var(--jp-color-fg);
+  --_fill-hover: color-mix(in oklch, var(--jp-color-fg), var(--jp-color-bg) 18%);
+  --_on-fill: var(--jp-color-bg);
+  --_tint: var(--jp-color-bg-muted);
+  --_tint-fg: var(--jp-color-fg);
+  --_text: var(--jp-color-fg);
+}
+
+.jp-button[data-tone="danger"] {
+  --_fill: var(--jp-color-danger);
+  --_fill-hover: color-mix(in oklch, var(--jp-color-danger), var(--jp-color-fg) 18%);
+  --_on-fill: var(--jp-color-danger-fg);
+  --_tint: var(--jp-color-danger-subtle);
+  --_tint-fg: var(--jp-color-danger-subtle-fg);
+  --_text: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-button[data-variant="solid"] {
+  background: var(--_fill);
+  color: var(--_on-fill);
+}
+
+.jp-button[data-variant="solid"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_fill-hover);
+}
+
+.jp-button[data-variant="soft"] {
+  background: var(--_tint);
+  color: var(--_tint-fg);
+}
+
+.jp-button[data-variant="soft"]:hover:not(:disabled, [aria-disabled="true"]) {
+  background: color-mix(in oklch, var(--_tint), var(--_tint-fg) 10%);
+}
+
+.jp-button[data-variant="outline"] {
+  border-color: var(--jp-color-border-strong);
+  color: var(--_text);
+}
+
+.jp-button[data-variant="ghost"] {
+  color: var(--_text);
+}
+
+.jp-button:is([data-variant="outline"], [data-variant="ghost"]):hover:not(
+  :disabled,
+  [aria-disabled="true"]
+) {
+  background: var(--_tint);
+  color: var(--_tint-fg);
+}
+
+.jp-button[data-variant="link"] {
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--jp-radius-sm);
+  color: var(--_text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.jp-button__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentcolor;
+  border-right-color: transparent;
+  border-radius: var(--jp-radius-full);
+  animation: jp-button-spin 0.7s linear infinite;
+}
+
+@keyframes jp-button-spin {
+  to {
+    rotate: 360deg;
+  }
+}

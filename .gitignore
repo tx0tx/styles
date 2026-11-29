@@ -1,0 +1,16 @@
+node_modules/
+dist/
+bin/
+coverage/
+.codemogger/
+.cachebro/
+.claude/
+*.tsbuildinfo
+*.tgz
+*.tmp.css
+.DS_Store
+.env
+.env.*
+playwright-report/
+test-results/
+.next/

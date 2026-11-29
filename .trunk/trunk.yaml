@@ -1,0 +1,33 @@
+# This file controls the behavior of Trunk: https://docs.trunk.io/cli
+version: 0.1
+cli:
+  version: 1.25.0
+plugins:
+  sources:
+    - id: trunk
+      ref: v1.11.0
+      uri: https://github.com/trunk-io/plugins
+runtimes:
+  enabled:
+    - node@22.16.0
+    - python@3.10.8
+lint:
+  ignore:
+    - linters: [ALL]
+      paths:
+        - .claude/**
+        - "**/*.generated.*"
+        - pnpm-lock.yaml
+  enabled:
+    - biome@2.6.9
+    - actionlint@1.7.11
+    - yamllint@1.38.0
+    - markdownlint@0.47.0
+    - trufflehog@3.93.4
+    - git-diff-check
+actions:
+  enabled:
+    - trunk-check-pre-commit
+    - trunk-fmt-pre-commit
+    - trunk-check-pre-push
+    - commitlint

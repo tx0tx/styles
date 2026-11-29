@@ -1,0 +1,2154 @@
+[
+  {
+    "name": "neutral-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "260",
+    "description": "Hue angle. Text, surfaces and borders.",
+    "cssVar": "--jp-neutral-hue"
+  },
+  {
+    "name": "neutral-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "0.06",
+    "description": "Chroma multiplier for the neutral ramp.",
+    "cssVar": "--jp-neutral-chroma"
+  },
+  {
+    "name": "neutral-0",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(1 calc(0 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-neutral-0"
+  },
+  {
+    "name": "neutral-50",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 50",
+    "resolved": {
+      "light": "#fafafb",
+      "dark": "#fafafb"
+    },
+    "cssVar": "--jp-neutral-50"
+  },
+  {
+    "name": "neutral-100",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 100",
+    "resolved": {
+      "light": "#f2f3f5",
+      "dark": "#f2f3f5"
+    },
+    "cssVar": "--jp-neutral-100"
+  },
+  {
+    "name": "neutral-200",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 200",
+    "resolved": {
+      "light": "#e3e5e7",
+      "dark": "#e3e5e7"
+    },
+    "cssVar": "--jp-neutral-200"
+  },
+  {
+    "name": "neutral-300",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 300",
+    "resolved": {
+      "light": "#ced1d5",
+      "dark": "#ced1d5"
+    },
+    "cssVar": "--jp-neutral-300"
+  },
+  {
+    "name": "neutral-400",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 400",
+    "resolved": {
+      "light": "#a7abb1",
+      "dark": "#a7abb1"
+    },
+    "cssVar": "--jp-neutral-400"
+  },
+  {
+    "name": "neutral-500",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 500",
+    "resolved": {
+      "light": "#888c93",
+      "dark": "#888c93"
+    },
+    "cssVar": "--jp-neutral-500"
+  },
+  {
+    "name": "neutral-600",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 600",
+    "resolved": {
+      "light": "#6b6f75",
+      "dark": "#6b6f75"
+    },
+    "cssVar": "--jp-neutral-600"
+  },
+  {
+    "name": "neutral-700",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 700",
+    "resolved": {
+      "light": "#52555b",
+      "dark": "#52555b"
+    },
+    "cssVar": "--jp-neutral-700"
+  },
+  {
+    "name": "neutral-800",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 800",
+    "resolved": {
+      "light": "#3b3d41",
+      "dark": "#3b3d41"
+    },
+    "cssVar": "--jp-neutral-800"
+  },
+  {
+    "name": "neutral-900",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 900",
+    "resolved": {
+      "light": "#252629",
+      "dark": "#252629"
+    },
+    "cssVar": "--jp-neutral-900"
+  },
+  {
+    "name": "neutral-950",
+    "tier": "primitive",
+    "group": "ramp-neutral",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-neutral-chroma)) var(--jp-neutral-hue))",
+    "description": "neutral 950",
+    "resolved": {
+      "light": "#111213",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-neutral-950"
+  },
+  {
+    "name": "accent-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "262",
+    "description": "Hue angle. Brand colour: primary actions, links, focus.",
+    "cssVar": "--jp-accent-hue"
+  },
+  {
+    "name": "accent-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "1",
+    "description": "Chroma multiplier for the accent ramp.",
+    "cssVar": "--jp-accent-chroma"
+  },
+  {
+    "name": "accent-0",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(1 calc(0 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-accent-0"
+  },
+  {
+    "name": "accent-50",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 50",
+    "resolved": {
+      "light": "#f7faff",
+      "dark": "#f7faff"
+    },
+    "cssVar": "--jp-accent-50"
+  },
+  {
+    "name": "accent-100",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 100",
+    "resolved": {
+      "light": "#edf4ff",
+      "dark": "#edf4ff"
+    },
+    "cssVar": "--jp-accent-100"
+  },
+  {
+    "name": "accent-200",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 200",
+    "resolved": {
+      "light": "#d7e5ff",
+      "dark": "#d7e5ff"
+    },
+    "cssVar": "--jp-accent-200"
+  },
+  {
+    "name": "accent-300",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 300",
+    "resolved": {
+      "light": "#b9d2ff",
+      "dark": "#b9d2ff"
+    },
+    "cssVar": "--jp-accent-300"
+  },
+  {
+    "name": "accent-400",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 400",
+    "resolved": {
+      "light": "#7caaff",
+      "dark": "#7caaff"
+    },
+    "cssVar": "--jp-accent-400"
+  },
+  {
+    "name": "accent-500",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 500",
+    "resolved": {
+      "light": "#4886fe",
+      "dark": "#4886fe"
+    },
+    "cssVar": "--jp-accent-500"
+  },
+  {
+    "name": "accent-600",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 600",
+    "resolved": {
+      "light": "#2a66db",
+      "dark": "#2a66db"
+    },
+    "cssVar": "--jp-accent-600"
+  },
+  {
+    "name": "accent-700",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 700",
+    "resolved": {
+      "light": "#1c4daf",
+      "dark": "#1c4daf"
+    },
+    "cssVar": "--jp-accent-700"
+  },
+  {
+    "name": "accent-800",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 800",
+    "resolved": {
+      "light": "#123780",
+      "dark": "#123780"
+    },
+    "cssVar": "--jp-accent-800"
+  },
+  {
+    "name": "accent-900",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 900",
+    "resolved": {
+      "light": "#0a2354",
+      "dark": "#0a2354"
+    },
+    "cssVar": "--jp-accent-900"
+  },
+  {
+    "name": "accent-950",
+    "tier": "primitive",
+    "group": "ramp-accent",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-accent-chroma)) var(--jp-accent-hue))",
+    "description": "accent 950",
+    "resolved": {
+      "light": "#030f2e",
+      "dark": "#030f2e"
+    },
+    "cssVar": "--jp-accent-950"
+  },
+  {
+    "name": "success-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "152",
+    "description": "Hue angle. Positive outcomes.",
+    "cssVar": "--jp-success-hue"
+  },
+  {
+    "name": "success-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "0.85",
+    "description": "Chroma multiplier for the success ramp.",
+    "cssVar": "--jp-success-chroma"
+  },
+  {
+    "name": "success-0",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(1 calc(0 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-success-0"
+  },
+  {
+    "name": "success-50",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 50",
+    "resolved": {
+      "light": "#f4fdf6",
+      "dark": "#f4fdf6"
+    },
+    "cssVar": "--jp-success-50"
+  },
+  {
+    "name": "success-100",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 100",
+    "resolved": {
+      "light": "#e6faea",
+      "dark": "#e6faea"
+    },
+    "cssVar": "--jp-success-100"
+  },
+  {
+    "name": "success-200",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 200",
+    "resolved": {
+      "light": "#c8f1d1",
+      "dark": "#c8f1d1"
+    },
+    "cssVar": "--jp-success-200"
+  },
+  {
+    "name": "success-300",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 300",
+    "resolved": {
+      "light": "#a3e3b3",
+      "dark": "#a3e3b3"
+    },
+    "cssVar": "--jp-success-300"
+  },
+  {
+    "name": "success-400",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 400",
+    "resolved": {
+      "light": "#63c281",
+      "dark": "#63c281"
+    },
+    "cssVar": "--jp-success-400"
+  },
+  {
+    "name": "success-500",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 500",
+    "resolved": {
+      "light": "#1aa758",
+      "dark": "#1aa758"
+    },
+    "cssVar": "--jp-success-500"
+  },
+  {
+    "name": "success-600",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 600",
+    "resolved": {
+      "light": "#008542",
+      "dark": "#008542"
+    },
+    "cssVar": "--jp-success-600"
+  },
+  {
+    "name": "success-700",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 700",
+    "resolved": {
+      "light": "#006732",
+      "dark": "#006732"
+    },
+    "cssVar": "--jp-success-700"
+  },
+  {
+    "name": "success-800",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 800",
+    "resolved": {
+      "light": "#004b22",
+      "dark": "#004b22"
+    },
+    "cssVar": "--jp-success-800"
+  },
+  {
+    "name": "success-900",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 900",
+    "resolved": {
+      "light": "#003014",
+      "dark": "#003014"
+    },
+    "cssVar": "--jp-success-900"
+  },
+  {
+    "name": "success-950",
+    "tier": "primitive",
+    "group": "ramp-success",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-success-chroma)) var(--jp-success-hue))",
+    "description": "success 950",
+    "resolved": {
+      "light": "#001706",
+      "dark": "#001706"
+    },
+    "cssVar": "--jp-success-950"
+  },
+  {
+    "name": "warning-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "75",
+    "description": "Hue angle. Caution.",
+    "cssVar": "--jp-warning-hue"
+  },
+  {
+    "name": "warning-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "0.9",
+    "description": "Chroma multiplier for the warning ramp.",
+    "cssVar": "--jp-warning-chroma"
+  },
+  {
+    "name": "warning-0",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(1 calc(0 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-warning-0"
+  },
+  {
+    "name": "warning-50",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 50",
+    "resolved": {
+      "light": "#fff9f1",
+      "dark": "#fff9f1"
+    },
+    "cssVar": "--jp-warning-50"
+  },
+  {
+    "name": "warning-100",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 100",
+    "resolved": {
+      "light": "#fff1df",
+      "dark": "#fff1df"
+    },
+    "cssVar": "--jp-warning-100"
+  },
+  {
+    "name": "warning-200",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 200",
+    "resolved": {
+      "light": "#fedfb7",
+      "dark": "#fedfb7"
+    },
+    "cssVar": "--jp-warning-200"
+  },
+  {
+    "name": "warning-300",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 300",
+    "resolved": {
+      "light": "#f7c886",
+      "dark": "#f7c886"
+    },
+    "cssVar": "--jp-warning-300"
+  },
+  {
+    "name": "warning-400",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 400",
+    "resolved": {
+      "light": "#de9c32",
+      "dark": "#de9c32"
+    },
+    "cssVar": "--jp-warning-400"
+  },
+  {
+    "name": "warning-500",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 500",
+    "resolved": {
+      "light": "#bb7e00",
+      "dark": "#bb7e00"
+    },
+    "cssVar": "--jp-warning-500"
+  },
+  {
+    "name": "warning-600",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 600",
+    "resolved": {
+      "light": "#956300",
+      "dark": "#956300"
+    },
+    "cssVar": "--jp-warning-600"
+  },
+  {
+    "name": "warning-700",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 700",
+    "resolved": {
+      "light": "#744c00",
+      "dark": "#744c00"
+    },
+    "cssVar": "--jp-warning-700"
+  },
+  {
+    "name": "warning-800",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 800",
+    "resolved": {
+      "light": "#543600",
+      "dark": "#543600"
+    },
+    "cssVar": "--jp-warning-800"
+  },
+  {
+    "name": "warning-900",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 900",
+    "resolved": {
+      "light": "#362200",
+      "dark": "#362200"
+    },
+    "cssVar": "--jp-warning-900"
+  },
+  {
+    "name": "warning-950",
+    "tier": "primitive",
+    "group": "ramp-warning",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-warning-chroma)) var(--jp-warning-hue))",
+    "description": "warning 950",
+    "resolved": {
+      "light": "#1b0f00",
+      "dark": "#1b0f00"
+    },
+    "cssVar": "--jp-warning-950"
+  },
+  {
+    "name": "danger-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "25",
+    "description": "Hue angle. Errors and destructive actions.",
+    "cssVar": "--jp-danger-hue"
+  },
+  {
+    "name": "danger-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "1",
+    "description": "Chroma multiplier for the danger ramp.",
+    "cssVar": "--jp-danger-chroma"
+  },
+  {
+    "name": "danger-0",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(1 calc(0 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-danger-0"
+  },
+  {
+    "name": "danger-50",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 50",
+    "resolved": {
+      "light": "#fff8f8",
+      "dark": "#fff8f8"
+    },
+    "cssVar": "--jp-danger-50"
+  },
+  {
+    "name": "danger-100",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 100",
+    "resolved": {
+      "light": "#ffefee",
+      "dark": "#ffefee"
+    },
+    "cssVar": "--jp-danger-100"
+  },
+  {
+    "name": "danger-200",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 200",
+    "resolved": {
+      "light": "#ffdbd7",
+      "dark": "#ffdbd7"
+    },
+    "cssVar": "--jp-danger-200"
+  },
+  {
+    "name": "danger-300",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 300",
+    "resolved": {
+      "light": "#ffbeb8",
+      "dark": "#ffbeb8"
+    },
+    "cssVar": "--jp-danger-300"
+  },
+  {
+    "name": "danger-400",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 400",
+    "resolved": {
+      "light": "#fe7f78",
+      "dark": "#fe7f78"
+    },
+    "cssVar": "--jp-danger-400"
+  },
+  {
+    "name": "danger-500",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 500",
+    "resolved": {
+      "light": "#e9504d",
+      "dark": "#e9504d"
+    },
+    "cssVar": "--jp-danger-500"
+  },
+  {
+    "name": "danger-600",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 600",
+    "resolved": {
+      "light": "#c52b30",
+      "dark": "#c52b30"
+    },
+    "cssVar": "--jp-danger-600"
+  },
+  {
+    "name": "danger-700",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 700",
+    "resolved": {
+      "light": "#9c1a20",
+      "dark": "#9c1a20"
+    },
+    "cssVar": "--jp-danger-700"
+  },
+  {
+    "name": "danger-800",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 800",
+    "resolved": {
+      "light": "#721216",
+      "dark": "#721216"
+    },
+    "cssVar": "--jp-danger-800"
+  },
+  {
+    "name": "danger-900",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 900",
+    "resolved": {
+      "light": "#4b0a0c",
+      "dark": "#4b0a0c"
+    },
+    "cssVar": "--jp-danger-900"
+  },
+  {
+    "name": "danger-950",
+    "tier": "primitive",
+    "group": "ramp-danger",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-danger-chroma)) var(--jp-danger-hue))",
+    "description": "danger 950",
+    "resolved": {
+      "light": "#280203",
+      "dark": "#280203"
+    },
+    "cssVar": "--jp-danger-950"
+  },
+  {
+    "name": "info-hue",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "230",
+    "description": "Hue angle. Neutral information.",
+    "cssVar": "--jp-info-hue"
+  },
+  {
+    "name": "info-chroma",
+    "tier": "primitive",
+    "group": "hue",
+    "value": "0.8",
+    "description": "Chroma multiplier for the info ramp.",
+    "cssVar": "--jp-info-chroma"
+  },
+  {
+    "name": "info-0",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(1 calc(0 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 0",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#ffffff"
+    },
+    "cssVar": "--jp-info-0"
+  },
+  {
+    "name": "info-50",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.985 calc(0.015 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 50",
+    "resolved": {
+      "light": "#f4fbff",
+      "dark": "#f4fbff"
+    },
+    "cssVar": "--jp-info-50"
+  },
+  {
+    "name": "info-100",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.965 calc(0.035 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 100",
+    "resolved": {
+      "light": "#e6f6ff",
+      "dark": "#e6f6ff"
+    },
+    "cssVar": "--jp-info-100"
+  },
+  {
+    "name": "info-200",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.92 calc(0.07 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 200",
+    "resolved": {
+      "light": "#c5ebff",
+      "dark": "#c5ebff"
+    },
+    "cssVar": "--jp-info-200"
+  },
+  {
+    "name": "info-300",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.86 calc(0.11 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 300",
+    "resolved": {
+      "light": "#94dcff",
+      "dark": "#94dcff"
+    },
+    "cssVar": "--jp-info-300"
+  },
+  {
+    "name": "info-400",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.74 calc(0.155 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 400",
+    "resolved": {
+      "light": "#44b9ea",
+      "dark": "#44b9ea"
+    },
+    "cssVar": "--jp-info-400"
+  },
+  {
+    "name": "info-500",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.64 calc(0.19 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 500",
+    "resolved": {
+      "light": "#0099ca",
+      "dark": "#0099ca"
+    },
+    "cssVar": "--jp-info-500"
+  },
+  {
+    "name": "info-600",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.54 calc(0.19 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 600",
+    "resolved": {
+      "light": "#0079a1",
+      "dark": "#0079a1"
+    },
+    "cssVar": "--jp-info-600"
+  },
+  {
+    "name": "info-700",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.45 calc(0.165 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 700",
+    "resolved": {
+      "light": "#005e7d",
+      "dark": "#005e7d"
+    },
+    "cssVar": "--jp-info-700"
+  },
+  {
+    "name": "info-800",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.36 calc(0.13 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 800",
+    "resolved": {
+      "light": "#00435b",
+      "dark": "#00435b"
+    },
+    "cssVar": "--jp-info-800"
+  },
+  {
+    "name": "info-900",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.27 calc(0.095 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 900",
+    "resolved": {
+      "light": "#002b3c",
+      "dark": "#002b3c"
+    },
+    "cssVar": "--jp-info-900"
+  },
+  {
+    "name": "info-950",
+    "tier": "primitive",
+    "group": "ramp-info",
+    "value": "oklch(0.18 calc(0.065 * var(--jp-info-chroma)) var(--jp-info-hue))",
+    "description": "info 950",
+    "resolved": {
+      "light": "#00141e",
+      "dark": "#00141e"
+    },
+    "cssVar": "--jp-info-950"
+  },
+  {
+    "name": "color-bg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Page background.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-bg"
+  },
+  {
+    "name": "color-bg-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-50), var(--jp-neutral-900))",
+    "description": "Recessed areas and stripes.",
+    "resolved": {
+      "light": "#fafafb",
+      "dark": "#252629"
+    },
+    "cssVar": "--jp-color-bg-subtle"
+  },
+  {
+    "name": "color-bg-muted",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-100), var(--jp-neutral-800))",
+    "description": "Hover fills and quiet controls.",
+    "resolved": {
+      "light": "#f2f3f5",
+      "dark": "#3b3d41"
+    },
+    "cssVar": "--jp-color-bg-muted"
+  },
+  {
+    "name": "color-surface",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-900))",
+    "description": "Cards and panels.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#252629"
+    },
+    "cssVar": "--jp-color-surface"
+  },
+  {
+    "name": "color-surface-raised",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-800))",
+    "description": "Popovers, menus and dialogs.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#3b3d41"
+    },
+    "cssVar": "--jp-color-surface-raised"
+  },
+  {
+    "name": "color-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-50))",
+    "description": "Primary text.",
+    "resolved": {
+      "light": "#111213",
+      "dark": "#fafafb"
+    },
+    "cssVar": "--jp-color-fg"
+  },
+  {
+    "name": "color-fg-muted",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-600), var(--jp-neutral-400))",
+    "description": "Secondary text.",
+    "resolved": {
+      "light": "#6b6f75",
+      "dark": "#a7abb1"
+    },
+    "cssVar": "--jp-color-fg-muted"
+  },
+  {
+    "name": "color-fg-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-500), var(--jp-neutral-500))",
+    "description": "Placeholder and disabled text.",
+    "resolved": {
+      "light": "#888c93",
+      "dark": "#888c93"
+    },
+    "cssVar": "--jp-color-fg-subtle"
+  },
+  {
+    "name": "color-border",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-200), var(--jp-neutral-800))",
+    "description": "Default borders and dividers.",
+    "resolved": {
+      "light": "#e3e5e7",
+      "dark": "#3b3d41"
+    },
+    "cssVar": "--jp-color-border"
+  },
+  {
+    "name": "color-border-strong",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-400), var(--jp-neutral-600))",
+    "description": "Input borders and emphasis.",
+    "resolved": {
+      "light": "#a7abb1",
+      "dark": "#6b6f75"
+    },
+    "cssVar": "--jp-color-border-strong"
+  },
+  {
+    "name": "color-accent",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-600), var(--jp-accent-500))",
+    "description": "Solid brand fill.",
+    "resolved": {
+      "light": "#2a66db",
+      "dark": "#4886fe"
+    },
+    "cssVar": "--jp-color-accent"
+  },
+  {
+    "name": "color-accent-hover",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-700), var(--jp-accent-400))",
+    "description": "Hovered solid brand fill.",
+    "resolved": {
+      "light": "#1c4daf",
+      "dark": "#7caaff"
+    },
+    "cssVar": "--jp-color-accent-hover"
+  },
+  {
+    "name": "color-accent-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Text on solid brand fill.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-accent-fg"
+  },
+  {
+    "name": "color-accent-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-100), var(--jp-accent-900))",
+    "description": "Tinted brand background.",
+    "resolved": {
+      "light": "#edf4ff",
+      "dark": "#0a2354"
+    },
+    "cssVar": "--jp-color-accent-subtle"
+  },
+  {
+    "name": "color-accent-subtle-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-800), var(--jp-accent-200))",
+    "description": "Text on tinted brand background.",
+    "resolved": {
+      "light": "#123780",
+      "dark": "#d7e5ff"
+    },
+    "cssVar": "--jp-color-accent-subtle-fg"
+  },
+  {
+    "name": "color-accent-text",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-700), var(--jp-accent-300))",
+    "description": "Brand-coloured text and links.",
+    "resolved": {
+      "light": "#1c4daf",
+      "dark": "#b9d2ff"
+    },
+    "cssVar": "--jp-color-accent-text"
+  },
+  {
+    "name": "color-ring",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-accent-500), var(--jp-accent-400))",
+    "description": "Focus ring.",
+    "resolved": {
+      "light": "#4886fe",
+      "dark": "#7caaff"
+    },
+    "cssVar": "--jp-color-ring"
+  },
+  {
+    "name": "color-backdrop",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-950), var(--jp-neutral-950))",
+    "description": "Scrim behind overlays.",
+    "resolved": {
+      "light": "#111213",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-backdrop"
+  },
+  {
+    "name": "color-success",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-success-600), var(--jp-success-500))",
+    "description": "Solid success fill.",
+    "resolved": {
+      "light": "#008542",
+      "dark": "#1aa758"
+    },
+    "cssVar": "--jp-color-success"
+  },
+  {
+    "name": "color-success-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Text on solid success.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-success-fg"
+  },
+  {
+    "name": "color-success-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-success-100), var(--jp-success-900))",
+    "description": "Tinted success background.",
+    "resolved": {
+      "light": "#e6faea",
+      "dark": "#003014"
+    },
+    "cssVar": "--jp-color-success-subtle"
+  },
+  {
+    "name": "color-success-subtle-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-success-800), var(--jp-success-200))",
+    "description": "Text on tinted success.",
+    "resolved": {
+      "light": "#004b22",
+      "dark": "#c8f1d1"
+    },
+    "cssVar": "--jp-color-success-subtle-fg"
+  },
+  {
+    "name": "color-success-border",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-success-300), var(--jp-success-700))",
+    "description": "Border for success surfaces.",
+    "resolved": {
+      "light": "#a3e3b3",
+      "dark": "#006732"
+    },
+    "cssVar": "--jp-color-success-border"
+  },
+  {
+    "name": "color-warning",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-warning-600), var(--jp-warning-500))",
+    "description": "Solid warning fill.",
+    "resolved": {
+      "light": "#956300",
+      "dark": "#bb7e00"
+    },
+    "cssVar": "--jp-color-warning"
+  },
+  {
+    "name": "color-warning-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Text on solid warning.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-warning-fg"
+  },
+  {
+    "name": "color-warning-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-warning-100), var(--jp-warning-900))",
+    "description": "Tinted warning background.",
+    "resolved": {
+      "light": "#fff1df",
+      "dark": "#362200"
+    },
+    "cssVar": "--jp-color-warning-subtle"
+  },
+  {
+    "name": "color-warning-subtle-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-warning-800), var(--jp-warning-200))",
+    "description": "Text on tinted warning.",
+    "resolved": {
+      "light": "#543600",
+      "dark": "#fedfb7"
+    },
+    "cssVar": "--jp-color-warning-subtle-fg"
+  },
+  {
+    "name": "color-warning-border",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-warning-300), var(--jp-warning-700))",
+    "description": "Border for warning surfaces.",
+    "resolved": {
+      "light": "#f7c886",
+      "dark": "#744c00"
+    },
+    "cssVar": "--jp-color-warning-border"
+  },
+  {
+    "name": "color-danger",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-danger-600), var(--jp-danger-500))",
+    "description": "Solid danger fill.",
+    "resolved": {
+      "light": "#c52b30",
+      "dark": "#e9504d"
+    },
+    "cssVar": "--jp-color-danger"
+  },
+  {
+    "name": "color-danger-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Text on solid danger.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-danger-fg"
+  },
+  {
+    "name": "color-danger-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-danger-100), var(--jp-danger-900))",
+    "description": "Tinted danger background.",
+    "resolved": {
+      "light": "#ffefee",
+      "dark": "#4b0a0c"
+    },
+    "cssVar": "--jp-color-danger-subtle"
+  },
+  {
+    "name": "color-danger-subtle-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-danger-800), var(--jp-danger-200))",
+    "description": "Text on tinted danger.",
+    "resolved": {
+      "light": "#721216",
+      "dark": "#ffdbd7"
+    },
+    "cssVar": "--jp-color-danger-subtle-fg"
+  },
+  {
+    "name": "color-danger-border",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-danger-300), var(--jp-danger-700))",
+    "description": "Border for danger surfaces.",
+    "resolved": {
+      "light": "#ffbeb8",
+      "dark": "#9c1a20"
+    },
+    "cssVar": "--jp-color-danger-border"
+  },
+  {
+    "name": "color-info",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-info-600), var(--jp-info-500))",
+    "description": "Solid info fill.",
+    "resolved": {
+      "light": "#0079a1",
+      "dark": "#0099ca"
+    },
+    "cssVar": "--jp-color-info"
+  },
+  {
+    "name": "color-info-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-neutral-0), var(--jp-neutral-950))",
+    "description": "Text on solid info.",
+    "resolved": {
+      "light": "#ffffff",
+      "dark": "#111213"
+    },
+    "cssVar": "--jp-color-info-fg"
+  },
+  {
+    "name": "color-info-subtle",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-info-100), var(--jp-info-900))",
+    "description": "Tinted info background.",
+    "resolved": {
+      "light": "#e6f6ff",
+      "dark": "#002b3c"
+    },
+    "cssVar": "--jp-color-info-subtle"
+  },
+  {
+    "name": "color-info-subtle-fg",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-info-800), var(--jp-info-200))",
+    "description": "Text on tinted info.",
+    "resolved": {
+      "light": "#00435b",
+      "dark": "#c5ebff"
+    },
+    "cssVar": "--jp-color-info-subtle-fg"
+  },
+  {
+    "name": "color-info-border",
+    "tier": "semantic",
+    "group": "color",
+    "value": "light-dark(var(--jp-info-300), var(--jp-info-700))",
+    "description": "Border for info surfaces.",
+    "resolved": {
+      "light": "#94dcff",
+      "dark": "#005e7d"
+    },
+    "cssVar": "--jp-color-info-border"
+  },
+  {
+    "name": "chart-1",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 262), oklch(0.64 0.19 262))",
+    "description": "Categorical chart colour 1.",
+    "resolved": {
+      "light": "#2a66db",
+      "dark": "#4886fe"
+    },
+    "cssVar": "--jp-chart-1"
+  },
+  {
+    "name": "chart-2",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 165), oklch(0.64 0.19 165))",
+    "description": "Categorical chart colour 2.",
+    "resolved": {
+      "light": "#00835e",
+      "dark": "#00a577"
+    },
+    "cssVar": "--jp-chart-2"
+  },
+  {
+    "name": "chart-3",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 40), oklch(0.64 0.19 40))",
+    "description": "Categorical chart colour 3.",
+    "resolved": {
+      "light": "#bb4000",
+      "dark": "#e65719"
+    },
+    "cssVar": "--jp-chart-3"
+  },
+  {
+    "name": "chart-4",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 320), oklch(0.64 0.19 320))",
+    "description": "Categorical chart colour 4.",
+    "resolved": {
+      "light": "#9d3eb1",
+      "dark": "#bd5ed2"
+    },
+    "cssVar": "--jp-chart-4"
+  },
+  {
+    "name": "chart-5",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 205), oklch(0.64 0.19 205))",
+    "description": "Categorical chart colour 5.",
+    "resolved": {
+      "light": "#007e88",
+      "dark": "#009fac"
+    },
+    "cssVar": "--jp-chart-5"
+  },
+  {
+    "name": "chart-6",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 95), oklch(0.64 0.19 95))",
+    "description": "Categorical chart colour 6.",
+    "resolved": {
+      "light": "#836d00",
+      "dark": "#a58a00"
+    },
+    "cssVar": "--jp-chart-6"
+  },
+  {
+    "name": "chart-7",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 15), oklch(0.64 0.19 15))",
+    "description": "Categorical chart colour 7.",
+    "resolved": {
+      "light": "#c4284a",
+      "dark": "#e84d66"
+    },
+    "cssVar": "--jp-chart-7"
+  },
+  {
+    "name": "chart-8",
+    "tier": "semantic",
+    "group": "chart",
+    "value": "light-dark(oklch(0.54 0.19 290), oklch(0.64 0.19 290))",
+    "description": "Categorical chart colour 8.",
+    "resolved": {
+      "light": "#7151d3",
+      "dark": "#8e71f5"
+    },
+    "cssVar": "--jp-chart-8"
+  },
+  {
+    "name": "font-sans",
+    "tier": "semantic",
+    "group": "font",
+    "value": "\"Inter Variable\", Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "description": "Interface and body text.",
+    "cssVar": "--jp-font-sans"
+  },
+  {
+    "name": "font-display",
+    "tier": "semantic",
+    "group": "font",
+    "value": "var(--jp-font-sans)",
+    "description": "Headlines and heroes.",
+    "cssVar": "--jp-font-display"
+  },
+  {
+    "name": "font-serif",
+    "tier": "semantic",
+    "group": "font",
+    "value": "ui-serif, Georgia, Cambria, \"Times New Roman\", serif",
+    "description": "Long-form accents.",
+    "cssVar": "--jp-font-serif"
+  },
+  {
+    "name": "font-mono",
+    "tier": "semantic",
+    "group": "font",
+    "value": "\"JetBrains Mono Variable\", \"JetBrains Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+    "description": "Code and tabular figures.",
+    "cssVar": "--jp-font-mono"
+  },
+  {
+    "name": "text-xs",
+    "tier": "primitive",
+    "group": "type",
+    "value": "0.75rem",
+    "description": "Font size xs.",
+    "cssVar": "--jp-text-xs"
+  },
+  {
+    "name": "leading-xs",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1rem",
+    "description": "Line height paired with text-xs.",
+    "cssVar": "--jp-leading-xs"
+  },
+  {
+    "name": "text-sm",
+    "tier": "primitive",
+    "group": "type",
+    "value": "0.875rem",
+    "description": "Font size sm.",
+    "cssVar": "--jp-text-sm"
+  },
+  {
+    "name": "leading-sm",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.25rem",
+    "description": "Line height paired with text-sm.",
+    "cssVar": "--jp-leading-sm"
+  },
+  {
+    "name": "text-md",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1rem",
+    "description": "Font size md.",
+    "cssVar": "--jp-text-md"
+  },
+  {
+    "name": "leading-md",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.5rem",
+    "description": "Line height paired with text-md.",
+    "cssVar": "--jp-leading-md"
+  },
+  {
+    "name": "text-lg",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.125rem",
+    "description": "Font size lg.",
+    "cssVar": "--jp-text-lg"
+  },
+  {
+    "name": "leading-lg",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.75rem",
+    "description": "Line height paired with text-lg.",
+    "cssVar": "--jp-leading-lg"
+  },
+  {
+    "name": "text-xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.25rem",
+    "description": "Font size xl.",
+    "cssVar": "--jp-text-xl"
+  },
+  {
+    "name": "leading-xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.75rem",
+    "description": "Line height paired with text-xl.",
+    "cssVar": "--jp-leading-xl"
+  },
+  {
+    "name": "text-2xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.5rem",
+    "description": "Font size 2xl.",
+    "cssVar": "--jp-text-2xl"
+  },
+  {
+    "name": "leading-2xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "2rem",
+    "description": "Line height paired with text-2xl.",
+    "cssVar": "--jp-leading-2xl"
+  },
+  {
+    "name": "text-3xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.875rem",
+    "description": "Font size 3xl.",
+    "cssVar": "--jp-text-3xl"
+  },
+  {
+    "name": "leading-3xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "2.25rem",
+    "description": "Line height paired with text-3xl.",
+    "cssVar": "--jp-leading-3xl"
+  },
+  {
+    "name": "text-4xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "2.25rem",
+    "description": "Font size 4xl.",
+    "cssVar": "--jp-text-4xl"
+  },
+  {
+    "name": "leading-4xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "2.5rem",
+    "description": "Line height paired with text-4xl.",
+    "cssVar": "--jp-leading-4xl"
+  },
+  {
+    "name": "text-5xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "3rem",
+    "description": "Font size 5xl.",
+    "cssVar": "--jp-text-5xl"
+  },
+  {
+    "name": "leading-5xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.1",
+    "description": "Line height paired with text-5xl.",
+    "cssVar": "--jp-leading-5xl"
+  },
+  {
+    "name": "text-6xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "3.75rem",
+    "description": "Font size 6xl.",
+    "cssVar": "--jp-text-6xl"
+  },
+  {
+    "name": "leading-6xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1.05",
+    "description": "Line height paired with text-6xl.",
+    "cssVar": "--jp-leading-6xl"
+  },
+  {
+    "name": "text-7xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "4.5rem",
+    "description": "Font size 7xl.",
+    "cssVar": "--jp-text-7xl"
+  },
+  {
+    "name": "leading-7xl",
+    "tier": "primitive",
+    "group": "type",
+    "value": "1",
+    "description": "Line height paired with text-7xl.",
+    "cssVar": "--jp-leading-7xl"
+  },
+  {
+    "name": "weight-regular",
+    "tier": "primitive",
+    "group": "type",
+    "value": "400",
+    "description": "Font weight regular.",
+    "cssVar": "--jp-weight-regular"
+  },
+  {
+    "name": "weight-medium",
+    "tier": "primitive",
+    "group": "type",
+    "value": "500",
+    "description": "Font weight medium.",
+    "cssVar": "--jp-weight-medium"
+  },
+  {
+    "name": "weight-semibold",
+    "tier": "primitive",
+    "group": "type",
+    "value": "600",
+    "description": "Font weight semibold.",
+    "cssVar": "--jp-weight-semibold"
+  },
+  {
+    "name": "weight-bold",
+    "tier": "primitive",
+    "group": "type",
+    "value": "700",
+    "description": "Font weight bold.",
+    "cssVar": "--jp-weight-bold"
+  },
+  {
+    "name": "space-0",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0",
+    "description": "Spacing step 0.",
+    "cssVar": "--jp-space-0"
+  },
+  {
+    "name": "space-0-5",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0.125rem",
+    "description": "Spacing step 0.5.",
+    "cssVar": "--jp-space-0-5"
+  },
+  {
+    "name": "space-1",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0.25rem",
+    "description": "Spacing step 1.",
+    "cssVar": "--jp-space-1"
+  },
+  {
+    "name": "space-1-5",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0.375rem",
+    "description": "Spacing step 1.5.",
+    "cssVar": "--jp-space-1-5"
+  },
+  {
+    "name": "space-2",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0.5rem",
+    "description": "Spacing step 2.",
+    "cssVar": "--jp-space-2"
+  },
+  {
+    "name": "space-3",
+    "tier": "primitive",
+    "group": "space",
+    "value": "0.75rem",
+    "description": "Spacing step 3.",
+    "cssVar": "--jp-space-3"
+  },
+  {
+    "name": "space-4",
+    "tier": "primitive",
+    "group": "space",
+    "value": "1rem",
+    "description": "Spacing step 4.",
+    "cssVar": "--jp-space-4"
+  },
+  {
+    "name": "space-5",
+    "tier": "primitive",
+    "group": "space",
+    "value": "1.25rem",
+    "description": "Spacing step 5.",
+    "cssVar": "--jp-space-5"
+  },
+  {
+    "name": "space-6",
+    "tier": "primitive",
+    "group": "space",
+    "value": "1.5rem",
+    "description": "Spacing step 6.",
+    "cssVar": "--jp-space-6"
+  },
+  {
+    "name": "space-8",
+    "tier": "primitive",
+    "group": "space",
+    "value": "2rem",
+    "description": "Spacing step 8.",
+    "cssVar": "--jp-space-8"
+  },
+  {
+    "name": "space-10",
+    "tier": "primitive",
+    "group": "space",
+    "value": "2.5rem",
+    "description": "Spacing step 10.",
+    "cssVar": "--jp-space-10"
+  },
+  {
+    "name": "space-12",
+    "tier": "primitive",
+    "group": "space",
+    "value": "3rem",
+    "description": "Spacing step 12.",
+    "cssVar": "--jp-space-12"
+  },
+  {
+    "name": "space-16",
+    "tier": "primitive",
+    "group": "space",
+    "value": "4rem",
+    "description": "Spacing step 16.",
+    "cssVar": "--jp-space-16"
+  },
+  {
+    "name": "space-20",
+    "tier": "primitive",
+    "group": "space",
+    "value": "5rem",
+    "description": "Spacing step 20.",
+    "cssVar": "--jp-space-20"
+  },
+  {
+    "name": "space-24",
+    "tier": "primitive",
+    "group": "space",
+    "value": "6rem",
+    "description": "Spacing step 24.",
+    "cssVar": "--jp-space-24"
+  },
+  {
+    "name": "space-32",
+    "tier": "primitive",
+    "group": "space",
+    "value": "8rem",
+    "description": "Spacing step 32.",
+    "cssVar": "--jp-space-32"
+  },
+  {
+    "name": "radius",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "0.5rem",
+    "description": "Base corner radius. Every other radius derives from it.",
+    "cssVar": "--jp-radius"
+  },
+  {
+    "name": "radius-sm",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "calc(var(--jp-radius) * 0.5)",
+    "description": "Badges, checkboxes.",
+    "cssVar": "--jp-radius-sm"
+  },
+  {
+    "name": "radius-md",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "var(--jp-radius)",
+    "description": "Buttons, inputs.",
+    "cssVar": "--jp-radius-md"
+  },
+  {
+    "name": "radius-lg",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "calc(var(--jp-radius) * 1.5)",
+    "description": "Cards, dialogs.",
+    "cssVar": "--jp-radius-lg"
+  },
+  {
+    "name": "radius-xl",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "calc(var(--jp-radius) * 2.5)",
+    "description": "Heroes, large media.",
+    "cssVar": "--jp-radius-xl"
+  },
+  {
+    "name": "radius-full",
+    "tier": "semantic",
+    "group": "radius",
+    "value": "9999px",
+    "description": "Pills and avatars.",
+    "cssVar": "--jp-radius-full"
+  },
+  {
+    "name": "density",
+    "tier": "semantic",
+    "group": "density",
+    "value": "1",
+    "description": "Control height multiplier. 0.85 is compact, 1.15 is comfortable.",
+    "cssVar": "--jp-density"
+  },
+  {
+    "name": "control-sm",
+    "tier": "semantic",
+    "group": "control",
+    "value": "calc(2rem * var(--jp-density))",
+    "description": "Small control height.",
+    "cssVar": "--jp-control-sm"
+  },
+  {
+    "name": "control-md",
+    "tier": "semantic",
+    "group": "control",
+    "value": "calc(2.5rem * var(--jp-density))",
+    "description": "Default control height.",
+    "cssVar": "--jp-control-md"
+  },
+  {
+    "name": "control-lg",
+    "tier": "semantic",
+    "group": "control",
+    "value": "calc(3rem * var(--jp-density))",
+    "description": "Large control height.",
+    "cssVar": "--jp-control-lg"
+  },
+  {
+    "name": "border-width",
+    "tier": "semantic",
+    "group": "border",
+    "value": "1px",
+    "description": "Default border width.",
+    "cssVar": "--jp-border-width"
+  },
+  {
+    "name": "ring-width",
+    "tier": "semantic",
+    "group": "ring",
+    "value": "2px",
+    "description": "Focus ring width.",
+    "cssVar": "--jp-ring-width"
+  },
+  {
+    "name": "ring-offset",
+    "tier": "semantic",
+    "group": "ring",
+    "value": "2px",
+    "description": "Gap between element and focus ring.",
+    "cssVar": "--jp-ring-offset"
+  },
+  {
+    "name": "shadow-sm",
+    "tier": "semantic",
+    "group": "shadow",
+    "value": "0 1px 2px oklch(0 0 0 / 0.06)",
+    "description": "Resting cards.",
+    "cssVar": "--jp-shadow-sm"
+  },
+  {
+    "name": "shadow-md",
+    "tier": "semantic",
+    "group": "shadow",
+    "value": "0 2px 4px oklch(0 0 0 / 0.06), 0 6px 16px oklch(0 0 0 / 0.08)",
+    "description": "Menus and popovers.",
+    "cssVar": "--jp-shadow-md"
+  },
+  {
+    "name": "shadow-lg",
+    "tier": "semantic",
+    "group": "shadow",
+    "value": "0 4px 8px oklch(0 0 0 / 0.06), 0 16px 40px oklch(0 0 0 / 0.16)",
+    "description": "Dialogs and drawers.",
+    "cssVar": "--jp-shadow-lg"
+  },
+  {
+    "name": "duration-fast",
+    "tier": "semantic",
+    "group": "duration",
+    "value": "120ms",
+    "description": "Hover and press feedback.",
+    "cssVar": "--jp-duration-fast"
+  },
+  {
+    "name": "duration-normal",
+    "tier": "semantic",
+    "group": "duration",
+    "value": "200ms",
+    "description": "Popovers and toggles.",
+    "cssVar": "--jp-duration-normal"
+  },
+  {
+    "name": "duration-slow",
+    "tier": "semantic",
+    "group": "duration",
+    "value": "320ms",
+    "description": "Dialogs, drawers and page-level motion.",
+    "cssVar": "--jp-duration-slow"
+  },
+  {
+    "name": "ease-out",
+    "tier": "semantic",
+    "group": "ease",
+    "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "description": "Entrances.",
+    "cssVar": "--jp-ease-out"
+  },
+  {
+    "name": "ease-in-out",
+    "tier": "semantic",
+    "group": "ease",
+    "value": "cubic-bezier(0.65, 0, 0.35, 1)",
+    "description": "Moves and resizes.",
+    "cssVar": "--jp-ease-in-out"
+  },
+  {
+    "name": "z-dropdown",
+    "tier": "semantic",
+    "group": "z",
+    "value": "1000",
+    "description": "Menus, selects, popovers.",
+    "cssVar": "--jp-z-dropdown"
+  },
+  {
+    "name": "z-sticky",
+    "tier": "semantic",
+    "group": "z",
+    "value": "1100",
+    "description": "Sticky headers.",
+    "cssVar": "--jp-z-sticky"
+  },
+  {
+    "name": "z-overlay",
+    "tier": "semantic",
+    "group": "z",
+    "value": "1300",
+    "description": "Dialogs and drawers.",
+    "cssVar": "--jp-z-overlay"
+  },
+  {
+    "name": "z-toast",
+    "tier": "semantic",
+    "group": "z",
+    "value": "1400",
+    "description": "Notifications.",
+    "cssVar": "--jp-z-toast"
+  },
+  {
+    "name": "z-tooltip",
+    "tier": "semantic",
+    "group": "z",
+    "value": "1500",
+    "description": "Tooltips.",
+    "cssVar": "--jp-z-tooltip"
+  },
+  {
+    "name": "container-sm",
+    "tier": "semantic",
+    "group": "container",
+    "value": "40rem",
+    "description": "Narrow reading column.",
+    "cssVar": "--jp-container-sm"
+  },
+  {
+    "name": "container-md",
+    "tier": "semantic",
+    "group": "container",
+    "value": "48rem",
+    "description": "Forms and articles.",
+    "cssVar": "--jp-container-md"
+  },
+  {
+    "name": "container-lg",
+    "tier": "semantic",
+    "group": "container",
+    "value": "64rem",
+    "description": "Default page width.",
+    "cssVar": "--jp-container-lg"
+  },
+  {
+    "name": "container-xl",
+    "tier": "semantic",
+    "group": "container",
+    "value": "80rem",
+    "description": "Wide dashboards.",
+    "cssVar": "--jp-container-xl"
+  },
+  {
+    "name": "breakpoint-sm",
+    "tier": "primitive",
+    "group": "breakpoint",
+    "value": "40rem",
+    "description": "Viewport width where the sm layout starts.",
+    "cssVar": "--jp-breakpoint-sm"
+  },
+  {
+    "name": "breakpoint-md",
+    "tier": "primitive",
+    "group": "breakpoint",
+    "value": "48rem",
+    "description": "Viewport width where the md layout starts.",
+    "cssVar": "--jp-breakpoint-md"
+  },
+  {
+    "name": "breakpoint-lg",
+    "tier": "primitive",
+    "group": "breakpoint",
+    "value": "64rem",
+    "description": "Viewport width where the lg layout starts.",
+    "cssVar": "--jp-breakpoint-lg"
+  },
+  {
+    "name": "breakpoint-xl",
+    "tier": "primitive",
+    "group": "breakpoint",
+    "value": "80rem",
+    "description": "Viewport width where the xl layout starts.",
+    "cssVar": "--jp-breakpoint-xl"
+  }
+]

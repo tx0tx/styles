@@ -1,0 +1,6 @@
+@import "@jplimack/styles/fonts/inter.css";
+@import "@jplimack/styles/styles.css";
+
+:root {
+  --jp-accent-hue: 150;
+}

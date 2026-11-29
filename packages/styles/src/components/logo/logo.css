@@ -1,0 +1,9 @@
+.jp-logo {
+  display: inline-flex;
+  flex: none;
+  line-height: 0;
+}
+
+.jp-logo > svg {
+  width: auto;
+}

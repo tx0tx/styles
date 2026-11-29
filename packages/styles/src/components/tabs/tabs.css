@@ -1,0 +1,140 @@
+.jp-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-4);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-tabs[data-orientation="vertical"] {
+  flex-direction: row;
+}
+
+.jp-tabs__list {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  gap: var(--jp-space-1);
+}
+
+.jp-tabs[data-orientation="vertical"] .jp-tabs__list {
+  flex-direction: column;
+}
+
+.jp-tabs[data-variant="underline"] .jp-tabs__list {
+  box-shadow: inset 0 calc(var(--jp-border-width) * -1) var(--jp-color-border);
+}
+
+.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__list {
+  box-shadow: inset calc(var(--jp-border-width) * -1) 0 var(--jp-color-border);
+}
+
+.jp-tabs[data-variant="pills"] .jp-tabs__list {
+  align-self: flex-start;
+  padding: var(--jp-space-1);
+  border-radius: var(--jp-tabs-radius, var(--jp-radius-md));
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-2);
+  min-height: var(--jp-control-sm);
+  padding: var(--jp-space-1-5) var(--jp-space-3);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font: inherit;
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-tabs__tab:hover:not([data-disabled]),
+.jp-tabs__tab[data-active] {
+  color: var(--jp-color-fg);
+}
+
+.jp-tabs__tab[data-disabled] {
+  color: var(--jp-color-fg-subtle);
+  cursor: not-allowed;
+}
+
+.jp-tabs__tab:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -2px;
+}
+
+.jp-tabs__indicator {
+  position: absolute;
+  z-index: -1;
+  transition:
+    translate var(--jp-duration-normal) var(--jp-ease-out),
+    width var(--jp-duration-normal) var(--jp-ease-out),
+    height var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+  bottom: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: 2px;
+  background: var(--jp-color-accent);
+  translate: var(--active-tab-left) 0;
+}
+
+.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: 2px;
+  height: var(--active-tab-height);
+  translate: 0 var(--active-tab-top);
+}
+
+.jp-tabs[data-variant="pills"] .jp-tabs__indicator {
+  top: 0;
+  left: 0;
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-color-surface);
+  box-shadow: var(--jp-shadow-sm);
+  translate: var(--active-tab-left) var(--active-tab-top);
+}
+
+.jp-tabs__panel {
+  flex: 1;
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-tabs__panel:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+  border-radius: var(--jp-radius-sm);
+}
+
+@media (forced-colors: active) {
+  .jp-tabs__indicator {
+    forced-color-adjust: none;
+  }
+
+  .jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+    background: Highlight;
+  }
+
+  .jp-tabs[data-variant="pills"] .jp-tabs__indicator {
+    background: transparent;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

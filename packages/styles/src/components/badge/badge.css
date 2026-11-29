@@ -1,0 +1,86 @@
+.jp-badge {
+  --_fill: var(--jp-color-fg);
+  --_on-fill: var(--jp-color-bg);
+  --_tint: var(--jp-color-bg-muted);
+  --_tint-fg: var(--jp-color-fg);
+  --_line: var(--jp-color-border-strong);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1-5);
+  box-sizing: border-box;
+  padding: var(--jp-space-0-5) var(--jp-space-2);
+  border: var(--jp-border-width) solid transparent;
+  border-radius: var(--jp-badge-radius, var(--jp-radius-full));
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-xs);
+  white-space: nowrap;
+}
+
+.jp-badge[data-size="sm"] {
+  padding: 0 var(--jp-space-1-5);
+}
+
+.jp-badge[data-tone="accent"] {
+  --_fill: var(--jp-color-accent);
+  --_on-fill: var(--jp-color-accent-fg);
+  --_tint: var(--jp-color-accent-subtle);
+  --_tint-fg: var(--jp-color-accent-subtle-fg);
+  --_line: var(--jp-color-accent);
+}
+
+.jp-badge[data-tone="success"] {
+  --_fill: var(--jp-color-success);
+  --_on-fill: var(--jp-color-success-fg);
+  --_tint: var(--jp-color-success-subtle);
+  --_tint-fg: var(--jp-color-success-subtle-fg);
+  --_line: var(--jp-color-success-border);
+}
+
+.jp-badge[data-tone="warning"] {
+  --_fill: var(--jp-color-warning);
+  --_on-fill: var(--jp-color-warning-fg);
+  --_tint: var(--jp-color-warning-subtle);
+  --_tint-fg: var(--jp-color-warning-subtle-fg);
+  --_line: var(--jp-color-warning-border);
+}
+
+.jp-badge[data-tone="danger"] {
+  --_fill: var(--jp-color-danger);
+  --_on-fill: var(--jp-color-danger-fg);
+  --_tint: var(--jp-color-danger-subtle);
+  --_tint-fg: var(--jp-color-danger-subtle-fg);
+  --_line: var(--jp-color-danger-border);
+}
+
+.jp-badge[data-tone="info"] {
+  --_fill: var(--jp-color-info);
+  --_on-fill: var(--jp-color-info-fg);
+  --_tint: var(--jp-color-info-subtle);
+  --_tint-fg: var(--jp-color-info-subtle-fg);
+  --_line: var(--jp-color-info-border);
+}
+
+.jp-badge[data-variant="solid"] {
+  background: var(--_fill);
+  color: var(--_on-fill);
+}
+
+.jp-badge[data-variant="soft"] {
+  background: var(--_tint);
+  color: var(--_tint-fg);
+}
+
+.jp-badge[data-variant="outline"] {
+  border-color: var(--_line);
+  color: var(--_tint-fg);
+}
+
+.jp-badge__dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: var(--jp-radius-full);
+  background: currentcolor;
+}

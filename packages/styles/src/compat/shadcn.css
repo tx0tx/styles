@@ -1,0 +1,35 @@
+/*
+ * Bridge for apps themed with shadcn/ui variables (HSL triplets such as
+ * `--primary: 225 100% 64%`). Import it after styles.css and the library
+ * follows the app's existing theme, including its `.dark` overrides.
+ *
+ * The declarations repeat on every scheme selector because a custom property
+ * that reads another one is resolved where it is declared, not where it is used.
+ */
+:root,
+.dark,
+.light,
+[data-theme],
+[class^="jp-theme-"],
+[class*=" jp-theme-"] {
+  --jp-color-bg: hsl(var(--background));
+  --jp-color-bg-subtle: hsl(var(--muted));
+  --jp-color-bg-muted: hsl(var(--muted));
+  --jp-color-surface: hsl(var(--card));
+  --jp-color-surface-raised: hsl(var(--popover));
+  --jp-color-fg: hsl(var(--foreground));
+  --jp-color-fg-muted: hsl(var(--muted-foreground));
+  --jp-color-fg-subtle: hsl(var(--muted-foreground));
+  --jp-color-border: hsl(var(--border));
+  --jp-color-border-strong: hsl(var(--input));
+  --jp-color-accent: hsl(var(--primary));
+  --jp-color-accent-hover: color-mix(in oklch, hsl(var(--primary)), hsl(var(--foreground)) 15%);
+  --jp-color-accent-fg: hsl(var(--primary-foreground));
+  --jp-color-accent-subtle: hsl(var(--accent));
+  --jp-color-accent-subtle-fg: hsl(var(--accent-foreground));
+  --jp-color-accent-text: hsl(var(--primary));
+  --jp-color-ring: hsl(var(--ring));
+  --jp-color-danger: hsl(var(--destructive));
+  --jp-color-danger-fg: hsl(var(--destructive-foreground));
+  --jp-radius: var(--radius);
+}

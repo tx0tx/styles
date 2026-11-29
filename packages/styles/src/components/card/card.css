@@ -1,0 +1,92 @@
+.jp-card {
+  --_pad: var(--jp-card-padding, var(--jp-space-6));
+
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: var(--jp-border-width) solid transparent;
+  border-radius: var(--jp-card-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-card[data-padding="none"] {
+  --_pad: 0;
+}
+
+.jp-card[data-padding="sm"] {
+  --_pad: var(--jp-space-4);
+}
+
+.jp-card[data-padding="lg"] {
+  --_pad: var(--jp-space-8);
+}
+
+.jp-card[data-variant="outline"] {
+  border-color: var(--jp-color-border);
+}
+
+.jp-card[data-variant="elevated"] {
+  background: var(--jp-color-surface-raised);
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-card[data-variant="filled"] {
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-card[data-interactive] {
+  transition:
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    box-shadow var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-card[data-interactive]:hover {
+  border-color: var(--jp-color-border-strong);
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-card[data-interactive]:focus-visible,
+.jp-card[data-interactive]:has(:focus-visible) {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-card__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  padding: var(--_pad) var(--_pad) 0;
+}
+
+.jp-card__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-lg);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-card__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-card__content {
+  flex: 1;
+  padding: var(--_pad);
+}
+
+.jp-card__header + .jp-card__content {
+  padding-top: var(--jp-space-4);
+}
+
+.jp-card__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-3);
+  padding: 0 var(--_pad) var(--_pad);
+}

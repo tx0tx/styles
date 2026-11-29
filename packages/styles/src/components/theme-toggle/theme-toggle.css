@@ -1,0 +1,66 @@
+.jp-mode-toggle {
+  display: inline-flex;
+  gap: var(--jp-space-0-5);
+  min-width: 0;
+  margin: 0;
+  padding: var(--jp-space-0-5);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-bg-subtle);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-mode-toggle__legend,
+.jp-mode-toggle__sr,
+.jp-mode-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jp-mode-toggle__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-space-1-5);
+  min-width: var(--jp-control-sm);
+  min-height: var(--jp-control-sm);
+  padding: 0 var(--jp-space-2);
+  border-radius: var(--jp-radius-full);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  cursor: pointer;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-mode-toggle__option:hover {
+  color: var(--jp-color-fg);
+}
+
+.jp-mode-toggle__option:has(:checked) {
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-sm);
+}
+
+.jp-mode-toggle__option:has(:focus-visible) {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-mode-toggle__option:has(:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

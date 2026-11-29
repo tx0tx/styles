@@ -1,0 +1,95 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: [
+    "config:recommended",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests",
+    ":maintainLockFilesWeekly",
+  ],
+  timezone: "America/Los_Angeles",
+  schedule: ["before 6am on monday"],
+  labels: ["dependencies"],
+  prConcurrentLimit: 6,
+  prHourlyLimit: 2,
+  minimumReleaseAge: "3 days",
+  dependencyDashboard: { enabled: true },
+  rangeStrategy: "pin",
+  osvVulnerabilityAlerts: true,
+  vulnerabilityAlerts: {
+    schedule: ["at any time"],
+    minimumReleaseAge: null,
+    labels: ["dependencies", "security"],
+  },
+  customManagers: [
+    {
+      customType: "regex",
+      description: "Tool versions pinned in the Makefile",
+      managerFilePatterns: ["/(^|/)Makefile$/"],
+      matchStrings: [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+_VERSION \\?= (?<currentValue>\\S+)",
+      ],
+    },
+  ],
+  packageRules: [
+    {
+      description: "Consumers install peers, so peer ranges stay wide",
+      matchDepTypes: ["peerDependencies"],
+      rangeStrategy: "widen",
+    },
+    {
+      description: "Runtime dependency updates reach consumers, so they appear in the changelog",
+      matchDepTypes: ["dependencies", "peerDependencies"],
+      semanticCommitType: "deps",
+    },
+    {
+      description: "Majors wait for approval on the dependency dashboard",
+      matchUpdateTypes: ["major"],
+      dependencyDashboardApproval: true,
+    },
+    {
+      description: "Dev-only patch and minor updates merge once CI passes",
+      matchDepTypes: ["devDependencies"],
+      matchUpdateTypes: ["minor", "patch"],
+      matchCurrentVersion: "!/^0/",
+      automerge: true,
+    },
+    {
+      groupName: "github actions",
+      matchManagers: ["github-actions"],
+      matchUpdateTypes: ["minor", "patch", "digest", "pinDigest"],
+      automerge: true,
+    },
+    {
+      groupName: "makefile tools",
+      matchManagers: ["custom.regex"],
+      matchFileNames: ["Makefile"],
+    },
+    {
+      description: "The Makefile pin and packageManager must move together",
+      groupName: "pnpm",
+      matchPackageNames: ["pnpm"],
+    },
+    { groupName: "react", matchPackageNames: ["react", "react-dom", "@types/react", "@types/react-dom"] },
+    { groupName: "base-ui", matchPackageNames: ["@base-ui/**"] },
+    {
+      groupName: "build tooling",
+      matchPackageNames: ["typescript", "vite", "@vitejs/**", "lightningcss", "browserslist"],
+    },
+    {
+      groupName: "unit testing",
+      matchPackageNames: ["vitest", "@vitest/**", "@testing-library/**", "jsdom", "axe-core"],
+    },
+    { groupName: "playwright", matchPackageNames: ["@playwright/test", "playwright", "mcr.microsoft.com/playwright"] },
+    { groupName: "charts", matchPackageNames: ["recharts", "lightweight-charts"] },
+    { groupName: "fonts", matchPackageNames: ["@fontsource/**", "@fontsource-variable/**"] },
+    { groupName: "mcp sdk", matchPackageNames: ["@modelcontextprotocol/**", "zod"] },
+    {
+      groupName: "fixture apps",
+      description: "Fixtures deliberately hold old majors (Tailwind 3, React 18)",
+      matchFileNames: ["fixtures/**"],
+      matchUpdateTypes: ["major"],
+      enabled: false,
+    },
+  ],
+}

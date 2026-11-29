@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jplimack-styles": {
+      "command": "node",
+      "args": ["packages/mcp/dist/bin.js"]
+    }
+  }
+}

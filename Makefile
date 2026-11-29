@@ -1,0 +1,240 @@
+SHELL := /usr/bin/env bash
+# GNU make 3.81, which macOS ships, ignores .SHELLFLAGS. Every multi-step
+# recipe therefore exits explicitly on failure instead of relying on -e.
+.SHELLFLAGS := -euo pipefail -c
+.DEFAULT_GOAL := help
+
+NODE ?= node
+NPM ?= npm
+NODE_MIN_MAJOR := 24
+
+# Tools are installed here at pinned versions and never taken from PATH.
+LOCALBIN ?= $(CURDIR)/bin
+
+# renovate: datasource=npm depName=pnpm
+PNPM_VERSION ?= 12.23.0
+# renovate: datasource=npm depName=@trunkio/launcher
+TRUNK_LAUNCHER_VERSION ?= 1.3.4
+
+PNPM ?= $(LOCALBIN)/pnpm-$(PNPM_VERSION)
+TRUNK ?= $(LOCALBIN)/trunk-$(TRUNK_LAUNCHER_VERSION)
+
+STYLES := @jplimack/styles
+MCP := @jplimack/styles-mcp
+GALLERY := @jplimack/styles-gallery
+FIXTURES := $(filter-out fixtures/_shared,$(wildcard fixtures/*))
+# Stylesheet and data exports have no types for attw to resolve.
+ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css tokens.css tokens.json manifest.json \
+	brand.json compat/shadcn.css tailwind.css package.json
+GENERATED := packages/styles/src/tokens/tokens.generated.css \
+	packages/styles/src/tokens/tokens.generated.json \
+	packages/styles/src/tokens/tokens.generated.ts \
+	packages/styles/src/styles.generated.css \
+	packages/styles/src/components/index.generated.ts \
+	packages/styles/manifest.generated.json \
+	packages/styles/brand.generated.json
+INSTALL_STAMP := node_modules/.install-stamp
+PACKAGE_JSONS := package.json $(wildcard packages/*/package.json apps/*/package.json)
+
+# npm-install-tool installs an npm-distributed CLI into LOCALBIN under a
+# versioned name, so a version bump reinstalls and an unchanged version is a
+# no-op.
+# $(1) = versioned binary path, $(2) = package, $(3) = version, $(4) = bin name
+define npm-install-tool
+@[ -x "$(1)" ] || { \
+	echo "installing $(2)@$(3)"; \
+	$(NPM) install --silent --no-save --no-package-lock --no-audit --no-fund \
+		--prefix "$(1).d" "$(2)@$(3)" || exit 1; \
+	ln -sf "$(1).d/node_modules/.bin/$(4)" "$(1)" || exit 1; \
+}
+endef
+
+# pnpm-run runs a package script through the pinned pnpm.
+# $(1) = workspace package name, $(2) = script, $(3) = extra arguments
+define pnpm-run
+$(PNPM) --filter "$(1)" run $(2) $(3)
+endef
+
+# for-each-fixture runs a command in every fixture app directory.
+# $(1) = command
+define for-each-fixture
+@for dir in $(FIXTURES); do \
+	echo "==> $$dir: $(1)"; \
+	( cd "$$dir" && $(1) ) || exit 1; \
+done
+endef
+
+# require-var fails with a usage hint when a variable is empty.
+# $(1) = variable name
+define require-var
+@[ -n "$($(1))" ] || { echo "usage: make $@ $(1)=<value>"; exit 1; }
+endef
+
+# require-clean-tree fails when the given paths are untracked or differ from
+# the index, so staged files pass and unstaged regeneration does not.
+# $(1) = paths, $(2) = hint shown on failure
+define require-clean-tree
+@{ git ls-files --error-unmatch -- $(1) >/dev/null && git diff --exit-code --stat -- $(1); } || { \
+	echo "$(2)"; \
+	exit 1; \
+}
+endef
+
+##@ General
+
+.PHONY: help
+help: ## Show this help.
+	@awk 'BEGIN { FS = ":.*##"; printf "Usage:\n  make \033[36m<target>\033[0m\n" } \
+		/^[a-zA-Z0-9_-]+:.*##/ { printf "  \033[36m%-18s\033[0m %s\n", $$1, $$2 } \
+		/^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) }' $(MAKEFILE_LIST)
+
+.PHONY: check-node
+check-node: ## Verify the Node.js version is supported.
+	@major="$$($(NODE) -p 'process.versions.node.split(".")[0]')"; \
+	[ "$$major" -ge $(NODE_MIN_MAJOR) ] || { \
+		echo "Node >= $(NODE_MIN_MAJOR) required, found $$($(NODE) -v)"; exit 1; \
+	}
+
+.PHONY: install
+install: $(INSTALL_STAMP) ## Install workspace dependencies.
+
+$(INSTALL_STAMP): $(PACKAGE_JSONS) pnpm-workspace.yaml pnpm-lock.yaml .pnpmfile.cjs .npmrc | $(PNPM)
+	@$(MAKE) check-node
+	$(PNPM) install $(if $(CI),--frozen-lockfile,)
+	@touch "$@"
+
+.PHONY: ci
+ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build ## Run everything CI runs.
+
+##@ Development
+
+.PHONY: gallery
+gallery: generate ## Serve the generated gallery and brand book.
+	$(call pnpm-run,$(GALLERY),dev)
+
+.PHONY: gallery-build
+gallery-build: build ## Build the static gallery site.
+	$(call pnpm-run,$(GALLERY),build)
+
+.PHONY: new-component
+new-component: $(INSTALL_STAMP) ## Scaffold a component: make new-component NAME=date-picker CATEGORY=forms
+	$(call require-var,NAME)
+	$(call require-var,CATEGORY)
+	$(NODE) tools/scaffold.ts "$(NAME)" "$(CATEGORY)"
+	@$(MAKE) generate
+
+.PHONY: mcp
+mcp: build ## Run the MCP server over stdio.
+	$(NODE) packages/mcp/dist/bin.js
+
+.PHONY: mcp-inspect
+mcp-inspect: build ## Smoke-test every MCP tool against the built manifest.
+	$(NODE) tools/mcp-smoke.ts
+
+##@ Build
+
+.PHONY: generate
+generate: $(INSTALL_STAMP) ## Regenerate tokens, CSS entry points and the component manifest.
+	$(NODE) tools/tokens.ts
+	$(NODE) tools/entries.ts
+	$(NODE) tools/manifest.ts
+	$(NODE) tools/brand.ts
+
+.PHONY: generate-check
+generate-check: generate ## Fail if generated files are stale.
+	$(call require-clean-tree,$(GENERATED),generated files are stale: run 'make generate' and commit the result)
+
+.PHONY: build
+build: generate ## Build every package.
+	$(call pnpm-run,$(STYLES),build)
+	$(call pnpm-run,$(MCP),build)
+
+.PHONY: clean
+clean: ## Remove build output, dependencies and installed tools.
+	rm -rf "$(LOCALBIN)" node_modules packages/*/node_modules apps/*/node_modules \
+		dist packages/*/dist apps/*/dist coverage \
+		$(foreach dir,$(FIXTURES),$(dir)/node_modules $(dir)/vendor $(dir)/out $(dir)/.next)
+
+##@ Quality
+
+.PHONY: fmt
+fmt: | $(TRUNK) ## Format everything.
+	$(TRUNK) fmt --all
+
+.PHONY: lint
+lint: | $(TRUNK) ## Lint everything (biome, actionlint, yamllint, secrets).
+	$(TRUNK) check --all --no-fix $(if $(CI),--ci,)
+
+.PHONY: typecheck
+typecheck: generate ## Type-check every package and the build tooling.
+	$(PNPM) -r run typecheck
+	$(PNPM) exec tsc -p tools/tsconfig.json
+
+##@ Testing
+
+.PHONY: test
+test: generate ## Run unit, SSR and accessibility suites. Scope with FILTER=button.
+	$(PNPM) exec vitest run $(FILTER)
+
+.PHONY: test-watch
+test-watch: generate ## Run tests in watch mode.
+	$(PNPM) exec vitest $(FILTER)
+
+.PHONY: test-react18
+test-react18: generate ## Run the suites with the whole workspace resolved against React 18.
+	REACT_MAJOR=18 $(PNPM) install --no-lockfile --force
+	@echo "react $$($(NODE) -p 'require("react/package.json").version')"
+	@REACT_MAJOR=18 $(PNPM) exec vitest run $(FILTER); status=$$?; \
+	echo "restoring the locked dependency graph"; \
+	$(PNPM) install --force $(if $(CI),--frozen-lockfile,) >/dev/null || exit 1; \
+	touch "$(INSTALL_STAMP)"; \
+	exit $$status
+
+.PHONY: test-consumers
+test-consumers: pack ## Install the packed library into each fixture app and build it.
+	$(call for-each-fixture,PNPM="$(PNPM)" $(NODE) "$(CURDIR)/tools/fixture-check.ts")
+
+##@ Release checks
+
+.PHONY: pack
+pack: build ## Pack publishable tarballs into dist/.
+	rm -rf dist && mkdir -p dist
+	cd packages/styles && $(PNPM) pack --pack-destination "$(CURDIR)/dist"
+	cd packages/mcp && $(PNPM) pack --pack-destination "$(CURDIR)/dist"
+
+.PHONY: pack-check
+pack-check: pack ## Validate package exports, types, contents and size budgets.
+	$(NODE) tools/pack-check.ts
+	$(PNPM) exec publint dist/jplimack-styles-[0-9]*.tgz
+	$(PNPM) exec publint dist/jplimack-styles-mcp-*.tgz
+	$(PNPM) exec attw dist/jplimack-styles-[0-9]*.tgz --profile esm-only --exclude-entrypoints $(ATTW_NON_JS_ENTRYPOINTS)
+
+.PHONY: renovate-validate
+renovate-validate: $(INSTALL_STAMP) ## Validate renovate.json5.
+	$(PNPM) dlx --package "renovate@$(RENOVATE_VERSION)" renovate-config-validator --strict renovate.json5
+
+.PHONY: release-dry-run
+release-dry-run: pack ## Show what would be published, without publishing.
+	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" publish --dry-run --no-git-checks
+
+.PHONY: publish
+publish: test pack-check ## Publish packages to GitHub Packages (CI only).
+	@[ -n "$(CI)" ] || { echo "publish runs from CI only"; exit 1; }
+	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" publish --no-git-checks
+
+##@ Tools
+
+# renovate: datasource=npm depName=renovate
+RENOVATE_VERSION ?= 45.4.0
+
+$(LOCALBIN):
+	mkdir -p "$@"
+
+$(PNPM): | $(LOCALBIN)
+	$(call npm-install-tool,$(PNPM),pnpm,$(PNPM_VERSION),pnpm)
+
+$(TRUNK): | $(LOCALBIN)
+	$(call npm-install-tool,$(TRUNK),@trunkio/launcher,$(TRUNK_LAUNCHER_VERSION),trunk)
+
+.PHONY: tools
+tools: $(PNPM) $(TRUNK) ## Install all pinned tools into LOCALBIN.

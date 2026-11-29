@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+vendor/
+next-env.d.ts
+app/layout.tsx
+app/page.tsx

@@ -1,0 +1,5 @@
+@tailwind utilities;
+
+:root {
+  --jp-accent-hue: 150;
+}

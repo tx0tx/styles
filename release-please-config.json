@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "bump-minor-pre-major": true,
+  "bump-patch-for-minor-pre-major": true,
+  "changelog-sections": [
+    { "type": "feat", "section": "Features" },
+    { "type": "fix", "section": "Bug Fixes" },
+    { "type": "perf", "section": "Performance" },
+    { "type": "deps", "section": "Dependencies" },
+    { "type": "chore", "hidden": true },
+    { "type": "test", "hidden": true },
+    { "type": "ci", "hidden": true }
+  ],
+  "packages": {
+    "packages/styles": {
+      "release-type": "node",
+      "component": "styles",
+      "changelog-path": "CHANGELOG.md"
+    },
+    "packages/mcp": {
+      "release-type": "node",
+      "component": "styles-mcp",
+      "changelog-path": "CHANGELOG.md"
+    }
+  },
+  "plugins": [
+    {
+      "type": "linked-versions",
+      "groupName": "styles",
+      "components": ["styles", "styles-mcp"]
+    }
+  ]
+}
