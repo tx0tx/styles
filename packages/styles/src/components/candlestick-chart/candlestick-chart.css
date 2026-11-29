@@ -1,0 +1,18 @@
+.jp-candlestick-chart__host {
+  position: absolute;
+  inset: 0;
+}
+
+.jp-candlestick-chart__readout {
+  position: absolute;
+  inset-block-start: var(--jp-space-1);
+  inset-inline-start: var(--jp-space-2);
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-1) var(--jp-space-3);
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-xs);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}

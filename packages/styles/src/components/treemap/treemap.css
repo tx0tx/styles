@@ -1,0 +1,22 @@
+/* Halo in the surface colour keeps labels legible on every tile colour in both schemes. */
+.jp-treemap__label {
+  fill: var(--jp-color-fg);
+  stroke: var(--jp-color-surface);
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .jp-treemap__tile {
+    stroke: CanvasText;
+  }
+
+  .jp-treemap__label {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+}

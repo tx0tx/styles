@@ -1,0 +1,204 @@
+/* Container queries cannot read custom properties; 40rem and 64rem match --jp-breakpoint-sm/lg. */
+.jp-pricing-table {
+  container: jp-pricing-table / inline-size;
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-pricing-table__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-10);
+  padding-block: var(--jp-pricing-table-padding, var(--jp-space-16));
+}
+
+.jp-pricing-table__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-4);
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.jp-pricing-table__title.jp-heading[data-size] {
+  font-weight: var(--jp-weight-bold);
+  letter-spacing: -0.025em;
+}
+
+.jp-pricing-table__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-8);
+}
+
+.jp-pricing-table__plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--jp-pricing-table-gap, var(--jp-space-6));
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The toggle's items hold their own text; the savings badge sits beside it. */
+.jp-pricing-table__toggle .jp-badge {
+  margin-inline-start: var(--jp-space-2);
+}
+
+/* Both prices are in the markup; the one that does not apply is removed from the tree. */
+.jp-pricing-table__body[data-period="yearly"] [data-billing="monthly"],
+.jp-pricing-table__body:not([data-period="yearly"]) [data-billing="yearly"] {
+  display: none;
+}
+
+.jp-pricing-plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-4);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--jp-space-8);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-pricing-plan-radius, var(--jp-radius-xl));
+  background: var(--jp-color-surface);
+}
+
+.jp-pricing-plan[data-featured] {
+  border-color: var(--jp-color-accent);
+  background: var(--jp-color-surface-raised);
+  box-shadow: var(--jp-shadow-lg);
+}
+
+.jp-pricing-plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-2);
+}
+
+.jp-pricing-plan__name.jp-heading[data-size] {
+  font-size: var(--jp-text-lg);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-pricing-plan__description {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-pricing-plan__price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--jp-space-1);
+  margin: 0;
+}
+
+.jp-pricing-plan__figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--jp-space-1);
+}
+
+.jp-pricing-plan__amount {
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-5xl);
+  font-weight: var(--jp-weight-bold);
+  line-height: var(--jp-leading-5xl);
+  letter-spacing: -0.03em;
+}
+
+.jp-pricing-plan__period {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+}
+
+.jp-pricing-plan__cta {
+  display: flex;
+  flex-direction: column;
+}
+
+.jp-pricing-plan__cta > * {
+  inline-size: 100%;
+}
+
+.jp-pricing-plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  margin: 0;
+  padding: var(--jp-space-6) 0 0;
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+  list-style: none;
+}
+
+.jp-pricing-plan__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--jp-space-3);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-pricing-plan__feature:not([data-included]) {
+  color: var(--jp-color-fg-subtle);
+  text-decoration: line-through;
+}
+
+.jp-pricing-plan__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--jp-space-5);
+  block-size: var(--jp-space-5);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-pricing-plan__feature:not([data-included]) .jp-pricing-plan__marker {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg-muted);
+}
+
+@container jp-pricing-table (min-width: 40rem) {
+  .jp-pricing-table__plans {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+}
+
+@container jp-pricing-table (min-width: 64rem) {
+  .jp-pricing-plan[data-featured] {
+    margin-block: calc(var(--jp-space-4) * -1);
+    padding-block: calc(var(--jp-space-8) + var(--jp-space-4));
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-pricing-plan {
+    border-color: CanvasText;
+  }
+
+  /* The accent border is invisible in forced colours, so thicken the frame instead. */
+  .jp-pricing-plan[data-featured] {
+    border-color: Highlight;
+    outline: var(--jp-ring-width) solid Highlight;
+  }
+
+  .jp-pricing-plan__marker {
+    border: var(--jp-border-width) solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

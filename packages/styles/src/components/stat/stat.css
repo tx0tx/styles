@@ -1,0 +1,88 @@
+.jp-stat {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--jp-space-4);
+  box-sizing: border-box;
+  padding: var(--jp-stat-padding, var(--jp-space-4));
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-stat-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-stat__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jp-space-1);
+  min-width: 0;
+}
+
+.jp-stat__label,
+.jp-stat__value,
+.jp-stat__help {
+  margin: 0;
+}
+
+.jp-stat__label {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-stat__value {
+  font-size: var(--jp-text-3xl);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-3xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-stat__help {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+.jp-stat__sparkline {
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-stat__delta {
+  --_tint: var(--jp-color-bg-muted);
+  --_tint-fg: var(--jp-color-fg);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  padding: var(--jp-space-0-5) var(--jp-space-2);
+  border-radius: var(--jp-radius-full);
+  background: var(--_tint);
+  color: var(--_tint-fg);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-stat__delta[data-sentiment="good"] {
+  --_tint: var(--jp-color-success-subtle);
+  --_tint-fg: var(--jp-color-success-subtle-fg);
+}
+
+.jp-stat__delta[data-sentiment="bad"] {
+  --_tint: var(--jp-color-danger-subtle);
+  --_tint-fg: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-stat__delta-icon {
+  flex: none;
+}
+
+@media (forced-colors: active) {
+  .jp-stat__delta {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+}

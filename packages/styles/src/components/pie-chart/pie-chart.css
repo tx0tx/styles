@@ -1,0 +1,14 @@
+.jp-pie-chart__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--jp-space-4);
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-xl);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-xl);
+  text-align: center;
+  pointer-events: none;
+}

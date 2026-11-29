@@ -1,0 +1,8 @@
+.jp-context-menu__trigger {
+  -webkit-touch-callout: none;
+}
+
+.jp-context-menu__trigger:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}

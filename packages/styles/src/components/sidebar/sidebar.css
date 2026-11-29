@@ -1,0 +1,209 @@
+.jp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-4);
+  box-sizing: border-box;
+  inline-size: var(--jp-sidebar-width, 16rem);
+  block-size: 100%;
+  padding: var(--jp-space-3);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-inline-end: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  transition: inline-size var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-sidebar[data-collapsed] {
+  inline-size: var(--jp-sidebar-collapsed-width, var(--jp-space-16));
+}
+
+.jp-sidebar[data-mobile] {
+  inline-size: 100%;
+  padding: 0;
+  border-inline-end: 0;
+}
+
+.jp-sidebar__header {
+  display: flex;
+  gap: var(--jp-space-2);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--jp-control-md);
+}
+
+.jp-sidebar[data-collapsed] .jp-sidebar__header {
+  justify-content: center;
+}
+
+.jp-sidebar[data-mobile] .jp-sidebar__toggle {
+  display: none;
+}
+
+.jp-sidebar__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+}
+
+.jp-sidebar__title {
+  display: flex;
+  gap: var(--jp-space-2);
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--jp-space-1) var(--jp-space-3);
+  border: 0;
+  border-radius: var(--jp-sidebar-radius, var(--jp-radius-md));
+  background: transparent;
+  color: var(--jp-color-fg-subtle);
+  font: inherit;
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-xs);
+  text-align: start;
+}
+
+.jp-sidebar__title[data-collapsible] {
+  cursor: pointer;
+}
+
+.jp-sidebar__title[data-collapsible]:hover {
+  color: var(--jp-color-fg);
+}
+
+.jp-sidebar__chevron {
+  flex: none;
+  transition: rotate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-sidebar__title[data-panel-open] .jp-sidebar__chevron,
+.jp-sidebar__link[data-panel-open] .jp-sidebar__chevron {
+  rotate: 180deg;
+}
+
+.jp-sidebar[data-collapsed] .jp-sidebar__title,
+.jp-sidebar[data-collapsed] .jp-sidebar__chevron {
+  display: none;
+}
+
+.jp-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-sidebar__nested {
+  padding-block-start: var(--jp-space-0-5);
+  padding-inline-start: var(--jp-space-6);
+}
+
+.jp-sidebar[data-collapsed] .jp-sidebar__nested {
+  display: none;
+}
+
+.jp-sidebar__link {
+  position: relative;
+  display: flex;
+  gap: var(--jp-space-3);
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--jp-control-md);
+  padding-inline: var(--jp-space-3);
+  border: 0;
+  border-radius: var(--jp-sidebar-radius, var(--jp-radius-md));
+  background: transparent;
+  color: var(--jp-color-fg-muted);
+  font: inherit;
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-sidebar__link:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+/* After :hover at equal specificity, so the current page still reads as current under the pointer. */
+.jp-sidebar__link[aria-current="page"] {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-sidebar__link:focus-visible,
+.jp-sidebar__title[data-collapsible]:focus-visible,
+.jp-sidebar__toggle:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -2px;
+}
+
+.jp-sidebar__icon {
+  display: inline-flex;
+  flex: none;
+  font-size: var(--jp-text-lg);
+}
+
+.jp-sidebar__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-sidebar__badge {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.jp-sidebar[data-collapsed] .jp-sidebar__link {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+/* Visually hidden, not removed, so the link keeps its accessible name. */
+.jp-sidebar[data-collapsed] .jp-sidebar__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.jp-sidebar[data-collapsed] .jp-sidebar__badge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  margin: 0;
+}
+
+.jp-sidebar__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--jp-space-3);
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+}
+
+@media (forced-colors: active) {
+  .jp-sidebar__link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

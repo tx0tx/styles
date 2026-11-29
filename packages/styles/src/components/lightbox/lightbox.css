@@ -1,0 +1,97 @@
+/* Doubled class so these win over Dialog's own rules regardless of stylesheet order. */
+.jp-dialog.jp-lightbox {
+  --_nav-size: var(--jp-control-lg);
+
+  block-size: 100%;
+  max-block-size: none;
+  border-radius: var(--jp-lightbox-radius, var(--jp-radius-lg));
+  overflow: hidden;
+}
+
+.jp-lightbox__toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-3);
+  padding: var(--jp-space-3) var(--jp-space-16) var(--jp-space-3) var(--jp-space-4);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-lightbox__counter {
+  margin-inline-end: auto;
+}
+
+.jp-lightbox__stage {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding-inline: calc(var(--_nav-size) + var(--jp-space-4));
+  background: var(--jp-color-bg-muted);
+  touch-action: pan-y;
+}
+
+.jp-lightbox__stage[data-zoomed] {
+  padding-inline: 0;
+  touch-action: auto;
+}
+
+.jp-lightbox__image {
+  display: block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  margin: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.jp-lightbox__stage[data-zoomed] .jp-lightbox__image {
+  inline-size: calc(var(--jp-lightbox-zoom, 2) * 100%);
+  max-inline-size: none;
+  max-block-size: none;
+}
+
+.jp-button.jp-icon-button.jp-lightbox__nav {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+  inline-size: var(--_nav-size);
+  block-size: var(--_nav-size);
+  background: var(--jp-color-surface-raised);
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-lightbox__nav[data-side="start"] {
+  inset-inline-start: var(--jp-space-3);
+}
+
+.jp-lightbox__nav[data-side="end"] {
+  inset-inline-end: var(--jp-space-3);
+}
+
+.jp-lightbox__nav:dir(rtl) > svg {
+  scale: -1 1;
+}
+
+.jp-lightbox__caption {
+  margin: 0;
+  padding: var(--jp-space-3) var(--jp-space-4);
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .jp-lightbox__toolbar [aria-pressed="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .jp-lightbox__nav {
+    border: var(--jp-border-width) solid ButtonText;
+  }
+}

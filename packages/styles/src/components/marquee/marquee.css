@@ -1,0 +1,89 @@
+.jp-marquee {
+  --_duration: var(--jp-marquee-duration, 40s);
+  --_gap: var(--jp-marquee-gap, var(--jp-space-12));
+  --_shift: -50%;
+
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  /* Fades the edges so items enter and leave softly. */
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.jp-marquee:dir(rtl) {
+  --_shift: 50%;
+}
+
+.jp-marquee[data-speed="slow"] {
+  --_duration: var(--jp-marquee-duration, 80s);
+}
+
+.jp-marquee[data-speed="fast"] {
+  --_duration: var(--jp-marquee-duration, 20s);
+}
+
+.jp-marquee__track {
+  display: flex;
+  inline-size: max-content;
+  animation: jp-marquee-scroll var(--_duration) linear infinite;
+}
+
+.jp-marquee[data-direction="right"] .jp-marquee__track {
+  animation-direction: reverse;
+}
+
+.jp-marquee:is(:hover, :focus-within) .jp-marquee__track {
+  animation-play-state: paused;
+}
+
+/* Each copy is at least as wide as the marquee, so the loop has no gap however few items there are. */
+.jp-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--_gap);
+  min-inline-size: 100cqi;
+  margin: 0;
+  padding: 0 calc(var(--_gap) / 2);
+  list-style: none;
+}
+
+.jp-marquee__item {
+  flex: none;
+}
+
+@keyframes jp-marquee-scroll {
+  to {
+    transform: translateX(var(--_shift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-marquee {
+    mask-image: none;
+  }
+
+  .jp-marquee__track {
+    inline-size: auto;
+    animation: none;
+  }
+
+  .jp-marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    min-inline-size: 0;
+    padding-inline: var(--jp-space-6);
+  }
+
+  .jp-marquee__group[data-duplicate] {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-marquee {
+    mask-image: none;
+  }
+}

@@ -1,0 +1,144 @@
+.jp-kanban {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--jp-space-4);
+  padding-block-end: var(--jp-space-2);
+  overflow-x: auto;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-kanban__column {
+  display: flex;
+  flex: 0 0 var(--jp-kanban-column-width, calc(var(--jp-space-16) * 5));
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: var(--jp-space-3);
+  border: var(--jp-border-width) solid transparent;
+  border-radius: var(--jp-kanban-radius, var(--jp-radius-lg));
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-kanban__column[data-drop-target] {
+  border-color: var(--jp-color-accent);
+  border-style: dashed;
+}
+
+.jp-kanban__column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-2);
+}
+
+.jp-kanban__column-title {
+  margin: 0;
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-kanban__count {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-kanban__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  min-height: var(--jp-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-kanban__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-surface);
+  box-shadow: var(--jp-shadow-sm);
+  cursor: grab;
+}
+
+.jp-kanban__card[data-dragging] {
+  opacity: 0.5;
+}
+
+.jp-kanban__card[data-held] {
+  border-color: var(--jp-color-accent);
+  box-shadow: var(--jp-shadow-lg);
+}
+
+/* A line on the edge where the dragged card would land; it takes no space so cards do not shift. */
+.jp-kanban__card[data-drop-edge]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  border-block-start: var(--jp-ring-width) solid var(--jp-color-accent);
+}
+
+.jp-kanban__card[data-drop-edge="before"]::after {
+  inset-block-start: calc(var(--jp-space-1) * -1);
+}
+
+.jp-kanban__card[data-drop-edge="after"]::after {
+  inset-block-end: calc(var(--jp-space-1) * -1);
+}
+
+.jp-kanban__card-button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jp-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: inherit;
+}
+
+.jp-kanban__card-button:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-kanban__card-title {
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-kanban__card-description {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+@media (forced-colors: active) {
+  .jp-kanban__card[data-held],
+  .jp-kanban__column[data-drop-target] {
+    border-color: Highlight;
+    border-width: var(--jp-ring-width);
+  }
+
+  .jp-kanban__card[data-drop-edge]::after {
+    border-color: Highlight;
+  }
+
+  .jp-kanban__card-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

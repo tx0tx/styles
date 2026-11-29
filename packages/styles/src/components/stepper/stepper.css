@@ -1,0 +1,177 @@
+.jp-stepper {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  list-style: none;
+}
+
+.jp-stepper[data-orientation="vertical"] {
+  flex-direction: column;
+}
+
+.jp-stepper__step {
+  --_marker: var(--jp-stepper-marker-size, var(--jp-control-sm));
+  --_line: var(--jp-color-border);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: var(--jp-space-3);
+  align-items: center;
+}
+
+.jp-stepper__step:last-child {
+  flex: none;
+}
+
+.jp-stepper__step[data-status="complete"] {
+  --_line: var(--jp-color-accent);
+}
+
+.jp-stepper__step:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  min-inline-size: var(--jp-space-6);
+  block-size: 2px;
+  margin-inline-end: var(--jp-space-3);
+  background: var(--_line);
+}
+
+.jp-stepper[data-orientation="vertical"] .jp-stepper__step {
+  flex: none;
+  align-items: flex-start;
+  padding-block-end: var(--jp-space-6);
+}
+
+.jp-stepper[data-orientation="vertical"] .jp-stepper__step:last-child {
+  padding-block-end: 0;
+}
+
+.jp-stepper[data-orientation="vertical"] .jp-stepper__step:not(:last-child)::after {
+  position: absolute;
+  inset-block: calc(var(--_marker) + var(--jp-space-1)) var(--jp-space-1);
+  inset-inline-start: calc(var(--_marker) / 2 - 1px);
+  flex: none;
+  inline-size: 2px;
+  min-inline-size: 0;
+  block-size: auto;
+  margin: 0;
+}
+
+.jp-stepper__content {
+  display: flex;
+  gap: var(--jp-space-3);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.jp-stepper[data-orientation="vertical"] .jp-stepper__content {
+  align-items: flex-start;
+}
+
+button.jp-stepper__content {
+  cursor: pointer;
+}
+
+button.jp-stepper__content:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-stepper__marker {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--_marker);
+  block-size: var(--_marker);
+  border: 2px solid var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-stepper__step[data-status="complete"] .jp-stepper__marker {
+  border-color: var(--jp-color-accent);
+  background: var(--jp-color-accent);
+  color: var(--jp-color-accent-fg);
+}
+
+.jp-stepper__step[data-status="current"] .jp-stepper__marker {
+  border-color: var(--jp-color-accent);
+  color: var(--jp-color-accent-text);
+}
+
+.jp-stepper__step[data-status="error"] .jp-stepper__marker {
+  border-color: var(--jp-color-danger);
+  background: var(--jp-color-danger-subtle);
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+button.jp-stepper__content:hover .jp-stepper__marker {
+  box-shadow: 0 0 0 var(--jp-space-1) var(--jp-color-accent-subtle);
+}
+
+.jp-stepper__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-0-5);
+  min-block-size: var(--_marker);
+  justify-content: center;
+}
+
+.jp-stepper__label {
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-stepper__step[data-status="upcoming"] .jp-stepper__label {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-stepper__step[data-status="error"] .jp-stepper__label {
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-stepper__description {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+@media (forced-colors: active) {
+  .jp-stepper__marker {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .jp-stepper__step[data-status="complete"] .jp-stepper__marker {
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .jp-stepper__step[data-status="current"] .jp-stepper__marker {
+    border-color: Highlight;
+    border-style: double;
+    border-width: 4px;
+  }
+
+  .jp-stepper__step:not(:last-child)::after {
+    background: CanvasText;
+  }
+}

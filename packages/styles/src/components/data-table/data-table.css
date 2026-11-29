@@ -1,0 +1,102 @@
+.jp-data-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-data-table__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--jp-space-3);
+}
+
+.jp-data-table__search {
+  flex: 1 1 var(--jp-space-32);
+  max-inline-size: calc(var(--jp-space-32) * 3);
+}
+
+.jp-data-table__select {
+  inline-size: var(--jp-space-10);
+}
+
+.jp-data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1-5);
+  margin-block: calc(var(--jp-space-1) * -1);
+  margin-inline: calc(var(--jp-space-1-5) * -1);
+  padding: var(--jp-space-1) var(--jp-space-1-5);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-data-table__sort:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-data-table__sort:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-data-table__sort-icon {
+  color: var(--jp-color-fg-subtle);
+  font-size: var(--jp-text-md);
+}
+
+.jp-table__head[aria-sort="ascending"] .jp-data-table__sort,
+.jp-table__head[aria-sort="descending"] .jp-data-table__sort {
+  color: var(--jp-color-fg);
+}
+
+.jp-table__head[aria-sort="ascending"] .jp-data-table__sort-icon,
+.jp-table__head[aria-sort="descending"] .jp-data-table__sort-icon {
+  color: var(--jp-color-accent-text);
+}
+
+.jp-data-table__sort-index {
+  font-size: var(--jp-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-data-table__spacer > td {
+  padding: 0;
+  border: 0;
+}
+
+/* Fixed row heights are what let the virtualiser compute offsets, so content may not wrap. */
+.jp-data-table[data-virtualized] .jp-table__cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-data-table__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--jp-space-3) var(--jp-space-6);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+}
+
+.jp-data-table__page-size,
+.jp-data-table__page-buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+}
+
+.jp-data-table__page-status {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,211 @@
+.jp-chart-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-chart-container__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-0-5);
+}
+
+.jp-chart-container__title {
+  font-size: var(--jp-text-md);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-chart-container__description {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-chart-container__plot {
+  position: relative;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+/* Recharts draws SVG whose attributes cannot read tokens, so axes, grid and labels are styled here. */
+.jp-chart-container__plot .recharts-wrapper {
+  font-family: inherit;
+}
+
+.jp-chart-container__plot .recharts-cartesian-axis-tick-value,
+.jp-chart-container__plot .recharts-polar-angle-axis-tick-value,
+.jp-chart-container__plot .recharts-polar-radius-axis-tick-value,
+.jp-chart-container__plot .recharts-label,
+.jp-chart-container__plot .recharts-reference-line-label,
+.jp-chart-container__plot .recharts-reference-area-label {
+  fill: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-chart-container__plot .recharts-cartesian-grid line,
+.jp-chart-container__plot .recharts-polar-grid-concentric-polygon,
+.jp-chart-container__plot .recharts-polar-grid-angle line {
+  stroke: var(--jp-color-border);
+}
+
+.jp-chart-container__plot .recharts-polar-grid-concentric-polygon {
+  fill: none;
+}
+
+.jp-chart-container__plot .recharts-cartesian-axis-line,
+.jp-chart-container__plot .recharts-cartesian-axis-tick-line,
+.jp-chart-container__plot .recharts-polar-radius-axis-line {
+  stroke: var(--jp-color-border-strong);
+}
+
+.jp-chart-container__plot .recharts-reference-line line {
+  stroke: var(--jp-color-fg-subtle);
+}
+
+.jp-chart-container__plot .recharts-tooltip-cursor {
+  stroke: var(--jp-color-border-strong);
+}
+
+.jp-chart-container__plot .recharts-bar-cursor,
+.jp-chart-container__plot .recharts-rectangle.recharts-tooltip-cursor {
+  fill: var(--jp-color-bg-muted);
+  stroke: none;
+}
+
+.jp-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-1) var(--jp-space-3);
+}
+
+.jp-chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1-5);
+  padding: var(--jp-space-0-5) var(--jp-space-1-5);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: var(--jp-color-fg);
+  font: inherit;
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  cursor: pointer;
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-chart-legend__item:hover {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-chart-legend__item:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+/* Off state: dimmed and struck through, so it reads without colour. */
+.jp-chart-legend__item[aria-pressed="false"] {
+  color: var(--jp-color-fg-muted);
+  text-decoration: line-through;
+}
+
+.jp-chart-legend__item[aria-pressed="false"] .jp-chart-legend__swatch {
+  opacity: 0.35;
+}
+
+.jp-chart-legend__swatch {
+  flex: none;
+  inline-size: var(--jp-space-3);
+  block-size: var(--jp-space-3);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-chart-1);
+}
+
+.jp-chart-legend__swatch[data-series="2"] {
+  background: var(--jp-chart-2);
+}
+
+.jp-chart-legend__swatch[data-series="3"] {
+  background: var(--jp-chart-3);
+}
+
+.jp-chart-legend__swatch[data-series="4"] {
+  background: var(--jp-chart-4);
+}
+
+.jp-chart-legend__swatch[data-series="5"] {
+  background: var(--jp-chart-5);
+}
+
+.jp-chart-legend__swatch[data-series="6"] {
+  background: var(--jp-chart-6);
+}
+
+.jp-chart-legend__swatch[data-series="7"] {
+  background: var(--jp-chart-7);
+}
+
+.jp-chart-legend__swatch[data-series="8"] {
+  background: var(--jp-chart-8);
+}
+
+.jp-chart-tooltip {
+  box-sizing: border-box;
+  min-inline-size: 8rem;
+  padding: var(--jp-space-2) var(--jp-space-3);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-chart-tooltip-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface-raised);
+  color: var(--jp-color-fg);
+  box-shadow: var(--jp-shadow-md);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-chart-tooltip__label {
+  margin-block-end: var(--jp-space-1);
+  color: var(--jp-color-fg-muted);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-chart-tooltip__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-chart-tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+}
+
+.jp-chart-tooltip__name {
+  flex: 1;
+}
+
+.jp-chart-tooltip__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--jp-weight-semibold);
+}
+
+@media (forced-colors: active) {
+  .jp-chart-legend__swatch {
+    forced-color-adjust: none;
+  }
+
+  .jp-chart-tooltip {
+    border-color: CanvasText;
+  }
+}

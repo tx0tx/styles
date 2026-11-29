@@ -1,0 +1,140 @@
+/* Container queries cannot read custom properties; 40rem and 64rem match --jp-breakpoint-sm/lg. */
+.jp-bento-grid {
+  container: jp-bento-grid / inline-size;
+  font-family: var(--jp-font-sans);
+}
+
+.jp-bento-grid__items {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(var(--jp-bento-row-height, 11rem), auto);
+  grid-auto-flow: dense;
+  gap: var(--jp-bento-gap, var(--jp-space-4));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-bento-item {
+  --_fg: var(--jp-color-fg);
+  --_muted: var(--jp-color-fg-muted);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-4);
+  overflow: hidden;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: var(--jp-space-6);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-bento-radius, var(--jp-radius-xl));
+  background: var(--jp-color-surface);
+  color: var(--_fg);
+}
+
+.jp-bento-item[data-tone="subtle"] {
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-bento-item[data-tone="accent"] {
+  --_fg: var(--jp-color-accent-fg);
+  --_muted: var(--jp-color-accent-fg);
+
+  border-color: transparent;
+  background: var(--jp-color-accent);
+}
+
+.jp-bento-item__media {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 0;
+}
+
+.jp-bento-item__media > :is(img, svg, video) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.jp-bento-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-2);
+  margin-block-start: auto;
+}
+
+.jp-bento-item__title.jp-heading[data-size] {
+  color: var(--_fg);
+  font-size: var(--jp-text-xl);
+  line-height: var(--jp-leading-xl);
+}
+
+.jp-bento-item__description {
+  margin: 0;
+  color: var(--_muted);
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+  text-wrap: pretty;
+}
+
+/* Middle layout: two columns, so a wide tile fills the row and a narrow one pairs up. */
+@container jp-bento-grid (min-width: 40rem) {
+  .jp-bento-grid__items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jp-bento-item:is([data-col-span="2"], [data-col-span="3"], [data-col-span="4"]) {
+    grid-column: span 2;
+  }
+}
+
+/* Full layout: spans apply, clamped so no tile asks for more columns than the grid has. */
+@container jp-bento-grid (min-width: 64rem) {
+  .jp-bento-grid[data-columns="3"] .jp-bento-grid__items {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .jp-bento-grid[data-columns="4"] .jp-bento-grid__items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .jp-bento-item[data-col-span="1"] {
+    grid-column: span 1;
+  }
+
+  .jp-bento-item[data-col-span="3"] {
+    grid-column: span 3;
+  }
+
+  .jp-bento-grid[data-columns="3"] .jp-bento-item[data-col-span="4"] {
+    grid-column: span 3;
+  }
+
+  .jp-bento-grid[data-columns="4"] .jp-bento-item[data-col-span="4"] {
+    grid-column: span 4;
+  }
+
+  .jp-bento-item[data-row-span="2"] {
+    grid-row: span 2;
+  }
+
+  .jp-bento-item[data-row-span="3"] {
+    grid-row: span 3;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-bento-item {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .jp-bento-item__title.jp-heading[data-size],
+  .jp-bento-item__description {
+    color: CanvasText;
+  }
+}

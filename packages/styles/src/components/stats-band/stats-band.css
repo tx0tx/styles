@@ -1,0 +1,99 @@
+/* Container queries cannot read custom properties; 40rem matches --jp-breakpoint-sm. */
+.jp-stats-band {
+  --_fg: var(--jp-color-fg);
+  --_muted: var(--jp-color-fg-muted);
+  --_line: var(--jp-color-border-strong);
+
+  container: jp-stats-band / inline-size;
+  background: var(--jp-color-bg);
+  color: var(--_fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-stats-band[data-tone="subtle"] {
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-stats-band[data-tone="accent"] {
+  --_fg: var(--jp-color-accent-fg);
+  --_muted: var(--jp-color-accent-fg);
+  --_line: var(--jp-color-accent-fg);
+
+  background: var(--jp-color-accent);
+}
+
+.jp-stats-band__inner {
+  padding-block: var(--jp-stats-band-padding, var(--jp-space-16));
+}
+
+.jp-stats-band__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--jp-space-10) var(--jp-space-6);
+  margin: 0;
+  padding: 0;
+}
+
+.jp-stats-band__stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--jp-space-2);
+  min-inline-size: 0;
+  text-align: center;
+}
+
+.jp-stats-band__value {
+  margin: 0;
+  color: var(--_fg);
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-5xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--jp-weight-bold);
+  line-height: var(--jp-leading-5xl);
+  letter-spacing: -0.03em;
+}
+
+.jp-stats-band__label {
+  color: var(--_muted);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+}
+
+@container jp-stats-band (min-width: 40rem) {
+  .jp-stats-band__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-columns: none;
+    gap: 0;
+  }
+
+  .jp-stats-band__stat {
+    padding-inline: var(--jp-space-6);
+  }
+
+  .jp-stats-band__stat + .jp-stats-band__stat {
+    border-inline-start: var(--jp-border-width) solid var(--_line);
+  }
+
+  .jp-stats-band__value {
+    font-size: var(--jp-text-6xl);
+    line-height: var(--jp-leading-6xl);
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-stats-band {
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .jp-stats-band__value,
+  .jp-stats-band__label {
+    color: CanvasText;
+  }
+
+  .jp-stats-band__stat + .jp-stats-band__stat {
+    border-inline-start-color: CanvasText;
+  }
+}

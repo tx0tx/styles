@@ -1,0 +1,84 @@
+.jp-sub-nav {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-sub-nav[data-variant="underline"] {
+  box-shadow: inset 0 calc(var(--jp-border-width) * -1) var(--jp-color-border);
+}
+
+.jp-sub-nav__list {
+  display: flex;
+  gap: var(--jp-space-1);
+  margin: 0;
+  padding: var(--jp-space-1);
+  list-style: none;
+}
+
+.jp-sub-nav__item {
+  flex: none;
+}
+
+.jp-sub-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--jp-control-sm);
+  padding: var(--jp-space-1-5) var(--jp-space-3);
+  border-radius: var(--jp-sub-nav-radius, var(--jp-radius-sm));
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-sub-nav__link:hover {
+  color: var(--jp-color-fg);
+}
+
+.jp-sub-nav[data-variant="pill"] .jp-sub-nav__link:hover {
+  background: var(--jp-color-bg-muted);
+}
+
+/* Both current rules come after the hover rules at equal specificity, so hovering never hides the current page. */
+.jp-sub-nav__link[aria-current="page"] {
+  color: var(--jp-color-fg);
+}
+
+.jp-sub-nav[data-variant="pill"] .jp-sub-nav__link[aria-current="page"] {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-sub-nav[data-variant="underline"] .jp-sub-nav__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(var(--jp-space-1) * -1);
+  inset-inline: var(--jp-space-3);
+  block-size: 2px;
+  background: var(--jp-color-accent);
+}
+
+.jp-sub-nav__link:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .jp-sub-nav[data-variant="underline"] .jp-sub-nav__link[aria-current="page"]::after {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .jp-sub-nav[data-variant="pill"] .jp-sub-nav__link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

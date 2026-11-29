@@ -1,0 +1,120 @@
+.jp-tree,
+.jp-tree__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-tree {
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-tree__node {
+  list-style: none;
+}
+
+.jp-tree__item {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  min-height: var(--jp-control-sm);
+  padding-block: var(--jp-space-1);
+  padding-inline: calc(
+      var(--jp-space-2) +
+      (var(--_level) - 1) *
+      var(--jp-tree-indent, var(--jp-space-4))
+    )
+    var(--jp-space-2);
+  border-radius: var(--jp-tree-radius, var(--jp-radius-md));
+  cursor: pointer;
+  user-select: none;
+}
+
+.jp-tree__item:hover:not([data-disabled]) {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-tree__item[data-selected] {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-tree__item[data-selected]:hover {
+  background: var(--jp-color-accent-subtle);
+}
+
+.jp-tree__item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-tree__item:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(var(--jp-ring-width) * -1);
+}
+
+.jp-tree__chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  color: var(--jp-color-fg-muted);
+  transition: rotate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-tree__item[aria-expanded="true"] .jp-tree__chevron {
+  rotate: 90deg;
+}
+
+.jp-tree__item:dir(rtl) .jp-tree__chevron svg {
+  scale: -1 1;
+}
+
+.jp-tree__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-tree__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-tree__badge {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-tree__chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-tree__item[data-selected],
+  .jp-tree__item[data-selected]:hover {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .jp-tree__item[data-selected] .jp-tree__icon,
+  .jp-tree__item[data-selected] .jp-tree__chevron {
+    color: HighlightText;
+  }
+
+  .jp-tree__item:focus-visible {
+    outline-color: CanvasText;
+  }
+}

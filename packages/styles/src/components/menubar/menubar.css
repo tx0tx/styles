@@ -1,0 +1,52 @@
+.jp-menubar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-0-5);
+  box-sizing: border-box;
+  padding: var(--jp-space-1);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-menubar-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-menubar__trigger {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--jp-control-sm);
+  padding: 0 var(--jp-space-3);
+  border: 0;
+  border-radius: var(--jp-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--jp-weight-medium);
+  cursor: default;
+  user-select: none;
+}
+
+.jp-menubar__trigger:hover,
+.jp-menubar__trigger[data-popup-open] {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-menubar__trigger:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-menubar__trigger[data-disabled] {
+  color: var(--jp-color-fg-subtle);
+}
+
+@media (forced-colors: active) {
+  .jp-menubar__trigger[data-popup-open] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+}

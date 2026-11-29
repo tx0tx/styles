@@ -1,0 +1,106 @@
+.jp-bottom-nav {
+  box-sizing: border-box;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: var(--jp-z-sticky);
+  padding-block-end: env(safe-area-inset-bottom, 0px);
+  padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-bottom-nav[data-position="fixed"] {
+  position: fixed;
+}
+
+.jp-bottom-nav[data-position="sticky"] {
+  position: sticky;
+}
+
+.jp-bottom-nav__list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-bottom-nav__item {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.jp-bottom-nav__link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--jp-space-0-5);
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--jp-bottom-nav-height, var(--jp-space-16));
+  padding: var(--jp-space-1) var(--jp-space-2);
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-bottom-nav__link:hover {
+  color: var(--jp-color-fg);
+}
+
+/* After :hover at equal specificity, so the current tab stays marked under the pointer. */
+.jp-bottom-nav__link[aria-current="page"] {
+  color: var(--jp-color-accent-text);
+}
+
+.jp-bottom-nav__link:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -2px;
+}
+
+.jp-bottom-nav__icon {
+  display: inline-flex;
+  font-size: var(--jp-text-xl);
+}
+
+.jp-bottom-nav__label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.jp-bottom-nav__link[aria-current="page"] .jp-bottom-nav__label {
+  font-weight: var(--jp-weight-semibold);
+}
+
+/* Media queries cannot read custom properties, so the widths repeat --jp-breakpoint-sm, -md and -lg. */
+@media (width >= 40rem) {
+  .jp-bottom-nav[data-show-below="sm"] {
+    display: none;
+  }
+}
+
+@media (width >= 48rem) {
+  .jp-bottom-nav[data-show-below="md"] {
+    display: none;
+  }
+}
+
+@media (width >= 64rem) {
+  .jp-bottom-nav[data-show-below="lg"] {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-bottom-nav__link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

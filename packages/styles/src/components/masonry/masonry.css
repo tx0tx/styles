@@ -1,0 +1,41 @@
+.jp-masonry {
+  --_gap: var(--jp-space-4);
+
+  box-sizing: border-box;
+  column-count: var(--jp-masonry-columns, 3);
+  column-width: var(--jp-masonry-column-width, 14rem);
+  column-gap: var(--_gap);
+}
+
+.jp-masonry[data-gap="2"] {
+  --_gap: var(--jp-space-2);
+}
+
+.jp-masonry[data-gap="3"] {
+  --_gap: var(--jp-space-3);
+}
+
+.jp-masonry[data-gap="6"] {
+  --_gap: var(--jp-space-6);
+}
+
+.jp-masonry > :not(.jp-masonry__column) {
+  break-inside: avoid;
+  margin-block-end: var(--_gap);
+}
+
+.jp-masonry[data-preserve-order] {
+  display: flex;
+  align-items: flex-start;
+  column-count: auto;
+  column-width: auto;
+  gap: var(--_gap);
+}
+
+.jp-masonry__column {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--_gap);
+  min-inline-size: 0;
+}

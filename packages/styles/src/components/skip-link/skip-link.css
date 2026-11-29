@@ -1,0 +1,35 @@
+.jp-skip-link {
+  position: fixed;
+  inset-block-start: var(--jp-space-2);
+  inset-inline-start: var(--jp-space-2);
+  z-index: var(--jp-z-toast);
+  padding: var(--jp-space-2) var(--jp-space-4);
+  border-radius: var(--jp-skip-link-radius, var(--jp-radius-md));
+  background: var(--jp-color-accent);
+  color: var(--jp-color-accent-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  text-decoration: none;
+  /* Translated off-screen rather than display:none so it stays in the tab order. */
+  transform: translateY(calc(-100% - var(--jp-space-4)));
+  transition: transform var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-skip-link:focus {
+  transform: translateY(0);
+}
+
+.jp-skip-link:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-skip-link {
+    border: var(--jp-border-width) solid CanvasText;
+    background: Canvas;
+    color: LinkText;
+  }
+}

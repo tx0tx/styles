@@ -1,0 +1,51 @@
+.jp-pagination {
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-1);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-pagination .jp-pagination__control {
+  min-inline-size: var(--jp-control-md);
+  padding-inline: var(--jp-space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-pagination[data-size="sm"] .jp-pagination__control {
+  min-inline-size: var(--jp-control-sm);
+}
+
+.jp-pagination__ellipsis,
+.jp-pagination__summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-pagination__ellipsis {
+  min-inline-size: var(--jp-control-sm);
+}
+
+.jp-pagination__summary {
+  padding-inline: var(--jp-space-3);
+  color: var(--jp-color-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .jp-pagination .jp-pagination__control[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

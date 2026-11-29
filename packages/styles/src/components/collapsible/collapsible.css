@@ -1,0 +1,74 @@
+.jp-collapsible {
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-collapsible__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  border: 0;
+  border-radius: var(--jp-collapsible-radius, var(--jp-radius-md));
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  cursor: pointer;
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-collapsible__trigger:hover:not([data-disabled]) {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-collapsible__trigger:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-collapsible__trigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-collapsible__indicator {
+  display: inline-flex;
+  transition: rotate var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-collapsible__trigger[data-panel-open] .jp-collapsible__indicator {
+  rotate: 180deg;
+}
+
+.jp-collapsible__panel {
+  height: var(--collapsible-panel-height);
+  overflow: hidden;
+  transition: height var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-collapsible__panel[data-starting-style],
+.jp-collapsible__panel[data-ending-style] {
+  height: 0;
+}
+
+.jp-collapsible__content {
+  padding: var(--jp-space-2);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-collapsible__panel,
+  .jp-collapsible__indicator {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-collapsible__trigger:focus-visible {
+    outline-color: Highlight;
+  }
+}

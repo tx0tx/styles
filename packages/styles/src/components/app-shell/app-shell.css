@@ -1,0 +1,92 @@
+.jp-app-shell {
+  --_header-height: var(--jp-app-shell-header-height, var(--jp-space-16));
+
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100dvh;
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-app-shell__header {
+  grid-area: header;
+}
+
+.jp-app-shell__header[data-sticky] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--jp-z-sticky);
+}
+
+.jp-app-shell__sidebar {
+  position: sticky;
+  inset-block-start: var(--_header-height);
+  grid-area: sidebar;
+  block-size: calc(100dvh - var(--_header-height));
+  overflow-y: auto;
+}
+
+.jp-app-shell__main {
+  grid-area: main;
+  min-inline-size: 0;
+  padding: var(--jp-space-6);
+}
+
+.jp-app-shell__main:focus {
+  outline: none;
+}
+
+.jp-app-shell__aside {
+  position: sticky;
+  inset-block-start: var(--_header-height);
+  grid-area: aside;
+  align-self: start;
+  max-block-size: calc(100dvh - var(--_header-height));
+  inline-size: var(--jp-app-shell-aside-width, 16rem);
+  padding: var(--jp-space-6) var(--jp-space-4);
+  overflow-y: auto;
+}
+
+.jp-app-shell__footer {
+  grid-area: footer;
+}
+
+/* Media queries cannot read custom properties, so the widths repeat --jp-breakpoint-md and -lg. */
+@media (width < 64rem) {
+  .jp-app-shell {
+    grid-template-areas:
+      "header header"
+      "sidebar main"
+      "sidebar aside"
+      "footer footer";
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto auto;
+  }
+
+  .jp-app-shell__aside {
+    position: static;
+    inline-size: auto;
+    max-block-size: none;
+  }
+}
+
+@media (width < 48rem) {
+  .jp-app-shell {
+    grid-template-areas:
+      "header"
+      "main"
+      "aside"
+      "footer";
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jp-app-shell__sidebar {
+    display: none;
+  }
+}

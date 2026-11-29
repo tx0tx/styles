@@ -1,0 +1,138 @@
+/* The dialog viewport centres its child; a palette is anchored near the top so it does not jump as results change. */
+.jp-dialog__viewport:has(> .jp-command-palette__dialog) {
+  align-items: start;
+  padding-block-start: var(--jp-space-24);
+}
+
+.jp-command-palette__dialog {
+  overflow: hidden;
+}
+
+.jp-command-palette {
+  --_list-max-height: 20rem;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-command-palette__search {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  padding-inline: var(--jp-space-4);
+  border-block-end: var(--jp-border-width) solid var(--jp-color-border);
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-command-palette__search-icon {
+  flex: none;
+  font-size: var(--jp-text-lg);
+}
+
+.jp-command-palette__input {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: var(--jp-control-lg);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--jp-color-fg);
+  font: inherit;
+  font-size: var(--jp-text-md);
+}
+
+.jp-command-palette__input::placeholder {
+  color: var(--jp-color-fg-subtle);
+}
+
+.jp-command-palette__input:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(var(--jp-ring-width) * -1);
+}
+
+.jp-command-palette__list {
+  max-height: var(--_list-max-height);
+  overflow-y: auto;
+  padding: var(--jp-space-1);
+  scroll-padding-block: var(--jp-space-1);
+}
+
+.jp-command-palette__group[hidden] {
+  display: none;
+}
+
+.jp-command-palette__group [cmdk-group-heading] {
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+  user-select: none;
+}
+
+.jp-command-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-1-5) var(--jp-space-2);
+  border-radius: var(--jp-radius-sm);
+  cursor: default;
+  user-select: none;
+}
+
+.jp-command-palette__item[data-selected="true"] {
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-command-palette__item[data-disabled="true"] {
+  color: var(--jp-color-fg-subtle);
+}
+
+.jp-command-palette__item-icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-command-palette__item-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.jp-command-palette .jp-command-palette__shortcut {
+  flex: none;
+  min-inline-size: 0;
+  padding-block: 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-command-palette__empty,
+.jp-command-palette__loading {
+  padding: var(--jp-space-6) var(--jp-space-4);
+  color: var(--jp-color-fg-muted);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .jp-command-palette__item[data-selected="true"] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .jp-command-palette__item[data-selected="true"] .jp-command-palette__item-icon,
+  .jp-command-palette__item[data-selected="true"] .jp-command-palette__shortcut {
+    color: inherit;
+  }
+}

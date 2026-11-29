@@ -1,0 +1,82 @@
+.jp-image {
+  --_radius: 0;
+
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border-radius: var(--jp-image-radius, var(--_radius));
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-image[data-radius="sm"] {
+  --_radius: var(--jp-radius-sm);
+}
+
+.jp-image[data-radius="md"] {
+  --_radius: var(--jp-radius-md);
+}
+
+.jp-image[data-radius="lg"] {
+  --_radius: var(--jp-radius-lg);
+}
+
+.jp-image[data-radius="full"] {
+  --_radius: var(--jp-radius-full);
+}
+
+.jp-image[data-ratio] {
+  aspect-ratio: var(--jp-image-ratio);
+}
+
+.jp-image__img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.jp-image[data-ratio] .jp-image__img {
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.jp-image[data-ratio][data-fit="contain"] .jp-image__img {
+  object-fit: contain;
+}
+
+.jp-image[data-ratio][data-fit="fill"] .jp-image__img {
+  object-fit: fill;
+}
+
+.jp-image[data-ratio][data-fit="none"] .jp-image__img {
+  object-fit: none;
+}
+
+.jp-image[data-ratio][data-fit="scale-down"] .jp-image__img {
+  object-fit: scale-down;
+}
+
+/* Doubled class: Skeleton's own variant rules would otherwise set the height. */
+.jp-image__skeleton.jp-skeleton[data-variant="rect"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 0;
+}
+
+.jp-image__fallback {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: var(--jp-space-16);
+  color: var(--jp-color-fg-subtle);
+  font-size: var(--jp-text-3xl);
+}
+
+@media (forced-colors: active) {
+  .jp-image {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+}

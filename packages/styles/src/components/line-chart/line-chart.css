@@ -1,0 +1,5 @@
+.jp-line-chart .recharts-reference-area-rect {
+  fill: var(--jp-color-bg-muted);
+  fill-opacity: 0.7;
+  stroke: none;
+}

@@ -1,0 +1,55 @@
+.jp-toc {
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-toc__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-toc__list .jp-toc__list {
+  padding-block-start: var(--jp-space-1);
+  padding-inline-start: var(--jp-space-4);
+}
+
+.jp-toc__link {
+  display: block;
+  padding-block: var(--jp-space-1);
+  padding-inline: var(--jp-space-3);
+  border-inline-start: 2px solid transparent;
+  border-radius: var(--jp-toc-radius, var(--jp-radius-sm));
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-toc__link:hover {
+  color: var(--jp-color-fg);
+}
+
+/* After :hover at equal specificity, so the heading being read stays marked under the pointer. */
+.jp-toc__link[aria-current="location"] {
+  border-inline-start-color: var(--jp-color-accent);
+  color: var(--jp-color-accent-text);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-toc__link:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .jp-toc__link[aria-current="location"] {
+    border-inline-start-color: Highlight;
+    forced-color-adjust: none;
+    color: Highlight;
+  }
+}

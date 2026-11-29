@@ -1,0 +1,101 @@
+.jp-gauge {
+  --_tone: var(--jp-color-accent);
+
+  display: inline-block;
+  inline-size: var(--jp-gauge-size, 12rem);
+  max-inline-size: 100%;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-gauge[data-tone="success"] {
+  --_tone: var(--jp-color-success);
+}
+
+.jp-gauge[data-tone="warning"] {
+  --_tone: var(--jp-color-warning);
+}
+
+.jp-gauge[data-tone="danger"] {
+  --_tone: var(--jp-color-danger);
+}
+
+.jp-gauge[data-tone="info"] {
+  --_tone: var(--jp-color-info);
+}
+
+.jp-gauge__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.jp-gauge__track,
+.jp-gauge__zone,
+.jp-gauge__fill {
+  fill: none;
+  stroke-width: 14;
+}
+
+.jp-gauge__track {
+  stroke: var(--jp-color-bg-muted);
+}
+
+.jp-gauge__zone {
+  stroke-opacity: 0.35;
+}
+
+.jp-gauge__zone[data-tone="success"] {
+  stroke: var(--jp-color-success);
+}
+
+.jp-gauge__zone[data-tone="warning"] {
+  stroke: var(--jp-color-warning);
+}
+
+.jp-gauge__zone[data-tone="danger"] {
+  stroke: var(--jp-color-danger);
+}
+
+.jp-gauge__zone[data-tone="info"] {
+  stroke: var(--jp-color-info);
+}
+
+.jp-gauge__fill {
+  stroke: var(--_tone);
+  stroke-linecap: round;
+  transition: stroke var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-gauge__value {
+  fill: var(--jp-color-fg);
+  font-size: 28px;
+  font-weight: var(--jp-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-gauge__status {
+  fill: var(--jp-color-fg-muted);
+  font-size: 12px;
+}
+
+@media (forced-colors: active) {
+  .jp-gauge__track {
+    stroke: GrayText;
+  }
+
+  .jp-gauge__zone {
+    stroke: GrayText;
+    stroke-opacity: 1;
+  }
+
+  .jp-gauge__fill {
+    stroke: Highlight;
+  }
+
+  .jp-gauge__value,
+  .jp-gauge__status {
+    fill: CanvasText;
+  }
+}

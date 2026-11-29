@@ -1,0 +1,95 @@
+.jp-accordion {
+  display: flex;
+  flex-direction: column;
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-accordion-radius, var(--jp-radius-lg));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  overflow: hidden;
+}
+
+.jp-accordion__item + .jp-accordion__item {
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+}
+
+.jp-accordion__header {
+  margin: 0;
+  font: inherit;
+}
+
+.jp-accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-4);
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--jp-space-3) var(--jp-space-4);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-accordion__trigger:hover:not([data-disabled]) {
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-accordion__trigger:focus-visible {
+  position: relative;
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(var(--jp-ring-width) * -1);
+}
+
+.jp-accordion__trigger[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.jp-accordion__chevron {
+  flex: none;
+  transition: rotate var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-accordion__trigger[data-panel-open] .jp-accordion__chevron {
+  rotate: 180deg;
+}
+
+.jp-accordion__panel {
+  height: var(--accordion-panel-height);
+  overflow: hidden;
+  transition: height var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-accordion__panel[data-starting-style],
+.jp-accordion__panel[data-ending-style] {
+  height: 0;
+}
+
+.jp-accordion__content {
+  padding: var(--jp-space-1) var(--jp-space-4) var(--jp-space-4);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-accordion__panel,
+  .jp-accordion__chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-accordion__trigger:focus-visible {
+    outline-color: Highlight;
+  }
+}

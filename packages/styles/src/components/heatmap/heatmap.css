@@ -1,0 +1,87 @@
+.jp-heatmap__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  font-family: var(--jp-font-sans);
+}
+
+.jp-heatmap__axis {
+  fill: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-heatmap__cell {
+  /* Sequential scale: --_share (0 to 1) mixes the low token into the high token. */
+  fill: color-mix(
+    in oklch,
+    var(--jp-heatmap-low, var(--jp-color-accent-subtle)),
+    var(--jp-heatmap-high, var(--jp-chart-1)) calc(var(--_share, 0) * 100%)
+  );
+  stroke: transparent;
+  stroke-width: var(--jp-ring-width);
+  outline: none;
+  rx: var(--jp-radius-sm);
+  transition: stroke var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-heatmap__cell[data-empty] {
+  fill: var(--jp-color-bg-subtle);
+}
+
+.jp-heatmap__cell:hover {
+  stroke: var(--jp-color-border-strong);
+}
+
+/* Declared after :hover so the focus ring wins when both apply. */
+.jp-heatmap__cell:focus-visible {
+  stroke: var(--jp-color-ring);
+}
+
+.jp-heatmap__value {
+  fill: var(--jp-color-fg);
+  font-size: var(--jp-text-xs);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.jp-heatmap__value[data-strong] {
+  fill: var(--jp-color-accent-fg);
+}
+
+.jp-heatmap__scale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--jp-space-2);
+  margin-block-start: var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-heatmap__ramp {
+  inline-size: 6rem;
+  block-size: var(--jp-space-2);
+  border-radius: var(--jp-radius-full);
+  background: linear-gradient(
+    to right in oklch,
+    var(--jp-heatmap-low, var(--jp-color-accent-subtle)),
+    var(--jp-heatmap-high, var(--jp-chart-1))
+  );
+}
+
+@media (forced-colors: active) {
+  /* Keep the scale: forced colours would otherwise flatten every cell to one colour. */
+  .jp-heatmap__cell,
+  .jp-heatmap__ramp {
+    forced-color-adjust: none;
+  }
+
+  .jp-heatmap__cell:focus-visible {
+    stroke: Highlight;
+  }
+
+  .jp-heatmap__axis,
+  .jp-heatmap__value {
+    fill: CanvasText;
+  }
+}

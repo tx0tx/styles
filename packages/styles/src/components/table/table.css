@@ -1,0 +1,128 @@
+.jp-table-scroll {
+  overflow: auto;
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-table-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+}
+
+.jp-table-scroll:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-table {
+  --_pad-block: var(--jp-table-cell-padding-block, var(--jp-space-3));
+  --_pad-inline: var(--jp-table-cell-padding-inline, var(--jp-space-4));
+
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-align: start;
+}
+
+.jp-table[data-density="compact"] {
+  --_pad-block: var(--jp-table-cell-padding-block, var(--jp-space-1-5));
+  --_pad-inline: var(--jp-table-cell-padding-inline, var(--jp-space-3));
+}
+
+.jp-table[data-density="relaxed"] {
+  --_pad-block: var(--jp-table-cell-padding-block, var(--jp-space-4));
+  --_pad-inline: var(--jp-table-cell-padding-inline, var(--jp-space-5));
+}
+
+.jp-table__caption {
+  padding: var(--_pad-block) var(--_pad-inline);
+  color: var(--jp-color-fg-muted);
+  text-align: start;
+  caption-side: top;
+}
+
+.jp-table__head,
+.jp-table__cell {
+  padding: var(--_pad-block) var(--_pad-inline);
+  border-block-end: var(--jp-border-width) solid var(--jp-color-border);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.jp-table__head {
+  background: var(--jp-color-bg-subtle);
+  color: var(--jp-color-fg-muted);
+  font-weight: var(--jp-weight-semibold);
+  white-space: nowrap;
+}
+
+/* A row header in the body reads as part of the data, not as a column title. */
+.jp-table__body > .jp-table__row > .jp-table__head {
+  background: transparent;
+  color: var(--jp-color-fg);
+}
+
+.jp-table__body > .jp-table__row:last-child > .jp-table__cell,
+.jp-table__body > .jp-table__row:last-child > .jp-table__head {
+  border-block-end-width: 0;
+}
+
+.jp-table__body:has(+ .jp-table__footer) > .jp-table__row:last-child > * {
+  border-block-end-width: var(--jp-border-width);
+}
+
+.jp-table__footer > .jp-table__row > * {
+  background: var(--jp-color-bg-subtle);
+  border-block-end-width: 0;
+  font-weight: var(--jp-weight-semibold);
+}
+
+.jp-table__head[data-align="center"],
+.jp-table__cell[data-align="center"] {
+  text-align: center;
+}
+
+.jp-table__head[data-align="end"],
+.jp-table__cell[data-align="end"] {
+  text-align: end;
+}
+
+.jp-table__head[data-numeric],
+.jp-table__cell[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+.jp-table[data-bordered] .jp-table__head:not(:last-child),
+.jp-table[data-bordered] .jp-table__cell:not(:last-child) {
+  border-inline-end: var(--jp-border-width) solid var(--jp-color-border);
+}
+
+.jp-table__row {
+  background: var(--_row-bg, transparent);
+}
+
+.jp-table[data-striped] .jp-table__body > .jp-table__row:nth-child(even) {
+  --_row-bg: var(--jp-color-bg-subtle);
+}
+
+.jp-table[data-hoverable] .jp-table__body > .jp-table__row:hover {
+  --_row-bg: var(--jp-color-bg-muted);
+}
+
+/* :is() lifts this rule to the specificity of the stripe and hover rules, and it comes last, so a selected row stays tinted while striped or hovered. */
+.jp-table .jp-table__body > .jp-table__row[data-selected]:is(:nth-child(n), :hover) {
+  --_row-bg: var(--jp-color-accent-subtle);
+}
+
+.jp-table[data-sticky-header] .jp-table__header .jp-table__head {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--jp-z-sticky);
+}
+
+@media (forced-colors: active) {
+  .jp-table__row[data-selected] {
+    outline: var(--jp-ring-width) solid Highlight;
+    outline-offset: calc(var(--jp-ring-width) * -1);
+  }
+}

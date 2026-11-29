@@ -1,0 +1,75 @@
+.jp-thumbnail-strip {
+  --_size: var(--jp-space-16);
+
+  display: flex;
+  gap: var(--jp-space-2);
+  box-sizing: border-box;
+  overflow-x: auto;
+  padding: var(--jp-space-1);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.jp-thumbnail-strip[data-size="sm"] {
+  --_size: var(--jp-space-12);
+}
+
+.jp-thumbnail-strip[data-size="lg"] {
+  --_size: var(--jp-space-24);
+}
+
+.jp-thumbnail-strip__item {
+  flex: none;
+  box-sizing: border-box;
+  overflow: hidden;
+  inline-size: var(--_size);
+  aspect-ratio: var(--jp-thumbnail-strip-ratio, 1);
+  margin: 0;
+  padding: 0;
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-thumbnail-strip-radius, var(--jp-radius-md));
+  background: var(--jp-color-bg-muted);
+  cursor: pointer;
+  opacity: 0.7;
+  scroll-snap-align: center;
+  transition: opacity var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-thumbnail-strip__item > :where(img, video, svg, picture),
+.jp-thumbnail-strip__item > .jp-image,
+.jp-thumbnail-strip__item .jp-image__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.jp-thumbnail-strip__item:hover {
+  opacity: 1;
+}
+
+.jp-thumbnail-strip__item:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+/* Declared after :hover so a selected thumbnail keeps its border while hovered. */
+.jp-thumbnail-strip__item[data-checked] {
+  border-color: var(--jp-color-accent);
+  box-shadow: 0 0 0 var(--jp-ring-width) var(--jp-color-accent);
+  opacity: 1;
+}
+
+.jp-thumbnail-strip__item[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+@media (forced-colors: active) {
+  .jp-thumbnail-strip__item[data-checked] {
+    border-color: Highlight;
+    box-shadow: 0 0 0 var(--jp-ring-width) Highlight;
+    outline: var(--jp-ring-width) solid Highlight;
+    outline-offset: var(--jp-ring-width);
+  }
+}

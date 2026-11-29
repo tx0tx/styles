@@ -1,0 +1,64 @@
+.jp-sparkline {
+  --_color: var(--jp-chart-1);
+
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+.jp-sparkline[data-color="2"] {
+  --_color: var(--jp-chart-2);
+}
+
+.jp-sparkline[data-color="3"] {
+  --_color: var(--jp-chart-3);
+}
+
+.jp-sparkline[data-color="4"] {
+  --_color: var(--jp-chart-4);
+}
+
+.jp-sparkline[data-color="5"] {
+  --_color: var(--jp-chart-5);
+}
+
+.jp-sparkline[data-color="6"] {
+  --_color: var(--jp-chart-6);
+}
+
+.jp-sparkline[data-color="7"] {
+  --_color: var(--jp-chart-7);
+}
+
+.jp-sparkline[data-color="8"] {
+  --_color: var(--jp-chart-8);
+}
+
+.jp-sparkline__line {
+  fill: none;
+  stroke: var(--_color);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.jp-sparkline__area {
+  fill: var(--_color);
+  fill-opacity: 0.16;
+}
+
+.jp-sparkline__bar {
+  fill: var(--_color);
+}
+
+@media (forced-colors: active) {
+  .jp-sparkline__line {
+    stroke: CanvasText;
+  }
+
+  .jp-sparkline__area,
+  .jp-sparkline__bar {
+    fill: CanvasText;
+  }
+}

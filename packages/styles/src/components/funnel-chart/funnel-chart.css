@@ -1,0 +1,17 @@
+/* Halo in the surface colour keeps labels legible across the stage opacities and schemes. */
+.jp-funnel-chart .jp-funnel-chart__label text,
+.jp-funnel-chart .recharts-label-list text {
+  fill: var(--jp-color-fg);
+  stroke: var(--jp-color-surface);
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-medium);
+}
+
+@media (forced-colors: active) {
+  .jp-funnel-chart .recharts-label-list text {
+    fill: CanvasText;
+    stroke: Canvas;
+  }
+}

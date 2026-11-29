@@ -1,0 +1,73 @@
+.jp-video {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  inline-size: 100%;
+  aspect-ratio: var(--jp-video-ratio, 16 / 9);
+  border-radius: var(--jp-video-radius, var(--jp-radius-md));
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-video__element {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.jp-video__element:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(var(--jp-ring-width) * -1);
+}
+
+.jp-video__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: color-mix(in oklch, var(--jp-color-backdrop) 20%, transparent);
+  color: inherit;
+  cursor: pointer;
+  transition: background var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-video__play:hover {
+  background: color-mix(in oklch, var(--jp-color-backdrop) 35%, transparent);
+}
+
+.jp-video__play:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: calc(var(--jp-ring-width) * -2);
+}
+
+.jp-video__play-icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--jp-space-16);
+  block-size: var(--jp-space-16);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-accent);
+  color: var(--jp-color-surface);
+  box-shadow: var(--jp-shadow-md);
+  font-size: var(--jp-text-2xl);
+  transition: scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-video__play:hover .jp-video__play-icon {
+  scale: 1.08;
+}
+
+@media (forced-colors: active) {
+  .jp-video__play-icon {
+    background: ButtonFace;
+    color: ButtonText;
+    border: var(--jp-border-width) solid ButtonText;
+  }
+
+  .jp-video__play:focus-visible .jp-video__play-icon {
+    outline: var(--jp-ring-width) solid Highlight;
+  }
+}

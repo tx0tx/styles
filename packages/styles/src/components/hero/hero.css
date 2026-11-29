@@ -1,0 +1,195 @@
+/* Container queries cannot read custom properties; 40rem and 48rem match --jp-breakpoint-sm/md. */
+.jp-hero {
+  --_tracking: var(--jp-hero-tracking, -0.025em);
+
+  container: jp-hero / inline-size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+/* A soft accent glow from the top edge gives the band depth without an image. */
+.jp-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    ellipse 70% 60% at 50% 0%,
+    var(--jp-color-accent-subtle),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.jp-hero__inner {
+  display: grid;
+  gap: var(--jp-space-12);
+  align-items: center;
+  padding-block: var(--jp-hero-padding, var(--jp-space-16));
+}
+
+.jp-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--jp-space-6);
+  min-inline-size: 0;
+}
+
+.jp-hero[data-variant="centered"] .jp-hero__copy,
+.jp-hero[data-variant="with-form"] .jp-hero__copy,
+.jp-hero[data-variant="media-background"] .jp-hero__copy {
+  align-items: center;
+  max-inline-size: var(--jp-hero-copy-max, 48rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.jp-hero__eyebrow {
+  margin: 0;
+  color: var(--jp-color-accent-text);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-semibold);
+  line-height: var(--jp-leading-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.jp-hero__title.jp-heading[data-size] {
+  font-size: var(--jp-text-4xl);
+  font-weight: var(--jp-weight-bold);
+  line-height: var(--jp-leading-4xl);
+  letter-spacing: var(--_tracking);
+}
+
+.jp-hero__description.jp-lead {
+  max-inline-size: 36rem;
+  font-size: var(--jp-text-lg);
+  line-height: var(--jp-leading-lg);
+}
+
+.jp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-3);
+  margin-block-start: var(--jp-space-2);
+}
+
+.jp-hero[data-variant="centered"] .jp-hero__actions,
+.jp-hero[data-variant="with-form"] .jp-hero__actions,
+.jp-hero[data-variant="media-background"] .jp-hero__actions {
+  justify-content: center;
+}
+
+.jp-hero__form {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+  text-align: start;
+}
+
+.jp-hero__media {
+  --_ratio: var(--jp-hero-media-ratio, 4 / 3);
+
+  overflow: hidden;
+  aspect-ratio: var(--_ratio);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-hero-media-radius, var(--jp-radius-xl));
+  background: var(--jp-color-bg-subtle);
+  box-shadow: var(--jp-shadow-lg);
+}
+
+.jp-hero__media > :is(img, svg, video, picture) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.jp-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.jp-hero__backdrop > * {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The scrim is the page background, so copy keeps its contrast in light and dark. */
+.jp-hero__backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--jp-color-bg) 88%, transparent),
+    color-mix(in srgb, var(--jp-color-bg) 72%, transparent) 60%,
+    var(--jp-color-bg)
+  );
+}
+
+.jp-hero[data-variant="media-background"]::before {
+  display: none;
+}
+
+.jp-hero[data-variant="media-background"] .jp-hero__inner {
+  padding-block: var(--jp-space-24);
+}
+
+@container jp-hero (min-width: 40rem) {
+  .jp-hero__inner {
+    padding-block: var(--jp-hero-padding, var(--jp-space-24));
+  }
+
+  .jp-hero__title.jp-heading[data-size] {
+    font-size: var(--jp-text-5xl);
+    line-height: var(--jp-leading-5xl);
+  }
+
+  .jp-hero__description.jp-lead {
+    font-size: var(--jp-text-xl);
+    line-height: var(--jp-leading-xl);
+  }
+}
+
+@container jp-hero (min-width: 48rem) {
+  .jp-hero[data-variant="split"] .jp-hero__inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: var(--jp-space-16);
+  }
+
+  .jp-hero__title.jp-heading[data-size] {
+    font-size: var(--jp-text-6xl);
+    line-height: var(--jp-leading-6xl);
+  }
+
+  .jp-hero:not([data-variant="split"]) .jp-hero__title.jp-heading[data-size] {
+    font-size: var(--jp-text-7xl);
+    line-height: var(--jp-leading-7xl);
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-hero::before,
+  .jp-hero__backdrop::after {
+    display: none;
+  }
+
+  .jp-hero__media {
+    border-color: CanvasText;
+  }
+
+  /* Without the scrim, a solid panel keeps copy readable over the backdrop. */
+  .jp-hero[data-variant="media-background"] .jp-hero__copy {
+    padding: var(--jp-space-8);
+    background: Canvas;
+    color: CanvasText;
+  }
+}

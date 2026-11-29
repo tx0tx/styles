@@ -1,0 +1,99 @@
+.jp-avatar {
+  --_size: var(--jp-control-md);
+  --_font: var(--jp-text-sm);
+  --_bg: var(--jp-color-bg-muted);
+  --_fg: var(--jp-color-fg);
+  --_radius: var(--jp-avatar-radius, var(--jp-radius-full));
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--_size);
+  height: var(--_size);
+  vertical-align: middle;
+}
+
+.jp-avatar[data-size="sm"] {
+  --_size: var(--jp-control-sm);
+  --_font: var(--jp-text-xs);
+}
+
+.jp-avatar[data-size="lg"] {
+  --_size: var(--jp-control-lg);
+  --_font: var(--jp-text-md);
+}
+
+.jp-avatar[data-shape="square"] {
+  --_radius: var(--jp-avatar-radius, var(--jp-radius-md));
+}
+
+.jp-avatar[data-tone="accent"] {
+  --_bg: var(--jp-color-accent-subtle);
+  --_fg: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-avatar[data-tone="success"] {
+  --_bg: var(--jp-color-success-subtle);
+  --_fg: var(--jp-color-success-subtle-fg);
+}
+
+.jp-avatar[data-tone="info"] {
+  --_bg: var(--jp-color-info-subtle);
+  --_fg: var(--jp-color-info-subtle-fg);
+}
+
+.jp-avatar[data-tone="warning"] {
+  --_bg: var(--jp-color-warning-subtle);
+  --_fg: var(--jp-color-warning-subtle-fg);
+}
+
+.jp-avatar[data-tone="danger"] {
+  --_bg: var(--jp-color-danger-subtle);
+  --_fg: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-avatar__frame {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--jp-avatar-font, var(--jp-font-sans));
+  font-size: var(--_font);
+  font-weight: var(--jp-weight-medium);
+  line-height: 1;
+  user-select: none;
+}
+
+.jp-avatar__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jp-avatar__fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.jp-avatar__status {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-radius: var(--jp-radius-full);
+  outline: var(--jp-ring-width) solid var(--jp-color-surface);
+}
+
+@media (forced-colors: active) {
+  .jp-avatar__frame {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+}

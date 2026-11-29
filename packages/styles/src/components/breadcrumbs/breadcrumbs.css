@@ -1,0 +1,88 @@
+.jp-breadcrumbs {
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-1);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-breadcrumbs__item {
+  display: inline-flex;
+  gap: var(--jp-space-1);
+  align-items: center;
+}
+
+.jp-breadcrumbs__separator {
+  display: inline-flex;
+  color: var(--jp-color-fg-subtle);
+  font-size: var(--jp-text-xs);
+}
+
+/* The current page is last, so it has nothing to separate from. */
+.jp-breadcrumbs__item:last-child > .jp-breadcrumbs__separator {
+  display: none;
+}
+
+.jp-breadcrumbs__link {
+  border-radius: var(--jp-breadcrumbs-radius, var(--jp-radius-sm));
+  color: inherit;
+  text-decoration: none;
+}
+
+a.jp-breadcrumbs__link:hover {
+  color: var(--jp-color-fg);
+  text-decoration: underline;
+}
+
+.jp-breadcrumbs__link[aria-current="page"] {
+  color: var(--jp-color-fg);
+  font-weight: var(--jp-weight-medium);
+}
+
+.jp-breadcrumbs__link:focus-visible,
+.jp-breadcrumbs__ellipsis:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-breadcrumbs__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--jp-control-sm);
+  block-size: var(--jp-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-breadcrumbs-radius, var(--jp-radius-sm));
+  background: transparent;
+  color: inherit;
+  font-size: var(--jp-text-md);
+  cursor: pointer;
+}
+
+.jp-breadcrumbs__ellipsis:hover {
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg);
+}
+
+.jp-breadcrumbs__overflow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-breadcrumbs__overflow .jp-breadcrumbs__separator {
+  display: none;
+}

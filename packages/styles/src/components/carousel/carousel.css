@@ -1,0 +1,113 @@
+.jp-carousel {
+  --_gap: var(--jp-carousel-gap, var(--jp-space-4));
+
+  position: relative;
+  box-sizing: border-box;
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-carousel__viewport {
+  overflow: hidden;
+  border-radius: var(--jp-carousel-radius, var(--jp-radius-md));
+}
+
+.jp-carousel__content {
+  display: flex;
+  margin-inline-start: calc(var(--_gap) * -1);
+  touch-action: pan-y pinch-zoom;
+}
+
+.jp-carousel__slide {
+  flex: 0 0 calc(100% / var(--jp-carousel-slides, 1));
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding-inline-start: var(--_gap);
+}
+
+.jp-button.jp-icon-button.jp-carousel__nav {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: 1;
+  translate: 0 -50%;
+  background: var(--jp-color-surface-raised);
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-carousel__nav[data-side="start"] {
+  inset-inline-start: var(--jp-space-2);
+}
+
+.jp-carousel__nav[data-side="end"] {
+  inset-inline-end: var(--jp-space-2);
+}
+
+.jp-carousel__nav:dir(rtl) > svg {
+  scale: -1 1;
+}
+
+.jp-button.jp-icon-button.jp-carousel__autoplay {
+  position: absolute;
+  inset-block-start: var(--jp-space-2);
+  inset-inline-end: var(--jp-space-2);
+  z-index: 1;
+}
+
+.jp-carousel__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--jp-space-1);
+  margin-block-start: var(--jp-space-3);
+}
+
+/* The button is the 24px minimum target; the visible dot is drawn smaller inside it. */
+.jp-carousel__dot {
+  display: grid;
+  place-items: center;
+  inline-size: var(--jp-space-6);
+  block-size: var(--jp-space-6);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--jp-radius-full);
+  background: transparent;
+  cursor: pointer;
+}
+
+.jp-carousel__dot::before {
+  content: "";
+  inline-size: var(--jp-space-2);
+  block-size: var(--jp-space-2);
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-border-strong);
+  transition:
+    background var(--jp-duration-fast) var(--jp-ease-out),
+    scale var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-carousel__dot:hover::before {
+  background: var(--jp-color-fg-muted);
+}
+
+/* After :hover so the current dot keeps its colour while hovered. */
+.jp-carousel__dot[aria-current="true"]::before {
+  background: var(--jp-color-accent);
+  scale: 1.25;
+}
+
+.jp-carousel__dot:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@media (forced-colors: active) {
+  .jp-carousel__dot::before {
+    background: ButtonText;
+  }
+
+  .jp-carousel__dot[aria-current="true"]::before {
+    background: Highlight;
+    scale: 1.5;
+  }
+}

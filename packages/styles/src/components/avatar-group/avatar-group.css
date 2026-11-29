@@ -1,0 +1,55 @@
+.jp-avatar-group {
+  --_group-size: var(--jp-control-md);
+  --_group-font: var(--jp-text-sm);
+
+  display: inline-flex;
+  align-items: center;
+}
+
+.jp-avatar-group[data-size="sm"] {
+  --_group-size: var(--jp-control-sm);
+  --_group-font: var(--jp-text-xs);
+}
+
+.jp-avatar-group[data-size="lg"] {
+  --_group-size: var(--jp-control-lg);
+  --_group-font: var(--jp-text-md);
+}
+
+/* The group size wins over each avatar's own so the stack stays uniform. */
+.jp-avatar-group .jp-avatar[data-size] {
+  --_size: var(--_group-size);
+  --_font: var(--_group-font);
+}
+
+.jp-avatar-group > * + * {
+  margin-inline-start: calc(var(--jp-space-2) * -1);
+}
+
+.jp-avatar-group .jp-avatar__frame,
+.jp-avatar-group__overflow {
+  outline: var(--jp-ring-width) solid var(--jp-color-surface);
+}
+
+.jp-avatar-group__overflow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--_group-size);
+  height: var(--_group-size);
+  border-radius: var(--jp-avatar-group-radius, var(--jp-radius-full));
+  background: var(--jp-color-bg-muted);
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--_group-font);
+  font-weight: var(--jp-weight-medium);
+  line-height: 1;
+}
+
+@media (forced-colors: active) {
+  .jp-avatar-group__overflow {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+}

@@ -1,0 +1,86 @@
+/* Container queries cannot read custom properties; 40rem matches --jp-breakpoint-sm. */
+.jp-newsletter {
+  container: jp-newsletter / inline-size;
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-newsletter__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-6);
+  padding-block: var(--jp-newsletter-padding, var(--jp-space-16));
+  text-align: center;
+}
+
+.jp-newsletter__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-3);
+}
+
+.jp-newsletter__title.jp-heading[data-size] {
+  font-weight: var(--jp-weight-bold);
+  letter-spacing: -0.02em;
+}
+
+.jp-newsletter__form {
+  inline-size: 100%;
+  text-align: start;
+}
+
+.jp-newsletter__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--jp-space-3);
+}
+
+.jp-newsletter__field {
+  flex: 1 1 auto;
+}
+
+.jp-newsletter__submit {
+  flex: none;
+}
+
+.jp-newsletter__message {
+  min-block-size: var(--jp-leading-sm);
+  margin-block-start: var(--jp-space-3);
+}
+
+.jp-newsletter__success {
+  margin: 0;
+  color: var(--jp-color-success-subtle-fg);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+}
+
+/* A leading check makes success legible without relying on the green text colour. */
+.jp-newsletter__success::before {
+  content: "\2713\00a0";
+  /* biome-ignore lint/suspicious/noDuplicateProperties: the second declaration adds empty alt text where supported; the first is the fallback. */
+  content: "\2713\00a0" / "";
+}
+
+.jp-newsletter__privacy {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+@container jp-newsletter (min-width: 40rem) {
+  .jp-newsletter__row {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* With a visible label the button must clear the label's line and gap to meet the input. */
+  .jp-newsletter[data-show-label] .jp-newsletter__submit {
+    margin-block-start: calc(var(--jp-leading-sm) + var(--jp-space-1-5));
+  }
+}

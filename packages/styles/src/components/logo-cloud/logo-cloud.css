@@ -1,0 +1,111 @@
+/* Container queries cannot read custom properties; 40rem and 64rem match --jp-breakpoint-sm/lg. */
+.jp-logo-cloud {
+  container: jp-logo-cloud / inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--jp-space-8);
+  box-sizing: border-box;
+  padding-block: var(--jp-logo-cloud-padding, var(--jp-space-12));
+  padding-inline: var(--jp-space-6);
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-logo-cloud__title {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-sm);
+  font-weight: var(--jp-weight-medium);
+  line-height: var(--jp-leading-sm);
+  text-align: center;
+}
+
+.jp-logo-cloud__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--jp-logo-cloud-gap, var(--jp-space-8) var(--jp-space-12));
+  inline-size: 100%;
+  max-inline-size: var(--jp-container-xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jp-logo-cloud__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 0;
+  color: var(--jp-logo-cloud-color, var(--jp-color-fg));
+}
+
+.jp-logo-cloud__item > :is(img, svg) {
+  display: block;
+  block-size: var(--jp-logo-cloud-logo-height, var(--jp-space-8));
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+
+.jp-logo-cloud[data-variant="grid"] .jp-logo-cloud__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.jp-logo-cloud[data-variant="grid"] .jp-logo-cloud__item {
+  padding: var(--jp-space-8) var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  margin-block-start: calc(var(--jp-border-width) * -1);
+  margin-inline-start: calc(var(--jp-border-width) * -1);
+}
+
+.jp-logo-cloud[data-grayscale] .jp-logo-cloud__item {
+  opacity: 0.65;
+  filter: grayscale(1);
+  transition:
+    opacity var(--jp-duration-normal) var(--jp-ease-out),
+    filter var(--jp-duration-normal) var(--jp-ease-out);
+}
+
+.jp-logo-cloud[data-grayscale] .jp-logo-cloud__item:is(:hover, :focus-within) {
+  opacity: 1;
+  filter: none;
+}
+
+.jp-logo-cloud__item:has(:focus-visible) {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+@container jp-logo-cloud (min-width: 40rem) {
+  .jp-logo-cloud[data-variant="grid"] .jp-logo-cloud__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container jp-logo-cloud (min-width: 64rem) {
+  .jp-logo-cloud[data-variant="grid"] .jp-logo-cloud__list {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (hover: none) {
+  .jp-logo-cloud[data-grayscale] .jp-logo-cloud__item {
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .jp-logo-cloud[data-grayscale] .jp-logo-cloud__item {
+    opacity: 1;
+    filter: none;
+  }
+
+  .jp-logo-cloud[data-variant="grid"] .jp-logo-cloud__item {
+    border-color: CanvasText;
+  }
+}
