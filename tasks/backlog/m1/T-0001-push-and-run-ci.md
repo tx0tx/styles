@@ -2,7 +2,7 @@
 id: T-0001
 title: Run CI on GitHub for the first time
 kind: chore
-state: draft
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 CI runs every matrix job on a pushed branch and the results are visible.
+
+## Evidence
+- Pushed `main` to github.com/jplimack/styles on 2026-11-29 (c99ca40); CI run 46289706675 ran every matrix job on Ubicloud runners.

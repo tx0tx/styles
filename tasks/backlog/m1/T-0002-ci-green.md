@@ -2,7 +2,7 @@
 id: T-0002
 title: Make every CI job pass on GitHub
 kind: chore
-state: draft
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -24,3 +24,6 @@ metadata: {}
 
 ## Outcome
 Every CI matrix job and the gallery build pass on the pushed branch.
+
+## Evidence
+- CI run 46289706675 on c99ca40: lint, generate-check, typecheck, test, test-react18, pack-check, mcp-inspect, test-consumers and gallery-build all succeeded, 2026-11-29.

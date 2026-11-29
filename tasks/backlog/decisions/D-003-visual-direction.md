@@ -12,14 +12,14 @@ blocks: [T-0010]
 Which Style lab direction should be promoted into the library's default tokens and component variables?
 
 ## Options
-- A. The Forge + Aurora hybrid — being designed in the Style lab (2026-11-29).
-- B. Forge — molten, dark-first, ember gradient, Unbounded + Onest.
-- C. Aurora glass — frosted surfaces over a token mesh, Bricolage Grotesque + Onest.
-- Dropped by the owner on 2026-11-29: Machined, Neo-brutal pop.
+- The owner picks a theme in the Theme picker (A/B rounds over real components) or one of four
+  restrained presets: Precise, Editorial, Instrument, Warm.
+- Rejected by the owner on 2026-11-29: Forge, Aurora glass, Emberglass, Machined, Neo-brutal pop
+  (too loud: gradients, glow, glass, novelty display fonts).
 
 ## Recommendation
-Owner's taste. Forge and Aurora glass are the owner's favourites; the hybrid is shown first in the
-Style lab (`#/style-lab`) with contrast measured in light and dark.
+The library ships a neutral base plus the four presets, since many apps with different needs use it;
+the picker's result becomes the JPlimack brand theme.
 
 ## What it blocks
 T-0010
