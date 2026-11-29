@@ -1,6 +1,6 @@
 {
   "name": "@jplimack/styles-mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "MCP server that teaches agents the @jplimack/styles components, tokens and brand.",
   "license": "UNLICENSED",
   "type": "module",
