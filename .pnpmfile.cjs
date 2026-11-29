@@ -7,6 +7,7 @@
 const REACT_18 = {
   react: "18.3.1",
   "react-dom": "18.3.1",
+  "react-is": "18.3.1",
   "@types/react": "18.3.32",
   "@types/react-dom": "18.3.7",
 };

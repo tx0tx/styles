@@ -31,6 +31,8 @@ GENERATED := packages/styles/src/tokens/tokens.generated.css \
 	packages/styles/src/tokens/tokens.generated.ts \
 	packages/styles/src/styles.generated.css \
 	packages/styles/src/components/index.generated.ts \
+	packages/styles/src/charts/index.generated.ts \
+	packages/styles/src/charts/financial/index.generated.ts \
 	packages/styles/manifest.generated.json \
 	packages/styles/brand.generated.json
 INSTALL_STAMP := node_modules/.install-stamp

@@ -18,6 +18,13 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/**
+ * Subpaths that hold components with an optional peer dependency, so apps
+ * that never import them never need that dependency installed.
+ */
+export const ENTRY_POINTS = ["charts", "charts/financial"] as const;
+export type EntryPoint = (typeof ENTRY_POINTS)[number];
+
 export interface ComponentMeta {
   /** Exported component name, e.g. `Button`. */
   name: string;
@@ -35,6 +42,8 @@ export interface ComponentMeta {
   /** Guidance for people and agents choosing between similar components. */
   usage?: { do?: string[]; dont?: string[] };
   status?: "stable" | "beta";
+  /** Import from `@jplimack/styles/<entry>` instead of the main entry. */
+  entry?: EntryPoint;
   /**
    * Enables the gallery playground: the root part is rendered with these props
    * and a control is generated for every prop whose type is a string union,

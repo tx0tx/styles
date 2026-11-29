@@ -19,7 +19,7 @@ import {
   type PartDoc,
   type PropDoc,
 } from "../packages/styles/src/internal/define.ts";
-import { COMPONENTS_DIR, componentSlugs, fail, STYLES_DIR } from "./lib.ts";
+import { COMPONENTS_DIR, componentSlugs, fail, loadMeta, STYLES_DIR } from "./lib.ts";
 
 const PACKAGE_NAME = "@jplimack/styles";
 
@@ -102,8 +102,13 @@ function titleFromName(name: string): string {
 const IMPORT_PATTERN = /^import\s+(type\s+)?\{([^}]+)\}\s+from\s+"([^"]+)";?$/gm;
 const EXAMPLE_PATTERN = /^export function ([A-Z]\w*)\(\)/gm;
 
+/** The import path for a component part, e.g. `@jplimack/styles/charts`. */
+function importPath(meta: ComponentMeta): string {
+  return meta.entry ? `${PACKAGE_NAME}/${meta.entry}` : PACKAGE_NAME;
+}
+
 /** Splits an examples file into one self-contained snippet per exported function. */
-function readExamples(slug: string): ExampleDoc[] {
+function readExamples(slug: string, pathOf: Map<string, string>): ExampleDoc[] {
   const file = join(COMPONENTS_DIR, slug, `${slug}.examples.tsx`);
   if (!existsSync(file)) fail(`components/${slug} is missing ${slug}.examples.tsx`);
   const source = readFileSync(file, "utf8");
@@ -145,21 +150,43 @@ function readExamples(slug: string): ExampleDoc[] {
         .map(({ names, from }) => ({ names: names.filter(uses), from }))
         .filter(({ names }) => names.length > 0)
         .map(({ names, from }) => `import { ${names.join(", ")} } from "${from}";`),
-      `import { ${[...new Set(libraryNames)]
-        .filter((n) => new RegExp(`\\b${n}\\b`).test(body))
-        .sort()
-        .join(", ")} } from "${PACKAGE_NAME}";`,
+      ...libraryImports(
+        [...new Set(libraryNames)].filter((n) => new RegExp(`\\b${n}\\b`).test(body)),
+        pathOf,
+      ),
     ];
     const code = [imports.join("\n"), ...sharedUsed, body].filter(Boolean).join("\n\n");
     return { name, title: titleFromName(name), code: `${code}\n` };
   });
 }
 
+/** One import line per entry point, so a chart example imports Card and LineChart from different paths. */
+function libraryImports(names: string[], pathOf: Map<string, string>): string[] {
+  const grouped = new Map<string, string[]>();
+  for (const name of names.sort()) {
+    const from = pathOf.get(name) ?? PACKAGE_NAME;
+    grouped.set(from, [...(grouped.get(from) ?? []), name]);
+  }
+  return [...grouped]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([from, list]) => `import { ${list.join(", ")} } from "${from}";`);
+}
+
+const metas = new Map<string, ComponentMeta>();
+for (const slug of slugs) {
+  if (!existsSync(join(COMPONENTS_DIR, slug, `${slug}.meta.ts`)))
+    fail(`components/${slug} is missing ${slug}.meta.ts`);
+  metas.set(slug, await loadMeta(slug));
+}
+/** Where each exported part is imported from. */
+const pathOf = new Map<string, string>();
+for (const meta of metas.values()) {
+  for (const part of meta.parts ?? [meta.name]) pathOf.set(part, importPath(meta));
+}
+
 const components: ComponentDoc[] = [];
 for (const slug of slugs) {
-  const metaFile = join(COMPONENTS_DIR, slug, `${slug}.meta.ts`);
-  if (!existsSync(metaFile)) fail(`components/${slug} is missing ${slug}.meta.ts`);
-  const meta = ((await import(metaFile)) as { default: ComponentMeta }).default;
+  const meta = metas.get(slug) as ComponentMeta;
   if (!CATEGORIES.includes(meta.category)) fail(`${slug}: unknown category "${meta.category}"`);
   if (meta.a11y.length === 0)
     fail(`${slug}: meta.a11y must describe keyboard and screen-reader behaviour`);
@@ -168,10 +195,10 @@ for (const slug of slugs) {
   components.push({
     ...meta,
     slug,
-    import: `import { ${parts.join(", ")} } from "${PACKAGE_NAME}";`,
+    import: `import { ${parts.join(", ")} } from "${importPath(meta)}";`,
     css: `${PACKAGE_NAME}/css/${slug}.css`,
     partDocs: parts.map((part) => readPart(slug, part)),
-    examples: readExamples(slug),
+    examples: readExamples(slug, pathOf),
   });
 }
 
