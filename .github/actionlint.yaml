@@ -1,0 +1,4 @@
+self-hosted-runner:
+  # Ubicloud runners (https://www.ubicloud.com/docs/github-actions-integration/quickstart).
+  labels:
+    - ubicloud-standard-2
