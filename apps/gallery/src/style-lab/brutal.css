@@ -1,0 +1,505 @@
+/*
+ * Neo-brutal pop: thick ink borders, hard offset shadows that collapse on press,
+ * saturated flat fills (electric blue, hot pink, lime). No gradients anywhere.
+ * Colours are light-dark() pairs: [light, dark].
+ */
+.jp-style-brutal {
+  --jp-color-bg: light-dark(#efeaff, #11111b);
+  --jp-color-bg-subtle: light-dark(#e2dbff, #181824);
+  --jp-color-bg-muted: light-dark(#d4cbff, #2a2a3d);
+  --jp-color-surface: light-dark(#ffffff, #1c1c2b);
+  --jp-color-surface-raised: light-dark(#ffffff, #242436);
+  --jp-color-field: light-dark(#ffffff, #11111b);
+  --jp-color-fg: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-fg-muted: light-dark(#3a3a52, #c9c6e6);
+  --jp-color-fg-subtle: light-dark(#5a5a76, #9c99c0);
+  --jp-color-border: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-border-strong: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-backdrop: light-dark(#0b0b14, #000000);
+
+  /* Electric blue leads; pink and lime are the supporting shouts */
+  --jp-color-accent: light-dark(#2b3bff, #7a86ff);
+  --jp-color-accent-hover: light-dark(#1f2ed6, #96a0ff);
+  --jp-color-accent-fg: light-dark(#ffffff, #0b0b14);
+  --jp-color-accent-subtle: #d3d8ff;
+  --jp-color-accent-subtle-fg: #0b0b14;
+  --jp-color-accent-text: light-dark(#2230d6, #aab2ff);
+  --jp-color-ring: light-dark(#e6007a, #b6ff3b);
+
+  /* Flat status fills, identical in both schemes, always with ink text */
+  --jp-color-success: light-dark(#0d7d36, #b6ff3b);
+  --jp-color-success-fg: light-dark(#ffffff, #0b0b14);
+  --jp-color-success-subtle: #b6ff3b;
+  --jp-color-success-subtle-fg: #0b0b14;
+  --jp-color-success-border: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-warning: light-dark(#ffb800, #ffd000);
+  --jp-color-warning-fg: #0b0b14;
+  --jp-color-warning-subtle: #ffd93d;
+  --jp-color-warning-subtle-fg: #0b0b14;
+  --jp-color-warning-border: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-danger: light-dark(#d4006e, #ff4fa3);
+  --jp-color-danger-fg: light-dark(#ffffff, #0b0b14);
+  --jp-color-danger-subtle: #ff8fc2;
+  --jp-color-danger-subtle-fg: #0b0b14;
+  --jp-color-danger-border: light-dark(#0b0b14, #f6f4ff);
+  --jp-color-info: light-dark(#2b3bff, #7a86ff);
+  --jp-color-info-fg: light-dark(#ffffff, #0b0b14);
+  --jp-color-info-subtle: #9fd0ff;
+  --jp-color-info-subtle-fg: #0b0b14;
+  --jp-color-info-border: light-dark(#0b0b14, #f6f4ff);
+
+  --jp-font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-display: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-numeric: var(--jp-font-display);
+  --jp-button-font: var(--jp-font-display);
+  --jp-button-weight: 700;
+
+  /* Heavy lines everywhere the library reads these tokens */
+  --jp-border-width: 3px;
+  --jp-ring-width: 3px;
+  --jp-ring-offset: 3px;
+
+  /* Different radii per role, not one for everything */
+  --jp-radius: 0.5rem;
+  --jp-button-radius: 0.625rem;
+  --jp-card-radius: 1rem;
+  --jp-alert-radius: 0.375rem;
+  --jp-badge-radius: 9999px;
+  --jp-dialog-radius: 1.25rem;
+  --jp-drawer-radius: 1.25rem;
+  --jp-toast-radius: 0.75rem;
+  --jp-tabs-radius: 0.625rem;
+  --jp-checkbox-radius: 0.25rem;
+  --jp-density: 1.08;
+
+  /* New tokens: the hard shadow */
+  --jp-hard-shadow-color: light-dark(#0b0b14, #b6ff3b);
+  --jp-hard-shadow-offset: 5px;
+  --jp-pop-pink: light-dark(#ff2e93, #ff4fa3);
+  --jp-pop-lime: #b6ff3b;
+  --jp-pop-yellow: #ffd93d;
+  --jp-surface-blur: none;
+
+  --jp-shadow-sm: 3px 3px 0 var(--jp-hard-shadow-color);
+  --jp-shadow-md: 5px 5px 0 var(--jp-hard-shadow-color);
+  --jp-shadow-lg: 8px 8px 0 var(--jp-hard-shadow-color);
+
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+/* Page: one flat colour */
+.jp-style-brutal.sl-paint {
+  background: var(--jp-color-bg);
+}
+
+/* Buttons: the shadow collapses as the button travels onto it */
+.jp-style-brutal .jp-button {
+  border-color: var(--jp-color-border);
+  font-size: var(--jp-text-md);
+  letter-spacing: -0.005em;
+  transition:
+    box-shadow 80ms linear,
+    translate 80ms linear,
+    background-color 80ms linear;
+}
+
+.jp-style-brutal .jp-button:not([data-variant="ghost"], [data-variant="link"]) {
+  box-shadow: var(--jp-hard-shadow-offset) var(--jp-hard-shadow-offset) 0
+    var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal
+  .jp-button:not([data-variant="ghost"], [data-variant="link"]):hover:not(:disabled) {
+  box-shadow: 7px 7px 0 var(--jp-hard-shadow-color);
+  translate: -2px -2px;
+}
+
+.jp-style-brutal
+  .jp-button:not([data-variant="ghost"], [data-variant="link"]):active:not(:disabled) {
+  box-shadow: 0 0 0 var(--jp-hard-shadow-color);
+  translate: var(--jp-hard-shadow-offset) var(--jp-hard-shadow-offset);
+}
+
+.jp-style-brutal .jp-button:disabled {
+  background: var(--jp-color-bg-muted);
+  box-shadow: none;
+  color: var(--jp-color-fg-muted);
+  opacity: 1;
+}
+
+.jp-style-brutal .jp-button[data-variant="soft"] {
+  background: var(--jp-pop-yellow);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-button[data-variant="outline"] {
+  background: var(--jp-color-surface);
+}
+
+.jp-style-brutal .jp-button[data-variant="outline"]:hover:not(:disabled) {
+  background: var(--jp-pop-lime);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-button[data-variant="outline"][data-tone="danger"]:hover:not(:disabled) {
+  background: var(--jp-color-danger-subtle);
+}
+
+.jp-style-brutal .jp-button[data-variant="ghost"] {
+  border-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.jp-style-brutal .jp-button[data-variant="ghost"]:hover:not(:disabled) {
+  border-color: var(--jp-color-border);
+  background: var(--jp-pop-lime);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-button[data-variant="solid"][data-tone="danger"] {
+  background: var(--jp-color-danger);
+  color: var(--jp-color-danger-fg);
+}
+
+/* Text on the page surface needs a legible pink; the flat subtle fills always carry ink */
+.jp-style-brutal
+  .jp-button[data-tone="danger"]:is([data-variant="outline"], [data-variant="ghost"]),
+.jp-style-brutal .jp-field__error {
+  color: light-dark(#a8005a, #ff7fbf);
+}
+
+/* Focus: a lime or pink slab, impossible to miss */
+.jp-style-brutal
+  :is(
+    .jp-button,
+    .jp-input,
+    .jp-select,
+    .jp-checkbox__box,
+    .jp-switch__track,
+    .jp-tabs__tab,
+    .jp-dialog__close
+  ):focus-visible,
+.jp-style-brutal .jp-slider__thumb:has(:focus-visible) {
+  outline: 3px solid var(--jp-color-ring);
+  outline-offset: 3px;
+}
+
+/* Fields */
+.jp-style-brutal :is(.jp-input, .jp-select) {
+  background: var(--jp-color-field);
+  font-weight: 500;
+  box-shadow: 3px 3px 0 var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal :is(.jp-input, .jp-select):focus-visible {
+  outline-offset: 1px;
+}
+
+.jp-style-brutal .jp-field__label,
+.jp-style-brutal .jp-slider__label,
+.jp-style-brutal .jp-progress__label {
+  font-weight: 700;
+}
+
+.jp-style-brutal .jp-field__hint {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-style-brutal .jp-select__popup {
+  border-radius: 0.75rem;
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-style-brutal .jp-select__item {
+  border-radius: 0.375rem;
+  font-weight: 600;
+}
+
+.jp-style-brutal .jp-select__item[data-highlighted] {
+  background: var(--jp-pop-lime);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-select__item[data-highlighted] .jp-select__item-indicator {
+  color: inherit;
+}
+
+/* Checkbox, switch, slider, progress */
+.jp-style-brutal .jp-checkbox {
+  --_box: 1.5rem;
+}
+
+.jp-style-brutal .jp-checkbox__box {
+  background: var(--jp-color-field);
+  box-shadow: 2px 2px 0 var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal .jp-checkbox__box:is([data-checked], [data-indeterminate]),
+.jp-style-brutal
+  .jp-checkbox__box:is([data-checked], [data-indeterminate]):hover:not([data-disabled]) {
+  border-color: var(--jp-color-border);
+  background: var(--jp-pop-pink);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-switch {
+  --_thumb: 1.25rem;
+  --_inset: 3px;
+}
+
+.jp-style-brutal .jp-switch__track {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-color-field);
+  box-shadow: 2px 2px 0 var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal .jp-switch__track:hover:not([data-disabled]) {
+  background: var(--jp-color-field);
+}
+
+.jp-style-brutal .jp-switch__track[data-checked],
+.jp-style-brutal .jp-switch__track[data-checked]:hover:not([data-disabled]) {
+  background: var(--jp-pop-lime);
+}
+
+.jp-style-brutal .jp-switch__thumb {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-color-surface);
+  box-shadow: none;
+}
+
+.jp-style-brutal .jp-switch__track[data-checked] .jp-switch__thumb {
+  background: var(--jp-pop-pink);
+}
+
+.jp-style-brutal .jp-slider {
+  --_track: 0.75rem;
+  --_thumb: 1.625rem;
+}
+
+.jp-style-brutal .jp-slider__track {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-color-field);
+}
+
+.jp-style-brutal .jp-slider__indicator {
+  background: var(--jp-pop-pink);
+}
+
+.jp-style-brutal .jp-slider__thumb {
+  border: 3px solid var(--jp-color-border);
+  border-radius: 0.375rem;
+  background: var(--jp-pop-lime);
+  box-shadow: 3px 3px 0 var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal .jp-slider__thumb:hover {
+  border-color: var(--jp-color-border);
+}
+
+.jp-style-brutal .jp-progress {
+  --_height: 1.25rem;
+}
+
+.jp-style-brutal .jp-progress__track {
+  border: 3px solid var(--jp-color-border);
+  border-radius: 0.5rem;
+  background: var(--jp-color-field);
+  box-shadow: 3px 3px 0 var(--jp-hard-shadow-color);
+}
+
+.jp-style-brutal .jp-progress__indicator {
+  border-radius: 0;
+  border-right: 3px solid var(--jp-color-border);
+  background: var(--jp-pop-pink);
+}
+
+.jp-style-brutal .jp-progress[data-tone="warning"] .jp-progress__indicator {
+  background: var(--jp-pop-yellow);
+}
+
+/* Tabs */
+.jp-style-brutal .jp-tabs__tab {
+  font-weight: 700;
+}
+
+.jp-style-brutal .jp-tabs[data-variant="underline"] .jp-tabs__list {
+  box-shadow: inset 0 -3px 0 var(--jp-color-border);
+}
+
+.jp-style-brutal .jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+  height: 8px;
+  background: var(--jp-pop-pink);
+}
+
+.jp-style-brutal .jp-tabs[data-variant="pills"] .jp-tabs__list {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-color-surface);
+}
+
+.jp-style-brutal .jp-tabs[data-variant="pills"] .jp-tabs__indicator {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-pop-lime);
+  box-shadow: none;
+}
+
+/* Surfaces */
+.jp-style-brutal :is(.jp-card, .jp-dialog, .jp-drawer) {
+  border-color: var(--jp-color-border);
+  box-shadow: var(--jp-shadow-md);
+}
+
+.jp-style-brutal :is(.jp-dialog, .jp-drawer) {
+  box-shadow: var(--jp-shadow-lg);
+}
+
+.jp-style-brutal .jp-card__title,
+.jp-style-brutal .jp-dialog__title,
+.jp-style-brutal .jp-drawer__title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.jp-style-brutal .jp-dialog__description,
+.jp-style-brutal .jp-drawer__description,
+.jp-style-brutal .jp-card__description {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-style-brutal .jp-dialog__close {
+  border: 3px solid var(--jp-color-border);
+  background: var(--jp-pop-yellow);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-dialog__close:hover {
+  background: var(--jp-pop-pink);
+  color: #0b0b14;
+}
+
+.jp-style-brutal :is(.jp-dialog__backdrop, .jp-drawer__backdrop) {
+  background: color-mix(in oklch, var(--jp-color-backdrop) 60%, transparent);
+}
+
+.jp-style-brutal .jp-alert {
+  border-color: var(--jp-color-border);
+  box-shadow: 4px 4px 0 var(--jp-hard-shadow-color);
+  font-weight: 500;
+}
+
+.jp-style-brutal .jp-alert__title {
+  font-size: var(--jp-text-md);
+  font-weight: 700;
+}
+
+.jp-style-brutal .jp-badge {
+  border-color: var(--jp-color-border);
+  font-weight: 700;
+}
+
+.jp-style-brutal .jp-badge[data-variant="soft"][data-tone="neutral"] {
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+}
+
+.jp-style-brutal .jp-badge[data-variant="soft"][data-tone="accent"] {
+  background: var(--jp-pop-pink);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .jp-badge[data-variant="outline"] {
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+}
+
+.jp-style-brutal .jp-badge[data-variant="solid"] {
+  border-color: var(--jp-color-border);
+}
+
+.jp-style-brutal .jp-toast {
+  border-color: var(--jp-color-border);
+  box-shadow: var(--jp-shadow-md);
+}
+
+/* Showcase-only pieces */
+.jp-style-brutal .sl-stage {
+  border-width: 3px;
+  border-color: var(--jp-color-border);
+  border-radius: 1.5rem;
+}
+
+.jp-style-brutal .sl-hero {
+  border: 3px solid var(--jp-color-border);
+  border-radius: 1.25rem;
+  background: var(--jp-color-surface);
+  box-shadow: 8px 8px 0 var(--jp-hard-shadow-color);
+}
+
+/* The gauge becomes a loud sticker */
+.jp-style-brutal .sl-hero__gauge {
+  padding: 1rem 1.25rem 1.25rem;
+  border: 3px solid var(--jp-color-border);
+  border-radius: 1rem;
+  background: var(--jp-pop-lime);
+  box-shadow: 5px 5px 0 var(--jp-color-border);
+  color: #0b0b14;
+  rotate: 1.5deg;
+}
+
+.jp-style-brutal .sl-hero__gauge :is(.jp-progress__label, .jp-progress__value) {
+  color: #0b0b14;
+}
+
+.g-content .jp-style-brutal .sl-hero__gauge p.sl-hero__caption {
+  color: #0b0b14;
+  font-weight: 600;
+}
+
+.jp-style-brutal .sl-hero__number {
+  font-weight: 700;
+}
+
+.jp-style-brutal .sl-stat:nth-child(1) {
+  background: var(--jp-pop-yellow);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .sl-stat:nth-child(2) {
+  background: var(--jp-color-info-subtle);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .sl-stat:nth-child(3) {
+  background: var(--jp-color-danger-subtle);
+  color: #0b0b14;
+}
+
+.jp-style-brutal .sl-stat .sl-stat__label {
+  color: #0b0b14;
+  font-weight: 600;
+}
+
+.jp-style-brutal .sl-stat .jp-badge {
+  background: #ffffff;
+  color: #0b0b14;
+}
+
+.jp-style-brutal .sl-list__row {
+  border-top-width: 3px;
+}
+
+/* Showcase type scale, read by style-lab.css */
+.jp-style-brutal {
+  --sl-hero-size: clamp(2.5rem, 5.6vw, 4.75rem);
+  --sl-hero-size-compact: 2.5rem;
+  --sl-hero-weight: 700;
+  --sl-hero-tracking: -0.04em;
+  --sl-hero-leading: 0.95;
+  --sl-title-size: 1.5rem;
+  --sl-title-weight: 700;
+  --sl-title-tracking: -0.02em;
+}

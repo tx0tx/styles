@@ -26,6 +26,9 @@ import {
 import { ComponentPage } from "./pages/component-page.tsx";
 import { TokensPage } from "./pages/tokens-page.tsx";
 import { href, useRoute } from "./router.ts";
+import { findDirection } from "./style-lab/directions.ts";
+import { StyleLabPage } from "./style-lab/style-lab-page.tsx";
+import { useStyleState } from "./style-lab/style-state.ts";
 import { ThemeEditor } from "./theme-editor.tsx";
 import { ErrorBoundary } from "./ui.tsx";
 
@@ -82,6 +85,17 @@ function Navigation({ route, components }: { route: string; components: Componen
           </li>
         ))}
       </ul>
+      <h2>Explore</h2>
+      <ul>
+        <li>
+          <a
+            href={href("/style-lab")}
+            aria-current={route.startsWith("/style-lab") ? "page" : undefined}
+          >
+            Style lab
+          </a>
+        </li>
+      </ul>
       <h2>Brand book</h2>
       <ul>
         {BRAND_PAGES.map((page) => (
@@ -117,6 +131,7 @@ function Navigation({ route, components }: { route: string; components: Componen
 }
 
 function Page({ route, previewWidth }: { route: string; previewWidth: string }) {
+  if (route.startsWith("/style-lab")) return <StyleLabPage route={route} />;
   if (route === "/") return <BrandOverview brand={brand} />;
   if (route === "/brand/logo") return <BrandLogoPage brand={brand} />;
   if (route === "/brand/colour") return <BrandColourPage brand={brand} />;
@@ -148,6 +163,11 @@ export function App() {
   const [query, setQuery] = useState("");
   const [previewWidth, setPreviewWidth] = useState("100%");
   const [editorOpen, setEditorOpen] = useState(false);
+  const styleState = useStyleState();
+  const chromeDirection =
+    styleState.chrome && !route.startsWith("/style-lab/compare")
+      ? findDirection(styleState.direction)
+      : undefined;
 
   const needle = query.trim().toLowerCase();
   const components = manifest.components.filter(
@@ -170,7 +190,10 @@ export function App() {
   }, [route]);
 
   return (
-    <div className="g-shell" data-editor-open={editorOpen ? "" : undefined}>
+    <div
+      className={chromeDirection ? `g-shell ${chromeDirection.className} sl-paint` : "g-shell"}
+      data-editor-open={editorOpen ? "" : undefined}
+    >
       <a className="g-skip" href="#main">
         Skip to content
       </a>

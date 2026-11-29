@@ -1,0 +1,494 @@
+/*
+ * Machined: tactile hardware. Brushed aluminium, beveled plates, recessed fields,
+ * controls that sink when pressed. Cobalt accent, signal-amber readouts, engineering
+ * grid paper behind everything. Colours are light-dark() pairs: [light, dark].
+ */
+.jp-style-machined {
+  --jp-color-bg: light-dark(#dde1e6, #15181c);
+  --jp-color-bg-subtle: light-dark(#e6e9ed, #1b1f24);
+  --jp-color-bg-muted: light-dark(#cdd2d9, #2f353d);
+  --jp-color-surface: light-dark(#eceff2, #20252b);
+  --jp-color-surface-raised: light-dark(#f6f8fa, #2a3037);
+  --jp-color-field: light-dark(#d4d9df, #101316);
+  --jp-color-fg: light-dark(#14181d, #e9edf2);
+  --jp-color-fg-muted: light-dark(#444c57, #aab3be);
+  --jp-color-fg-subtle: light-dark(#636c78, #8a93a0);
+  --jp-color-border: light-dark(#b3bac3, #3a424b);
+  --jp-color-border-strong: light-dark(#6f7985, #66717d);
+  --jp-color-backdrop: light-dark(#0b1017, #04070a);
+
+  /* Cobalt */
+  --jp-color-accent: light-dark(#1f4fd8, #5b87ff);
+  --jp-color-accent-hover: light-dark(#1a43b8, #7ba0ff);
+  --jp-color-accent-fg: light-dark(#ffffff, #06122e);
+  --jp-color-accent-subtle: light-dark(#d6e1ff, #1c2e63);
+  --jp-color-accent-subtle-fg: light-dark(#14339a, #c2d3ff);
+  --jp-color-accent-text: light-dark(#1a43b8, #8fb0ff);
+  --jp-color-ring: light-dark(#1f4fd8, #8fb0ff);
+
+  /* Signal colours: amber leads, like panel lamps */
+  --jp-color-success: light-dark(#1a7f4b, #3ddc84);
+  --jp-color-success-fg: light-dark(#ffffff, #04170c);
+  --jp-color-success-subtle: light-dark(#d3eedd, #123322);
+  --jp-color-success-subtle-fg: light-dark(#0c4a28, #9ef0be);
+  --jp-color-success-border: light-dark(#7cc59a, #2a6b47);
+  --jp-color-warning: light-dark(#f2a300, #ffb020);
+  --jp-color-warning-fg: #241500;
+  --jp-color-warning-subtle: light-dark(#ffe9b8, #38280a);
+  --jp-color-warning-subtle-fg: light-dark(#5c3700, #ffd17a);
+  --jp-color-warning-border: light-dark(#d9a21f, #8c6410);
+  --jp-color-danger: light-dark(#c92a2a, #ff6b61);
+  --jp-color-danger-fg: light-dark(#ffffff, #2a0504);
+  --jp-color-danger-subtle: light-dark(#fbd9d6, #3b1412);
+  --jp-color-danger-subtle-fg: light-dark(#7d1313, #ffb4ad);
+  --jp-color-danger-border: light-dark(#e08f8a, #8a3430);
+  --jp-color-info: light-dark(#0a6a8a, #52c7ea);
+  --jp-color-info-fg: light-dark(#ffffff, #031820);
+  --jp-color-info-subtle: light-dark(#d1ecf5, #0e2e3a);
+  --jp-color-info-subtle-fg: light-dark(#08435a, #a6e3f5);
+  --jp-color-info-border: light-dark(#7fbcd2, #226a82);
+
+  --jp-font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-display: "Big Shoulders Display", "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-numeric: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --jp-font-mono: var(--jp-font-numeric);
+  --jp-button-font: var(--jp-font-display);
+  --jp-button-weight: 700;
+
+  --jp-radius: 0.375rem;
+  --jp-density: 1.05;
+  --jp-card-radius: 0.5rem;
+  --jp-alert-radius: 0.375rem;
+  --jp-badge-radius: 0.25rem;
+  --jp-dialog-radius: 0.5rem;
+  --jp-drawer-radius: 0.5rem;
+  --jp-toast-radius: 0.375rem;
+  --jp-tabs-radius: 0.375rem;
+  --jp-checkbox-radius: 0.25rem;
+  --jp-ring-width: 2px;
+  --jp-ring-offset: 2px;
+
+  /* New tokens: bevel light, bevel shade, metal plate, grid paper */
+  --jp-bevel-hi: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.14));
+  --jp-bevel-lo: light-dark(rgb(0 0 0 / 0.22), rgb(0 0 0 / 0.55));
+  --jp-plate-top: light-dark(#fafbfc, #3a424b);
+  --jp-plate-bottom: light-dark(#d5dae0, #242a31);
+  --jp-cobalt-top: light-dark(#3563e6, #86a8ff);
+  --jp-cobalt-bottom: light-dark(#1f4fd8, #4a76f0);
+  --jp-grid-minor: light-dark(rgb(31 79 216 / 0.07), rgb(120 160 255 / 0.05));
+  --jp-grid-major: light-dark(rgb(31 79 216 / 0.16), rgb(120 160 255 / 0.1));
+  --jp-surface-blur: none;
+
+  --jp-shadow-sm: 0 1px 2px var(--jp-bevel-lo);
+  --jp-shadow-md:
+    0 1px 0 var(--jp-bevel-hi), 0 8px 16px -8px light-dark(rgb(20 30 45 / 0.45), rgb(0 0 0 / 0.7));
+  --jp-shadow-lg:
+    0 2px 0 var(--jp-bevel-hi),
+    0 30px 60px -20px light-dark(rgb(20 30 45 / 0.55), rgb(0 0 0 / 0.85));
+
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+/* Engineering grid paper: 16px minor squares, 96px major */
+.jp-style-machined.sl-paint {
+  background:
+    linear-gradient(var(--jp-grid-major) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, var(--jp-grid-major) 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(var(--jp-grid-minor) 1px, transparent 1px) 0 0 / 16px 16px,
+    linear-gradient(90deg, var(--jp-grid-minor) 1px, transparent 1px) 0 0 / 16px 16px,
+    var(--jp-color-bg);
+}
+
+/* Buttons: plates with a bevel that sinks when pressed */
+.jp-style-machined .jp-button {
+  font-size: 1.0625rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition:
+    box-shadow var(--jp-duration-fast) var(--jp-ease-out),
+    translate var(--jp-duration-fast) var(--jp-ease-out),
+    filter var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-style-machined .jp-button[data-size="lg"] {
+  font-size: 1.25rem;
+}
+
+.jp-style-machined
+  .jp-button:is([data-variant="solid"], [data-variant="soft"], [data-variant="outline"]) {
+  border-color: light-dark(rgb(0 0 0 / 0.38), rgb(0 0 0 / 0.7));
+  background-image: linear-gradient(180deg, var(--jp-plate-top), var(--jp-plate-bottom));
+  color: var(--jp-color-fg);
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    inset 0 -2px 0 var(--jp-bevel-lo),
+    0 1px 0 var(--jp-bevel-hi),
+    0 3px 5px -1px var(--jp-bevel-lo);
+}
+
+.jp-style-machined .jp-button[data-variant="solid"][data-tone="accent"] {
+  border-color: light-dark(#0f2f8f, #0a1c52);
+  background-image: linear-gradient(180deg, var(--jp-cobalt-top), var(--jp-cobalt-bottom));
+  color: var(--jp-color-accent-fg);
+}
+
+.jp-style-machined .jp-button[data-variant="solid"][data-tone="danger"] {
+  border-color: light-dark(#7d1313, #5a1410);
+  background-image: linear-gradient(180deg, light-dark(#e45a58, #ff9087), var(--jp-color-danger));
+  color: var(--jp-color-danger-fg);
+}
+
+.jp-style-machined .jp-button[data-variant="soft"] {
+  background-image: linear-gradient(
+    180deg,
+    light-dark(#e8eeff, #2c3f7a),
+    var(--jp-color-accent-subtle)
+  );
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+.jp-style-machined .jp-button[data-variant="outline"] {
+  color: var(--jp-color-fg);
+}
+
+.jp-style-machined .jp-button[data-variant="outline"][data-tone="danger"] {
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-style-machined .jp-button[data-variant="ghost"] {
+  letter-spacing: 0.07em;
+}
+
+.jp-style-machined
+  .jp-button:is([data-variant="solid"], [data-variant="soft"], [data-variant="outline"]):hover:not(
+    :disabled
+  ) {
+  filter: brightness(1.06);
+}
+
+.jp-style-machined
+  .jp-button:is([data-variant="solid"], [data-variant="soft"], [data-variant="outline"]):active:not(
+    :disabled
+  ) {
+  filter: brightness(0.94);
+  box-shadow:
+    inset 0 3px 6px var(--jp-bevel-lo),
+    inset 0 0 0 1px rgb(0 0 0 / 0.12),
+    0 1px 0 var(--jp-bevel-hi);
+  translate: 0 2px;
+}
+
+.jp-style-machined .jp-button[data-variant][data-tone]:disabled {
+  background-image: none;
+  background-color: var(--jp-color-bg-muted);
+  box-shadow: inset 0 1px 2px var(--jp-bevel-lo);
+  color: var(--jp-color-fg-muted);
+}
+
+/* Focus: a crisp cobalt frame, offset like a bezel */
+.jp-style-machined
+  :is(
+    .jp-button,
+    .jp-input,
+    .jp-select,
+    .jp-checkbox__box,
+    .jp-switch__track,
+    .jp-tabs__tab,
+    .jp-dialog__close
+  ):focus-visible,
+.jp-style-machined .jp-slider__thumb:has(:focus-visible) {
+  outline: 2px solid var(--jp-color-ring);
+  outline-offset: 2px;
+}
+
+/* Fields are recessed */
+.jp-style-machined :is(.jp-input, .jp-select) {
+  border-color: var(--jp-color-border-strong);
+  background: var(--jp-color-field);
+  font-family: var(--jp-font-sans);
+  font-weight: 500;
+  box-shadow:
+    inset 0 2px 4px var(--jp-bevel-lo),
+    0 1px 0 var(--jp-bevel-hi);
+}
+
+.jp-style-machined :is(.jp-input, .jp-select):focus-visible {
+  outline-offset: 0;
+}
+
+.jp-style-machined .jp-field__label,
+.jp-style-machined .jp-slider__label,
+.jp-style-machined .jp-progress__label {
+  font-family: var(--jp-font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jp-style-machined .jp-slider__value,
+.jp-style-machined .jp-progress__value {
+  font-family: var(--jp-font-numeric);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-style-machined .jp-select__popup {
+  border-color: var(--jp-color-border-strong);
+  box-shadow: var(--jp-shadow-lg);
+}
+
+.jp-style-machined .jp-select__item[data-highlighted] {
+  background: var(--jp-color-accent);
+  color: var(--jp-color-accent-fg);
+}
+
+.jp-style-machined .jp-select__item[data-highlighted] .jp-select__item-indicator {
+  color: inherit;
+}
+
+/* Checkbox and switch: lit when on */
+.jp-style-machined .jp-checkbox__box {
+  background: var(--jp-color-field);
+  box-shadow: inset 0 2px 3px var(--jp-bevel-lo);
+}
+
+.jp-style-machined .jp-checkbox__box:is([data-checked], [data-indeterminate]),
+.jp-style-machined
+  .jp-checkbox__box:is([data-checked], [data-indeterminate]):hover:not([data-disabled]) {
+  border-color: light-dark(#0f2f8f, #0a1c52);
+  background-image: linear-gradient(180deg, var(--jp-cobalt-top), var(--jp-cobalt-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    0 1px 0 var(--jp-bevel-hi);
+}
+
+.jp-style-machined .jp-switch {
+  --_thumb: 1.25rem;
+}
+
+.jp-style-machined .jp-switch__track {
+  border: 1px solid var(--jp-color-border-strong);
+  border-radius: 0.375rem;
+  background: var(--jp-color-field);
+  box-shadow:
+    inset 0 2px 4px var(--jp-bevel-lo),
+    0 1px 0 var(--jp-bevel-hi);
+}
+
+.jp-style-machined .jp-switch__track:hover:not([data-disabled]) {
+  background: var(--jp-color-field);
+}
+
+.jp-style-machined .jp-switch__track[data-checked],
+.jp-style-machined .jp-switch__track[data-checked]:hover:not([data-disabled]) {
+  border-color: light-dark(#0f2f8f, #0a1c52);
+  background: var(--jp-cobalt-bottom);
+}
+
+.jp-style-machined .jp-switch__thumb {
+  border: 1px solid var(--jp-color-border-strong);
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3px, var(--jp-bevel-lo) 3px 4px) center / 8px 55%
+    no-repeat,
+    linear-gradient(180deg, var(--jp-plate-top), var(--jp-plate-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    0 2px 3px var(--jp-bevel-lo);
+}
+
+/* Slider: a fader in a groove */
+.jp-style-machined .jp-slider__track {
+  height: 0.5rem;
+  border: 1px solid var(--jp-color-border-strong);
+  border-radius: 0.25rem;
+  background: var(--jp-color-field);
+  box-shadow: inset 0 2px 3px var(--jp-bevel-lo);
+}
+
+.jp-style-machined .jp-slider__indicator {
+  border-radius: 0.15rem;
+  background: linear-gradient(180deg, var(--jp-cobalt-top), var(--jp-cobalt-bottom));
+}
+
+.jp-style-machined .jp-slider__thumb {
+  width: 1.125rem;
+  height: 1.875rem;
+  border: 1px solid light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.8));
+  border-radius: 0.25rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, var(--jp-bevel-lo) 3px 4px) center / 60% 50%
+    no-repeat,
+    linear-gradient(180deg, var(--jp-plate-top), var(--jp-plate-bottom));
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    inset 0 -2px 0 var(--jp-bevel-lo),
+    0 3px 5px var(--jp-bevel-lo);
+}
+
+.jp-style-machined .jp-slider__thumb:hover {
+  border-color: light-dark(rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.8));
+}
+
+/* Progress: a segmented bar */
+.jp-style-machined .jp-progress {
+  --_height: 0.875rem;
+}
+
+.jp-style-machined .jp-progress__track {
+  border: 1px solid var(--jp-color-border-strong);
+  border-radius: 0.25rem;
+  background: var(--jp-color-field);
+  box-shadow: inset 0 2px 3px var(--jp-bevel-lo);
+}
+
+.jp-style-machined .jp-progress__indicator {
+  border-radius: 0;
+  background: linear-gradient(180deg, var(--jp-cobalt-top), var(--jp-cobalt-bottom));
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
+  mask: repeating-linear-gradient(90deg, #000 0 9px, transparent 9px 11px);
+}
+
+.jp-style-machined .jp-progress[data-tone="warning"] .jp-progress__indicator {
+  background: var(--jp-color-warning);
+}
+
+/* Tabs: engraved legends */
+.jp-style-machined .jp-tabs__tab {
+  font-family: var(--jp-font-display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.jp-style-machined .jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+  height: 4px;
+  background: var(--jp-color-warning);
+  box-shadow: 0 0 8px var(--jp-color-warning);
+}
+
+/* Plates: card, dialog, drawer with corner screws */
+.jp-style-machined :is(.jp-card, .jp-dialog, .jp-drawer, .sl-hero) {
+  position: relative;
+  border-color: var(--jp-color-border-strong);
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.05) 0 1px, rgb(0 0 0 / 0.025) 1px 3px),
+    linear-gradient(180deg, light-dark(#f7f9fb, #2a3037), var(--jp-color-surface));
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    inset 0 -1px 0 var(--jp-bevel-lo),
+    var(--jp-shadow-md);
+}
+
+.jp-style-machined :is(.jp-card, .jp-dialog, .jp-drawer, .sl-hero)::before,
+.jp-style-machined :is(.jp-card, .jp-dialog, .jp-drawer, .sl-hero)::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(40deg, transparent 42%, rgb(0 0 0 / 0.55) 42% 58%, transparent 58%),
+    radial-gradient(circle at 35% 30%, #ffffff, #a6aeb8 55%, #5d6671);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.jp-style-machined :is(.jp-card, .jp-dialog, .jp-drawer, .sl-hero)::before {
+  left: 0.5rem;
+}
+
+.jp-style-machined :is(.jp-card, .jp-dialog, .jp-drawer, .sl-hero)::after {
+  right: 0.5rem;
+}
+
+.jp-style-machined .jp-card__title,
+.jp-style-machined .jp-dialog__title,
+.jp-style-machined .jp-drawer__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.jp-style-machined .jp-card__header {
+  padding-top: calc(var(--_pad) + 0.25rem);
+}
+
+.jp-style-machined :is(.jp-dialog__backdrop, .jp-drawer__backdrop) {
+  background: color-mix(in oklch, var(--jp-color-backdrop) 62%, transparent);
+}
+
+/* Alerts are indicator panels with a lamp strip */
+.jp-style-machined .jp-alert {
+  border-color: var(--_line);
+  box-shadow:
+    inset 5px 0 0 var(--_fill),
+    inset 0 1px 0 var(--jp-bevel-hi);
+}
+
+.jp-style-machined .jp-alert__title {
+  font-family: var(--jp-font-display);
+  font-size: 1.0625rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jp-style-machined .jp-badge {
+  font-family: var(--jp-font-numeric);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.jp-style-machined .jp-toast {
+  box-shadow:
+    inset 0 1px 0 var(--jp-bevel-hi),
+    var(--jp-shadow-lg);
+}
+
+/* Showcase-only pieces */
+
+.jp-style-machined .sl-hero__lead {
+  font-weight: 500;
+}
+
+/* The big number is an amber readout in a recessed window */
+.jp-style-machined .sl-hero__number {
+  display: block;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgb(0 0 0 / 0.6);
+  border-radius: 0.25rem;
+  background: #17110a;
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 0.8),
+    0 1px 0 var(--jp-bevel-hi);
+  color: #ffb020;
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-shadow: 0 0 14px rgb(255 176 32 / 0.55);
+}
+
+.jp-style-machined .sl-stage--compact .sl-hero__number {
+  font-size: 2rem;
+}
+
+/* Showcase type scale, read by style-lab.css */
+.jp-style-machined {
+  --sl-hero-size: clamp(2.75rem, 6.5vw, 5.5rem);
+  --sl-hero-size-compact: 2.75rem;
+  --sl-hero-weight: 800;
+  --sl-hero-tracking: 0.005em;
+  --sl-hero-leading: 0.92;
+  --sl-hero-case: uppercase;
+  --sl-title-size: 1.75rem;
+  --sl-title-weight: 700;
+  --sl-title-tracking: 0.05em;
+  --sl-title-case: uppercase;
+  --sl-stat-size: 1.875rem;
+  --sl-stat-weight: 500;
+  --sl-stat-tracking: -0.04em;
+}

@@ -1,0 +1,350 @@
+/*
+ * Forge: molten and dark-first. Plum-black surfaces; the ember gradient
+ * (magenta to orange) is spent only on primary actions, selected state and focus.
+ * Colours are light-dark() pairs: [light, dark].
+ */
+.jp-style-forge {
+  /* Surfaces and text */
+  --jp-color-bg: light-dark(#f6edf1, #120713);
+  --jp-color-bg-subtle: light-dark(#efe3e9, #190a1a);
+  --jp-color-bg-muted: light-dark(#e6d5de, #2a1530);
+  --jp-color-surface: light-dark(#fff9fb, #1d0d1f);
+  --jp-color-surface-raised: light-dark(#ffffff, #2b1632);
+  --jp-color-field: light-dark(#ffffff, #0d0510);
+  --jp-color-fg: light-dark(#1d0a1c, #fceff4);
+  --jp-color-fg-muted: light-dark(#5e3f5a, #c9aec3);
+  --jp-color-fg-subtle: light-dark(#85647f, #8f7489);
+  --jp-color-border: light-dark(#e1cdd8, #3b2142);
+  --jp-color-border-strong: light-dark(#9a7894, #7b5586);
+  --jp-color-backdrop: light-dark(#1b0818, #050106);
+
+  /* Ember */
+  --jp-color-accent: light-dark(#f03a4f, #ff5362);
+  --jp-color-accent-hover: light-dark(#f5596b, #ff7a6b);
+  --jp-color-accent-fg: #1a0614;
+  --jp-color-accent-subtle: light-dark(#fddce6, #3d1230);
+  --jp-color-accent-subtle-fg: light-dark(#7a0c3c, #ffb4ce);
+  --jp-color-accent-text: light-dark(#b3105a, #ff8fb3);
+  --jp-color-ring: light-dark(#e8590c, #ff8a3d);
+  --jp-gradient-accent: linear-gradient(105deg, #f5217f 0%, #ff4d4d 52%, #ff8a1f 100%);
+  --jp-glow: light-dark(rgb(240 58 79 / 0.38), rgb(255 83 98 / 0.55));
+
+  /* Status */
+  --jp-color-success: light-dark(#0b7a53, #3ddc97);
+  --jp-color-success-fg: light-dark(#ffffff, #04170f);
+  --jp-color-success-subtle: light-dark(#d5f5e6, #0f2e24);
+  --jp-color-success-subtle-fg: light-dark(#08523a, #8ff0c4);
+  --jp-color-success-border: light-dark(#86d9b4, #1f6b50);
+  --jp-color-warning: light-dark(#9a4a05, #ffc247);
+  --jp-color-warning-fg: light-dark(#ffffff, #1d1200);
+  --jp-color-warning-subtle: light-dark(#ffefc9, #36260a);
+  --jp-color-warning-subtle-fg: light-dark(#6a3503, #ffd98a);
+  --jp-color-warning-border: light-dark(#f0c36a, #8a5e10);
+  --jp-color-danger: light-dark(#c62828, #ff6b6b);
+  --jp-color-danger-fg: light-dark(#ffffff, #1a0305);
+  --jp-color-danger-subtle: light-dark(#fddcdc, #3a1015);
+  --jp-color-danger-subtle-fg: light-dark(#8a1414, #ffb3b3);
+  --jp-color-danger-border: light-dark(#f0a0a0, #8a2a33);
+  --jp-color-info: light-dark(#1565c0, #5eb5ff);
+  --jp-color-info-fg: light-dark(#ffffff, #04121f);
+  --jp-color-info-subtle: light-dark(#dceeff, #0e2740);
+  --jp-color-info-subtle-fg: light-dark(#0b3a72, #a9d6ff);
+  --jp-color-info-border: light-dark(#9cc8f0, #1f5a96);
+
+  /* Type */
+  --jp-font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-display: "Unbounded", "Onest", ui-sans-serif, system-ui, sans-serif;
+  --jp-font-numeric: var(--jp-font-display);
+  --jp-button-font: var(--jp-font-display);
+  --jp-button-weight: 600;
+
+  /* Shape: chunky and generous */
+  --jp-radius: 0.875rem;
+  --jp-density: 1.1;
+  --jp-ring-width: 2px;
+  --jp-ring-offset: 3px;
+  --jp-card-radius: 1.5rem;
+  --jp-alert-radius: 1rem;
+  --jp-badge-radius: 0.5rem;
+  --jp-dialog-radius: 1.5rem;
+  --jp-drawer-radius: 1.5rem;
+  --jp-toast-radius: 1rem;
+  --jp-tabs-radius: 0.875rem;
+  --jp-checkbox-radius: 0.4rem;
+
+  /* Light is a plum glow, not a grey drop */
+  --jp-shadow-sm: 0 1px 2px light-dark(rgb(60 10 50 / 0.12), rgb(0 0 0 / 0.5));
+  --jp-shadow-md:
+    0 10px 30px -12px light-dark(rgb(90 20 70 / 0.28), rgb(0 0 0 / 0.7)),
+    0 0 0 1px light-dark(rgb(90 20 70 / 0.05), rgb(255 120 170 / 0.06));
+  --jp-shadow-lg:
+    0 40px 90px -24px light-dark(rgb(90 20 70 / 0.4), rgb(0 0 0 / 0.85)),
+    0 0 70px -30px var(--jp-glow);
+
+  /* Tokens other directions use; neutral here */
+  --jp-surface-blur: none;
+
+  --jp-forge-glow-a: light-dark(rgb(245 33 127 / 0.1), rgb(245 33 127 / 0.26));
+  --jp-forge-glow-b: light-dark(rgb(255 138 31 / 0.12), rgb(255 110 30 / 0.16));
+  --jp-forge-edge: light-dark(rgb(255 255 255 / 0.9), rgb(255 160 200 / 0.09));
+
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+}
+
+.jp-style-forge.sl-paint {
+  background:
+    radial-gradient(70rem 36rem at 92% -8%, var(--jp-forge-glow-a), transparent 62%),
+    radial-gradient(60rem 36rem at -8% 108%, var(--jp-forge-glow-b), transparent 60%),
+    var(--jp-color-bg);
+}
+
+/* Buttons: ember only on the primary action */
+.jp-style-forge .jp-button {
+  letter-spacing: -0.005em;
+  transition:
+    background-color var(--jp-duration-fast) var(--jp-ease-out),
+    border-color var(--jp-duration-fast) var(--jp-ease-out),
+    box-shadow var(--jp-duration-normal) var(--jp-ease-out),
+    filter var(--jp-duration-fast) var(--jp-ease-out),
+    translate var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-style-forge .jp-button[data-variant="solid"][data-tone="accent"] {
+  border-color: transparent;
+  background-image: var(--jp-gradient-accent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 10px 28px -10px var(--jp-glow);
+}
+
+.jp-style-forge .jp-button[data-variant="solid"][data-tone="accent"]:hover:not(:disabled) {
+  filter: brightness(1.1) saturate(1.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 14px 36px -8px var(--jp-glow);
+  translate: 0 -1px;
+}
+
+.jp-style-forge .jp-button:active:not(:disabled) {
+  filter: brightness(0.94);
+  translate: 0 1px;
+}
+
+.jp-style-forge .jp-button[data-variant="solid"]:is([data-tone="danger"], [data-tone="neutral"]) {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+
+.jp-style-forge .jp-button[data-variant][data-tone]:disabled {
+  background-color: var(--jp-color-bg-muted);
+  background-image: none;
+  box-shadow: none;
+  color: var(--jp-color-fg-muted);
+  opacity: 1;
+}
+
+.jp-style-forge .jp-button[data-variant="soft"] {
+  border-color: color-mix(in oklch, var(--_tint-fg) 28%, transparent);
+}
+
+.jp-style-forge .jp-button[data-variant="outline"] {
+  border-width: 1.5px;
+}
+
+/* Focus is a glow, not a line */
+.jp-style-forge
+  :is(
+    .jp-button,
+    .jp-input,
+    .jp-select,
+    .jp-checkbox__box,
+    .jp-switch__track,
+    .jp-tabs__tab,
+    .jp-dialog__close
+  ):focus-visible,
+.jp-style-forge .jp-slider__thumb:has(:focus-visible) {
+  outline-color: var(--jp-color-ring);
+  box-shadow:
+    0 0 0 5px color-mix(in oklch, var(--jp-color-ring) 28%, transparent),
+    0 0 30px 4px color-mix(in oklch, var(--jp-color-ring) 55%, transparent);
+}
+
+/* Fields sit in a recessed well */
+.jp-style-forge :is(.jp-input, .jp-select) {
+  border-color: var(--jp-color-border-strong);
+  background: var(--jp-color-field);
+  box-shadow: inset 0 2px 4px light-dark(rgb(90 20 70 / 0.08), rgb(0 0 0 / 0.5));
+}
+
+.jp-style-forge .jp-field__label {
+  font-family: var(--jp-font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.jp-style-forge .jp-select__popup {
+  border-color: var(--jp-color-border-strong);
+  border-radius: 1rem;
+  box-shadow: var(--jp-shadow-lg);
+}
+
+.jp-style-forge .jp-select__item[data-highlighted] {
+  background: var(--jp-color-accent-subtle);
+  color: var(--jp-color-accent-subtle-fg);
+}
+
+/* Selected state is lit */
+.jp-style-forge .jp-checkbox__box:is([data-checked], [data-indeterminate]),
+.jp-style-forge
+  .jp-checkbox__box:is([data-checked], [data-indeterminate]):hover:not([data-disabled]) {
+  border-color: transparent;
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 14px -2px var(--jp-glow);
+}
+
+.jp-style-forge .jp-switch__track[data-checked],
+.jp-style-forge .jp-switch__track[data-checked]:hover:not([data-disabled]) {
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 16px -3px var(--jp-glow);
+}
+
+.jp-style-forge .jp-switch__thumb {
+  background: light-dark(#ffffff, #fceff4);
+}
+
+.jp-style-forge .jp-slider__indicator,
+.jp-style-forge .jp-progress__indicator {
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 18px -2px var(--jp-glow);
+}
+
+.jp-style-forge .jp-slider__thumb {
+  border-width: 2px;
+  background: light-dark(#ffffff, #fceff4);
+  box-shadow: 0 0 0 4px color-mix(in oklch, var(--jp-color-accent) 24%, transparent);
+}
+
+.jp-style-forge .jp-progress__track {
+  background: var(--jp-color-bg-muted);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.jp-style-forge .jp-progress[data-tone="warning"] .jp-progress__indicator {
+  background-image: none;
+  box-shadow: 0 0 14px -2px var(--jp-color-warning);
+}
+
+.jp-style-forge .jp-progress__label,
+.jp-style-forge .jp-slider__label {
+  font-family: var(--jp-font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Tabs */
+.jp-style-forge .jp-tabs__tab {
+  font-family: var(--jp-font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.jp-style-forge .jp-tabs[data-variant="underline"] .jp-tabs__indicator {
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background-image: var(--jp-gradient-accent);
+  box-shadow: 0 0 14px 0 var(--jp-glow);
+}
+
+.jp-style-forge .jp-tabs[data-variant="pills"] .jp-tabs__indicator {
+  background-image: var(--jp-gradient-accent);
+}
+
+/* Surfaces: a lit top edge and a deep, coloured fall-off */
+.jp-style-forge .jp-card {
+  border-color: var(--jp-color-border);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--jp-color-fg) 4%, transparent),
+      transparent 55%
+    ),
+    var(--jp-color-surface);
+  box-shadow:
+    inset 0 1px 0 var(--jp-forge-edge),
+    0 24px 48px -30px light-dark(rgb(90 20 70 / 0.4), rgb(0 0 0 / 0.85));
+}
+
+.jp-style-forge .jp-card__title {
+  font-size: var(--jp-text-md);
+  font-weight: 600;
+}
+
+.jp-style-forge .jp-alert {
+  border-color: var(--_line);
+  box-shadow: inset 3px 0 0 var(--_fill);
+}
+
+.jp-style-forge .jp-badge {
+  font-family: var(--jp-font-display);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.jp-style-forge .jp-badge[data-variant="solid"][data-tone="accent"] {
+  background-image: var(--jp-gradient-accent);
+}
+
+.jp-style-forge .jp-dialog,
+.jp-style-forge .jp-drawer {
+  border-color: color-mix(in oklch, var(--jp-color-ring) 35%, var(--jp-color-border));
+}
+
+.jp-style-forge :is(.jp-dialog__backdrop, .jp-drawer__backdrop) {
+  background: color-mix(in oklch, var(--jp-color-backdrop) 72%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.jp-style-forge .jp-dialog__title,
+.jp-style-forge .jp-drawer__title {
+  font-size: var(--jp-text-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.jp-style-forge .jp-toast {
+  box-shadow: var(--jp-shadow-lg);
+}
+
+/* Showcase-only pieces */
+.jp-style-forge .sl-hero {
+  border-color: color-mix(in oklch, var(--jp-color-ring) 30%, var(--jp-color-border));
+  background:
+    radial-gradient(
+      38rem 18rem at 100% 0%,
+      color-mix(in oklch, #f5217f 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      26rem 14rem at 0% 100%,
+      color-mix(in oklch, #ff8a1f 14%, transparent),
+      transparent 70%
+    ),
+    var(--jp-color-surface);
+  box-shadow: inset 0 1px 0 var(--jp-forge-edge);
+}
+
+.jp-style-forge .sl-hero__number {
+  font-weight: 600;
+}
+
+/* Showcase type scale, read by style-lab.css */
+.jp-style-forge {
+  --sl-hero-size: clamp(2rem, 4vw, 3.5rem);
+  --sl-hero-size-compact: 1.75rem;
+  --sl-hero-weight: 600;
+  --sl-hero-tracking: -0.035em;
+  --sl-hero-leading: 1.04;
+  --sl-title-weight: 500;
+  --sl-title-tracking: -0.01em;
+}
