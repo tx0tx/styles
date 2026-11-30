@@ -2,7 +2,7 @@
 id: T-0353
 title: Serve the gallery shell a names-only manifest index
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -313,3 +313,7 @@ Exemplar: `apps/gallery/vite-plugin-brand.ts` and `vite-plugin-brand.test.ts` (T
     ```
 12. Gates: `make fmt`, `make typecheck`, `make test`, `make gallery-budget`, `make lint` (Trunk needs an unsandboxed run; the `useExhaustiveDependencies` finding Biome alone reports on `App`'s `[path]` effect is on main already and is not this task's to fix).
 13. Commit message: `perf: serve the gallery shell a names-only manifest index` with both `initial JavaScript` figures in the body.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 3cb0e5c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2546 passed. `make test-react18`: 2546 passed. `make gallery-budget`: 147,958 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

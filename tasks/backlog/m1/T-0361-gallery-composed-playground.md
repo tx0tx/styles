@@ -2,7 +2,7 @@
 id: T-0361
 title: Render composed playgrounds on gallery component pages
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -251,3 +251,7 @@ Exemplar: T-0352 (`findExample` and the examples glob in `component-page.tsx`, a
 5. `tools/gallery-budget.ts`: in `GALLERY_RULES.lazyChunks`, insert `"dialog.playground",` on its own line directly after `"line-chart.examples",`. Change nothing else in the file.
 6. Gates: `make fmt`, `make typecheck`, `make test`, `make gallery-budget`, `make lint` (Trunk needs an unsandboxed run).
 7. Commit message: `feat: render composed playgrounds on gallery component pages`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 3cb0e5c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2546 passed. `make test-react18`: 2546 passed. `make gallery-budget`: 147,958 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

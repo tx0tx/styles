@@ -2,7 +2,7 @@
 id: T-0433
 title: Let the gallery apply a theme stylesheet given at start-up
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -197,3 +197,7 @@ Exemplar: T-0432 (`vite-plugin-brand.ts` and its test). Pre-flighted 2026-11-30 
 8. Checks: `make test FILTER=vite-plugin-theme`; `JP_GALLERY_THEME="$PWD/apps/gallery/test-fixtures/acme-theme.css" make gallery-build` then the two AC4 `grep -c` commands; `make gallery-build` then `grep -l 'jp-theme-acme' apps/gallery/dist/assets/*` (no output); the two AC5 `make -n gallery` commands. Record each output in the report.
 9. Gates: `make fmt`, `make typecheck`, `make test`, `make gallery-budget`, `make lint` (Trunk needs an unsandboxed run).
 10. Commit message: `feat: let the gallery apply a theme stylesheet given at start-up`.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 3cb0e5c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2546 passed. `make test-react18`: 2546 passed. `make gallery-budget`: 147,958 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.
