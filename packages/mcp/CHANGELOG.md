@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.0](https://github.com/jplimack/styles/compare/styles-mcp-v0.2.0...styles-mcp-v0.3.0) (2026-11-30)
+
+
+### Features
+
+* brand components, MCP HTTP server, accessibility fixes and JS budgets ([0e39c7c](https://github.com/jplimack/styles/commit/0e39c7cf75cbec6bc5af3b485e4121b8137985f1))
+* jp-styles CLI package, Playwright browser suite, llms.txt, lucide icons and RTL carousel ([aae85e8](https://github.com/jplimack/styles/commit/aae85e80b1172aee334d18100a8dd44d3cf444dc))
+
 ## [0.2.0](https://github.com/jplimack/styles/compare/styles-mcp-v0.1.0...styles-mcp-v0.2.0) (2026-11-29)
 
 

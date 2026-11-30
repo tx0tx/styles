@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/jplimack/styles/compare/styles-v0.2.0...styles-v0.3.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **data-table:** the pager's <nav> is now a <div> inside Pagination's own landmark, the jp-data-table__page-buttons class is removed, and the previous/next default labels are "Previous page" and "Next page". labels.pageButton names the numbered buttons.
+
+### Features
+
+* brand components, MCP HTTP server, accessibility fixes and JS budgets ([0e39c7c](https://github.com/jplimack/styles/commit/0e39c7cf75cbec6bc5af3b485e4121b8137985f1))
+* **data-table:** page with the shared Pagination component ([9ec7016](https://github.com/jplimack/styles/commit/9ec7016a0f9fe203d125467e5fa82903e93fbe21))
+* jp-styles CLI package, Playwright browser suite, llms.txt, lucide icons and RTL carousel ([aae85e8](https://github.com/jplimack/styles/commit/aae85e80b1172aee334d18100a8dd44d3cf444dc))
+
 ## [0.2.0](https://github.com/jplimack/styles/compare/styles-v0.1.0...styles-v0.2.0) (2026-11-29)
 
 
