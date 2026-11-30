@@ -19,7 +19,8 @@ const PAGE_TITLES: Array<[route: string, title: string]> = [
   ["/docs/recipes", "Page recipes"],
   ["/docs/recipes/settings", "Settings"],
   ["/theme-picker", "Theme picker"],
-  ["/", "JPlimack"],
+  ["/", "JPlimack Styles"],
+  ["/brand", "JPlimack"],
   ["/brand/logo", "Logo"],
   ["/brand/colour", "Colour"],
   ["/brand/typography", "Typography"],
@@ -27,6 +28,7 @@ const PAGE_TITLES: Array<[route: string, title: string]> = [
   ["/brand/iconography", "Iconography"],
   ["/brand/imagery", "Imagery"],
   ["/brand/motion", "Motion"],
+  ["/brand/layout", "Layout and spacing"],
   ["/foundations/tokens", "Tokens"],
   ...CATEGORIES.flatMap((category): Array<[string, string]> => {
     const first = manifest.components.find((component) => component.category === category);

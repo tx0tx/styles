@@ -21,6 +21,7 @@ const PAGE_LINKS = [
   "Iconography",
   "Imagery",
   "Motion",
+  "Layout and spacing",
   "Tokens",
 ];
 
@@ -70,5 +71,12 @@ describe("gallery sidebar", () => {
     expect(
       within(nav).getByRole("link", { name: "Theme picker" }).getAttribute("aria-current"),
     ).toBe("page");
+  });
+
+  it("links the brand overview at /brand", () => {
+    const nav = renderAt("/brand/logo");
+    expect(within(nav).getByRole("link", { name: "Overview" }).getAttribute("href")).toBe(
+      "#/brand",
+    );
   });
 });

@@ -59,7 +59,7 @@ export const FOUNDATION_PAGES: readonly SitePage[] = [
 ];
 
 export const BRAND_PAGES: readonly SitePage[] = [
-  { path: "/", label: "Overview", description: "The story and values behind the brand." },
+  { path: "/brand", label: "Overview", description: "The story and values behind the brand." },
   {
     path: "/brand/logo",
     label: "Logo",
@@ -94,6 +94,11 @@ export const BRAND_PAGES: readonly SitePage[] = [
     path: "/brand/motion",
     label: "Motion",
     description: "Duration and easing tokens, played live, and what reduced motion does.",
+  },
+  {
+    path: "/brand/layout",
+    label: "Layout and spacing",
+    description: "The spacing scale, radii, container widths and breakpoints.",
   },
 ];
 

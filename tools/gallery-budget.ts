@@ -45,6 +45,7 @@ const GALLERY_RULES: GalleryRules = {
     "line-chart.examples",
     "dialog.playground",
     "search-palette",
+    "home-page",
   ],
   forbiddenInInitial: [
     "renderToStaticMarkup",

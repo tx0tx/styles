@@ -46,6 +46,9 @@ const BRAND_PAGE_COMPONENTS = new Map(
 const ComponentRoute = lazy(() =>
   import("./pages/component-route.tsx").then((module) => ({ default: module.ComponentRoute })),
 );
+const HomePage = lazy(() =>
+  import("./pages/home-page.tsx").then((module) => ({ default: module.HomePage })),
+);
 const TokensPage = lazy(() =>
   import("./pages/tokens-page.tsx").then((module) => ({ default: module.TokensPage })),
 );
@@ -93,6 +96,7 @@ function Page({
   direction: "ltr" | "rtl";
 }) {
   if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
+  if (path === "/") return <HomePage index={index} brandName={brand.name} />;
   const BrandPage = BRAND_PAGE_COMPONENTS.get(path);
   if (BrandPage) return <BrandPage brand={brand} />;
   if (path === "/docs/getting-started") return <GettingStartedPage />;
@@ -112,7 +116,7 @@ function Page({
     <article>
       <h1>Page not found</h1>
       <p>
-        Nothing lives at <code>{route}</code>. <a href={href("/")}>Back to the overview</a>.
+        Nothing lives at <code>{route}</code>. <a href={href("/")}>Back to the home page</a>.
       </p>
     </article>
   );

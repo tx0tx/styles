@@ -34,7 +34,7 @@ describe("gallery with an injected brand", () => {
   it(
     "names the sidebar link and the tab after the brand and shows its tagline",
     async () => {
-      const main = renderAt("/");
+      const main = renderAt("/brand");
       expect(screen.getByRole("link", { name: "Acme Styles home" })).toBeInTheDocument();
       expect(document.title).toBe("Acme Styles");
       expect(

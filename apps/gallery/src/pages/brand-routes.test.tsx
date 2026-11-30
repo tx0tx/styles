@@ -116,6 +116,7 @@ describe("brand route table", () => {
       "Iconography",
       "Imagery",
       "Motion",
+      "Layout and spacing",
     ]);
     expect(BRAND_ROUTES.some((route) => route.path === "/brand/guidelines")).toBe(false);
   });

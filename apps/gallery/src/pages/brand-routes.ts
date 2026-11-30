@@ -17,6 +17,8 @@ export const BRAND_LOADERS: Readonly<Record<string, BrandPageLoader>> = {
     import("./brand/iconography-page.tsx").then((module) => module.BrandIconographyPage),
   Imagery: () => import("./brand/imagery-page.tsx").then((module) => module.BrandImageryPage),
   Motion: () => import("./brand/motion-page.tsx").then((module) => module.BrandMotionPage),
+  "Layout and spacing": () =>
+    import("./brand/layout-page.tsx").then((module) => module.BrandLayoutPage),
 };
 
 export interface BrandRoute extends SitePage {
