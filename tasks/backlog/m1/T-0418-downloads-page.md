@@ -2,7 +2,7 @@
 id: T-0418
 title: Add the brand book's Downloads page
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -360,3 +360,8 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 11 plus T-0416 as no
    for f in $(jq -r '.files[].file' apps/gallery/brand-assets/index.json); do hashed=$(cd apps/gallery/dist/assets && ls "${f%.*}"-????????."${f##*.}" 2>/dev/null); if [ -n "$hashed" ] && grep -q "$hashed" apps/gallery/dist/assets/downloads-page-*.js; then echo "ok $f"; else echo "MISSING $f"; fi; done
    ```
    Finally, unsandboxed, `make fmt` then `make lint`. If an unsandboxed run is refused, report `gallery-budget`, AC5 and lint as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d06fd1b, 2026-11-30.
+- AC5: all 8 generated files bundled into the gallery build (`ok` for each).
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2675 passed. `make test-react18`: 2675 passed. `make gallery-budget`: 153,470 / 160,000 JS. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.
