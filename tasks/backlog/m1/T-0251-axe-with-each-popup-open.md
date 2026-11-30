@@ -8,16 +8,16 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-003
-decomposed_from: T-0020
+decomposed_from: ""
 implements: []
-depends_on: [T-0250]
+depends_on: [T-0250, T-0311]
 awaits: []
 lanes: []
 touches: [tools/popups.ts, packages/styles/src/popups.test.tsx, packages/styles/src/manifest.test.tsx, CLAUDE.md, .claude/skills/new-component/references/contract.md]
 reuses: []
 profile: ""
 relates_to: [T-0201, T-0252]
-derived_from: "E-003 proven-when: axe suites pass including open popups; the decomposed draft named in decomposed_from"
+derived_from: "E-003 proven-when: axe suites pass including open popups"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -82,6 +82,17 @@ None: a UI library emits none.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flight 2026-11-29 against the tree after wave 1: `manifest.test.tsx` still has exactly the shape
+step 4 edits (first import `import { render } from "@testing-library/react";`, `exampleComponent`,
+`describe.each(component.examples)("example $name", …)`, the test "renders on the client without
+accessibility violations", and the three-line header comment); the `CLAUDE.md` Gotchas bullet (now
+the T-0023 wording) still ends with the sentence step 5 replaces; `contract.md`'s last Extra rule is
+the "Popups render outside the example container, …" bullet; the Combobox `Invalid` example carries
+`aria-labelledby="combobox-invalid-label"` (T-0250, done). `tools/popups.ts` and the full
+`popups.test.tsx` from steps 2–3 typecheck against `tsconfig.base.json`. Not run in pre-flight: the
+generated popup pass itself (AC5), which rests on the grooming probe.
+
 ## Build notes
 1. Read `packages/styles/src/manifest.test.tsx` (whole file), `tools/axe.ts`, `packages/styles/src/components/popover/popover.tsx` and `popover.examples.tsx` (for `Popover` usage), and `tasks/lessons.md`. Run `make test` once and write down the `Duration` it prints: that is the before figure for Measurement.
 2. Write `packages/styles/src/popups.test.tsx` first:
@@ -124,7 +135,33 @@ All Definition of Ready items hold.
      });
    });
    ```
-   Add the AC2, AC3 and AC4 tests from "Tests to write first" in the same `describe`, each starting with `const user = userEvent.setup();`. AC2 and AC3 render `<UnlabelledInputPopover />` and take the trigger with `screen.getByRole("button", { name: "Rename" })`; AC4 renders `<button type="button" aria-haspopup="menu" aria-expanded="false">Broken</button>`. Run `make test FILTER=popups` and watch it fail on the missing module.
+   Then add these three tests inside the same `describe`, after the first one:
+   ```tsx
+     it("reports a violation inside an open popover", async () => {
+       const user = userEvent.setup();
+       render(<UnlabelledInputPopover />);
+       await openPopup(user, screen.getByRole("button", { name: "Rename" }));
+       expect((await axeViolations(document.body)).some((v) => v.startsWith("label:"))).toBe(true);
+     });
+
+     it("does not see the violation while the popover is closed", async () => {
+       const { container } = render(<UnlabelledInputPopover />);
+       expect(await axeViolations(container)).toEqual([]);
+     });
+
+     it("rejects when a trigger never opens", async () => {
+       const user = userEvent.setup();
+       render(
+         <button type="button" aria-haspopup="menu" aria-expanded="false">
+           Broken
+         </button>,
+       );
+       await expect(openPopup(user, screen.getByRole("button", { name: "Broken" }))).rejects.toThrow(
+         "Broken did not open",
+       );
+     });
+   ```
+   Run `make test FILTER=popups` and watch it fail on the missing module.
 3. Create `tools/popups.ts` with exactly this content:
    ```ts
    import { waitFor } from "@testing-library/react";
@@ -198,7 +235,7 @@ All Definition of Ready items hold.
    - change the header comment's first sentence to "Generated suites: every example of every component must render on the client, render on the server, pass axe, and pass axe with each popup open."
    Any other block in the file (for example a playground block added by T-0360) stays as it is.
 5. Update the docs that state the old gap:
-   - In `CLAUDE.md` (Gotchas), in the bullet that starts "jsdom lacks", replace only the sentence "Open popups are invisible to the generated axe suite: test them in behaviour tests." with "The generated suite opens every element with `aria-haspopup` or a closed `button[aria-expanded]` and runs axe on the whole document; popups that open on hover, focus or right-click still need a behaviour test." Leave the bullet's first sentence as it is (T-0023 rewrites that one).
+   - In `CLAUDE.md` (Gotchas), in the bullet that starts "jsdom lacks", replace only the sentence "Open popups are invisible to the generated axe suite: test them in behaviour tests." with "The generated suite opens every element with `aria-haspopup` or a closed `button[aria-expanded]` and runs axe on the whole document; popups that open on hover, focus or right-click still need a behaviour test." Leave the bullet's other sentences as they are.
    - In `.claude/skills/new-component/references/contract.md` (Extra rules) replace the last bullet ("Popups render outside the example container, …") with: "The generated suite opens every `aria-haspopup` element and closed `button[aria-expanded]` and runs axe on the whole document. For a popup that opens on hover, focus or right-click, write a behaviour test that opens it and asserts `axeViolations(document.body)` is empty, and test its roles and labels as before." `.claude/skills/` is write-protected by the command sandbox, so this edit needs the owner's approval prompt; if it is refused, leave the file unchanged and put the exact replacement text in the report.
 6. Prove the pass bites (AC5): in `combobox.examples.tsx`, remove `aria-labelledby="combobox-invalid-label"` from the `Invalid` example, run `make test FILTER=manifest`, confirm `Combobox > example Invalid > passes axe with popup 1 of 1 open` fails with an entry starting `label:`, then restore the line and confirm it passes.
 7. Gates: `make generate`, `make typecheck` (also type-checks `tools/` through `tools/tsconfig.json`), `make test`, then `make test-react18`. `make test-react18` reinstalls dependencies and needs an unsandboxed run; if that run is not approved, report it as not run. Report the `make test` `Duration` before (step 1) and after.

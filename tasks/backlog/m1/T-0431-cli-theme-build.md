@@ -8,16 +8,16 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0118
+decomposed_from: ""
 implements: []
 depends_on: [T-0430]
 awaits: []
 lanes: []
-touches: [packages/cli/src/theme-build.ts, packages/cli/src/theme-build.test.ts, packages/cli/src/cli.ts, packages/cli/src/cli.test.ts, packages/cli/src/fixtures, packages/cli/tsconfig.build.json]
+touches: [packages/cli/src/command.ts, packages/cli/src/theme-build.ts, packages/cli/src/theme-build.test.ts, packages/cli/src/cli.ts, packages/cli/src/cli.test.ts, packages/cli/src/fixtures, packages/cli/tsconfig.build.json]
 reuses: [T-0430]
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m0/T-0118-jp-styles-cli-theme-build-gallery-with-a.md — '`theme build theme.ts` → theme.css'"
+derived_from: "E-006 and the imported plan item for a jp-styles CLI: '`theme build theme.ts` → theme.css'"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -58,6 +58,7 @@ Each test in `packages/cli/src/theme-build.test.ts` (vitest `cli`) fails before 
   - `export interface BuildThemeResult { outFile: string | undefined; className: string; contrastIssues: ContrastIssue[] }`
   - `export async function buildTheme(input: string, options?: BuildThemeOptions): Promise<BuildThemeResult>` — throws `Error("cannot read <input>")`, `Error("<input> exports no theme: export default createTheme(options) or the options object")` or `Error("cannot load <input>: <message>")`; never writes when issues exist and `allowContrastIssues` is not set, returning `outFile: undefined` (AC3).
   - `export const themeBuildCommand: Command` registered as `COMMANDS["theme build"]`.
+- `packages/cli/src/command.ts` (new; Build notes 6): `export interface CliIo { stdout: (line: string) => void; stderr: (line: string) => void }`, `export interface Command { usage: string; summary: string; run: (args: string[], io: CliIo) => Promise<number> }`, `export const EXIT_OK = 0`, `export const EXIT_FAILURE = 1`, `export const EXIT_USAGE = 2`, moved unchanged from `cli.ts`, which re-exports all five, so every name T-0430 provides from `cli.ts` still resolves there. Command modules (this one, T-0435's `gallery.ts`) import them from `./command.ts`, never from `./cli.ts`.
 
 ## Relies on
 - T-0430 — `Command { usage: string; summary: string; run: (args: string[], io: CliIo) => Promise<number> }`, `CliIo`, `COMMANDS`, `EXIT_OK`, `EXIT_FAILURE`, `EXIT_USAGE`, `run(argv: string[], io: CliIo, version: string, commands?: Record<string, Command>): Promise<number>`, and the `cli` vitest project with the `@jplimack/styles/create-theme` alias.
@@ -81,20 +82,23 @@ New in `packages/cli/src/fixtures/` (the criteria's `fixtures/…` paths are rel
 `packages/cli/tsconfig.build.json` `exclude` becomes `["src/**/*.test.ts", "src/fixtures"]` so they do not ship.
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: T-0430 (`Command` shape and `cli.test.ts`); this is the first command. Executor is sonnet, not haiku: whether vitest's module runner applies the `cli` project alias to a fixture loaded through `import(pathToFileURL(...).href)` was not verified, and a builder may need to adapt the load if it does not.
+All Definition of Ready items hold.
+
+## Readiness notes
+Exemplar: T-0430 (`Command` shape and `cli.test.ts`); this is the first command. Verified 2026-11-29 in a scratch vitest 5.1.2 project with the same `@jplimack/styles/create-theme` alias: a fixture loaded through `import(pathToFileURL(file).href)` resolves the alias, so the Build notes 2 load works under the `cli` project; native Node 26.13.1 loads `theme-options.ts` (`import type` plus `satisfies`) without a build. `createTheme({ name: "acme", hues: { accent: { hue: 30 } } })` has class `jp-theme-acme`, no contrast issues and CSS starting `.jp-theme-acme,`; the low-contrast options give 5 issues. Executor stays sonnet for the module move in Build notes 6.
 
 ## Build notes
 1. Read `packages/cli/src/cli.ts` (T-0430), `packages/styles/src/theme/create-theme.ts` (`ThemeOptions`, `Theme`, `ContrastIssue { scheme; foreground; background; ratio; required }`, `createTheme`), `packages/mcp/src/server.ts` lines 224-335 (how `styles_create_theme` reports contrast).
 2. `buildTheme`: `const file = resolve(input); if (!existsSync(file)) throw new Error(`cannot read ${input}`);` then `let module: Record<string, unknown>; try { module = (await import(pathToFileURL(file).href)) as Record<string, unknown>; } catch (error) { throw new Error(`cannot load ${input}: ${(error as Error).message}`); }` and `const value = module.default ?? module.theme;`.
 3. Classify: a `Theme` when `typeof value === "object" && value !== null && typeof (value as Theme).css === "string" && typeof (value as Theme).className === "string"`; options when `typeof value === "object" && value !== null && typeof (value as ThemeOptions).name === "string"` (then `createTheme(value as ThemeOptions)`, imported from `@jplimack/styles/create-theme`); otherwise throw the "exports no theme" error.
-4. Out path: `const outFile = options?.out ?? join(dirname(input), `${basename(input, extname(input))}.css`);`. When `theme.contrastIssues.length > 0 && !options?.allowContrastIssues`, return `{ outFile: undefined, className: theme.className, contrastIssues: theme.contrastIssues }` without writing. Otherwise `mkdirSync(dirname(outFile), { recursive: true }); writeFileSync(outFile, theme.css);` and return `{ outFile, className, contrastIssues }`.
+4. Out path: `const outFile = options?.out ?? join(dirname(input), `${basename(input, extname(input))}.css`);`. When `theme.contrastIssues.length > 0 && !options?.allowContrastIssues`, return `{ outFile: undefined, className: theme.className, contrastIssues: theme.contrastIssues }` without writing. Otherwise `mkdirSync(dirname(outFile), { recursive: true }); writeFileSync(outFile, theme.css);` and return `{ outFile, className: theme.className, contrastIssues: theme.contrastIssues }`.
 5. `themeBuildCommand`: `usage: "theme build <theme.ts>"`, `summary: "Write a theme stylesheet from a createTheme() module"`. Its `run(args, io)`:
-   - `parseArgs({ args, allowPositionals: true, strict: true, options: { out: { type: "string", short: "o" }, "allow-contrast-issues": { type: "boolean" }, help: { type: "boolean", short: "h" } } })` inside `try`; on a thrown error, print the usage lines to stderr and return `EXIT_USAGE`.
+   - A module-private `function parseThemeArgs(args: string[]) { try { return parseArgs({ args, allowPositionals: true, strict: true, options: { out: { type: "string", short: "o" }, "allow-contrast-issues": { type: "boolean" }, help: { type: "boolean", short: "h" } } }); } catch { return undefined; } }` (return type inferred; no `let` without a type, which Biome's `noImplicitAnyLet` rejects). In `run`: `const parsed = parseThemeArgs(args);` and when it is `undefined`, print the usage lines to stderr and return `EXIT_USAGE`; then `const { values, positionals } = parsed;` (checked with tsc 7.0.2: `values.out` is `string | undefined`, `values["allow-contrast-issues"]` is `boolean | undefined`).
    - Usage lines (module-private constant `USAGE`): `["Usage: jp-styles theme build <theme.ts> [--out <file>] [--allow-contrast-issues]", "", "The module must export default a createTheme() result or its options (erasable TypeScript only).", "  -o, --out <file>             Where to write the CSS (default: beside the module)", "  --allow-contrast-issues      Write even when a colour pair fails WCAG AA", "  -h, --help                   Show this help"]`.
-   - `--help`: usage to stdout, return `EXIT_OK`. `positionals.length !== 1`: usage to stderr, return `EXIT_USAGE`.
-   - `const [input] = positionals;` call `buildTheme(input, { out: values.out, allowContrastIssues: values["allow-contrast-issues"] })` in `try`; on error print `` `jp-styles: ${(error as Error).message}` `` to stderr, return `EXIT_FAILURE`.
-   - Print every issue line to stderr: `` `contrast: ${issue.scheme} ${issue.foreground} on ${issue.background} is ${issue.ratio.toFixed(2)}:1, needs ${issue.required}:1` `` (`required` printed as the number, e.g. `4.5`). If `outFile` is `undefined`, return `EXIT_FAILURE`; else print `` `wrote ${relative(process.cwd(), outFile)} (${className})` `` to stdout and return `EXIT_OK`.
-6. Register in `cli.ts`: `import { themeBuildCommand } from "./theme-build.ts";` and make `COMMANDS` `{ "theme build": themeBuildCommand }`. `theme-build.ts` imports `type Command`, `type CliIo` and the `EXIT_*` constants from `./cli.ts`; the cycle is safe because the constants are read only when a command runs, never while the modules evaluate.
+   - `--help`: usage to stdout, return `EXIT_OK`.
+   - `const [input] = positionals;` then, when `positionals.length !== 1 || input === undefined`, usage to stderr and return `EXIT_USAGE` (`input` is `string | undefined` under `noUncheckedIndexedAccess`, and the `undefined` test narrows it). Declare `let result: BuildThemeResult;` and assign `result = await buildTheme(input, { out: values.out, allowContrastIssues: values["allow-contrast-issues"] })` in `try`; on error print `` `jp-styles: ${(error as Error).message}` `` to stderr, return `EXIT_FAILURE`.
+   - Print every `result.contrastIssues` line to stderr: `` `contrast: ${issue.scheme} ${issue.foreground} on ${issue.background} is ${issue.ratio.toFixed(2)}:1, needs ${issue.required}:1` `` (`required` printed as the number, e.g. `4.5`). If `result.outFile` is `undefined`, return `EXIT_FAILURE`; else print `` `wrote ${relative(process.cwd(), result.outFile)} (${result.className})` `` to stdout and return `EXIT_OK`.
+6. Move `CliIo`, `Command`, `EXIT_OK`, `EXIT_FAILURE` and `EXIT_USAGE` out of `cli.ts`, unchanged, into a new `packages/cli/src/command.ts`. In `cli.ts` add `import { type Command, EXIT_OK, EXIT_USAGE } from "./command.ts";`, `import { themeBuildCommand } from "./theme-build.ts";` and `export { type CliIo, type Command, EXIT_FAILURE, EXIT_OK, EXIT_USAGE } from "./command.ts";`, and make `COMMANDS` `{ "theme build": themeBuildCommand }`. `theme-build.ts` imports `type CliIo`, `type Command` and the `EXIT_*` constants from `./command.ts`, never from `./cli.ts`. Reason: a `cli.ts` <-> `theme-build.ts` value cycle breaks whenever `theme-build.ts` is loaded first: under native Node `cli.ts` throws `Cannot access 'themeBuildCommand' before initialization`, and under vitest `COMMANDS["theme build"]` is silently `undefined` (both reproduced 2026-11-29 with Node 26.13.1 and vitest 5.1.2). This split was typechecked with tsc 7.0.2 against `tsconfig.base.json`.
 7. Fixtures and `tsconfig.build.json` exclude as in Fixtures. The fixtures typecheck through `packages/cli/tsconfig.json`'s `@jplimack/styles/create-theme` path (T-0430).
 8. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, and `tar -tzf dist/jplimack-styles-cli-*.tgz | grep -c fixtures` prints `0`, `make lint` (unsandboxed).
 9. Manual check: `make build && bin/node-v26.13.1-*/bin/node packages/cli/dist/bin.js theme build packages/cli/src/fixtures/theme-options.ts --out "$TMPDIR/acme.css" && head -1 "$TMPDIR/acme.css"` prints `.jp-theme-acme,`.

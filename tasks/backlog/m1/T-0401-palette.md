@@ -8,16 +8,16 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0050
+decomposed_from: ""
 implements: []
 depends_on: [T-0400]
 awaits: []
 lanes: []
-touches: [packages/styles/src/components/palette]
+touches: [packages/styles/src/components/palette, packages/styles/src/components/index.generated.ts, packages/styles/src/styles.generated.css, packages/styles/manifest.generated.json, packages/styles/llms.generated.txt]
 reuses: [T-0400]
 profile: ""
 relates_to: []
-derived_from: "tasks/backlog/m1/T-0050-brand-components.md — Palette; replaces .g-ramp__steps and the brand colour table in apps/gallery/src/pages/brand-pages.tsx"
+derived_from: "E-006 brand components — Palette; replaces .g-ramp__steps and the brand colour table in apps/gallery/src/pages/brand-pages.tsx"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -70,6 +70,17 @@ None.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flight 2026-11-29 against the tree after wave 1: `ColorSwatch` (T-0400, done) takes `color`,
+`name`, `code`, `values: ReadonlyArray<{ label; value }>` and `size: "card" | "compact"`, and renders
+`.jp-color-swatch` with the name in `.jp-color-swatch__name`; the scaffold renders
+`<div className="jp-${slug}" data-size={size}>`, so AC1 to AC3 fail as stated; no export named
+`Palette` exists yet; the four `resolved` hex pairs in step 6 match `tokens.generated.json`;
+`--jp-accent-0` to `--jp-accent-950`, `--jp-chart-1` to `--jp-chart-8` and `--jp-space-1/4/6/16/24/32`
+exist (`--jp-space-32` + `--jp-space-24` = 14rem, `--jp-space-16` = 4rem). `make generate` after the
+scaffold rewrites the four generated files now listed in `touches`. `palette.tsx` and the three
+examples typecheck against `tsconfig.base.json`.
+
 ## Build notes
 1. Read: the component contract (`.claude/skills/new-component/references/contract.md`), `packages/styles/src/components/color-swatch/*` (T-0400), `packages/styles/src/components/aspect-ratio/aspect-ratio.tsx`.
 2. `make -o node_modules/.install-stamp new-component NAME=palette CATEGORY=brand`. Run every make target in these notes with `-o node_modules/.install-stamp`: dependencies are already installed and the sandbox blocks the install step.
@@ -82,7 +93,8 @@ All Definition of Ready items hold.
      /** Accessible name of the list, e.g. "Brand colours". */
      label: string;
      /**
-      * `cards` lays swatches in a responsive grid; `ramp` packs compact swatches into equal steps on one line.
+      * `cards` lays swatches in a responsive grid; `ramp` packs compact swatches into equal steps
+      * on one line.
       * @default "cards"
       */
      layout?: "cards" | "ramp";
@@ -90,11 +102,26 @@ All Definition of Ready items hold.
 
    /** A named list of colour swatches. */
    export const Palette = forwardRef<HTMLDivElement, PaletteProps>(function Palette(
-     { label, layout = "cards", className, children, ...rest }, ref) {
+     { label, layout = "cards", className, children, ...rest },
+     ref,
+   ) {
      return (
-       <div ref={ref} role="list" aria-label={label} className={cx("jp-palette", className)} data-layout={layout} {...rest}>
+       <div
+         ref={ref}
+         role="list"
+         aria-label={label}
+         className={cx("jp-palette", className)}
+         data-layout={layout}
+         {...rest}
+       >
          {Children.toArray(children).map((child) => (
-           <div key={isValidElement(child) ? child.key : String(child)} role="listitem" className="jp-palette__item">{child}</div>
+           <div
+             key={isValidElement(child) ? child.key : String(child)}
+             role="listitem"
+             className="jp-palette__item"
+           >
+             {child}
+           </div>
          ))}
        </div>
      );

@@ -11,7 +11,7 @@ part_of: E-002
 decomposed_from: ""
 implements: []
 depends_on: [T-0006]
-awaits: [D-010]
+awaits: []
 lanes: []
 touches: [packages/styles/src/internal/define.ts, packages/styles/src/internal/define.test.ts, tools/stylesheets.test.ts, tools/entries.ts, tools/css-build.ts, tools/pack-check.ts, packages/styles/package.json, Makefile, packages/styles/src/charts.generated.css, packages/styles/src/marketing.generated.css, docs/adr/ADR-0003-private-single-package-with-entry-points.md]
 reuses: []
@@ -133,9 +133,21 @@ None: a UI library emits none.
 `packages/styles/manifest.generated.json` (exists; carries `entry` and `category`).
 
 ## Readiness
-Awaits D-010, which is answered A (2026-11-29): this task is as written. Under B it is cancelled (one budget-raise task
-replaces T-0210 to T-0212). Under C it keeps only the charts sheet: drop AC3, the marketing exports and
-the marketing budgets, and `stylesheetFor` returns `"charts"` or `"styles"` only.
+All Definition of Ready items hold.
+
+## Readiness notes
+- Awaits D-010, which is answered A (2026-11-29): this task is as written. Under B it would be
+  cancelled (one budget-raise task replaces T-0210 to T-0212). Under C it would keep only the charts
+  sheet: drop AC3, the marketing exports and the marketing budgets, and `stylesheetFor` returns
+  `"charts"` or `"styles"` only.
+- Pre-flight 2026-11-29 against the tree after wave 1: the vitest project `tools` exists exactly as
+  quoted in Relies on (T-0006, done); `SIZE_BUDGETS` in `tools/pack-check.ts` holds `styles.css`,
+  `styles.unlayered.css`, `tokens.css` and `llms.generated.txt`; `ATTW_NON_JS_ENTRYPOINTS` already
+  carries `llms.txt` (T-0032, done); the manifest has 13 components with an `entry` (all category
+  `charts`) and 11 marketing components without one; `.jp-hero {` and `.jp-candlestick-chart__host`
+  occur in their component sheets; `define.test.ts` and `tools/stylesheets.test.ts` do not exist yet
+  and no other test file name contains `define` or `stylesheets`. The AC1 and AC2/AC3 test code
+  typechecks against `tsconfig.base.json`.
 
 ## Build notes
 1. Read `tools/entries.ts` (the `css` template and `writeFileSync`), `tools/css-build.ts` (the layered
@@ -144,9 +156,7 @@ the marketing budgets, and `stylesheetFor` returns `"charts"` or `"styles"` only
    the `GENERATED` and `ATTW_NON_JS_ENTRYPOINTS` lists in the `Makefile`, and ADR-0003.
 2. Before changing anything, run `make pack-check` and record the `packages/styles/dist/styles.css`
    gzip figure from its `ok` line in the report: it is the "before" size AC5 compares against. Then
-   confirm T-0006 has landed (`grep -n 'name: "tools"' vitest.config.ts` prints a line; stop and report
-   if it does not), write the two test files; `make test FILTER=define` and
-   `make test FILTER=stylesheets` fail.
+   write the two test files; `make test FILTER=define` and `make test FILTER=stylesheets` fail.
 3. `define.ts`: add `STYLESHEETS`, `Stylesheet`, `stylesheetFor` with a one-line JSDoc: "The published
    stylesheet that carries a component's CSS: chart entries and marketing sections ship apart so apps
    without them do not download their rules." The body is exactly
@@ -162,14 +172,20 @@ the marketing budgets, and `stylesheetFor` returns `"charts"` or `"styles"` only
    ```
    The layer statement is required: a sheet imported before `styles.css` would otherwise declare
    `jp.components` first and put `jp.base` after it, letting the reset override components.
-   Update the header comment's list.
+   In the file's header comment, after the line
+   `*   - src/styles.generated.css           the layered stylesheet entry`, add
+   `*   - src/charts.generated.css           chart-entry components' styles (layered)` and
+   `*   - src/marketing.generated.css        marketing sections' styles (layered)`.
 5. `tools/css-build.ts`: extract the existing layered + unlayered bundling into
    `function bundleSheet(entryFile: string, outName: string): void` (writes `<outName>.css` and
    `<outName>.unlayered.css`, using the same temporary-entry approach and `finally` cleanup), call it
-   for `styles`, `charts` and `marketing`. Behaviour for `styles` must be byte-identical (AC5).
+   for `styles`, `charts` and `marketing` (entry files `styles.generated.css`,
+   `charts.generated.css`, `marketing.generated.css`). Behaviour for `styles` must be byte-identical
+   (AC5). In the header comment, after the `styles.unlayered.css` line, add
+   `*   charts.css, marketing.css  chart-entry and marketing components, each with an .unlayered twin`.
 6. `packages/styles/package.json` exports: add the four subpaths after `./styles.unlayered.css`.
-   `Makefile` (T-0032 edits the same lists in no fixed order, so insert at these anchors and leave
-   every other entry as it is): in `GENERATED`, add the two lines
+   `Makefile` (other tasks edit the same lists, so insert at these anchors and leave every other entry
+   as it is): in `GENERATED`, add the two lines
    `	packages/styles/src/charts.generated.css \` and `	packages/styles/src/marketing.generated.css \`
    directly after `	packages/styles/src/styles.generated.css \`; in `ATTW_NON_JS_ENTRYPOINTS`, insert
    ` charts.css charts.unlayered.css marketing.css marketing.unlayered.css` directly after

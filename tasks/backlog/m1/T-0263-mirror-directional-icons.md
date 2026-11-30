@@ -8,12 +8,12 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-003
-decomposed_from: T-0024
+decomposed_from: ""
 implements: []
-depends_on: [T-0013]
+depends_on: [T-0006, T-0013]
 awaits: []
 lanes: []
-touches: [packages/styles/src/rtl-icons.test.ts, packages/styles/src/components/pagination/pagination.css, packages/styles/src/components/breadcrumbs/breadcrumbs.css, packages/styles/src/components/breadcrumbs/breadcrumbs.tsx, packages/styles/src/components/sidebar/sidebar.css]
+touches: [tools/rtl-icons.test.ts, packages/styles/manifest.generated.json, packages/styles/src/components/pagination/pagination.css, packages/styles/src/components/breadcrumbs/breadcrumbs.css, packages/styles/src/components/breadcrumbs/breadcrumbs.tsx, packages/styles/src/components/sidebar/sidebar.css]
 reuses: []
 profile: ""
 relates_to: [T-0013, T-0262, T-0265]
@@ -44,17 +44,18 @@ In a right-to-left layout, every library chevron that points "back", "forward" o
 - A new component that uses one of these icons: AC1 makes it add a `:dir(rtl)` rule.
 
 ## Tests to write first
-- AC1 — "mirrors directional icons in right-to-left layout" — `packages/styles/src/rtl-icons.test.ts` (new), project `styles` — `expect(foldersMissingRtlRule(sources)).toEqual([])` and `expect(foldersMissingRtlRule(FIXTURE)).toEqual(["x"])` — fails until implemented with `["breadcrumbs", "pagination", "sidebar"]` (after T-0013; before T-0013 `data-table` would also appear, which is why the edge to T-0013 is needed).
-- AC2 — "mirrors each chevron with the scoped rule" — same file — for each of the three `[file, rule]` pairs in AC2, `expect(sources[file]?.replace(/\s+/g, " ")).toContain(rule)` — fails until implemented because none of the three rules exists.
-- AC3 — "documents that the SVG separator is mirrored" — same file — imports `../manifest.generated.json` with `{ type: "json" }` and asserts `expect(separator?.description).toMatch(/An SVG separator is mirrored in right-to-left layouts\.$/)`, where `separator` is the `separator` prop of the part named `Breadcrumbs` of the component with slug `breadcrumbs` — fails until implemented because the description is "What is drawn between items. It is hidden from assistive technology."
+- AC1 — "mirrors directional icons in right-to-left layout" — `tools/rtl-icons.test.ts` (new), vitest project `tools`, run with `make test FILTER=rtl-icons` — `expect(foldersMissingRtlRule(sources)).toEqual([])` and `expect(foldersMissingRtlRule(FIXTURE)).toEqual(["x"])` — fails until the CSS rules are added, with received `["breadcrumbs", "pagination", "sidebar"]` (checked 2026-11-29 after T-0013 landed: `data-table` no longer appears).
+- AC2 — "mirrors each chevron with the scoped rule" — same file — for each `[file, rule]` of `MIRROR_RULES` (the three pairs of AC2), `expect(sources[file]?.replace(/\s+/g, " ")).toContain(rule)` — fails until implemented because none of the three rules exists.
+- AC3 — "documents that the SVG separator is mirrored" — same file — reads `packages/styles/manifest.generated.json` from disk into `MANIFEST` and asserts `expect(separator?.description).toMatch(/An SVG separator is mirrored in right-to-left layouts\.$/)`, where `separator` is the `separator` prop of the part named `Breadcrumbs` of the component with slug `breadcrumbs` — fails until implemented because the description is "What is drawn between items. It is hidden from assistive technology."
 
 ## Provides
-- `packages/styles/src/rtl-icons.test.ts` with module-private `DIRECTIONAL_ICON = /\b(?:ChevronLeftIcon|ChevronRightIcon|ChevronsLeftIcon|ChevronsRightIcon|ArrowRightIcon)\b/`, `RTL_RULE = /:dir\(rtl\)|\[dir="rtl"\]/` and `foldersMissingRtlRule(sources: Record<string, string>): string[]` (keys are `<slug>/<file>` paths, values file contents; returns sorted slugs).
+- `tools/rtl-icons.test.ts` with module-private `DIRECTIONAL_ICON = /\b(?:ChevronLeftIcon|ChevronRightIcon|ChevronsLeftIcon|ChevronsRightIcon|ArrowRightIcon)\b/`, `RTL_RULE = /:dir\(rtl\)|\[dir="rtl"\]/` and `foldersMissingRtlRule(sources: Record<string, string>): string[]` (keys are `<slug>/<file>` paths, values file contents; returns sorted slugs).
 - Mirrored chevrons in Pagination, Breadcrumbs and the SidebarToggle in right-to-left layouts (AC2); DataTable inherits Pagination's after T-0013.
 
 ## Relies on
-- T-0013 — DataTable pages with `Pagination`: `data-table.tsx` no longer imports `ChevronLeftIcon`/`ChevronRightIcon` and the class `jp-data-table__page-buttons` is removed. Not yet a dependency: the edge `T-0263 → T-0013` was proposed in the 2026-11-29 fix pass. Without it AC1 also reports `data-table`.
-- Reads sources with `import.meta.glob(["./components/*/*.tsx", "./components/*/*.css"], { query: "?raw", import: "default", eager: true })`.
+- T-0013 — DataTable pages with `Pagination`: `data-table.tsx` no longer imports `ChevronLeftIcon`/`ChevronRightIcon` (done; without it AC1 would also report `data-table`).
+- The vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`, in `vitest.config.ts` since wave 1). The test lives in `tools/` and reads files with `node:fs`: under vitest an imported `.css?raw` is an empty string (`tasks/lessons.md`, T-0262), and `packages/styles/tsconfig.json` loads no Node types.
+- `COMPONENTS_DIR: string`, `STYLES_DIR: string` and `componentSlugs(): string[]` from `tools/lib.ts`, and `interface Manifest` from `packages/styles/src/internal/define.ts` (exist).
 
 ## Contract
 None: no prop, class, token or CSS variable changes; the Breadcrumbs `separator` JSDoc gains one sentence. Visual change in right-to-left layouts only.
@@ -70,29 +71,99 @@ None: a UI library emits none.
 Inline `FIXTURE` record in the test (AC1 positive control), exactly `{ "x/x.tsx": "import { ChevronRightIcon }", "x/x.css": ".x {}" }`.
 
 ## Readiness
-All Definition of Ready items hold once the edge to T-0013 is added (see Relies on). Exemplar: none finished of the same shape (T-0262 is a sibling raw-CSS guard, not yet built); the glob copies `packages/styles/src/manifest.test.tsx`.
+All Definition of Ready items hold.
+
+## Readiness notes
+- Exemplar: none finished of the same shape. T-0262 (same wave) is a sibling disk-reading CSS guard
+  in `tools/`; the two files share no code.
+- Pre-flight 2026-11-29 against the tree after wave 1: the test was moved from
+  `packages/styles/src/rtl-icons.test.ts` (an `import.meta.glob` of `?raw` CSS, which vitest turns
+  into empty strings, so AC1 and AC2 could never pass) to `tools/rtl-icons.test.ts` reading from disk.
+  A grep of non-example, non-test component `.tsx` files finds directional icons in breadcrumbs,
+  calendar, carousel, lightbox, menu, pagination, sidebar and tree; of those only breadcrumbs,
+  pagination and sidebar lack a `:dir(rtl)`/`[dir="rtl"]` rule. The anchors in step 3 and the
+  `separator` JSDoc exist as quoted; the current manifest description is "What is drawn between
+  items. It is hidden from assistive technology." The step-2 test file typechecks with Node types.
 
 ## Build notes
 1. Read `components/carousel/carousel.css` lines 45-47 (the pattern: `.jp-carousel__nav:dir(rtl) > svg { scale: -1 1; }`), `pagination/pagination.tsx` (`control()` renders the chevron as the child of a Button with class `jp-pagination__control`), `breadcrumbs/breadcrumbs.tsx` (separator inside `span.jp-breadcrumbs__separator`), `sidebar/sidebar.tsx` around line 215 (`SidebarToggle`: an IconButton with class `jp-sidebar__toggle` showing `ChevronsLeftIcon` or `ChevronsRightIcon`).
-2. Write the test first:
+2. Write `tools/rtl-icons.test.ts` first, exactly:
    ```ts
+   import { readdirSync, readFileSync } from "node:fs";
+   import { join } from "node:path";
+   import { describe, expect, it } from "vitest";
+   import type { Manifest } from "../packages/styles/src/internal/define.ts";
+   import { COMPONENTS_DIR, componentSlugs, STYLES_DIR } from "./lib.ts";
+
+   const DIRECTIONAL_ICON =
+     /\b(?:ChevronLeftIcon|ChevronRightIcon|ChevronsLeftIcon|ChevronsRightIcon|ArrowRightIcon)\b/;
+   const RTL_RULE = /:dir\(rtl\)|\[dir="rtl"\]/;
+   const FIXTURE: Record<string, string> = {
+     "x/x.tsx": "import { ChevronRightIcon }",
+     "x/x.css": ".x {}",
+   };
+   const MIRROR_RULES: Array<[file: string, rule: string]> = [
+     ["pagination/pagination.css", ".jp-pagination__control:dir(rtl) svg { scale: -1 1; }"],
+     ["breadcrumbs/breadcrumbs.css", ".jp-breadcrumbs__separator:dir(rtl) > svg { scale: -1 1; }"],
+     ["sidebar/sidebar.css", ".jp-sidebar__toggle:dir(rtl) svg { scale: -1 1; }"],
+   ];
+
+   /** Slugs whose component code draws a horizontal chevron but whose CSS has no right-to-left rule. */
+   function foldersMissingRtlRule(sources: Record<string, string>): string[] {
+     const missing = new Set<string>();
+     for (const [path, text] of Object.entries(sources)) {
+       if (!path.endsWith(".tsx") || !DIRECTIONAL_ICON.test(text)) continue;
+       const slug = path.slice(0, path.indexOf("/"));
+       if (!RTL_RULE.test(sources[`${slug}/${slug}.css`] ?? "")) missing.add(slug);
+     }
+     return [...missing].sort();
+   }
+
+   function isSource(file: string): boolean {
+     if (file.endsWith(".examples.tsx") || file.endsWith(".test.tsx")) return false;
+     return file.endsWith(".tsx") || file.endsWith(".css");
+   }
+
+   // Read from disk: vitest replaces imported CSS, `?raw` included, with an empty string.
    const sources: Record<string, string> = Object.fromEntries(
-     Object.entries(
-       import.meta.glob<string>(["./components/*/*.tsx", "./components/*/*.css"], {
-         query: "?raw",
-         import: "default",
-         eager: true,
-       }),
-     )
-       .filter(([path]) => !path.endsWith(".examples.tsx") && !path.endsWith(".test.tsx"))
-       .map(([path, text]) => [path.replace("./components/", ""), text]),
+     componentSlugs().flatMap((slug) =>
+       readdirSync(join(COMPONENTS_DIR, slug))
+         .filter(isSource)
+         .map((file) => [`${slug}/${file}`, readFileSync(join(COMPONENTS_DIR, slug, file), "utf8")]),
+     ),
    );
+   const MANIFEST = JSON.parse(
+     readFileSync(join(STYLES_DIR, "manifest.generated.json"), "utf8"),
+   ) as Manifest;
+
+   describe("right-to-left icons", () => {
+     it("mirrors directional icons in right-to-left layout", () => {
+       expect(foldersMissingRtlRule(sources)).toEqual([]);
+       expect(foldersMissingRtlRule(FIXTURE)).toEqual(["x"]);
+     });
+
+     it("mirrors each chevron with the scoped rule", () => {
+       for (const [file, rule] of MIRROR_RULES) {
+         expect(sources[file]?.replace(/\s+/g, " ")).toContain(rule);
+       }
+     });
+
+     it("documents that the SVG separator is mirrored", () => {
+       const separator = MANIFEST.components
+         .find((component) => component.slug === "breadcrumbs")
+         ?.partDocs.find((part) => part.name === "Breadcrumbs")
+         ?.props.find((prop) => prop.name === "separator");
+       expect(separator?.description).toMatch(
+         /An SVG separator is mirrored in right-to-left layouts\.$/,
+       );
+     });
+   });
    ```
-   `foldersMissingRtlRule(sources)`: for each key ending in `.tsx` whose value matches `DIRECTIONAL_ICON`, take the slug before the `/`; keep it when `sources[`${slug}/${slug}.css`]` is absent or does not match `RTL_RULE`; return the unique slugs sorted. AC2's file keys are `pagination/pagination.css`, `breadcrumbs/breadcrumbs.css`, `sidebar/sidebar.css`. Run `make test FILTER=rtl-icons` and see the failures listed in Tests to write first.
-3. Add each rule after the last existing rule for the same class in its file (pagination after `.jp-pagination .jp-pagination__control`, breadcrumbs after `.jp-breadcrumbs__separator`, sidebar after the last `.jp-sidebar__toggle` rule), written over three lines as Biome formats CSS:
+   Run `make test FILTER=rtl-icons` and see the three failures listed in Tests to write first.
+3. Add each rule after the last existing rule for the same class in its file (pagination after the rule that starts `.jp-pagination .jp-pagination__control {` at line 18, breadcrumbs after `.jp-breadcrumbs__separator`, sidebar after the rule whose selector list ends `.jp-sidebar__toggle:focus-visible` and whose body is `outline: var(--jp-ring-width) solid var(--jp-color-ring); outline-offset: -2px;`, about line 153), written over three lines as Biome formats CSS:
    - `pagination.css`: `.jp-pagination__control:dir(rtl) svg { scale: -1 1; }`
    - `breadcrumbs.css`: `.jp-breadcrumbs__separator:dir(rtl) > svg { scale: -1 1; }`
    - `sidebar.css`: `.jp-sidebar__toggle:dir(rtl) svg { scale: -1 1; }`
 4. In `breadcrumbs.tsx`, change the `separator` JSDoc's first line to "What is drawn between items. It is hidden from assistive technology. An SVG separator is mirrored in right-to-left layouts." (keep `@default <ChevronRightIcon />` on its own line), then `make generate`.
 5. Browser check: `make gallery`, once with the top-bar theme toggle on light and once on dark, on http://localhost:5173/#/components/pagination, `#/components/breadcrumbs` and `#/components/sidebar`. Left to right: Previous points left, Next right, breadcrumb chevrons right, the expanded sidebar toggle's double chevron left — as before. Then in DevTools set `dir="rtl"` on each example's `.g-preview` element: Previous points right, Next left, First/Last double chevrons outward (right/left), breadcrumb chevrons left, the expanded sidebar toggle's double chevron right.
-6. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`.
+6. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`, then `make lint`, which needs an unsandboxed run; if that run is not approved, report lint as not run.

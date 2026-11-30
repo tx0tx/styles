@@ -8,16 +8,16 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-003
-decomposed_from: T-0020
+decomposed_from: ""
 implements: []
-depends_on: [T-0021, T-0023]
+depends_on: [T-0021, T-0023, T-0311]
 awaits: []
 lanes: []
 touches: [packages/styles/src/components/tooltip/tooltip.test.tsx, packages/styles/src/components/hover-card/hover-card.test.tsx, packages/styles/src/components/context-menu/context-menu.test.tsx, packages/styles/src/components/toast/toast.test.tsx, packages/styles/src/components/command-palette/command-palette.test.tsx, packages/styles/src/components/lightbox/lightbox.test.tsx]
 reuses: []
 profile: ""
 relates_to: [T-0251]
-derived_from: "E-003 proven-when: axe suites pass including open popups; the decomposed draft named in decomposed_from"
+derived_from: "E-003 proven-when: axe suites pass including open popups"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -44,7 +44,7 @@ Every example of a popup that opens on focus, hover, right-click or a plain butt
 
 ## Tests to write first
 Write the AC1 positive control first. The per-example tests (AC1 to AC5) are regression guards: the grooming probe found no violations on 2026-11-29, so once each exists it passes at once; what each guards against is its axe assertion turning non-empty. The positive control is what proves the shared observer (`axeViolations(document.body)`) reaches portalled popups.
-- AC1 (positive control) — "axe sees an open tooltip's content" — `packages/styles/src/components/tooltip/tooltip.test.tsx`, vitest project `styles` — asserts `expect((await axeViolations(document.body)).some((v) => v.startsWith("image-alt:"))).toBe(true)` — fails before T-0021 lands because `findByRole("tooltip")` finds nothing (no `role="tooltip"`), and would fail if `document.body` did not include the portal.
+- AC1 (positive control) — "axe sees an open tooltip's content" — `packages/styles/src/components/tooltip/tooltip.test.tsx`, vitest project `styles` — asserts `expect((await axeViolations(document.body)).some((v) => v.startsWith("image-alt:"))).toBe(true)` — a new test; T-0021 (done) already gives the popup `role="tooltip"`, so it passes once written. Prove it can fail before moving on: temporarily add `alt=""` to the fixture's `<img>`, run `make test FILTER=tooltip`, see this test fail (`expected false to be true`: no `image-alt:` entry), then remove the `alt` again. It would also fail if `document.body` did not include the portal.
 - AC1 — `it.each(EXAMPLES)("example %s passes axe with its tooltip open", …)` — same file — asserts `expect(await axeViolations(document.body)).toEqual([])` — fails until written because the test does not exist (regression guard).
 - AC2 — `it.each(EXAMPLES)("example %s passes axe with its preview open", …)` — `hover-card.test.tsx` — asserts `expect(await axeViolations(document.body)).toEqual([])` — regression guard, as above.
 - AC3 — `it.each(EXAMPLES)("example %s passes axe with its menu open", …)` — `context-menu.test.tsx` — asserts `expect(await axeViolations(document.body)).toEqual([])` — regression guard, as above.
@@ -75,6 +75,16 @@ None: the tests import the existing example modules (`import * as examples from 
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flight 2026-11-29 against the tree after wave 1: example counts are Tooltip 3, HoverCard 3,
+ContextMenu 3, Toast 5, CommandPalette 4, Lightbox 3 (`Basic`, `Looping`, `Controlled`); every
+ContextMenu example's trigger text starts with "Right-click"; Lightbox `Controlled` renders
+`Open at photo {index + 1}` with `index` 2, so its accessible name is "Open at photo 3"; the first
+button of each Toast and CommandPalette example is a plain `Button` with no `aria-haspopup`, so
+T-0251's pass does not open it; `tooltip.tsx` renders `role="tooltip"` (T-0021, done);
+`command-palette.test.tsx` has no local observer stubs left (T-0023, done). The HoverCard block and
+the Tooltip control typecheck against `tsconfig.base.json`.
+
 ## Build notes
 1. Read each test file listed in `touches` first and keep its existing imports, helpers and tests. Read `tools/axe.ts`.
 2. In each of the five per-module files (tooltip, hover-card, context-menu, toast, command-palette) add these imports, merging names into imports that already exist (for example add `waitFor` or `screen` to the existing `@testing-library/react` import) and keeping imports sorted:
@@ -87,7 +97,7 @@ All Definition of Ready items hold.
    // Examples keep their own open delays (HoverCard up to 600 ms), so allow longer than the default wait.
    const OPEN_TIMEOUT_MS = 3000;
    ```
-   `toast.test.tsx` already imports `type ReactNode` from `"react"`: add `ComponentType` to that line as `import type { ComponentType, ReactNode } from "react";`.
+   `toast.test.tsx` already imports `type ReactNode` from `"react"`: make that line `import type { ComponentType, ReactNode } from "react";`. `command-palette.test.tsx` already imports `useState` from `"react"`: make that line `import { type ComponentType, useState } from "react";` instead of adding a second `react` import. `tooltip.test.tsx`, `hover-card.test.tsx` and `context-menu.test.tsx` import nothing from `"react"`, so they take the `import type { ComponentType } from "react";` line as written.
 3. Add one `it.each` per file, inside a new `describe("<Name> examples", …)` block. HoverCard, in full:
    ```tsx
    describe("HoverCard examples", () => {

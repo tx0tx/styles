@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-006
-decomposed_from: T-0052
+decomposed_from: ""
 implements: []
 depends_on: [T-0006]
 awaits: []
@@ -17,7 +17,7 @@ touches: [tools/zip.ts, tools/zip.test.ts]
 reuses: [T-0006]
 profile: ""
 relates_to: []
-derived_from: "Brand-asset plan item 'an asset zip' (decomposed parent T-0052, removed after its split into T-0420 to T-0427), with no new dependency (Node 24's zlib has deflateRawSync and crc32)"
+derived_from: "E-006 (Complete brand book and assets): the brand-asset plan item 'an asset zip', with no new dependency (Node 24's zlib has deflateRawSync and crc32)"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "haiku" }
@@ -50,7 +50,7 @@ A build tool can pack a list of named files into a standard, reproducible zip ar
 - `tools/zip.ts`: `export interface ZipEntry { name: string; data: string | Uint8Array }` and `export function zip(entries: readonly ZipEntry[]): Buffer` — deflate-compressed, deterministic (AC2), rejects duplicate or unsafe names (AC3).
 
 ## Relies on
-- T-0006 — the vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`, top level only so `tools/e2e/` stays out of `make test`). T-0006 is the only owner and lands first (`depends_on`); this task reuses the project and does not edit `vitest.config.ts` (Build notes 2).
+- T-0006 — the vitest project `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`, top level only so `tools/e2e/` stays out of `make test`). T-0006 (done) added it; this task reuses the project and does not edit `vitest.config.ts` (Build notes 2).
 
 Uses `deflateRawSync` and `crc32` from `node:zlib` (Node ≥ 22.2; the repo requires ≥ 24).
 
@@ -68,11 +68,14 @@ None: a UI library emits none.
 Inline strings and bytes; `unzip` from the OS (present on macOS and on the Ubuntu CI image).
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: `tools/lib.ts` for style; the first pure `tools/*.ts` binary-format writer, which T-0427's `tools/ico.ts` copies.
+All Definition of Ready items hold.
+
+## Readiness notes
+Exemplar: `tools/lib.ts` for style and T-0006's `tools/entry-size.ts` with `tools/entry-size.test.ts` for a `tools/*.ts` module with its test; this is the first pure `tools/*.ts` binary-format writer, which T-0427's `tools/ico.ts` copies. The Build notes 3 layout was prototyped on 2026-11-29 (tsc 7.0.2 with `tsconfig.base.json`, pinned Node 26.13.1): `unzip -p` reads both text entries back, `unzip -t` reports no errors, every central header has bit 11 set, two runs are byte-identical, and `zip([])` is 22 bytes starting `0x06054b50`.
 
 ## Build notes
 1. Read `tools/lib.ts` (style of tools), `vitest.config.ts`.
-2. `vitest.config.ts`: do not edit it. T-0006 (a dependency of this task) adds the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`; confirm it is present with `grep -n 'name: "tools"' vitest.config.ts`, and stop and report if it is not.
+2. `vitest.config.ts`: do not edit it. It already has the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }` (added by T-0006, done).
 3. `tools/zip.ts` — write the PKWARE format by hand, little-endian, with named constants:
    - `LOCAL_HEADER_SIGNATURE = 0x04034b50`, `CENTRAL_HEADER_SIGNATURE = 0x02014b50`, `END_SIGNATURE = 0x06054b50`, `VERSION = 20`, `UTF8_FLAG = 0x0800`, `DEFLATE = 8`, `DOS_TIME = 0`, `DOS_DATE = (0 << 9) | (1 << 5) | 1` (1980-01-01).
    - For each entry: `bytes = typeof data === "string" ? Buffer.from(data, "utf8") : Buffer.from(data)`; `compressed = deflateRawSync(bytes)`; `crc = crc32(bytes)`; name bytes UTF-8.
@@ -81,5 +84,6 @@ All Definition of Ready items hold. Exemplar: `tools/lib.ts` for style; the firs
    - End record (22 bytes): signature, disk 0, disk with CD 0, entries on disk, total entries, CD size, CD offset, comment length 0.
    - Validation first (AC3), before any bytes are built: keep a `Set<string>` of names; reject when `name === ""`, `name.startsWith("/")`, `name.includes("\\")`, `name.split("/").includes("..")`, or the set already has it.
    - Zero entries (AC4): the loop writes nothing and only the 22-byte end record remains.
-4. `tools/zip.test.ts`: `import { execFileSync } from "node:child_process";`, `import { mkdtempSync, rmSync, writeFileSync } from "node:fs";`, `import { tmpdir } from "node:os";`, `import { join } from "node:path";`, `import { afterEach, describe, expect, it } from "vitest";`, `import { zip, type ZipEntry } from "./zip.ts";`. Write archives with `mkdtempSync(join(tmpdir(), "zip-"))` and `writeFileSync`; read back with `execFileSync("unzip", ["-p", file, "a.txt"], { encoding: "utf8" })`. Clean up with `rmSync(dir, { recursive: true })` in `afterEach`.
+   - Byte offsets (write with `Buffer.alloc(n)` and `writeUInt16LE`/`writeUInt32LE`): local header: signature 0 (u32), version 4, flags 6, method 8, time 10, date 12, crc 14 (u32), compressed size 18 (u32), uncompressed size 22 (u32), name length 26, extra length 28. Central header: signature 0 (u32), version made by 4, version needed 6, flags 8, method 10, time 12, date 14, crc 16 (u32), compressed size 20 (u32), uncompressed size 24 (u32), name length 28, extra 30, comment 32, disk 34, internal attrs 36, external attrs 38 (u32), local header offset 42 (u32). End record: signature 0 (u32), disk 4, disk with CD 6, entries on disk 8, total entries 10, CD size 12 (u32), CD offset 16 (u32), comment length 20. Unlisted widths are u16. A local header offset is the running total of `30 + name bytes + compressed bytes` of the entries before it.
+4. `tools/zip.test.ts`: `import { execFileSync } from "node:child_process";`, `import { mkdtempSync, rmSync, writeFileSync } from "node:fs";`, `import { tmpdir } from "node:os";`, `import { join } from "node:path";`, `import { afterEach, describe, expect, it } from "vitest";`, `import { zip, type ZipEntry } from "./zip.ts";`. Write archives with `mkdtempSync(join(tmpdir(), "zip-"))` and `writeFileSync`; read back with `execFileSync("unzip", ["-p", file, "a.txt"], { encoding: "utf8" })`. Clean up with `rmSync(dir, { recursive: true })` in `afterEach`. Declare AC1's entries once at the top of the file as `const entries: ZipEntry[] = [{ name: "a.txt", data: "hello" }, { name: "dir/b.svg", data: "<svg/>" }, { name: "é.txt", data: new Uint8Array([1, 2, 3]) }];` so the `ZipEntry` import is used (Biome rejects an unused import).
 5. Gates: `make typecheck` (tools/tsconfig.json covers `tools/`), `make test` (now runs the `tools` project), `make lint` (unsandboxed).

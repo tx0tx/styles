@@ -71,10 +71,19 @@ None: a UI library emits none.
 Inline CSS string in the test (AC1); the real component stylesheets (AC2, AC3).
 
 ## Readiness
-All Definition of Ready items hold. Exemplar: none of the same shape (first static CSS guard).
+All Definition of Ready items hold.
+
+## Readiness notes
+- Exemplar: none of the same shape (first static CSS guard).
+- Pre-flight 2026-11-29 against the tree after wave 1 (which added six brand components and changed
+  Carousel): the step-2 parser, run with the pinned Node over every current component stylesheet,
+  still finds exactly the 21 declarations of step 4 plus AC2's three, and returns AC1's three entries
+  for the fixture. `.jp-dialog__close` (dialog.css line 114) has `right: var(--jp-space-4);` and the
+  vertical underline indicator rule (tabs.css line 96) has `right: 0;` and `left: auto;`. The `tools`
+  vitest project exists (T-0006, done). The test file skeleton typechecks with Node types.
 
 ## Build notes
-1. Read `tools/lib.ts` (`COMPONENTS_DIR`, `componentSlugs`), `components/dialog/dialog.css` (`.jp-dialog__close`, about line 114), `components/tabs/tabs.css` (lines 86-112), and the contract rule 18. Confirm T-0006 has landed: `grep -n 'name: "tools"' vitest.config.ts` prints a line; stop and report if it does not.
+1. Read `tools/lib.ts` (`COMPONENTS_DIR`, `componentSlugs`), `components/dialog/dialog.css` (`.jp-dialog__close`, about line 114), `components/tabs/tabs.css` (lines 86-112), and the contract rule 18.
 2. Write `tools/logical-properties.test.ts` first, in this order (the constants and functions come before the module-level `css` and `found`, which call them at import time):
    ```ts
    import { readFileSync } from "node:fs";
@@ -159,14 +168,135 @@ All Definition of Ready items hold. Exemplar: none of the same shape (first stat
      physicalDeclarations(text).map((declaration) => ({ file, ...declaration })),
    );
    ```
-   then `PHYSICAL_BY_DESIGN` (step 4), `FIXTURE` (the AC1 CSS string verbatim), `NOPE`, and one `describe("component stylesheets", …)` holding the four tests above. To see the tests fail first, write the four tests and the `css`/`found` lines with `physicalDeclarations` and `staleEntries` stubbed as `function physicalDeclarations(_css: string): Declaration[] { return []; }` and `function staleEntries(entries: PhysicalByDesign[], _found: Array<Declaration & { file: string }>): PhysicalByDesign[] { return entries; }`; run `make test FILTER=logical-properties` and see AC1 and AC3 fail on the stubs and AC4 fail on `right`/`left` (AC2 passes on the empty stub; it fails once the real parser is in, step 3). (This code was typechecked with `tools/tsconfig.json`'s settings and run on 2026-11-29: it finds exactly the 21 declarations listed in step 4.)
+   then `PHYSICAL_BY_DESIGN` exactly as written out in step 4, `const FIXTURE = ".a { margin-left: 1px; padding-inline: 0; text-align: left } @media (min-width: 1px) { .b { right: 0; text-align: start } }";`, `const NOPE: PhysicalByDesign = { file: "tabs/tabs.css", selector: ".nope", property: "left", reason: "control" };`, and one `describe("component stylesheets", …)` holding the four tests above. In the AC2 test, `const unlisted = found.filter((item) => !PHYSICAL_BY_DESIGN.some((entry) => entry.file === item.file && entry.selector === item.selector && entry.property === item.property));` (formatted over several lines as Biome would). In the AC4 test, `css["dialog/dialog.css"]` and `css["tabs/tabs.css"]` are the keys of the module-level `css` record. To see the tests fail first, write the four tests and the `css`/`found` lines with `physicalDeclarations` and `staleEntries` stubbed as `function physicalDeclarations(_css: string): Declaration[] { return []; }` and `function staleEntries(entries: PhysicalByDesign[], _found: Array<Declaration & { file: string }>): PhysicalByDesign[] { return entries; }`; run `make test FILTER=logical-properties` and see AC1 and AC3 fail on the stubs and AC4 fail on `right`/`left` (AC2 passes on the empty stub; it fails once the real parser is in, step 3). (This code was typechecked with `tools/tsconfig.json`'s settings and run on 2026-11-29: it finds exactly the 21 declarations listed in step 4.)
 3. Replace the two stubs with the real `physicalDeclarations` and `staleEntries` above, and run `make test FILTER=logical-properties` again: AC1 passes, AC2 fails with exactly the three entries in its test line.
 4. `PHYSICAL_BY_DESIGN` entries (selector text exactly as written in the file, whitespace collapsed), each with its reason:
    - `tabs/tabs.css`: `.jp-tabs[data-variant="underline"] .jp-tabs__indicator` `left`, and `.jp-tabs[data-variant="pills"] .jp-tabs__indicator` `left` — "Base UI's --active-tab-left is an offset from the physical left edge, in both directions".
    - `drawer/drawer.css`: `.jp-drawer[data-swipe-direction="left"]` `border-right-width`; `.jp-drawer[data-swipe-direction="right"]` `border-left-width`; `.jp-drawer[data-swipe-direction="up"]` `border-bottom-left-radius` and `border-bottom-right-radius`; `.jp-drawer[data-swipe-direction="down"]` `border-top-left-radius` and `border-top-right-radius` — "swipe direction is already resolved from side and reading direction in drawer.tsx (swipeDirectionFor)".
    - `button/button.css`: `.jp-button__spinner` `border-right-color` — "the gap in a rotating ring; direction does not apply".
    - For each of `tooltip/tooltip.css`, `popover/popover.css`, `hover-card/hover-card.css` with prefix `jp-tooltip`, `jp-popover`, `jp-hover-card`: `.<prefix>__arrow::before` `left` ("centres the arrow; paired with a -50% translate"), `.<prefix>__arrow[data-side="left"]` `right`, `.<prefix>__arrow[data-side="right"]` `left` ("Floating UI's data-side is the physical side").
+   Written out (the reasons as named constants, formatted as Biome would):
+   ```ts
+   const ACTIVE_TAB_OFFSET =
+     "Base UI's --active-tab-left is an offset from the physical left edge, in both directions";
+   const SWIPE_RESOLVED =
+     "swipe direction is already resolved from side and reading direction in drawer.tsx (swipeDirectionFor)";
+   const SPINNER_GAP = "the gap in a rotating ring; direction does not apply";
+   const ARROW_CENTRE = "centres the arrow; paired with a -50% translate";
+   const FLOATING_SIDE = "Floating UI's data-side is the physical side";
+
+   const PHYSICAL_BY_DESIGN: PhysicalByDesign[] = [
+     {
+       file: "button/button.css",
+       selector: ".jp-button__spinner",
+       property: "border-right-color",
+       reason: SPINNER_GAP,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="left"]',
+       property: "border-right-width",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="right"]',
+       property: "border-left-width",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="up"]',
+       property: "border-bottom-left-radius",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="up"]',
+       property: "border-bottom-right-radius",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="down"]',
+       property: "border-top-left-radius",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "drawer/drawer.css",
+       selector: '.jp-drawer[data-swipe-direction="down"]',
+       property: "border-top-right-radius",
+       reason: SWIPE_RESOLVED,
+     },
+     {
+       file: "hover-card/hover-card.css",
+       selector: ".jp-hover-card__arrow::before",
+       property: "left",
+       reason: ARROW_CENTRE,
+     },
+     {
+       file: "hover-card/hover-card.css",
+       selector: '.jp-hover-card__arrow[data-side="left"]',
+       property: "right",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "hover-card/hover-card.css",
+       selector: '.jp-hover-card__arrow[data-side="right"]',
+       property: "left",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "popover/popover.css",
+       selector: ".jp-popover__arrow::before",
+       property: "left",
+       reason: ARROW_CENTRE,
+     },
+     {
+       file: "popover/popover.css",
+       selector: '.jp-popover__arrow[data-side="left"]',
+       property: "right",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "popover/popover.css",
+       selector: '.jp-popover__arrow[data-side="right"]',
+       property: "left",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "tooltip/tooltip.css",
+       selector: ".jp-tooltip__arrow::before",
+       property: "left",
+       reason: ARROW_CENTRE,
+     },
+     {
+       file: "tooltip/tooltip.css",
+       selector: '.jp-tooltip__arrow[data-side="left"]',
+       property: "right",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "tooltip/tooltip.css",
+       selector: '.jp-tooltip__arrow[data-side="right"]',
+       property: "left",
+       reason: FLOATING_SIDE,
+     },
+     {
+       file: "tabs/tabs.css",
+       selector: '.jp-tabs[data-variant="underline"] .jp-tabs__indicator',
+       property: "left",
+       reason: ACTIVE_TAB_OFFSET,
+     },
+     {
+       file: "tabs/tabs.css",
+       selector: '.jp-tabs[data-variant="pills"] .jp-tabs__indicator',
+       property: "left",
+       reason: ACTIVE_TAB_OFFSET,
+     },
+   ];
+   ```
    Run AC2: the only unlisted findings must be the three in AC2's test line (grooming re-ran this exact parser over the stylesheets on 2026-11-29: 21 declarations, the 18 above plus those three). Anything else means a stylesheet changed since grooming: stop and report it rather than adding it to the list.
 5. Fix the two: in `dialog.css` replace `right: var(--jp-space-4);` with `inset-inline-end: var(--jp-space-4);`. In `tabs.css`, in `.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator`, replace `right: 0;` and `left: auto;` with `inset-inline-end: 0;` and `inset-inline-start: auto;` (the more specific vertical rule overrides the base rule's `left: 0` in left-to-right, and in right-to-left both resolve to the left edge).
 6. Browser check: `make gallery`, once with the top-bar theme toggle on light and once on dark. http://localhost:5173/#/components/dialog: open the `Confirmation` example's dialog; the close button (X) sits in the top-right corner, `var(--jp-space-4)` from the top and right edges, as before the change. http://localhost:5173/#/components/tabs, the `Vertical` example (underline variant by default): the 2 px indicator bar sits on the right edge of the tab list, next to the panel, as before. Then in DevTools set `dir="rtl"` on that example's `.g-preview` element (Elements panel, edit attribute) and on `<html>` for the dialog (`document.documentElement.dir = "rtl"` in the console, since the dialog is portalled to `body`): the close button moves to the top-left corner and the tabs indicator to the left edge of the tab list.
-7. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`.
+7. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`, then `make lint`, which needs an unsandboxed run; if that run is not approved, report lint as not run.

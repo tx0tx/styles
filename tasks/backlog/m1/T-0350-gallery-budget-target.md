@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-005
-decomposed_from: T-0042
+decomposed_from: ""
 implements: []
 depends_on: [T-0006]
 awaits: []
@@ -17,7 +17,7 @@ touches: [tools/initial-assets.ts, tools/initial-assets.test.ts, tools/gallery-b
 reuses: [T-0006]
 profile: ""
 relates_to: [T-0006, T-0212]
-derived_from: "tasks/backlog/m1/T-0042-gallery-code-split.md (draft): 'add that budget check as a make target'"
+derived_from: "E-005 (Docs never drift): the gallery code-split plan (T-0351, T-0352, T-0353) needs its first-load budget checked by a make target"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "haiku" }
@@ -77,7 +77,7 @@ All in `tools/initial-assets.test.ts`, vitest project `tools`, run with `make te
 None: build tooling only; no package export, prop, token or CSS variable changes.
 
 ## Measurement
-- Benchmark: gallery first load, fixture `apps/gallery/dist` from `make gallery-build`. Measured 2026-11-29 from the existing build with `gzip -c <file> | wc -c`: one script `index-*.js` 878_063 bytes gzipped, one stylesheet 43_657 bytes gzipped. Starting budgets by the ratchet rule (Build notes 7): `initialJs: 890_000`, `initialCss: 60_000` — provisional (D-025). Build notes 8 re-measures with `make gallery-budget` and applies the rule to the printed figures.
+- Benchmark: gallery first load, fixture `apps/gallery/dist` from `make gallery-build`. Measured 2026-11-29 on the wave 1 build (commit aae85e8) with `node:zlib` `gzipSync`, the same measure the tool uses: `cd apps/gallery/dist/assets && ../../../../bin/node-v26.13.1-*/bin/node -e 'const { gzipSync } = require("node:zlib"); const fs = require("node:fs"); for (const f of fs.readdirSync(".").filter((f) => /\.(js|css)$/.test(f))) console.log(f, gzipSync(fs.readFileSync(f)).length)'` printed one script `index-*.js` 889_987 bytes and one stylesheet `index-*.css` 44_580 bytes (`gzip -c` gives slightly different figures; do not use it). Starting budgets by the ratchet rule (Build notes 7): `initialJs: 900_000`, `initialCss: 60_000` — provisional (D-025). Build notes 8 re-measures with `make gallery-budget` and applies the rule to the printed figures.
 - Eval gate: None: not a retrieval or agent feature.
 
 ## Telemetry
@@ -87,17 +87,20 @@ None: a build check emits none.
 Inline strings in `tools/initial-assets.test.ts`: a minimal `index.html` per test and a `Map` of fake asset texts (use repeated text such as `"x".repeat(5000)` so gzip sizes are deterministic; compute expected sizes in the test with `gzipSync`, never hard-code them).
 
 ## Readiness
-All Definition of Ready items hold. The budget figure is provisional (D-025, which blocks nothing).
+All Definition of Ready items hold.
+
+## Readiness notes
+The budget figure is provisional (D-025, which blocks nothing).
 
 ## Build notes
 1. Read `tools/pack-check.ts` (the budget pattern: `gzipSync`, `ok`/`over` lines via `status.padEnd(4)`, `error:` lines, `process.exit(1)`) and `tools/lib.ts` (`ROOT`). Copy that style.
-2. `vitest.config.ts`: do not edit it. T-0006 (a dependency of this task) adds the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`; confirm it is present with `grep -n 'name: "tools"' vitest.config.ts`, and stop and report if it is not.
+2. `vitest.config.ts`: do not edit it. It already has the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }` (added by T-0006, done).
 3. Write `tools/initial-assets.test.ts` first (`import { gzipSync } from "node:zlib";`, `import { describe, expect, it } from "vitest";`, relative import `./initial-assets.ts`). Then `tools/initial-assets.ts` with these regexes over tags: `/<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g`, `/<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g`, `/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g`. Skip URLs matching `/^https?:/`; strip a leading `./`; scripts are the module script(s) first, then preloads; de-duplicate keeping first appearance. Read capture groups as `match[1] ?? ""` (`noUncheckedIndexedAccess`).
 4. `checkGallery`, in this order: (a) no initial script → problem `no initial script found in index.html`; (b) each initial asset absent from `assets` → `index.html references <path> but it was not built` (size 0); (c) JS total vs `initialJs` → line `${status.padEnd(4)} initial JavaScript: ${total} / ${budget} bytes gzipped` (`status` is `ok` or `over`) and, when over, problem `initial JavaScript is ${total} bytes gzipped, over its ${budget}-byte budget`; (d) the same for CSS with the words `initial CSS`; (e) each `lazyChunks` prefix: no matching key → `lazy chunk <p> was not emitted`; a matching key among the initial scripts → `<p> loads on first paint but must load on demand`; (f) each `forbiddenInInitial` marker found in any initial script's text → `initial JavaScript contains "<marker>"`.
 5. Lazy-chunk match: a key matches prefix `p` when it matches `new RegExp(`^assets/${escapeRegExp(p)}-[A-Za-z0-9_-]+\\.js$`)`, where `const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");` (`.` occurs in names like `button.examples`).
 6. `tools/gallery-budget.ts`: `const DIST = join(ROOT, "apps/gallery/dist")`; read `index.html` and every file in `join(DIST, "assets")` ending `.js` or `.css` into the map under the key `assets/<file name>`; call `checkGallery(html, assets, GALLERY_RULES)`; print each `lines` entry with `console.log`; print each problem as `error: <problem>` with `console.error`; `process.exit(1)` if any problem, else print `gallery-budget: first load is within budget`.
-7. Ratchet rule (used here and by every later task that changes the first load): take the measured gzip bytes printed by `make gallery-budget`, round up to the next multiple of 10_000, add 10_000. Example: 878_063 → 880_000 → 890_000.
-8. Start with `initialJs: 890_000` and `initialCss: 60_000`, run `make gallery-budget`, apply the ratchet rule to the two printed measurements, write the results into `GALLERY_RULES`, and quote both measurements in the report.
+7. Ratchet rule (used here and by every later task that changes the first load): take the measured gzip bytes printed by `make gallery-budget`, round up to the next multiple of 10_000, add 10_000. Example: 889_987 → 890_000 → 900_000; an exact multiple such as 890_000 stays 890_000 and becomes 900_000.
+8. Start with `initialJs: 900_000` and `initialCss: 60_000`, run `make gallery-budget`, apply the ratchet rule to the two printed measurements, write the results into `GALLERY_RULES`, run `make gallery-budget` again (it must exit 0), and quote both measurements in the report. The `ok`/`over` lines print before any `error:` line, so the measurements are readable even from a failing run.
 9. Makefile, under `##@ Quality` after `backlog-plan`:
    ```make
    .PHONY: gallery-budget

@@ -11,7 +11,7 @@ part_of: E-002
 decomposed_from: T-0037
 implements: []
 depends_on: [T-0201, T-0210, T-0211]
-awaits: [D-010]
+awaits: []
 lanes: []
 touches: [tools/entries.ts, packages/styles/src/styles.generated.css, packages/styles/src/stylesheets.test.ts, apps/gallery/src/main.tsx, apps/gallery/vite.config.ts, packages/mcp/src/guide.ts, packages/mcp/src/guide.test.ts, AGENTS.md]
 reuses: [T-0210, T-0201]

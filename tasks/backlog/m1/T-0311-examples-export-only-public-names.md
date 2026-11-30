@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-004
-decomposed_from: T-0014
+decomposed_from: ""
 implements: []
 depends_on: [T-0310]
 awaits: []
@@ -17,7 +17,7 @@ touches: [tools/manifest.ts, packages/styles/src/components, packages/styles/src
 reuses: [T-0310]
 profile: ""
 relates_to: [T-0314]
-derived_from: "Found while grooming T-0014: 13 examples import internal icons, and the manifest publishes them as imports from @jplimack/styles"
+derived_from: "Found while grooming the lucide icon guidance (T-0310): 13 examples import internal icons, and the manifest publishes them as imports from @jplimack/styles"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -37,7 +37,7 @@ An agent that copies any component example from `styles_get_component` gets impo
 
 ## Cases not decided here
 - Hooks and helpers exported from the main entry but not listed as parts (for example `useMediaQuery` in the AppShell example) — allowed, because the check is against the entry point's real exports, not `meta.parts`.
-- A lucide name in the Build notes table that the pinned version does not export — `make typecheck` fails on the import and the builder stops and reports it (Build notes 3); every internal icon in use has a row in the table.
+- A lucide name the pinned version does not export: none. All 24 names in the Build notes table were checked against `packages/styles/node_modules/lucide-react/dist/lucide-react.d.ts` (lucide-react 1.81.0) on 2026-11-29, and every internal icon in use has a row in the table.
 
 ## Tests to write first
 Write the AC1 guard first and see it fail on the current examples.
@@ -118,7 +118,7 @@ All Definition of Ready items hold.
    }
    ```
    Run `bin/node-v26.13.1-*/bin/node tools/manifest.ts` and confirm AC1's positive-control line before step 3.
-3. Convert each example: replace the `../../internal/icons.tsx` import with an import from `"lucide-react"`, placed directly after the `from "react"` import line in the six files that have one (`app-shell`, `command-palette`, `sidebar`, `toggle`, `toggle-group`, `tree`) and as the first line in the other seven (Biome sorts bare specifiers before relative ones); rename usages per this table, and write every usage as `<XIcon size="1em" aria-hidden />` (keep any props already passed):
+3. Convert each example: replace the `../../internal/icons.tsx` import with an import from `"lucide-react"`, placed as the first line of the file in all 13 (Biome sorts `lucide-react` before `react` and both before relative paths, exactly as `button.examples.tsx` already does: `import { ArrowRightIcon, SaveIcon } from "lucide-react";` then `import { useState } from "react";`); rename usages per this table, and write every usage as `<XIcon size="1em" aria-hidden />` (keep any props already passed):
    | internal | lucide-react |
    |---|---|
    | ArrowRightIcon | ArrowRightIcon |
@@ -145,8 +145,8 @@ All Definition of Ready items hold.
    | SunIcon | SunIcon |
    | TrashIcon | Trash2Icon |
    | UnderlineIcon | UnderlineIcon |
-   These 24 names are every internal icon the 13 files import (two of them, `command-palette` and `feature-grid`, use a multi-line `import {` block). If `make typecheck` reports that one of these lucide names is not exported by the pinned version, stop and report the name; do not pick a substitute.
+   These 24 names are every internal icon the 13 files import (two of them, `command-palette` and `feature-grid`, use a multi-line `import {` block). Every lucide name in the right column is exported by the pinned lucide-react 1.81.0 (checked).
    Do not use `import { X as Y }`: the generator's import parser splits on commas and would publish `X as Y` as a name.
-4. `.claude/skills/new-component/references/contract.md` rule 15 tells component builders to import examples' icons from `internal/icons.tsx`. Change it to: "In `*.examples.tsx`, use lucide-react icons (`import { PlusIcon } from "lucide-react"`, written `<PlusIcon size="1em" aria-hidden />`). Inside a component's own code, use `internal/icons.tsx`; for a missing icon there, add it in the same style (24x24 viewBox, `currentColor`, `aria-hidden`)." The command sandbox denies writes under `.claude/skills`; make this edit with an approved unsandboxed write. If that write is refused, leave the file unchanged, finish the rest of the task, and report the exact replacement text for the owner to apply.
-5. Browser check: `make gallery`, then with the gallery's scheme switch on light and then on dark open http://localhost:5173/#/components/<slug> for `app-shell`, `sidebar`, `icon-button`, `fab`, `bottom-nav`, `feature-grid`, `command-palette` (open the "Groups with icons and shortcuts" palette), `toggle-group`, `tree` and `timeline`. In each example, in both schemes, every icon is the same height as the text beside it (or fills the icon button's glyph area), vertically centred, drawn in the same colour as the adjacent text (`currentColor`), with no icon at lucide's 24px default size and no missing icon.
-6. Gates: `make generate`, `make generate-check` (after staging), `make typecheck`, `make test`, `make test-react18`, `make gallery-build`, `make lint` (unsandboxed).
+4. `.claude/skills/new-component/references/contract.md` rule 15 (line 57) tells component builders to import icons from `internal/icons.tsx`. Rule 15 also holds the shared-files and `useControllableState` rules, which stay. Replace only these two sentences of it: "First check `internal/icons.tsx`: it already has many icons, import from it. For a missing icon, add it to a new file `packages/styles/src/internal/icons-<your-batch>.tsx` in the same style (24x24 viewBox, `currentColor`, `aria-hidden`); it gets merged into icons.tsx later." with: "In `*.examples.tsx`, use lucide-react icons (`import { PlusIcon } from "lucide-react"`, written `<PlusIcon size="1em" aria-hidden />`). Inside a component's own code, use `internal/icons.tsx`: it already has many icons, import from it. For an icon it lacks, add it to a new file `packages/styles/src/internal/icons-<your-batch>.tsx` in the same style (24x24 viewBox, `currentColor`, `aria-hidden`); it gets merged into icons.tsx later." T-0251 edits the same file (the last "Extra rules" bullet), so re-read the file before editing. The command sandbox denies writes under `.claude/skills`; make this edit with an approved unsandboxed write. If that write is refused, leave the file unchanged, finish the rest of the task, and report the exact replacement text for the owner to apply.
+5. Browser check: `make gallery`, then with the gallery's scheme switch on light and then on dark open http://localhost:5173/#/components/<slug> for `app-shell`, `sidebar`, `icon-button`, `fab`, `bottom-nav`, `feature-grid`, `command-palette` (open the "Groups with icons and shortcuts" palette), `toggle-group`, `tree`, `timeline`, `cta`, `toggle` and `visually-hidden` (all 13 converted components). In each example, in both schemes, every icon is the same height as the text beside it (or fills the icon button's glyph area), vertically centred, drawn in the same colour as the adjacent text (`currentColor`), with no icon at lucide's 24px default size and no missing icon.
+6. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (it runs `pnpm install`, which needs an unsandboxed run; if that is denied, report it as not run), `make gallery-build`, `make lint` (unsandboxed). `make generate-check` needs the generated files staged, which is a git change: run it only once the owner has said to stage; otherwise run `make generate` a second time, confirm `shasum packages/styles/manifest.generated.json` is unchanged between the two runs, and report generate-check as not run.

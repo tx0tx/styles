@@ -11,7 +11,7 @@ part_of: E-002
 decomposed_from: T-0037
 implements: []
 depends_on: [T-0210]
-awaits: [D-010]
+awaits: []
 lanes: []
 touches: [packages/styles/src/internal/define.ts, packages/styles/src/stylesheets.test.ts, tools/manifest.ts, packages/styles/manifest.generated.json, packages/mcp/src/format.ts, packages/mcp/src/server.test.ts, packages/mcp/src/guide.ts, packages/mcp/src/guide.test.ts]
 reuses: [T-0210]

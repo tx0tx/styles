@@ -5,7 +5,7 @@ type: decision
 state: answered
 answer: "A: move chart and marketing component CSS into charts.css and marketing.css (each with an unlayered twin), giving styles.css about 23% headroom. Ruled by the groomer under the owner's standing approval, 2026-11-29."
 who: user
-blocks: [T-0210, T-0211, T-0212]
+blocks: []
 ---
 
 ## Question

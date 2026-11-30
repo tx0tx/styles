@@ -64,7 +64,7 @@ All in `packages/cli/src/gallery.test.ts` (vitest `cli`). Each fails before beca
 - `packages/cli/tsconfig.json` path `"@jplimack/styles/brand": ["../styles/src/brand/index.ts"]`, so the copied `acme-brand.tsx` fixture typechecks without a library build.
 
 ## Relies on
-- T-0430 — `Command`, `CliIo`, `COMMANDS`, `EXIT_OK`, `EXIT_FAILURE`, `EXIT_USAGE` from `packages/cli/src/cli.ts` (through T-0431 and T-0434, which depend on it).
+- T-0430 and T-0431 — `COMMANDS` from `packages/cli/src/cli.ts`, and `Command`, `CliIo`, `EXIT_OK`, `EXIT_FAILURE`, `EXIT_USAGE` from `packages/cli/src/command.ts` (T-0431 moves them there to break an import cycle; import them from `./command.ts`, never from `./cli.ts`).
 - T-0434 — `packages/cli/dist/gallery/apps/gallery/` in the package with the library and MCP sources it reads, and the runtime dependencies (`vite` among them).
 - T-0432 — `JP_GALLERY_BRAND` / `JP_GALLERY_BRAND_EXPORT` read by the gallery's Vite config (empty means the library brand), `virtual:jp-brand`, and the fixture `apps/gallery/test-fixtures/acme-brand.tsx`.
 - T-0433 — `JP_GALLERY_THEME`, `virtual:jp-theme` (`className: string | undefined`), its no-class error text, and the fixture `apps/gallery/test-fixtures/acme-theme.css`.

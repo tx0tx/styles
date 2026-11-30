@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-002
-decomposed_from: T-0012
+decomposed_from: ""
 implements: []
 depends_on: [T-0010, T-0420]
 awaits: []
@@ -17,7 +17,7 @@ touches: [Makefile, renovate.json5, tools/visual]
 reuses: [T-0420]
 profile: ""
 relates_to: [T-0265, T-0351]
-derived_from: "T-0012: a make target compares gallery screenshots in light, dark and forced colours"
+derived_from: "E-002: a make target compares gallery screenshots in light, dark and forced colours"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -131,6 +131,21 @@ The built gallery (`make gallery-build` → `apps/gallery/dist`) and
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flight 2026-11-29 against the tree after wave 1 (aae85e8):
+- Docker is available on the owner's machine: client 29.2.1, Docker Desktop daemon running
+  (`linux/arm64`), reachable only from an unsandboxed run (sandboxed, the socket gives "permission
+  denied"). `docker manifest inspect mcr.microsoft.com/playwright:v1.65.1-noble` lists `linux/amd64`
+  and `linux/arm64`. Whether Rosetta emulation is switched on in Docker Desktop was not checked.
+- `@playwright/test` is `1.65.1` in root `devDependencies`; `PLAYWRIGHT_BROWSERS_PATH` is exported by
+  the Makefile's Tools section (T-0420).
+- The DOM it relies on exists: `Section` renders `<section className="g-section" aria-labelledby={id}>`
+  and the component page passes `id="examples"`; `.g-example`, `.g-sidebar`, `.g-topbar`, `.g-skip`
+  are in `app.tsx`/`component-page.tsx`; `button.css` line 19 is the quoted `border-radius` line.
+- The config, `serve.ts` and spec written from Build notes 3–5 typecheck against
+  `tsconfig.base.json` with Node types (tsc 7.0.2).
+- `test-results/` and `playwright-report/` are already in `.gitignore`.
+
 ## Build notes
 Decisions already made (do not revisit): Chromium only; the official image
 `mcr.microsoft.com/playwright:v1.65.1-noble` (tag exists, checked 2026-11-29) forced to
@@ -147,7 +162,8 @@ binary and no network; baselines are plain PNGs committed to git.
    `docker info` succeeds (unsandboxed). When Docker is not installed or its daemon is not running,
    stop here and report AC1 to AC5 as not run because Docker is unavailable; the owner installs Docker
    Desktop.
-3. `tools/visual/playwright.config.ts` (`import { defineConfig } from "@playwright/test"`):
+3. `tools/visual/playwright.config.ts` (`import { join } from "node:path";` and
+   `import { defineConfig } from "@playwright/test";`):
    `testDir: "."`, `testMatch: "*.spec.ts"`, `snapshotPathTemplate: "{testDir}/__screenshots__/{projectName}/{arg}{ext}"`,
    `outputDir: "../../test-results/visual"`, `reporter: [["list"], ["html", { outputFolder: "../../playwright-report", open: "never" }]]`,
    `fullyParallel: true`, `workers: 2`, `retries: 0`, `forbidOnly: !!process.env.CI`,
@@ -178,9 +194,18 @@ binary and no network; baselines are plain PNGs committed to git.
    (The evaluations return nothing, so Playwright has no `FontFaceSet` to serialise.) Then the AC3,
    AC4, AC5 tests (AC3 takes `testInfo` as the second argument) and
    `test("button", ({ page }) => capture(page, "button"));`.
-   `tools/visual/screenshot.css`: `.g-sidebar, .g-topbar, .g-skip { visibility: hidden !important; }`
-   — `!important` is allowed here: it is test-only CSS injected by Playwright, never shipped; add a
-   `biome-ignore lint/complexity/noImportantStyles` comment with that reason.
+   `tools/visual/screenshot.css`, exactly (`!important` is allowed here: it is test-only CSS injected
+   by Playwright, never shipped; the ignore comment sits on the line above the declaration, as in
+   `packages/styles/src/base/base.css`):
+   ```css
+   /* Hides the gallery chrome while Playwright takes a screenshot. */
+   .g-sidebar,
+   .g-topbar,
+   .g-skip {
+     /* biome-ignore lint/complexity/noImportantStyles: test-only CSS injected by Playwright, never shipped */
+     visibility: hidden !important;
+   }
+   ```
 6. Makefile, new `##@ Visual regression` section after Testing (use `=` for the two variables that
    shell out, so they are evaluated only when used):
    ```make

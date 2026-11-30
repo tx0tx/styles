@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-004
-decomposed_from: T-0031
+decomposed_from: ""
 implements: []
 depends_on: [T-0300]
 awaits: []
@@ -17,7 +17,7 @@ touches: [packages/mcp/src/cli.ts, packages/mcp/src/cli.test.ts, packages/mcp/sr
 reuses: [T-0300]
 profile: ""
 relates_to: [T-0302]
-derived_from: "T-0031 draft — the MCP server runs with --http"
+derived_from: "E-004 (Agents build correct UI): the MCP server also runs over HTTP, with --http"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -37,7 +37,7 @@ A developer can run `jp-styles-mcp --http [--port N]` to serve the tools over HT
 - AC3. Given the built package, when `make mcp-inspect` runs, then `tools/mcp-smoke.ts` calls every tool once over stdio and once over HTTP (spawning `process.execPath` with `packages/mcp/dist/bin.js --http --port 0` and reading the URL from its stderr line), prints the summary lines `mcp (stdio): <n> tools, <n> resources, <n> prompts` and `mcp (http): <n> tools, <n> resources, <n> prompts` with equal counts, and exits 0; if any tool errors over either transport it exits non-zero and the HTTP child process is no longer running.
 
 ## Cases not decided here
-- Port in use: `bin.ts` prints `error: <message>` to stderr and exits 1 (covered by the catch in Build notes step 4; not unit-tested because it needs a second real server).
+- Port in use: `bin.ts` prints `error: <message>` to stderr and exits 1 (covered by the catch in Build notes step 3; not unit-tested because it needs a second real server).
 - Repeated `--port`: `node:util` `parseArgs` keeps the last value; accepted as is.
 - `--help`: not offered; an unknown flag gets the usage text through `CliUsageError` (AC2).
 
@@ -76,8 +76,8 @@ All Definition of Ready items hold.
 
 ## Build notes
 1. Read `packages/mcp/src/bin.ts`, `tools/mcp-smoke.ts`, `tools/lib.ts` (`fail`, `ROOT`), and T-0300's `packages/mcp/src/http.ts`.
-2. `parseCliArgs`: use `parseArgs` from `node:util` with `{ args: [...argv], options: { http: { type: "boolean" }, port: { type: "string" } }, strict: true, allowPositionals: false }`; catch the error it throws (`error instanceof TypeError`; its message names the flag, e.g. `Unknown option '--verbose'`) and rethrow `new CliUsageError(\`${error.message}\n${USAGE}\`)`. Port must match `/^\d+$/` and be ≤ 65535, else `CliUsageError("--port must be an integer from 0 to 65535")`. `--port` without `--http` → `CliUsageError("--port needs --http")`.
+2. `parseCliArgs`: use `parseArgs` from `node:util` with `{ args: [...argv], options: { http: { type: "boolean" }, port: { type: "string" } }, strict: true, allowPositionals: false }`; catch the error it throws (`error instanceof TypeError`; its message names the flag, e.g. `Unknown option '--verbose'`) and rethrow `new CliUsageError(\`${error.message}\n${USAGE}\`)`; rethrow any other error unchanged. Declare the result as `let values: { http?: boolean | undefined; port?: string | undefined };` and assign it with `({ values } = parseArgs(...))` inside the `try` (this compiles under the repo's strict settings; checked with tsc 7.0.2). With no `--http` and no `--port` return `{ transport: "stdio" }`; with `--http` and no `--port` return `{ transport: "http", port: DEFAULT_HTTP_PORT }` (import `DEFAULT_HTTP_PORT` from `./http-constants.ts`). Port must match `/^\d+$/` and be ≤ 65535, else `CliUsageError("--port must be an integer from 0 to 65535")`. `--port` without `--http` → `CliUsageError("--port needs --http")`.
 3. `bin.ts`: `const options = parseCliArgs(process.argv.slice(2))` inside try; on `CliUsageError` print `error.message` to stderr and `process.exit(2)`. For stdio keep the current code path and message. For HTTP: `const running = await startHttpServer(data, stylesPackage.version, { port: options.port })`, print the listening line, and on `SIGINT`/`SIGTERM` `await running.close()` then `process.exit(0)`. Any other start-up error: `console.error(\`error: ${message}\`)`, `process.exit(1)`.
-4. `mcp-smoke.ts`: move the existing body into `async function smoke(client: Client, label: "stdio" | "http")` (same untested-tool check and per-tool `ok` lines, summary `mcp (<label>): N tools, N resources, N prompts`). Run it with the stdio transport, then spawn `process.execPath` with `[bin, "--http", "--port", "0"]` (`stdio: ["ignore", "inherit", "pipe"]`), read stderr lines until one matches `/listening on (http:\/\/\S+)/` (fail after `HTTP_START_TIMEOUT_MS = 10_000` via a `setTimeout` that rejects — this is a timeout guard in a tool, not a test sleep), connect `new StreamableHTTPClientTransport(new URL(match[1]))`, run `smoke`, then kill the child in `finally`. Read the child's stderr with `createInterface({ input: child.stderr })` from `node:readline`, echoing each line to `process.stderr`, and clear the timeout once the line is found. Because `fail()` calls `process.exit`, which skips `finally`, also register `process.on("exit", () => { child.kill(); })` right after spawning, so a failing tool never leaves the server running.
-5. Node `parseArgs` treats `--port -1` as an ambiguous option value and throws a `TypeError` whose message names `--port`; `--port=abc` and `--port 3.5` reach the integer check. Both paths end in `CliUsageError`, so AC2 does not depend on which one fires.
-6. Gates: `make typecheck`, `make test FILTER=cli`, `make test`, `make mcp-inspect`, `make pack-check`, `make lint` (unsandboxed).
+4. `mcp-smoke.ts`: move the existing body into `async function smoke(client: Client, label: "stdio" | "http")` (same untested-tool check and per-tool `ok` lines, summary `mcp (<label>): N tools, N resources, N prompts`). Run it with the stdio transport, then spawn `process.execPath` with `[bin, "--http", "--port", "0"]` (`stdio: ["ignore", "inherit", "pipe"]`), read stderr lines until one matches `/listening on (http:\/\/\S+)/` (fail after `HTTP_START_TIMEOUT_MS = 10_000` via a `setTimeout` that rejects — this is a timeout guard in a tool, not a test sleep), connect a new `Client` (same name and version as the stdio one) with `new StreamableHTTPClientTransport(new URL(match[1] ?? ""))` (`?? ""` because capture groups are `string | undefined` under `noUncheckedIndexedAccess`; the regex guarantees the group), imported from `@modelcontextprotocol/sdk/client/streamableHttp.js`, run `smoke`, then kill the child in `finally`. Read the child's stderr with `createInterface({ input: child.stderr })` from `node:readline`, echoing each line to `process.stderr`, and clear the timeout once the line is found. Because `fail()` calls `process.exit`, which skips `finally`, also register `process.on("exit", () => { child.kill(); })` right after spawning, so a failing tool never leaves the server running.
+5. Node `parseArgs` treats `--port -1` as an ambiguous option value and throws a `TypeError` whose message starts `Option '--port' argument is ambiguous`; `--port abc` and `--port 3.5` reach the integer check (all verified with the pinned Node 26.13.1). Both paths end in `CliUsageError`, so AC2 does not depend on which one fires.
+6. Gates: `make typecheck`, `make test FILTER=packages/mcp/src/cli` (plain `FILTER=cli` also runs `packages/cli/src/cli.test.ts`), `make test`, `make mcp-inspect`, `make pack-check`, `make lint` (unsandboxed).
