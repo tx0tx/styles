@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.4](https://github.com/jplimack/styles/compare/styles-v0.3.3...styles-v0.3.4) (2026-11-30)
+
+
+### Features
+
+* dashboard, landing, sign-in and resource-list recipes, playground files ([6a3ea6e](https://github.com/jplimack/styles/commit/6a3ea6e80592c77b6ac4080efd1efc5d99effd59))
+
 ## [0.3.3](https://github.com/jplimack/styles/compare/styles-v0.3.2...styles-v0.3.3) (2026-11-30)
 
 

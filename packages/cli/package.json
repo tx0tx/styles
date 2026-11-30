@@ -1,6 +1,6 @@
 {
   "name": "@jplimack/styles-cli",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "jp-styles: build a theme stylesheet and preview the @jplimack/styles gallery in your own theme and brand.",
   "license": "UNLICENSED",
   "type": "module",

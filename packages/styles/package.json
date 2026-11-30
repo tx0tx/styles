@@ -1,6 +1,6 @@
 {
   "name": "@jplimack/styles",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Themeable React components, design tokens, fonts and brand tooling.",
   "license": "UNLICENSED",
   "type": "module",
