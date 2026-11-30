@@ -2,7 +2,7 @@
 id: T-0370
 title: Keep the gallery's page list in one site map module
 kind: library
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -13,14 +13,15 @@ implements: []
 depends_on: [T-0351]
 awaits: []
 lanes: []
-touches: [apps/gallery/src/site-map.ts, apps/gallery/src/site-map.test.ts, apps/gallery/src/app.tsx]
+touches: [apps/gallery/src/site-map.ts, apps/gallery/src/site-map.test.ts, apps/gallery/src/app.tsx, apps/gallery/src/app-nav.test.tsx]
 reuses: []
 profile: ""
 relates_to: [T-0410]
 derived_from: "tasks/backlog/m1/T-0040-gallery-navigation.md (draft): the sidebar, ⌘K search and landing page all list the same pages"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0351]
 ---
 
 ## Outcome
@@ -28,7 +29,7 @@ The sidebar, search palette and landing page read every non-component page, with
 
 ## Out of scope
 - Moving the brand overview off `/`: T-0374 (it changes `BRAND_PAGES[0].path` to `/brand`).
-- Any visible change: none; the sidebar renders the same links in the same order.
+- Any visible change: none; the sidebar renders the same links in the same order (AC4). No CSS changes, so no light/dark check; no browser or screenshot check is run (the owner stopped browser testing).
 
 ## Callers
 - T-0372 (search palette): `DOCS_PAGES`, `EXPLORE_PAGES`, `FOUNDATION_PAGES`, `BRAND_PAGES` (path, label) and `categoryLabel` for item hints, `componentPath` for item values.
@@ -39,22 +40,22 @@ The sidebar, search palette and landing page read every non-component page, with
 - AC1. Given the four page lists, when their paths are collected, then every path is unique and starts with `/`, and every page has a non-empty `label` and a `description` ending with a full stop.
 - AC2. Given `categoryLabel("data-display")` and `categoryLabel("forms")`, when called, then they return `Data display` and `Forms`.
 - AC3. Given `componentPath("theme-toggle")`, when called, then it returns `/components/theme-toggle`.
-- AC4. Given the dev gallery (http://localhost:5173/#/docs/getting-started) after the move, when the sidebar (`nav.g-nav`) is compared with a screenshot taken before the change, in light and in dark, then it lists the same headings and links in the same order with the same labels (Docs: Getting started, Using it in a project, Theming, Examples, Page recipes, MCP server; Explore: Theme picker; Brand book: six pages; Foundations: Tokens; then the component categories), the current page's link is marked as before, and the colours follow the scheme (light: paper background, dark ink links; dark: dark background, light links). Positive control: `grep -n "DOCS_PAGES\|BRAND_PAGES\|function categoryLabel" apps/gallery/src/app.tsx` finds only import lines, while the same grep on `apps/gallery/src/site-map.ts` finds the declarations.
+- AC4. Given `App` rendered in jsdom at `#/docs/getting-started`, when the sidebar (`nav` named "Gallery") is read, then its first four `h2`s are Docs, Explore, Brand book, Foundations, the component categories follow (including "Data display"), its first fourteen links are, in order, Getting started, Using it in a project, Theming, Examples, Page recipes, MCP server, Theme picker, Overview, Logo, Colour, Typography, Voice and tone, Icons, imagery, motion, Tokens, the "Button" link's `href` is `#/components/button`, and only "Getting started" has `aria-current="page"`; at `#/theme-picker?a=1` the "Theme picker" link has `aria-current="page"`. These pass before and after the move (regression guard). Positive control for "only": the same filter finds exactly one marked link, so a sidebar that marked nothing fails it.
 
 ## Cases not decided here
 None: the lists are constants written out below; `categoryLabel` is defined for every `Category`.
 
 ## Tests to write first
-- AC1 — `lists every page once with a label and a description` — `apps/gallery/src/site-map.test.ts`, vitest project `docs`, `make test FILTER=site-map` — `const paths = [...DOCS_PAGES, ...EXPLORE_PAGES, ...FOUNDATION_PAGES, ...BRAND_PAGES].map((page) => page.path);` `expect(new Set(paths).size).toBe(paths.length)` (no fixed count: T-0410 adds brand pages later), and for every page `expect(page.path.startsWith("/")).toBe(true)`, `expect(page.label).not.toBe("")`, `expect(page.description.endsWith(".")).toBe(true)`; fails because `./site-map.ts` does not exist.
+- AC1 — `lists every page once with a label and a description` — `apps/gallery/src/site-map.test.ts`, vitest project `docs`, `make test FILTER=site-map` — `expect(new Set(paths).size).toBe(paths.length)` (no fixed count: T-0410 adds brand pages later), and for every page `expect(page.path.startsWith("/")).toBe(true)`, `expect(page.label).not.toBe("")`, `expect(page.description.endsWith(".")).toBe(true)`; fails because `./site-map.ts` does not exist.
 - AC2 — `labels categories in sentence case` — same file — `expect(categoryLabel("data-display")).toBe("Data display")` and `expect(categoryLabel("forms")).toBe("Forms")`; fails for the same reason.
 - AC3 — `builds component paths` — same file — `expect(componentPath("theme-toggle")).toBe("/components/theme-toggle")`; fails for the same reason.
-- AC4 — browser comparison in light and dark plus the grep, recorded in the report.
+- AC4 — `apps/gallery/src/app-nav.test.tsx`, project `docs`, `make test FILTER=app-nav`, 3 tests: `lists the same sections and page links in the same order` (`headings.slice(0, 4)` `toEqual` the four names, `toContain("Data display")`, the first 14 link texts `toEqual(PAGE_LINKS)`, Button `href` `toBe("#/components/button")`), `marks only the current page's link` (marked link texts `toEqual(["Getting started"])`), `marks the theme picker link on a picker route with a query` (`aria-current` `toBe("page")`). Written first and run before any edit to `app.tsx`: all 3 pass on the old code (observed on the pre-flight copy) and must still pass after step 4; this is a regression guard, not a failing test.
 
 ## Provides
 - `apps/gallery/src/site-map.ts`:
   - `export interface SitePage { path: string; label: string; description: string }`
   - `export const DOCS_PAGES: readonly SitePage[]`, `export const EXPLORE_PAGES: readonly SitePage[]`, `export const BRAND_PAGES: readonly SitePage[]`, `export const FOUNDATION_PAGES: readonly SitePage[]` with exactly the entries below.
-  - `export function categoryLabel(category: Category): string` (moved from `app.tsx`; replace every hyphen, not only the first: `category.replaceAll("-", " ")`, then capitalise the first letter).
+  - `export function categoryLabel(category: Category): string` (moved from `app.tsx`; replaces every hyphen: `category.replaceAll("-", " ")`, then capitalises the first letter).
   - `export function componentPath(slug: string): string` returning `` `/components/${slug}` ``.
 
 | List | path | label | description |
@@ -75,7 +76,7 @@ None: the lists are constants written out below; `categoryLabel` is defined for 
 | BRAND_PAGES | `/brand/guidelines` | Icons, imagery, motion | The rules that keep icons, imagery and motion consistent. |
 
 ## Relies on
-- T-0351 — `app.tsx` in its lazy-page form (this task edits the same file; building on the earlier shape would conflict). Through T-0351's own dependency on T-0305, the `/docs/recipes` "Page recipes" entry is already in `DOCS_PAGES` when this task starts; the table includes it unconditionally.
+- T-0351 — `apps/gallery/src/app.tsx` in its lazy-page form (`DOCS_PAGES` with the `/docs/recipes` "Page recipes" entry, `BRAND_PAGES`, `categoryLabel`, `Navigation`, and `PICKER_ROUTE` imported from `./theme-picker/picker-state.ts`), and `App` renderable in the `docs` vitest project through the `virtual:jp-manifest` alias.
 
 ## Contract
 None: gallery-internal.
@@ -91,11 +92,259 @@ None: a UI library emits none.
 None.
 
 ## Readiness
-All Definition of Ready items hold. T-0410 (brand route table, another slice) registers later brand pages as `BRAND_PAGES` entries here.
+All Definition of Ready items hold.
+
+## Readiness notes
+T-0410 (brand route table, another slice) registers later brand pages as `BRAND_PAGES` entries here. Pre-flighted 2026-11-30 on a scratch copy of main with T-0351 applied: the files below were written verbatim; `make test FILTER=site-map` (3) and `FILTER=app-nav` (3) passed, the nav tests also on the old `app.tsx`; `make typecheck`, `make test` (139 files, 2533 tests, together with T-0352, T-0371, T-0432) and `make gallery-budget` passed; Biome reported no new finding (the `useExhaustiveDependencies` finding on `App`'s effect is on main already). Changes from the earlier draft: the screenshot comparison (AC4) became the jsdom test `app-nav.test.tsx`; the Explore heading list and the edits to `app.tsx` are spelled out. Parallel build: T-0371 edits `app.tsx` too (its `Page` function, its call site, and a new import line `./route-query.ts` placed before `./router.ts`); the edits here were merged with T-0371's by `git merge-file` without conflict. T-0432 edits the constants next to `DOCS_PAGES`, so it now depends on this task. Executor: haiku.
 
 ## Build notes
-1. Open `apps/gallery/src/app.tsx` (`DOCS_PAGES`, `BRAND_PAGES`, `categoryLabel`, `Navigation`).
-2. Before any edit, take screenshots of `nav.g-nav` at http://localhost:5173/#/docs/getting-started in light and dark (AC4's "before").
-3. Write the test, then `site-map.ts` with the table's entries in table order per list; `import type { Category } from "@jplimack/styles";` and `import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";` for the Explore entry's path. `categoryLabel` is `const words = category.replaceAll("-", " "); return words.charAt(0).toUpperCase() + words.slice(1);`.
-4. In `app.tsx` delete `DOCS_PAGES`, `BRAND_PAGES` and `categoryLabel` and import them with `EXPLORE_PAGES`, `FOUNDATION_PAGES` and `componentPath` from `./site-map.ts`; render the Explore and Foundations sections by mapping `EXPLORE_PAGES` and `FOUNDATION_PAGES` instead of the hard-coded `<li>`s. Explore items keep `aria-current={route.startsWith(PICKER_ROUTE) ? "page" : undefined}`; every other list keeps `NavLink` (exact match). Component links use `componentPath(component.slug)`.
-5. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so); then the AC4 comparison in light and dark.
+1. Create `apps/gallery/src/app-nav.test.tsx` with exactly:
+   ```tsx
+   import { ThemeProvider } from "@jplimack/styles";
+   import { render, screen, within } from "@testing-library/react";
+   import { afterEach, describe, expect, it } from "vitest";
+   import { App } from "./app.tsx";
+   import { ThemeEditorProvider } from "./theme-state.tsx";
+
+   /** The sidebar's page links before the component categories, in order. */
+   const PAGE_LINKS = [
+     "Getting started",
+     "Using it in a project",
+     "Theming",
+     "Examples",
+     "Page recipes",
+     "MCP server",
+     "Theme picker",
+     "Overview",
+     "Logo",
+     "Colour",
+     "Typography",
+     "Voice and tone",
+     "Icons, imagery, motion",
+     "Tokens",
+   ];
+
+   function renderAt(route: string): HTMLElement {
+     window.location.hash = `#${route}`;
+     render(
+       <ThemeProvider>
+         <ThemeEditorProvider>
+           <App />
+         </ThemeEditorProvider>
+       </ThemeProvider>,
+     );
+     return screen.getByRole("navigation", { name: "Gallery" });
+   }
+
+   afterEach(() => {
+     window.location.hash = "";
+   });
+
+   describe("gallery sidebar", () => {
+     it("lists the same sections and page links in the same order", () => {
+       const nav = renderAt("/docs/getting-started");
+       const headings = within(nav)
+         .getAllByRole("heading", { level: 2 })
+         .map((heading) => heading.textContent);
+       expect(headings.slice(0, 4)).toEqual(["Docs", "Explore", "Brand book", "Foundations"]);
+       expect(headings).toContain("Data display");
+       const links = within(nav).getAllByRole("link");
+       expect(links.slice(0, PAGE_LINKS.length).map((link) => link.textContent)).toEqual(PAGE_LINKS);
+       expect(within(nav).getByRole("link", { name: "Button" }).getAttribute("href")).toBe(
+         "#/components/button",
+       );
+     });
+
+     it("marks only the current page's link", () => {
+       const nav = renderAt("/docs/getting-started");
+       const current = within(nav)
+         .getAllByRole("link")
+         .filter((link) => link.getAttribute("aria-current") === "page");
+       expect(current.map((link) => link.textContent)).toEqual(["Getting started"]);
+     });
+
+     it("marks the theme picker link on a picker route with a query", () => {
+       const nav = renderAt("/theme-picker?a=1");
+       expect(
+         within(nav).getByRole("link", { name: "Theme picker" }).getAttribute("aria-current"),
+       ).toBe("page");
+     });
+   });
+   ```
+   Run `make test FILTER=app-nav`: 3 pass (the guard, before any change).
+2. Create `apps/gallery/src/site-map.test.ts` with exactly:
+   ```ts
+   import { describe, expect, it } from "vitest";
+   import {
+     BRAND_PAGES,
+     categoryLabel,
+     componentPath,
+     DOCS_PAGES,
+     EXPLORE_PAGES,
+     FOUNDATION_PAGES,
+   } from "./site-map.ts";
+
+   describe("site map", () => {
+     it("lists every page once with a label and a description", () => {
+       const pages = [...DOCS_PAGES, ...EXPLORE_PAGES, ...FOUNDATION_PAGES, ...BRAND_PAGES];
+       const paths = pages.map((page) => page.path);
+       expect(new Set(paths).size).toBe(paths.length);
+       for (const page of pages) {
+         expect(page.path.startsWith("/")).toBe(true);
+         expect(page.label).not.toBe("");
+         expect(page.description.endsWith(".")).toBe(true);
+       }
+     });
+
+     it("labels categories in sentence case", () => {
+       expect(categoryLabel("data-display")).toBe("Data display");
+       expect(categoryLabel("forms")).toBe("Forms");
+     });
+
+     it("builds component paths", () => {
+       expect(componentPath("theme-toggle")).toBe("/components/theme-toggle");
+     });
+   });
+   ```
+   Run `make test FILTER=site-map`: it fails (`./site-map.ts` does not exist).
+3. Create `apps/gallery/src/site-map.ts` with exactly:
+   ```ts
+   import type { Category } from "@jplimack/styles";
+   import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
+
+   /** One non-component gallery page, as the sidebar, search palette and landing page list it. */
+   export interface SitePage {
+     path: string;
+     label: string;
+     description: string;
+   }
+
+   export const DOCS_PAGES: readonly SitePage[] = [
+     {
+       path: "/docs/getting-started",
+       label: "Getting started",
+       description: "Install the package, load the styles and render a first component.",
+     },
+     {
+       path: "/docs/project",
+       label: "Using it in a project",
+       description: "Pick your setup and see the exact files to create or edit.",
+     },
+     {
+       path: "/docs/theming",
+       label: "Theming",
+       description:
+         "Change the seed colours, radius, fonts and density, or scope a theme to one region.",
+     },
+     {
+       path: "/docs/examples",
+       label: "Examples",
+       description: "Realistic compositions built only from library components, ready to copy.",
+     },
+     {
+       path: "/docs/recipes",
+       label: "Page recipes",
+       description: "Whole pages built from library components, with the code to copy.",
+     },
+     {
+       path: "/docs/mcp",
+       label: "MCP server",
+       description: "Give a coding agent the library's props, tokens, examples and voice.",
+     },
+   ];
+
+   export const EXPLORE_PAGES: readonly SitePage[] = [
+     {
+       path: PICKER_ROUTE,
+       label: "Theme picker",
+       description: "Compare theme directions side by side on real components.",
+     },
+   ];
+
+   export const FOUNDATION_PAGES: readonly SitePage[] = [
+     {
+       path: "/foundations/tokens",
+       label: "Tokens",
+       description: "Every design token, with its light and dark value.",
+     },
+   ];
+
+   export const BRAND_PAGES: readonly SitePage[] = [
+     { path: "/", label: "Overview", description: "The story and values behind the brand." },
+     {
+       path: "/brand/logo",
+       label: "Logo",
+       description: "One mark in three versions, with SVG and PNG downloads.",
+     },
+     {
+       path: "/brand/colour",
+       label: "Colour",
+       description: "Every brand colour as a token, with light and dark values.",
+     },
+     {
+       path: "/brand/typography",
+       label: "Typography",
+       description: "Three type roles on one scale.",
+     },
+     {
+       path: "/brand/voice",
+       label: "Voice and tone",
+       description: "How the interface speaks, and the words to prefer or avoid.",
+     },
+     {
+       path: "/brand/guidelines",
+       label: "Icons, imagery, motion",
+       description: "The rules that keep icons, imagery and motion consistent.",
+     },
+   ];
+
+   /** A category slug as a sentence-case heading: `data-display` becomes `Data display`. */
+   export function categoryLabel(category: Category): string {
+     const words = category.replaceAll("-", " ");
+     return words.charAt(0).toUpperCase() + words.slice(1);
+   }
+
+   /** The gallery route of one component page. */
+   export function componentPath(slug: string): string {
+     return `/components/${slug}`;
+   }
+   ```
+   Run `make test FILTER=site-map`: 3 pass.
+4. Edit `apps/gallery/src/app.tsx`, each edit in place, nothing else:
+   - Directly after the line `import { href, useRoute } from "./router.ts";` insert:
+     ```tsx
+     import {
+       BRAND_PAGES,
+       categoryLabel,
+       componentPath,
+       DOCS_PAGES,
+       EXPLORE_PAGES,
+       FOUNDATION_PAGES,
+     } from "./site-map.ts";
+     ```
+   - Delete the `const DOCS_PAGES = [` block (8 lines through `];`), the blank line after it, the `const BRAND_PAGES = [` block (8 lines through `];`) and the blank line after it. Leave `const brand = jplimack;` and the blank line after it in place.
+   - Delete the four-line `function categoryLabel(category: string): string {` block and the blank line after it.
+   - In `Navigation`, under `<h2>Explore</h2>`, replace the single hard-coded `<li>…Theme picker…</li>` (8 lines, from `<li>` to `</li>`) with:
+     ```tsx
+             {EXPLORE_PAGES.map((page) => (
+               <li key={page.path}>
+                 <a
+                   href={href(page.path)}
+                   aria-current={route.startsWith(page.path) ? "page" : undefined}
+                 >
+                   {page.label}
+                 </a>
+               </li>
+             ))}
+     ```
+   - Under `<h2>Foundations</h2>`, replace the three-line `<li>` holding `<NavLink path="/foundations/tokens" label="Tokens" current={route} />` with:
+     ```tsx
+             {FOUNDATION_PAGES.map((page) => (
+               <li key={page.path}>
+                 <NavLink path={page.path} label={page.label} current={route} />
+               </li>
+             ))}
+     ```
+   - In the component links, replace ``path={`/components/${component.slug}`}`` with `path={componentPath(component.slug)}`.
+   `PICKER_ROUTE` stays imported (`Page` still uses it).
+5. Gates: `make test FILTER=app` (includes `app-nav` and T-0351's `app.test.tsx`), `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report). Commit as `refactor: keep the gallery's page list in one site map module`.
