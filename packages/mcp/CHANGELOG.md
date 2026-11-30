@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.4.2](https://github.com/jplimack/styles/compare/styles-mcp-v0.4.1...styles-mcp-v0.4.2) (2026-11-30)
+
+
+* **styles-mcp:** Synchronize styles versions
+
 ## [0.4.1](https://github.com/jplimack/styles/compare/styles-mcp-v0.4.0...styles-mcp-v0.4.1) (2026-11-30)
 
 
