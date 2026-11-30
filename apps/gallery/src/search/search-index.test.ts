@@ -1,4 +1,4 @@
-import type { TokenRecord } from "@jplimack/styles";
+import type { TokenRecord } from "@tx0tx/styles";
 import { describe, expect, it } from "vitest";
 import type { ComponentSummary } from "../manifest-index.ts";
 import {

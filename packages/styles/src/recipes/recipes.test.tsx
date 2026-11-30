@@ -6,7 +6,7 @@ import { axeViolations } from "../../../../tools/axe.ts";
 import manifest from "../../manifest.generated.json" with { type: "json" };
 
 const RECIPE_SUFFIX = ".recipe.tsx";
-const PUBLIC_SPECIFIER = /^(@jplimack\/styles(\/charts(\/financial)?)?|react|lucide-react)$/;
+const PUBLIC_SPECIFIER = /^(@tx0tx\/styles(\/charts(\/financial)?)?|react|lucide-react)$/;
 const SETTINGS_COMPONENTS = [
   "AlertDialog",
   "Button",

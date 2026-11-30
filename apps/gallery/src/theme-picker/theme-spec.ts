@@ -1,5 +1,5 @@
-import { createTheme, type Theme, type ThemeOptions, type TokenOverride } from "@jplimack/styles";
-import { SEMANTIC_COLORS, type TokenName } from "@jplimack/styles/tokens";
+import { createTheme, type Theme, type ThemeOptions, type TokenOverride } from "@tx0tx/styles";
+import { SEMANTIC_COLORS, type TokenName } from "@tx0tx/styles/tokens";
 import type { CSSProperties } from "react";
 import type { Picks } from "./candidates.ts";
 import {
@@ -115,7 +115,7 @@ export function fontsHref(typeIds: readonly string[]): string | undefined {
 }
 
 export function exportTypeScript(picks: Picks): string {
-  return `import { createTheme } from "@jplimack/styles";
+  return `import { createTheme } from "@tx0tx/styles";
 
 export const theme = createTheme(${JSON.stringify(buildThemeOptions(picks), null, 2)});
 

@@ -34,7 +34,7 @@ import {
 } from "./lib.ts";
 import { bareRootPlayground, extractPlaygroundJsx } from "./playground-source.ts";
 
-const PACKAGE_NAME = "@jplimack/styles";
+const PACKAGE_NAME = "@tx0tx/styles";
 
 /** Source of each public entry point, keyed by the specifier examples are published with. */
 const ENTRY_FILES: Record<string, string> = {
@@ -133,7 +133,7 @@ function titleFromName(name: string): string {
 
 const IMPORT_PATTERN = /^import\s+(type\s+)?\{([^}]+)\}\s+from\s+"([^"]+)";?$/gm;
 
-/** The import path for a component part, e.g. `@jplimack/styles/charts`. */
+/** The import path for a component part, e.g. `@tx0tx/styles/charts`. */
 function importPath(meta: ComponentMeta): string {
   return meta.entry ? `${PACKAGE_NAME}/${meta.entry}` : PACKAGE_NAME;
 }

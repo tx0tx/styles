@@ -1,4 +1,4 @@
-import { Button, Card, CardContent, CardHeader, CardTitle } from "@jplimack/styles";
+import { Button, Card, CardContent, CardHeader, CardTitle } from "@tx0tx/styles";
 import { useState } from "react";
 
 export function VisitorsPage() {

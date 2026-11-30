@@ -1,5 +1,5 @@
-import { createTheme, type ThemeOptions } from "@jplimack/styles/create-theme";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { createTheme, type ThemeOptions } from "@tx0tx/styles/create-theme";
 import { z } from "zod";
 import type { StylesData } from "./data.ts";
 import {
@@ -50,7 +50,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
     { name: SERVER_NAME, version },
     {
       instructions:
-        "Reference for the @jplimack/styles React design system. For a whole page, start from styles_list_recipes. Before writing UI: call styles_get_setup_guide once per project, styles_list_components to find components, and styles_get_component for exact props and examples. Use var(--jp-*) tokens for every colour, space, radius and font. Call styles_get_voice before writing interface copy.",
+        "Reference for the @tx0tx/styles React design system. For a whole page, start from styles_list_recipes. Before writing UI: call styles_get_setup_guide once per project, styles_list_components to find components, and styles_get_component for exact props and examples. Use var(--jp-*) tokens for every colour, space, radius and font. Call styles_get_voice before writing interface copy.",
     },
   );
 
@@ -372,7 +372,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
           `Apply with \`<html className="${theme.className}">\` and this CSS:`,
           `\`\`\`css\n${theme.css}\`\`\``,
           "Or in TypeScript:",
-          `\`\`\`ts\nimport { createTheme } from "@jplimack/styles";\n\nexport const theme = createTheme(${JSON.stringify(options, null, 2)});\n\`\`\``,
+          `\`\`\`ts\nimport { createTheme } from "@tx0tx/styles";\n\nexport const theme = createTheme(${JSON.stringify(options, null, 2)});\n\`\`\``,
           contrast,
         ].join("\n\n"),
       );
@@ -516,7 +516,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
           role: "user",
           content: {
             type: "text",
-            text: `Build this page with @jplimack/styles: ${goal}\n\n1. Call styles_list_recipes; if one is close to the goal, call styles_get_recipe and start from it.\n2. Call styles_list_components and pick the components that fit.\n3. Call styles_get_component for each one and follow its props, examples and accessibility notes exactly.\n4. Use var(--jp-*) tokens for all colours, spacing, radii and fonts; never hard-code values.\n5. Call styles_get_voice and write the copy to match.\n6. Call styles_validate_usage on the finished TSX and fix every issue it reports.`,
+            text: `Build this page with @tx0tx/styles: ${goal}\n\n1. Call styles_list_recipes; if one is close to the goal, call styles_get_recipe and start from it.\n2. Call styles_list_components and pick the components that fit.\n3. Call styles_get_component for each one and follow its props, examples and accessibility notes exactly.\n4. Use var(--jp-*) tokens for all colours, spacing, radii and fonts; never hard-code values.\n5. Call styles_get_voice and write the copy to match.\n6. Call styles_validate_usage on the finished TSX and fix every issue it reports.`,
           },
         },
       ],

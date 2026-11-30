@@ -1,4 +1,4 @@
-import { CATEGORIES, Kbd } from "@jplimack/styles";
+import { CATEGORIES, Kbd } from "@tx0tx/styles";
 import type { ManifestIndex } from "../manifest-index.ts";
 import { href } from "../router.ts";
 import {

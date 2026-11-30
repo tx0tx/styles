@@ -26,5 +26,5 @@ export default defineComponent({
     ],
   },
   related: ["Button", "IconButton", "VisuallyHidden"],
-  playground: { props: { value: "pnpm add @jplimack/styles" } },
+  playground: { props: { value: "pnpm add @tx0tx/styles" } },
 });

@@ -1,4 +1,4 @@
-import { themePresets } from "@jplimack/styles/themes";
+import { themePresets } from "@tx0tx/styles/themes";
 import { describe, expect, it } from "vitest";
 import { AXES, BASE_ID, BASE_PICKS, type Picks, PRESET_IDS, PRESETS } from "./candidates.ts";
 import { contrastReport, failures } from "./contrast.ts";

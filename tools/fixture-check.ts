@@ -27,11 +27,11 @@ function walk(dir: string): string[] {
 }
 
 const tarball = readdirSync(join(ROOT, "dist")).find((file) =>
-  /^jplimack-styles-\d.*\.tgz$/.test(file),
+  /^tx0tx-styles-\d.*\.tgz$/.test(file),
 );
 if (!tarball) fail("no packed tarball in dist/: run `make pack` first");
 mkdirSync(join(fixtureDir, "vendor"), { recursive: true });
-copyFileSync(join(ROOT, "dist", tarball), join(fixtureDir, "vendor/jplimack-styles.tgz"));
+copyFileSync(join(ROOT, "dist", tarball), join(fixtureDir, "vendor/tx0tx-styles.tgz"));
 for (const file of SHARED_FILES)
   copyFileSync(join(ROOT, "fixtures/_shared", file), join(fixtureDir, "app", file));
 

@@ -16,7 +16,7 @@ import {
   Select,
   Stack,
   Switch,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import { useState } from "react";
 
 const DIGEST_OPTIONS = [

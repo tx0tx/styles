@@ -7,7 +7,7 @@ import {
   createTheme,
   type Theme,
   type ThemeOptions,
-} from "@jplimack/styles/create-theme";
+} from "@tx0tx/styles/create-theme";
 import { type Command, EXIT_FAILURE, EXIT_OK, EXIT_USAGE } from "./command.ts";
 
 export interface BuildThemeOptions {

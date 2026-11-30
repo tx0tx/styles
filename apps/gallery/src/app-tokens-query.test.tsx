@@ -1,5 +1,5 @@
-import { ThemeProvider } from "@jplimack/styles";
 import { act, render, within } from "@testing-library/react";
+import { ThemeProvider } from "@tx0tx/styles";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./app.tsx";
 import { ThemeEditorProvider } from "./theme-state.tsx";

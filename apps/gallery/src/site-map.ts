@@ -1,4 +1,4 @@
-import type { Category } from "@jplimack/styles";
+import type { Category } from "@tx0tx/styles";
 import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
 
 /** One non-component gallery page, as the sidebar, search palette and landing page list it. */

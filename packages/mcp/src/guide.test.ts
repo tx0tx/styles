@@ -60,9 +60,7 @@ function codeBlock(section: GuideSection, language: string): Extract<GuideBlock,
 }
 
 it("the HTTP section uses the server's real port, host and path", () => {
-  expect(codeBlock(mcpHttpSection, "sh").code).toBe(
-    "npx -y @jplimack/styles-mcp --http --port 3100",
-  );
+  expect(codeBlock(mcpHttpSection, "sh").code).toBe("npx -y @tx0tx/styles-mcp --http --port 3100");
   expect(codeBlock(mcpHttpSection, "json").filename).toBe(".mcp.json");
   expect(JSON.parse(codeBlock(mcpHttpSection, "json").code)).toEqual({
     mcpServers: { "jplimack-styles": { type: "http", url: "http://127.0.0.1:3100/mcp" } },
@@ -108,7 +106,7 @@ describe("VS Code MCP section", () => {
         "jplimack-styles": {
           type: "stdio",
           command: "npx",
-          args: ["-y", "@jplimack/styles-mcp"],
+          args: ["-y", "@tx0tx/styles-mcp"],
           env: { NODE_AUTH_TOKEN: "${input:github-token}" },
         },
       },
@@ -133,7 +131,7 @@ describe("portable .mcp.json format", () => {
         "jplimack-styles": {
           type: "stdio",
           command: "npx",
-          args: ["-y", "@jplimack/styles-mcp"],
+          args: ["-y", "@tx0tx/styles-mcp"],
           env: { NODE_AUTH_TOKEN: "${NODE_AUTH_TOKEN}" },
         },
       },
@@ -191,7 +189,7 @@ describe("setupGuide", () => {
 const PER_COMPONENT_FIRST_SENTENCE =
   "`styles.css` contains every component except charts and marketing sections, which ship in `charts.css` and `marketing.css`.";
 const MARKETING_SENTENCE =
-  "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@jplimack/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.";
+  "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@tx0tx/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.";
 
 describe("stylesheet guidance", () => {
   it("first per-component sentence names the extra sheets", () => {
@@ -206,7 +204,7 @@ describe("stylesheet guidance", () => {
       kind: "code",
       language: "css",
       filename: "app/globals.css",
-      code: '@import "@jplimack/styles/styles.css";\n@import "@jplimack/styles/charts.css";',
+      code: '@import "@tx0tx/styles/styles.css";\n@import "@tx0tx/styles/charts.css";',
     });
     expect(
       chartsSection.blocks.some(

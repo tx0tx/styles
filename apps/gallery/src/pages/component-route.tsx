@@ -1,5 +1,5 @@
 import manifest from "virtual:jp-manifest";
-import type { TextDirection } from "@jplimack/styles";
+import type { TextDirection } from "@tx0tx/styles";
 import { ComponentPage } from "./component-page.tsx";
 
 /** Looks the component up in the full manifest, which loads with this chunk. */

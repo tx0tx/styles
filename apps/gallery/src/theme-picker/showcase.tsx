@@ -55,7 +55,7 @@ import {
   Toaster,
   ToastProvider,
   useToast,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import { type MouseEvent, useState } from "react";
 import type { Picks } from "./candidates.ts";
 import { previewScheme, themeScopeProps } from "./theme-spec.ts";

@@ -20,7 +20,7 @@ const CHECKS: ReadonlyArray<{ fixture: string; status: number; contains: string 
   {
     fixture: "invalid-import",
     status: 1,
-    contains: 'import "@jplimack/styles/dist/index.js" is not a public entry point',
+    contains: 'import "@tx0tx/styles/dist/index.js" is not a public entry point',
   },
   {
     fixture: "invalid-type",

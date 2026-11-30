@@ -9,7 +9,7 @@ import {
   DialogTitle,
   DialogTrigger,
   Select,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import {
   DEFAULT_EDITOR_STATE,
   type EditorState,
@@ -46,7 +46,7 @@ const FONT_OPTIONS = [
 
 export function ThemeEditor() {
   const { state, setState, options, theme, isDefault } = useThemeEditor();
-  const createThemeCode = `import { createTheme } from "@jplimack/styles";
+  const createThemeCode = `import { createTheme } from "@tx0tx/styles";
 
 export const theme = createTheme(${JSON.stringify({ ...options, name: "brand" }, null, 2)});
 

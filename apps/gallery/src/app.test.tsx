@@ -1,5 +1,5 @@
-import { CATEGORIES, type Manifest, ThemeProvider } from "@jplimack/styles";
 import { act, render, screen, within } from "@testing-library/react";
+import { CATEGORIES, type Manifest, ThemeProvider } from "@tx0tx/styles";
 import { afterEach, describe, expect, it } from "vitest";
 import manifestJson from "../../../packages/styles/manifest.generated.json" with { type: "json" };
 import { App } from "./app.tsx";

@@ -17,7 +17,7 @@ describe("docs examples", () => {
     for (const example of EXAMPLES) {
       const specifiers = [...example.source.matchAll(/from "([^"]+)"/g)].map((match) => match[1]);
       for (const specifier of specifiers) {
-        expect(specifier, example.file).toMatch(/^(@jplimack\/styles(\/[a-z/]+)?|react)$/);
+        expect(specifier, example.file).toMatch(/^(@tx0tx\/styles(\/[a-z/]+)?|react)$/);
       }
     }
   });

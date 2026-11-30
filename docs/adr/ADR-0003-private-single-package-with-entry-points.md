@@ -26,7 +26,7 @@ Five private apps consume the library. Charts need Recharts or lightweight-chart
 
 ## Decision
 
-`@jplimack/styles` is published to GitHub Packages (private) as one package. Charts ship from `@jplimack/styles/charts` and `/charts/financial`, whose engines are optional peer dependencies; a component's meta `entry` decides its entry point. The MCP server ships as `@jplimack/styles-mcp` with a linked version. Stylesheets follow the same rule: chart-entry components ship in `charts.css` and marketing sections in `marketing.css` (each with an unlayered twin), decided in D-010.
+`@tx0tx/styles` is published to GitHub Packages (private) as one package. Charts ship from `@tx0tx/styles/charts` and `/charts/financial`, whose engines are optional peer dependencies; a component's meta `entry` decides its entry point. The MCP server ships as `@tx0tx/styles-mcp` with a linked version. Stylesheets follow the same rule: chart-entry components ship in `charts.css` and marketing sections in `marketing.css` (each with an unlayered twin), decided in D-010.
 
 ## Alternatives considered
 

@@ -1,9 +1,4 @@
-import {
-  defineBrand,
-  jplimack,
-  type LogoArtworkProps,
-  THEME_PALETTE,
-} from "@jplimack/styles/brand";
+import { defineBrand, jplimack, type LogoArtworkProps, THEME_PALETTE } from "@tx0tx/styles/brand";
 
 /** A second brand for previewing the gallery with someone else's identity. Test data only. */
 

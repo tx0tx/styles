@@ -1,5 +1,5 @@
 import "./styles";
-import { ThemeProvider, ThemeScript } from "@jplimack/styles";
+import { ThemeProvider, ThemeScript } from "@tx0tx/styles";
 import type { ReactNode } from "react";
 
 export const metadata = { title: "Styles fixture" };

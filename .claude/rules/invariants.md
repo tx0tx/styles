@@ -1,6 +1,6 @@
 # Invariants
 
-These hold everywhere in @jplimack/styles. A change that breaks one is wrong even if every test passes;
+These hold everywhere in @tx0tx/styles. A change that breaks one is wrong even if every test passes;
 say so and stop rather than work around it.
 
 - **AA contrast in both schemes.** Every required text/background token pair (`CONTRAST_PAIRS` in

@@ -1,7 +1,7 @@
 import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { Manifest } from "@jplimack/styles";
+import type { Manifest } from "@tx0tx/styles";
 import type { Plugin } from "vite";
 import { toManifestIndex } from "./src/manifest-index.ts";
 

@@ -1,4 +1,4 @@
-import type { ComponentDoc, Manifest, RecipeDoc } from "@jplimack/styles";
+import type { ComponentDoc, Manifest, RecipeDoc } from "@tx0tx/styles";
 
 export type ComponentSummary = Pick<ComponentDoc, "slug" | "name" | "category" | "description">;
 export type RecipeSummary = Pick<RecipeDoc, "slug" | "title" | "description">;

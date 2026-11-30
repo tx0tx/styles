@@ -1,4 +1,4 @@
-import type { RecipeDoc } from "@jplimack/styles";
+import type { RecipeDoc } from "@tx0tx/styles";
 
 const RECIPE_ROUTE = /^\/docs\/recipes\/([a-z0-9-]+)$/;
 

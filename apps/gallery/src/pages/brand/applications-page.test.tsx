@@ -1,6 +1,6 @@
-import { Logo } from "@jplimack/styles";
 import { jplimack } from "@styles-src/brand/jplimack.ts";
 import { render } from "@testing-library/react";
+import { Logo } from "@tx0tx/styles";
 import { describe, expect, it } from "vitest";
 import { ThemeEditorProvider } from "../../theme-state.tsx";
 import { BrandApplicationsPage } from "./applications-page.tsx";
@@ -27,7 +27,7 @@ describe("applications page", () => {
       cards.map((svg) => [svg.getAttribute("viewBox"), svg.getAttribute("aria-label")]),
     ).toEqual([
       ["0 0 1200 630", `Social card: ${jplimack.tagline}`],
-      ["0 0 1200 630", "Social card: Getting started with @jplimack/styles"],
+      ["0 0 1200 630", "Social card: Getting started with @tx0tx/styles"],
     ]);
     for (const card of cards) expect(card.closest('[data-theme="light"]')).not.toBeNull();
   });

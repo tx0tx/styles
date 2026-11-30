@@ -7,7 +7,7 @@ import { DOCS_PAGES } from "../site-map.ts";
 import { HomePage } from "./home-page.tsx";
 
 const fixture: ManifestIndex = {
-  package: "@jplimack/styles",
+  package: "@tx0tx/styles",
   components: [
     { slug: "button", name: "Button", category: "actions", description: "Starts an action." },
     { slug: "input", name: "Input", category: "forms", description: "Takes one line of text." },
@@ -17,7 +17,7 @@ const fixture: ManifestIndex = {
   recipes: [],
 };
 
-const empty: ManifestIndex = { package: "@jplimack/styles", components: [], recipes: [] };
+const empty: ManifestIndex = { package: "@tx0tx/styles", components: [], recipes: [] };
 
 describe("home page", () => {
   it("indexes components by category in catalogue order", () => {

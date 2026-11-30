@@ -1,5 +1,3 @@
-import { BrandSection } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
 import { withCustomProperties } from "@styles-src/internal/layout-style.ts";
 import {
   BREAKPOINTS,
@@ -7,6 +5,8 @@ import {
   SPACE_STEPS,
   SPACE_UNIT_REM,
 } from "@styles-src/tokens/definitions.ts";
+import { BrandSection } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { PageHeader } from "../../ui.tsx";
 
 const PX_PER_REM = 16;

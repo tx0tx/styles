@@ -53,7 +53,7 @@ export function lastTsxBlock(text: string): string | undefined {
 }
 
 export function agentPrompt(goal: string): string {
-  return `${goal}\n\nUse only the jplimack-styles MCP tools to learn the library: start with styles_list_recipes and styles_get_setup_guide, read every component you use with styles_get_component, and run styles_validate_usage on your page until it reports no problems. Reply with the finished page as one \`\`\`tsx code block containing a complete file that exports the page component. Import only from "@jplimack/styles", "react" and "lucide-react".`;
+  return `${goal}\n\nUse only the jplimack-styles MCP tools to learn the library: start with styles_list_recipes and styles_get_setup_guide, read every component you use with styles_get_component, and run styles_validate_usage on your page until it reports no problems. Reply with the finished page as one \`\`\`tsx code block containing a complete file that exports the page component. Import only from "@tx0tx/styles", "react" and "lucide-react".`;
 }
 
 export function claudeArgs(prompt: string, configPath: string, settings: AgentSettings): string[] {

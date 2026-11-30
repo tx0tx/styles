@@ -5,8 +5,8 @@ import type { ThemeOptions } from "../theme/create-theme.ts";
  * override what you want:
  *
  * @example
- * import { createTheme } from "@jplimack/styles/create-theme";
- * import { swiss } from "@jplimack/styles/themes";
+ * import { createTheme } from "@tx0tx/styles/create-theme";
+ * import { swiss } from "@tx0tx/styles/themes";
  * const theme = createTheme({ ...swiss, name: "acme", radius: "0.25rem" });
  *
  * Each preset states every value it depends on (hues, radius, density, fonts, colours and

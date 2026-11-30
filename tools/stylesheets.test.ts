@@ -59,11 +59,11 @@ describe("generated stylesheets", () => {
 
 it("records the stylesheet each component needs", () => {
   const bySlug = new Map(MANIFEST.components.map((c) => [c.slug, c.stylesheet]));
-  expect(bySlug.get("area-chart")).toBe("@jplimack/styles/charts.css");
-  expect(bySlug.get("candlestick-chart")).toBe("@jplimack/styles/charts.css");
-  expect(bySlug.get("hero")).toBe("@jplimack/styles/marketing.css");
-  expect(bySlug.get("button")).toBe("@jplimack/styles/styles.css");
+  expect(bySlug.get("area-chart")).toBe("@tx0tx/styles/charts.css");
+  expect(bySlug.get("candlestick-chart")).toBe("@tx0tx/styles/charts.css");
+  expect(bySlug.get("hero")).toBe("@tx0tx/styles/marketing.css");
+  expect(bySlug.get("button")).toBe("@tx0tx/styles/styles.css");
   for (const c of MANIFEST.components) {
-    expect(c.stylesheet).toBe(`@jplimack/styles/${stylesheetFor(c)}.css`);
+    expect(c.stylesheet).toBe(`@tx0tx/styles/${stylesheetFor(c)}.css`);
   }
 });

@@ -1,5 +1,5 @@
-import { AspectRatio, BrandSection, Logo } from "@jplimack/styles";
-import { AppIcon, type Brand, ICON_PADDING, SocialCard } from "@jplimack/styles/brand";
+import { AspectRatio, BrandSection, Logo } from "@tx0tx/styles";
+import { AppIcon, type Brand, ICON_PADDING, SocialCard } from "@tx0tx/styles/brand";
 import { CodeBlock, PageHeader } from "../../ui.tsx";
 
 const TOUCH_PREVIEW_PX = 90;
@@ -51,10 +51,10 @@ export function BrandApplicationsPage({ brand }: { brand: Brand }) {
             <SocialCard
               brand={brand}
               eyebrow="Docs"
-              title="Getting started with @jplimack/styles"
+              title="Getting started with @tx0tx/styles"
               className="g-social-card"
               role="img"
-              aria-label="Social card: Getting started with @jplimack/styles"
+              aria-label="Social card: Getting started with @tx0tx/styles"
             />
             <figcaption className="g-meta">Page-specific headline</figcaption>
           </figure>

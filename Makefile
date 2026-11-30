@@ -33,10 +33,10 @@ TRUNK ?= $(LOCALBIN)/trunk-$(TRUNK_LAUNCHER_VERSION)
 CLAUDE_CODE_VERSION ?= 2.1.332
 CLAUDE_BIN := $(LOCALBIN)/claude-$(CLAUDE_CODE_VERSION)
 
-STYLES := @jplimack/styles
-MCP := @jplimack/styles-mcp
-CLI := @jplimack/styles-cli
-GALLERY := @jplimack/styles-gallery
+STYLES := @tx0tx/styles
+MCP := @tx0tx/styles-mcp
+CLI := @tx0tx/styles-cli
+GALLERY := @tx0tx/styles-gallery
 FIXTURES := $(filter-out fixtures/_shared,$(wildcard fixtures/*))
 # Stylesheet and data exports have no types for attw to resolve.
 ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css charts.css charts.unlayered.css marketing.css marketing.unlayered.css tokens.css tokens.json manifest.json llms.txt \
@@ -274,10 +274,10 @@ pack: build ## Pack publishable tarballs into dist/.
 .PHONY: pack-check
 pack-check: pack ## Validate package exports, types, contents and size budgets.
 	$(NODE) tools/pack-check.ts
-	$(PNPM) exec publint dist/jplimack-styles-[0-9]*.tgz
-	$(PNPM) exec publint dist/jplimack-styles-mcp-*.tgz
-	$(PNPM) exec publint dist/jplimack-styles-cli-*.tgz
-	$(PNPM) exec attw dist/jplimack-styles-[0-9]*.tgz --profile esm-only --exclude-entrypoints $(ATTW_NON_JS_ENTRYPOINTS)
+	$(PNPM) exec publint dist/tx0tx-styles-[0-9]*.tgz
+	$(PNPM) exec publint dist/tx0tx-styles-mcp-*.tgz
+	$(PNPM) exec publint dist/tx0tx-styles-cli-*.tgz
+	$(PNPM) exec attw dist/tx0tx-styles-[0-9]*.tgz --profile esm-only --exclude-entrypoints $(ATTW_NON_JS_ENTRYPOINTS)
 
 .PHONY: renovate-validate
 renovate-validate: $(INSTALL_STAMP) ## Validate renovate.json5.

@@ -10,7 +10,7 @@ import {
   Progress,
   Stack,
   Text,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 
 const STATS = [
   { label: "Monthly revenue", value: "$48,210", change: "+12%", tone: "success" },

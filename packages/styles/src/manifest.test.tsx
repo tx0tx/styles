@@ -46,7 +46,7 @@ describe.each(manifest.components)("$name", (component) => {
     expect(
       component.examples
         .filter((example) =>
-          /import \{[^}]*\b\w+Icon\b[^}]*\} from "@jplimack\/styles/.test(example.code),
+          /import \{[^}]*\b\w+Icon\b[^}]*\} from "@tx0tx\/styles/.test(example.code),
         )
         .map((example) => example.name),
     ).toEqual([]);
@@ -117,13 +117,13 @@ function publishedCode(slug: string, example: string): string {
 
 it("keeps type-only library imports in published examples", () => {
   expect(publishedCode("data-table", "LoadingDeployments")).toContain(
-    'import { DataTable, type DataTableColumn } from "@jplimack/styles";',
+    'import { DataTable, type DataTableColumn } from "@tx0tx/styles";',
   );
 });
 
 it("publishes the shared declarations an example needs, with their imports", () => {
   expect(publishedCode("data-table", "InvoicesWithSearchAndSelection")).toContain(
-    'import { Badge, DataTable, type DataTableColumn } from "@jplimack/styles";',
+    'import { Badge, DataTable, type DataTableColumn } from "@tx0tx/styles";',
   );
   const loading = publishedCode("data-table", "LoadingDeployments");
   expect(loading).toContain("type Deployment = ");

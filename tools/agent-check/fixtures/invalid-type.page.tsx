@@ -1,4 +1,4 @@
-import { Pagination } from "@jplimack/styles";
+import { Pagination } from "@tx0tx/styles";
 
 export function ResultsPage() {
   return <Pagination count="ten" />;

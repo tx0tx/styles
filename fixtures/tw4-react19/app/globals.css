@@ -1,9 +1,9 @@
 /* Tailwind 4: the library layer goes after Tailwind's reset and before its utilities. */
 @layer theme, base, jp, components, utilities;
 @import "tailwindcss";
-@import "@jplimack/styles/fonts/inter-tight.css";
-@import "@jplimack/styles/styles.css";
-@import "@jplimack/styles/tailwind.css";
+@import "@tx0tx/styles/fonts/inter-tight.css";
+@import "@tx0tx/styles/styles.css";
+@import "@tx0tx/styles/tailwind.css";
 
 :root {
   --jp-accent-hue: 150;

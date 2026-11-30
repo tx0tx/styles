@@ -1,12 +1,12 @@
 {
-  "name": "@jplimack/styles-cli",
+  "name": "@tx0tx/styles-cli",
   "version": "0.4.2",
-  "description": "jp-styles: build a theme stylesheet and preview the @jplimack/styles gallery in your own theme and brand.",
+  "description": "jp-styles: build a theme stylesheet and preview the @tx0tx/styles gallery in your own theme and brand.",
   "license": "UNLICENSED",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jplimack/styles.git",
+    "url": "git+https://github.com/tx0tx/styles.git",
     "directory": "packages/cli"
   },
   "publishConfig": {
@@ -28,7 +28,7 @@
   "dependencies": {
     "@base-ui/react": "1.9.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
-    "@jplimack/styles": "workspace:*",
+    "@tx0tx/styles": "workspace:*",
     "@tanstack/react-table": "9.3.1",
     "@tanstack/react-virtual": "3.14.28",
     "@vitejs/plugin-react": "6.3.0",

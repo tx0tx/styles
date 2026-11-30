@@ -4,12 +4,12 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@jplimack/styles": ["../styles/src/index.ts"],
-      "@jplimack/styles/create-theme": ["../styles/src/theme/create-theme.ts"],
-      "@jplimack/styles/brand.json": ["../styles/brand.generated.json"],
-      "@jplimack/styles/manifest.json": ["../styles/manifest.generated.json"],
-      "@jplimack/styles/tokens.json": ["../styles/src/tokens/tokens.generated.json"],
-      "@jplimack/styles/package.json": ["../styles/package.json"]
+      "@tx0tx/styles": ["../styles/src/index.ts"],
+      "@tx0tx/styles/create-theme": ["../styles/src/theme/create-theme.ts"],
+      "@tx0tx/styles/brand.json": ["../styles/brand.generated.json"],
+      "@tx0tx/styles/manifest.json": ["../styles/manifest.generated.json"],
+      "@tx0tx/styles/tokens.json": ["../styles/src/tokens/tokens.generated.json"],
+      "@tx0tx/styles/package.json": ["../styles/package.json"]
     }
   },
   "include": ["src"]

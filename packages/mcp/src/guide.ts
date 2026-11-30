@@ -28,8 +28,8 @@ export interface GuideSection {
   sources?: GuideSource[];
 }
 
-export const PACKAGE_NAME = "@jplimack/styles";
-export const MCP_PACKAGE_NAME = "@jplimack/styles-mcp";
+export const PACKAGE_NAME = "@tx0tx/styles";
+export const MCP_PACKAGE_NAME = "@tx0tx/styles-mcp";
 export const MCP_SERVER_NAME = "jplimack-styles";
 export const MCP_BIN_NAME = "jp-styles-mcp";
 export const REGISTRY_URL = "https://npm.pkg.github.com";
@@ -48,11 +48,11 @@ export const installSection: GuideSection = {
   title: "Install",
   blocks: [
     prose(
-      "The package is on GitHub Packages. Add the registry for the `@jplimack` scope to the app's `.npmrc`. The token is read from an environment variable, so nothing secret is committed:",
+      "The package is on GitHub Packages. Add the registry for the `@tx0tx` scope to the app's `.npmrc`. The token is read from an environment variable, so nothing secret is committed:",
     ),
     code(
       "ini",
-      `@jplimack:registry=${REGISTRY_URL}
+      `@tx0tx:registry=${REGISTRY_URL}
 //npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}`,
       ".npmrc",
     ),
@@ -95,8 +95,8 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
       ),
       code(
         "css",
-        `@import "@jplimack/styles/fonts/inter-tight.css";
-@import "@jplimack/styles/styles.css";`,
+        `@import "@tx0tx/styles/fonts/inter-tight.css";
+@import "@tx0tx/styles/styles.css";`,
         "app/globals.css",
       ),
       code("ts", 'import "./globals.css";', "app/styles.ts"),
@@ -116,9 +116,9 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
         "css",
         `@layer theme, base, jp, components, utilities;
 @import "tailwindcss";
-@import "@jplimack/styles/fonts/inter-tight.css";
-@import "@jplimack/styles/styles.css";
-@import "@jplimack/styles/tailwind.css";`,
+@import "@tx0tx/styles/fonts/inter-tight.css";
+@import "@tx0tx/styles/styles.css";
+@import "@tx0tx/styles/tailwind.css";`,
         "app/globals.css",
       ),
       code("ts", 'import "./globals.css";', "app/styles.ts"),
@@ -146,8 +146,8 @@ export const stylesheetSections: Record<TailwindSetup, GuideSection> = {
         `// Tailwind 3: import order is the cascade order. The library's unlayered build
 // goes after Tailwind's reset and before its utilities.
 import "./tailwind-base.css";
-import "@jplimack/styles/fonts/inter-tight.css";
-import "@jplimack/styles/styles.unlayered.css";
+import "@tx0tx/styles/fonts/inter-tight.css";
+import "@tx0tx/styles/styles.unlayered.css";
 import "./globals.css";`,
         "app/styles.ts",
       ),
@@ -156,7 +156,7 @@ import "./globals.css";`,
       ),
       code(
         "js",
-        `import jpPreset from "@jplimack/styles/tailwind";
+        `import jpPreset from "@tx0tx/styles/tailwind";
 
 /** @type {import("tailwindcss").Config} */
 export default { presets: [jpPreset], content: ["./app/**/*.{ts,tsx}"] };`,
@@ -180,12 +180,12 @@ export const shadcnSection: GuideSection = {
     ),
     code(
       "css",
-      `@import "@jplimack/styles/styles.css";
-@import "@jplimack/styles/compat/shadcn.css";`,
+      `@import "@tx0tx/styles/styles.css";
+@import "@tx0tx/styles/compat/shadcn.css";`,
       "app/globals.css",
     ),
     prose(
-      "On Tailwind 3 import `@jplimack/styles/styles.unlayered.css` instead of `styles.css`. The bridge is not covered by a fixture app.",
+      "On Tailwind 3 import `@tx0tx/styles/styles.unlayered.css` instead of `styles.css`. The bridge is not covered by a fixture app.",
     ),
   ],
 };
@@ -200,7 +200,7 @@ export const nextLayoutSection: GuideSection = {
     code(
       "tsx",
       `import "./styles";
-import { ThemeProvider, ThemeScript } from "@jplimack/styles";
+import { ThemeProvider, ThemeScript } from "@tx0tx/styles";
 import type { ReactNode } from "react";
 
 export const metadata = { title: "Styles fixture" };
@@ -224,7 +224,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     ),
     code(
       "tsx",
-      `import { ThemeToggle } from "@jplimack/styles";
+      `import { ThemeToggle } from "@tx0tx/styles";
 
 export function Header() {
   return (
@@ -247,9 +247,9 @@ export const viteSection: GuideSection = {
     ),
     code(
       "tsx",
-      `import "@jplimack/styles/fonts/inter-tight.css";
-import "@jplimack/styles/styles.css";
-import { ThemeProvider } from "@jplimack/styles";
+      `import "@tx0tx/styles/fonts/inter-tight.css";
+import "@tx0tx/styles/styles.css";
+import { ThemeProvider } from "@tx0tx/styles";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";
@@ -276,16 +276,16 @@ export const perComponentCssSection: GuideSection = {
     code(
       "css",
       `@layer jp.tokens, jp.base, jp.components, jp.utilities;
-@import "@jplimack/styles/tokens.css" layer(jp.tokens);
-@import "@jplimack/styles/css/button.css";
-@import "@jplimack/styles/css/card.css";`,
+@import "@tx0tx/styles/tokens.css" layer(jp.tokens);
+@import "@tx0tx/styles/css/button.css";
+@import "@tx0tx/styles/css/card.css";`,
       "app/globals.css",
     ),
     prose(
       "This skips the base styles that `styles.css` includes, so keep the app's own reset. The JavaScript is tree-shakeable already; only the CSS needs this step.",
     ),
     prose(
-      "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@jplimack/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.",
+      "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@tx0tx/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.",
     ),
   ],
 };
@@ -321,7 +321,7 @@ export const defaultLookSection: GuideSection = {
     ),
     code(
       "ts",
-      `import { createTheme } from "@jplimack/styles";
+      `import { createTheme } from "@tx0tx/styles";
 
 export const coloured = createTheme({
   name: "coloured",
@@ -354,12 +354,12 @@ export const presetsSection: GuideSection = {
   title: "Theme presets",
   blocks: [
     prose(
-      "`@jplimack/styles/themes` ships ready-made themes as plain `createTheme` options: `classic`, `swiss`, `midnight`, `editorial`, `terminal`, `signal` and `studio`. The entry point imports no React and no optional peer, so it is safe in server code. `themePresets` lists each preset with a tagline, a rationale and the font packages it needs.",
+      "`@tx0tx/styles/themes` ships ready-made themes as plain `createTheme` options: `classic`, `swiss`, `midnight`, `editorial`, `terminal`, `signal` and `studio`. The entry point imports no React and no optional peer, so it is safe in server code. `themePresets` lists each preset with a tagline, a rationale and the font packages it needs.",
     ),
     code(
       "ts",
-      `import { createTheme } from "@jplimack/styles/create-theme";
-import { swiss, themePresets } from "@jplimack/styles/themes";
+      `import { createTheme } from "@tx0tx/styles/create-theme";
+import { swiss, themePresets } from "@tx0tx/styles/themes";
 
 // Use a preset as is, or spread it and change what you want.
 export const theme = createTheme({ ...swiss, name: "acme", radius: "0.25rem" });
@@ -437,7 +437,7 @@ export const createThemeSection: GuideSection = {
     ),
     code(
       "ts",
-      `import { createTheme } from "@jplimack/styles";
+      `import { createTheme } from "@tx0tx/styles";
 
 export const acme = createTheme({
   name: "acme",
@@ -477,7 +477,7 @@ export const stylesProviderSection: GuideSection = {
       "tsx",
       `"use client";
 
-import { Button, StylesProvider } from "@jplimack/styles";
+import { Button, StylesProvider } from "@tx0tx/styles";
 import type { ReactNode } from "react";
 
 const DEFAULTS = { Button: { variant: "outline", size: "sm" } };
@@ -526,7 +526,7 @@ export const darkModeSection: GuideSection = {
       "tsx",
       `"use client";
 
-import { Button, useTheme } from "@jplimack/styles";
+import { Button, useTheme } from "@tx0tx/styles";
 
 export function ResetTheme() {
   const { mode, resolvedMode, setMode } = useTheme();
@@ -572,8 +572,8 @@ export const chartsSection: GuideSection = {
       "Chart components live in two extra entry points so that apps without charts do not pay for the chart engines. The engines are optional peer dependencies: install the ones the entry point needs.",
     ),
     list(
-      "`@jplimack/styles/charts` needs `recharts` and `react-is`.",
-      "`@jplimack/styles/charts/financial` needs `lightweight-charts`.",
+      "`@tx0tx/styles/charts` needs `recharts` and `react-is`.",
+      "`@tx0tx/styles/charts/financial` needs `lightweight-charts`.",
     ),
     code(
       "sh",
@@ -585,8 +585,8 @@ pnpm add lightweight-charts`,
     ),
     code(
       "css",
-      `@import "@jplimack/styles/styles.css";
-@import "@jplimack/styles/charts.css";`,
+      `@import "@tx0tx/styles/styles.css";
+@import "@tx0tx/styles/charts.css";`,
       "app/globals.css",
     ),
     prose(
@@ -608,7 +608,7 @@ export const iconsSection: GuideSection = {
     code("sh", "pnpm add lucide-react"),
     code(
       "tsx",
-      `import { Button } from "@jplimack/styles";
+      `import { Button } from "@tx0tx/styles";
 import { ArrowRightIcon, SaveIcon } from "lucide-react";
 
 export function WithIcons() {
@@ -632,7 +632,7 @@ export function WithIcons() {
 const MCP_RUN = ["npx", "-y", MCP_PACKAGE_NAME];
 
 const MCP_AUTH_NOTE =
-  "With `npx` the server is downloaded from GitHub Packages, so the same registry auth as the install applies: the `@jplimack` registry line in an `.npmrc` that `npx` can read, and a token with `read:packages`. A program started from a terminal inherits `NODE_AUTH_TOKEN`. An app started from the dock or the Start menu does not, so for those put the token in your user-level `~/.npmrc` instead.";
+  "With `npx` the server is downloaded from GitHub Packages, so the same registry auth as the install applies: the `@tx0tx` registry line in an `.npmrc` that `npx` can read, and a token with `read:packages`. A program started from a terminal inherits `NODE_AUTH_TOKEN`. An app started from the dock or the Start menu does not, so for those put the token in your user-level `~/.npmrc` instead.";
 
 export const mcpAuthSection: GuideSection = {
   id: "mcp-auth",
@@ -641,7 +641,7 @@ export const mcpAuthSection: GuideSection = {
     prose(MCP_AUTH_NOTE),
     code(
       "ini",
-      `@jplimack:registry=${REGISTRY_URL}
+      `@tx0tx:registry=${REGISTRY_URL}
 //npm.pkg.github.com/:_authToken=<your token>`,
       "~/.npmrc",
     ),

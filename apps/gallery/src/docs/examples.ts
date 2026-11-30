@@ -14,7 +14,7 @@ export interface DocExample {
   title: string;
   description: string;
   Component: ComponentType;
-  /** The file as written. It imports from `@jplimack/styles`, so it can be pasted into an app. */
+  /** The file as written. It imports from `@tx0tx/styles`, so it can be pasted into an app. */
   source: string;
 }
 

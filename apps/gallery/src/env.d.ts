@@ -1,5 +1,5 @@
 declare module "virtual:jp-manifest" {
-  import type { Manifest } from "@jplimack/styles";
+  import type { Manifest } from "@tx0tx/styles";
 
   const manifest: Manifest;
   export default manifest;
@@ -12,7 +12,7 @@ declare module "virtual:jp-manifest-index" {
 }
 
 declare module "virtual:jp-brand" {
-  import type { Brand } from "@jplimack/styles/brand";
+  import type { Brand } from "@tx0tx/styles/brand";
 
   const brand: Brand;
   export default brand;

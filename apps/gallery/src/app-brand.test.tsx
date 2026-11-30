@@ -1,5 +1,5 @@
-import { ThemeProvider } from "@jplimack/styles";
 import { render, screen, within } from "@testing-library/react";
+import { ThemeProvider } from "@tx0tx/styles";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { App } from "./app.tsx";
 import { setFavicon } from "./favicon.ts";

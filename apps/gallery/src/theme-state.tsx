@@ -1,5 +1,5 @@
-import { createTheme, type Theme, type ThemeOptions } from "@jplimack/styles";
 import type { HueOverrides } from "@styles-src/theme/resolve.ts";
+import { createTheme, type Theme, type ThemeOptions } from "@tx0tx/styles";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 
 /** The knobs the theme editor exposes. Everything else in a theme derives from these. */

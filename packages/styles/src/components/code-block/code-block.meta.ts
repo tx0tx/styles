@@ -29,6 +29,6 @@ export default defineComponent({
   related: ["Code", "CopyButton", "Kbd"],
   playground: {
     props: { lineNumbers: true, wrapToggle: true, title: "install.sh" },
-    children: "pnpm add @jplimack/styles",
+    children: "pnpm add @tx0tx/styles",
   },
 });

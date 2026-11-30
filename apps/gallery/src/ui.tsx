@@ -1,4 +1,4 @@
-import { Button } from "@jplimack/styles";
+import { Button } from "@tx0tx/styles";
 import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 
 const COPIED_FEEDBACK_MS = 1500;

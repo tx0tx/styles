@@ -14,7 +14,7 @@ export default defineComponent({
   ],
   usage: {
     do: [
-      "Import from `@jplimack/styles/charts/financial` so apps that never chart never load lightweight-charts.",
+      "Import from `@tx0tx/styles/charts/financial` so apps that never chart never load lightweight-charts.",
       "Give a fixed `width` or a container with a width; the chart fills it and follows resizes.",
     ],
     dont: [

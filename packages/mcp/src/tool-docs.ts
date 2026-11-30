@@ -29,7 +29,7 @@ export const TOOL_DOCS: readonly ToolDoc[] = [
   {
     name: "styles_list_components",
     purpose: "Lists every component with a one-line description, optionally by category.",
-    examplePrompt: "Which form components does @jplimack/styles have?",
+    examplePrompt: "Which form components does @tx0tx/styles have?",
   },
   {
     name: "styles_search_components",
@@ -45,7 +45,7 @@ export const TOOL_DOCS: readonly ToolDoc[] = [
   {
     name: "styles_list_recipes",
     purpose: "Lists the page recipes: complete pages composed only of library components.",
-    examplePrompt: "Which page recipes does @jplimack/styles have?",
+    examplePrompt: "Which page recipes does @tx0tx/styles have?",
   },
   {
     name: "styles_get_recipe",
@@ -73,7 +73,7 @@ export const TOOL_DOCS: readonly ToolDoc[] = [
     name: "styles_get_setup_guide",
     purpose:
       "Returns install and stylesheet setup for the app's Tailwind version, with the theme provider and theming.",
-    examplePrompt: "Set up @jplimack/styles in this Next.js app. It uses Tailwind 4.",
+    examplePrompt: "Set up @tx0tx/styles in this Next.js app. It uses Tailwind 4.",
   },
   {
     name: "styles_get_brand",

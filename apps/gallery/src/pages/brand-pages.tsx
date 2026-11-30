@@ -1,3 +1,11 @@
+import { contrastRatio, oklchToHex } from "@styles-src/theme/color.ts";
+import {
+  resolveChart,
+  resolveRamp,
+  resolveSemantic,
+  type Scheme,
+} from "@styles-src/theme/resolve.ts";
+import { CHART_COLORS } from "@styles-src/tokens/definitions.ts";
 import {
   AssetDownload,
   Badge,
@@ -13,23 +21,9 @@ import {
   DoDont,
   Palette,
   TypeSpecimen,
-} from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
-import {
-  CONTRAST_PAIRS,
-  HUES,
-  type HueName,
-  RAMP_STEPS,
-  TYPE_SCALE,
-} from "@jplimack/styles/tokens";
-import { contrastRatio, oklchToHex } from "@styles-src/theme/color.ts";
-import {
-  resolveChart,
-  resolveRamp,
-  resolveSemantic,
-  type Scheme,
-} from "@styles-src/theme/resolve.ts";
-import { CHART_COLORS } from "@styles-src/tokens/definitions.ts";
+} from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
+import { CONTRAST_PAIRS, HUES, type HueName, RAMP_STEPS, TYPE_SCALE } from "@tx0tx/styles/tokens";
 import { createElement, useState } from "react";
 import { exportPalette, logoSvg } from "../logo-svg.ts";
 import { useHueOverrides, useThemeEditor } from "../theme-state.tsx";

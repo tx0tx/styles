@@ -1,4 +1,4 @@
-import { Badge, Button, Switch, useTheme } from "@jplimack/styles";
+import { Badge, Button, Switch, useTheme } from "@tx0tx/styles";
 import { useEffect, useId, useMemo, useState } from "react";
 import { CodeBlock } from "../ui.tsx";
 import {

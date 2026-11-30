@@ -18,7 +18,7 @@ export interface VerifyResult {
 }
 
 export const ALLOWED_IMPORTS =
-  /^(@jplimack\/styles(\/charts(\/financial)?)?|react|react-dom|lucide-react)$/;
+  /^(@tx0tx\/styles(\/charts(\/financial)?)?|react|react-dom|lucide-react)$/;
 
 const IMPORT_SPECIFIER = /(?:\bfrom|^\s*import)\s+["']([^"']+)["']/gm;
 const CHECKED_PREFIX = "No problems found in: ";

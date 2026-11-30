@@ -1,4 +1,5 @@
-import * as Library from "@jplimack/styles";
+import type { EntryPoint } from "@styles-src/internal/define.ts";
+import * as Library from "@tx0tx/styles";
 import {
   Badge,
   type ComponentDoc,
@@ -13,8 +14,7 @@ import {
   TabsList,
   TabsPanel,
   type TextDirection,
-} from "@jplimack/styles";
-import type { EntryPoint } from "@styles-src/internal/define.ts";
+} from "@tx0tx/styles";
 import {
   type ComponentType,
   createElement,
@@ -71,9 +71,9 @@ function composedPlayground(
 const ENTRY_LOADERS: Record<"main" | EntryPoint, () => Promise<Record<string, unknown>>> = {
   // The main entry is already loaded through the static `Library` import.
   main: () => Promise.resolve({ ...Library }),
-  charts: () => import("@jplimack/styles/charts").then((module) => ({ ...module })),
+  charts: () => import("@tx0tx/styles/charts").then((module) => ({ ...module })),
   "charts/financial": () =>
-    import("@jplimack/styles/charts/financial").then((module) => ({ ...module })),
+    import("@tx0tx/styles/charts/financial").then((module) => ({ ...module })),
 };
 
 function NoRoot() {

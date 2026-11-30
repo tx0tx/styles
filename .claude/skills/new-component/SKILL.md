@@ -1,6 +1,6 @@
 ---
 name: new-component
-description: Adds a component or batch of components to @jplimack/styles end to end (scaffold, implementation, token CSS, tests, gallery and MCP via the manifest) and verifies it, alone or via parallel builders in git worktrees. Use when asked to add, build, or port a component. Does not trigger for tokens or themes (packages/styles/src), gallery or docs pages (apps/gallery), or the MCP server (packages/mcp).
+description: Adds a component or batch of components to @tx0tx/styles end to end (scaffold, implementation, token CSS, tests, gallery and MCP via the manifest) and verifies it, alone or via parallel builders in git worktrees. Use when asked to add, build, or port a component. Does not trigger for tokens or themes (packages/styles/src), gallery or docs pages (apps/gallery), or the MCP server (packages/mcp).
 ---
 
 # Add a component

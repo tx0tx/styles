@@ -1,9 +1,9 @@
-import type { Manifest } from "@jplimack/styles";
+import type { Manifest } from "@tx0tx/styles";
 import { describe, expect, it } from "vitest";
 import { toManifestIndex } from "./manifest-index.ts";
 
 const fixture: Manifest = {
-  package: "@jplimack/styles",
+  package: "@tx0tx/styles",
   components: [
     {
       slug: "button",
@@ -11,9 +11,9 @@ const fixture: Manifest = {
       category: "actions",
       description: "Triggers an action.",
       a11y: ["Is a native button."],
-      import: 'import { Button } from "@jplimack/styles";',
-      css: "@jplimack/styles/components/button.css",
-      stylesheet: "@jplimack/styles/styles.css",
+      import: 'import { Button } from "@tx0tx/styles";',
+      css: "@tx0tx/styles/components/button.css",
+      stylesheet: "@tx0tx/styles/styles.css",
       partDocs: [{ name: "Button", props: [] }],
       examples: [{ name: "Solid", title: "Solid", code: "<Button />" }],
       playground: { children: "Save" },
@@ -24,9 +24,9 @@ const fixture: Manifest = {
       category: "overlays",
       description: "A modal window.",
       a11y: ["Traps focus."],
-      import: 'import { Dialog } from "@jplimack/styles";',
-      css: "@jplimack/styles/components/dialog.css",
-      stylesheet: "@jplimack/styles/styles.css",
+      import: 'import { Dialog } from "@tx0tx/styles";',
+      css: "@tx0tx/styles/components/dialog.css",
+      stylesheet: "@tx0tx/styles/styles.css",
       partDocs: [{ name: "Dialog", props: [] }],
       examples: [{ name: "Confirm", title: "Confirm", code: "<Dialog />" }],
       playground: {},
@@ -46,7 +46,7 @@ const fixture: Manifest = {
 describe("toManifestIndex", () => {
   it("keeps only the fields the shell needs", () => {
     expect(toManifestIndex(fixture)).toEqual({
-      package: "@jplimack/styles",
+      package: "@tx0tx/styles",
       components: [
         { slug: "button", name: "Button", category: "actions", description: "Triggers an action." },
         { slug: "dialog", name: "Dialog", category: "overlays", description: "A modal window." },
@@ -56,8 +56,8 @@ describe("toManifestIndex", () => {
   });
 
   it("returns an empty index for an empty manifest", () => {
-    expect(toManifestIndex({ package: "@jplimack/styles", components: [], recipes: [] })).toEqual({
-      package: "@jplimack/styles",
+    expect(toManifestIndex({ package: "@tx0tx/styles", components: [], recipes: [] })).toEqual({
+      package: "@tx0tx/styles",
       components: [],
       recipes: [],
     });

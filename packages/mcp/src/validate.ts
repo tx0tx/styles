@@ -1,4 +1,4 @@
-import type { Manifest, PartDoc } from "@jplimack/styles";
+import type { Manifest, PartDoc } from "@tx0tx/styles";
 
 interface UsageIssue {
   component: string;

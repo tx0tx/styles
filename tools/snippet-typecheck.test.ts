@@ -8,11 +8,11 @@ const TSC_TEST_TIMEOUT_MS = 60_000;
 
 const ok = {
   id: "ok",
-  code: 'import { Button } from "@jplimack/styles"; export function A() { return <Button variant="outline">Go</Button>; }',
+  code: 'import { Button } from "@tx0tx/styles"; export function A() { return <Button variant="outline">Go</Button>; }',
 };
 const bad = {
   id: "bad",
-  code: 'import { Button } from "@jplimack/styles"; export function A() { return <Button variant="primary">Go</Button>; }',
+  code: 'import { Button } from "@tx0tx/styles"; export function A() { return <Button variant="primary">Go</Button>; }',
 };
 const icon = {
   id: "icon",
@@ -20,7 +20,7 @@ const icon = {
 };
 const missing = {
   id: "missing",
-  code: 'import { NotAThing } from "@jplimack/styles"; export const value = NotAThing;',
+  code: 'import { NotAThing } from "@tx0tx/styles"; export const value = NotAThing;',
 };
 
 let tmp: string;

@@ -29,34 +29,34 @@ export default defineConfig({
   resolve: {
     // Read the library from source so edits hot-reload without a build.
     alias: [
-      { find: /^@jplimack\/styles\/brand$/, replacement: join(stylesSrc, "brand/index.ts") },
-      { find: /^@jplimack\/styles\/themes$/, replacement: join(stylesSrc, "themes/index.ts") },
-      { find: /^@jplimack\/styles\/tokens$/, replacement: join(stylesSrc, "tokens/index.ts") },
+      { find: /^@tx0tx\/styles\/brand$/, replacement: join(stylesSrc, "brand/index.ts") },
+      { find: /^@tx0tx\/styles\/themes$/, replacement: join(stylesSrc, "themes/index.ts") },
+      { find: /^@tx0tx\/styles\/tokens$/, replacement: join(stylesSrc, "tokens/index.ts") },
       {
-        find: /^@jplimack\/styles\/charts\.css$/,
+        find: /^@tx0tx\/styles\/charts\.css$/,
         replacement: join(stylesSrc, "charts.generated.css"),
       },
       {
-        find: /^@jplimack\/styles\/marketing\.css$/,
+        find: /^@tx0tx\/styles\/marketing\.css$/,
         replacement: join(stylesSrc, "marketing.generated.css"),
       },
       {
-        find: /^@jplimack\/styles\/styles\.css$/,
+        find: /^@tx0tx\/styles\/styles\.css$/,
         replacement: join(stylesSrc, "styles.generated.css"),
       },
       {
-        find: /^@jplimack\/styles\/tokens\.json$/,
+        find: /^@tx0tx\/styles\/tokens\.json$/,
         replacement: join(stylesSrc, "tokens/tokens.generated.json"),
       },
       {
-        find: /^@jplimack\/styles\/charts$/,
+        find: /^@tx0tx\/styles\/charts$/,
         replacement: join(stylesSrc, "charts/index.generated.ts"),
       },
       {
-        find: /^@jplimack\/styles\/charts\/financial$/,
+        find: /^@tx0tx\/styles\/charts\/financial$/,
         replacement: join(stylesSrc, "charts/financial/index.generated.ts"),
       },
-      { find: /^@jplimack\/styles$/, replacement: join(stylesSrc, "index.ts") },
+      { find: /^@tx0tx\/styles$/, replacement: join(stylesSrc, "index.ts") },
       { find: "@styles-src", replacement: stylesSrc },
       { find: "@mcp-src", replacement: mcpSrc },
     ],

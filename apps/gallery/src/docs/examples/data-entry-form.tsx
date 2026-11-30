@@ -14,7 +14,7 @@ import {
   NumberInput,
   Select,
   Textarea,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import { type FormEvent, useState } from "react";
 
 const LABELS = { name: "Project name", region: "Region", seats: "Seats" };

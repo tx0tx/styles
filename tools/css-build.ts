@@ -85,7 +85,7 @@ const colorNames = Object.keys(SEMANTIC_COLORS);
 const radii = ["sm", "md", "lg", "xl", "full"];
 write(
   "tailwind.css",
-  `/* Tailwind 4: @import "@jplimack/styles/tailwind.css" after tailwindcss. */
+  `/* Tailwind 4: @import "@tx0tx/styles/tailwind.css" after tailwindcss. */
 @theme inline {
 ${colorNames.map((name) => `  --color-jp-${name}: var(--jp-color-${name});`).join("\n")}
 ${radii.map((name) => `  --radius-jp-${name}: var(--jp-radius-${name});`).join("\n")}
@@ -117,7 +117,7 @@ const preset = {
 };
 write(
   "tailwind-preset.js",
-  `/* Tailwind 3: import jpPreset from "@jplimack/styles/tailwind"; presets: [jpPreset] */\nexport default ${JSON.stringify(preset, null, 2)};\n`,
+  `/* Tailwind 3: import jpPreset from "@tx0tx/styles/tailwind"; presets: [jpPreset] */\nexport default ${JSON.stringify(preset, null, 2)};\n`,
 );
 write(
   "tailwind-preset.d.ts",

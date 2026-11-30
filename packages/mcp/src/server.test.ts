@@ -44,7 +44,7 @@ describe("styles MCP server", () => {
 
   it("returns props, examples and accessibility notes for a component", async () => {
     const { text } = await call("styles_get_component", { name: "button" });
-    expect(text).toContain('import { Button } from "@jplimack/styles";');
+    expect(text).toContain('import { Button } from "@tx0tx/styles";');
     expect(text).toContain("| `variant` |");
     expect(text).toContain("## Accessibility");
     expect(text).toContain("export function Variants()");
@@ -305,12 +305,12 @@ describe("stylesheet line", () => {
   it("names the extra stylesheet for chart and marketing components", async () => {
     const { text } = await call("styles_get_component", { name: "area-chart" });
     expect(text).toContain(
-      "import `@jplimack/styles/styles.css` and `@jplimack/styles/charts.css` once in the app",
+      "import `@tx0tx/styles/styles.css` and `@tx0tx/styles/charts.css` once in the app",
     );
     expect(text).toContain("on Tailwind 3 use `styles.unlayered.css` and `charts.unlayered.css`");
     const hero = await call("styles_get_component", { name: "hero" });
     expect(hero.text).toContain(
-      "import `@jplimack/styles/styles.css` and `@jplimack/styles/marketing.css` once in the app",
+      "import `@tx0tx/styles/styles.css` and `@tx0tx/styles/marketing.css` once in the app",
     );
     expect(hero.text).toContain(
       "on Tailwind 3 use `styles.unlayered.css` and `marketing.unlayered.css`",
@@ -319,7 +319,7 @@ describe("stylesheet line", () => {
 
   it("names only the main stylesheet for other components", async () => {
     const { text } = await call("styles_get_component", { name: "button" });
-    expect(text).toContain("import `@jplimack/styles/styles.css` once in the app");
+    expect(text).toContain("import `@tx0tx/styles/styles.css` once in the app");
     expect(text).not.toContain("charts.css");
     expect(text).not.toContain("marketing.css");
   });

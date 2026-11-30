@@ -1,4 +1,3 @@
-import type { Brand } from "@jplimack/styles/brand";
 import { jplimack } from "@styles-src/brand/jplimack.ts";
 import {
   BREAKPOINTS,
@@ -7,6 +6,7 @@ import {
   SPACE_UNIT_REM,
 } from "@styles-src/tokens/definitions.ts";
 import { render } from "@testing-library/react";
+import type { Brand } from "@tx0tx/styles/brand";
 import { describe, expect, it } from "vitest";
 import { ThemeEditorProvider } from "../../theme-state.tsx";
 import { BrandLayoutPage } from "./layout-page.tsx";

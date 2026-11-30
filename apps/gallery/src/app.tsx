@@ -1,13 +1,6 @@
 import brand from "virtual:jp-brand";
 import index from "virtual:jp-manifest-index";
-import {
-  Button,
-  Kbd,
-  Logo,
-  Select,
-  ThemeToggle,
-  useCommandPaletteShortcut,
-} from "@jplimack/styles";
+import { Button, Kbd, Logo, Select, ThemeToggle, useCommandPaletteShortcut } from "@tx0tx/styles";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Navigation } from "./navigation.tsx";
 import { BRAND_ROUTES } from "./pages/brand-routes.ts";

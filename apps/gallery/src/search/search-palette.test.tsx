@@ -1,6 +1,6 @@
-import { ThemeProvider, type TokenRecord } from "@jplimack/styles";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { ThemeProvider, type TokenRecord } from "@tx0tx/styles";
 import { describe, expect, it, vi } from "vitest";
 import type { ComponentSummary } from "../manifest-index.ts";
 import { buildSearchIndex } from "./search-index.ts";

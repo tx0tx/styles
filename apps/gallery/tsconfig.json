@@ -7,15 +7,15 @@
     "moduleResolution": "Bundler",
     "types": ["vite/client"],
     "paths": {
-      "@jplimack/styles": ["../../packages/styles/src/index.ts"],
-      "@jplimack/styles/charts": ["../../packages/styles/src/charts/index.generated.ts"],
-      "@jplimack/styles/charts/financial": [
+      "@tx0tx/styles": ["../../packages/styles/src/index.ts"],
+      "@tx0tx/styles/charts": ["../../packages/styles/src/charts/index.generated.ts"],
+      "@tx0tx/styles/charts/financial": [
         "../../packages/styles/src/charts/financial/index.generated.ts"
       ],
-      "@jplimack/styles/brand": ["../../packages/styles/src/brand/index.ts"],
-      "@jplimack/styles/themes": ["../../packages/styles/src/themes/index.ts"],
-      "@jplimack/styles/tokens": ["../../packages/styles/src/tokens/index.ts"],
-      "@jplimack/styles/tokens.json": ["../../packages/styles/src/tokens/tokens.generated.json"],
+      "@tx0tx/styles/brand": ["../../packages/styles/src/brand/index.ts"],
+      "@tx0tx/styles/themes": ["../../packages/styles/src/themes/index.ts"],
+      "@tx0tx/styles/tokens": ["../../packages/styles/src/tokens/index.ts"],
+      "@tx0tx/styles/tokens.json": ["../../packages/styles/src/tokens/tokens.generated.json"],
       "@styles-src/*": ["../../packages/styles/src/*"],
       "@mcp-src/*": ["../../packages/mcp/src/*"]
     }

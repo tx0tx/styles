@@ -20,40 +20,40 @@ export default defineConfig({
         resolve: {
           alias: [
             {
-              find: /^@jplimack\/styles\/charts$/,
+              find: /^@tx0tx\/styles\/charts$/,
               replacement: join(
                 import.meta.dirname,
                 "packages/styles/src/charts/index.generated.ts",
               ),
             },
             {
-              find: /^@jplimack\/styles\/charts\/financial$/,
+              find: /^@tx0tx\/styles\/charts\/financial$/,
               replacement: join(
                 import.meta.dirname,
                 "packages/styles/src/charts/financial/index.generated.ts",
               ),
             },
             {
-              find: /^@jplimack\/styles$/,
+              find: /^@tx0tx\/styles$/,
               replacement: join(import.meta.dirname, "packages/styles/src/index.ts"),
             },
             {
-              find: /^@jplimack\/styles\/themes$/,
+              find: /^@tx0tx\/styles\/themes$/,
               replacement: join(import.meta.dirname, "packages/styles/src/themes/index.ts"),
             },
             {
-              find: /^@jplimack\/styles\/tokens$/,
+              find: /^@tx0tx\/styles\/tokens$/,
               replacement: join(import.meta.dirname, "packages/styles/src/tokens/index.ts"),
             },
             {
-              find: /^@jplimack\/styles\/tokens\.json$/,
+              find: /^@tx0tx\/styles\/tokens\.json$/,
               replacement: join(
                 import.meta.dirname,
                 "packages/styles/src/tokens/tokens.generated.json",
               ),
             },
             {
-              find: /^@jplimack\/styles\/brand$/,
+              find: /^@tx0tx\/styles\/brand$/,
               replacement: join(import.meta.dirname, "packages/styles/src/brand/index.ts"),
             },
             { find: "@mcp-src", replacement: join(import.meta.dirname, "packages/mcp/src") },
@@ -84,7 +84,7 @@ export default defineConfig({
         // Test the server against library source, not a possibly stale build.
         resolve: {
           alias: {
-            "@jplimack/styles/create-theme": join(
+            "@tx0tx/styles/create-theme": join(
               import.meta.dirname,
               "packages/styles/src/theme/create-theme.ts",
             ),
@@ -106,7 +106,7 @@ export default defineConfig({
       {
         resolve: {
           alias: {
-            "@jplimack/styles/create-theme": join(
+            "@tx0tx/styles/create-theme": join(
               import.meta.dirname,
               "packages/styles/src/theme/create-theme.ts",
             ),

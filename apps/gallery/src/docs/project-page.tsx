@@ -1,4 +1,3 @@
-import { Tab, Tabs, TabsList, TabsPanel } from "@jplimack/styles";
 import {
   iconsSection,
   nextLayoutSection,
@@ -8,6 +7,7 @@ import {
   stylesheetSections,
   viteSection,
 } from "@mcp-src/guide.ts";
+import { Tab, Tabs, TabsList, TabsPanel } from "@tx0tx/styles";
 import { PageHeader, Section } from "../ui.tsx";
 import { Blocks, GuideSectionView } from "./guide-view.tsx";
 

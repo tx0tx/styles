@@ -1,6 +1,6 @@
-import type { Manifest } from "@jplimack/styles";
 import { render } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import type { Manifest } from "@tx0tx/styles";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../../packages/styles/manifest.generated.json" with { type: "json" };

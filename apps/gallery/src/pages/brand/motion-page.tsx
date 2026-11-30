@@ -1,7 +1,7 @@
-import { BrandSection, Button } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
 import { withCustomProperties } from "@styles-src/internal/layout-style.ts";
 import { SCALARS } from "@styles-src/tokens/definitions.ts";
+import { BrandSection, Button } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { type CSSProperties, useState } from "react";
 import { PageHeader } from "../../ui.tsx";
 

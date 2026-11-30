@@ -1,7 +1,7 @@
-import { AspectRatio, BrandSection, DoDont } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
 import { ImageIcon } from "@styles-src/internal/icons.tsx";
 import { withCustomProperties } from "@styles-src/internal/layout-style.ts";
+import { AspectRatio, BrandSection, DoDont } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { PageHeader } from "../../ui.tsx";
 
 const FRAMES = [

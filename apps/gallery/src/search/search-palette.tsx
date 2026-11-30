@@ -6,8 +6,8 @@ import {
   CommandPaletteItem,
   CommandPaletteList,
   type TokenRecord,
-} from "@jplimack/styles";
-import tokens from "@jplimack/styles/tokens.json";
+} from "@tx0tx/styles";
+import tokens from "@tx0tx/styles/tokens.json";
 import { useMemo, useState } from "react";
 import type { ComponentSummary } from "../manifest-index.ts";
 import { href } from "../router.ts";

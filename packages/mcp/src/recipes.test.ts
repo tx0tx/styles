@@ -1,4 +1,4 @@
-import type { Manifest } from "@jplimack/styles";
+import type { Manifest } from "@tx0tx/styles";
 import { describe, expect, it } from "vitest";
 import manifest from "../../styles/manifest.generated.json" with { type: "json" };
 import { validateUsage } from "./validate.ts";

@@ -1,4 +1,4 @@
-import { type RecipeDoc, Tab, Tabs, TabsList, TabsPanel } from "@jplimack/styles";
+import { type RecipeDoc, Tab, Tabs, TabsList, TabsPanel } from "@tx0tx/styles";
 import type { ComponentType } from "react";
 import { href } from "../router.ts";
 import { CodeBlock, ErrorBoundary, PageHeader } from "../ui.tsx";

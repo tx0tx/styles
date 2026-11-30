@@ -1,12 +1,12 @@
 {
-  "name": "@jplimack/styles-mcp",
+  "name": "@tx0tx/styles-mcp",
   "version": "0.4.2",
-  "description": "MCP server that teaches agents the @jplimack/styles components, tokens and brand.",
+  "description": "MCP server that teaches agents the @tx0tx/styles components, tokens and brand.",
   "license": "UNLICENSED",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jplimack/styles.git",
+    "url": "git+https://github.com/tx0tx/styles.git",
     "directory": "packages/mcp"
   },
   "publishConfig": {
@@ -30,7 +30,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@jplimack/styles": "workspace:*",
+    "@tx0tx/styles": "workspace:*",
     "@modelcontextprotocol/sdk": "1.32.2",
     "zod": "4.6.7"
   }

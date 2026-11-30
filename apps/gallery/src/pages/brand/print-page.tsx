@@ -1,5 +1,5 @@
-import { Button } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
+import { Button } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { type ComponentType, useEffect, useState } from "react";
 import { ErrorBoundary } from "../../ui.tsx";
 import { BRAND_ROUTES } from "../brand-routes.ts";

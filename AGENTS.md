@@ -1,4 +1,4 @@
-# @jplimack/styles
+# @tx0tx/styles
 
 The shared design system for JPlimack's React apps (tokens, themeable components, charts, a brand book)
 plus an MCP server, so every app looks consistent and coding agents build UI with it correctly. Its users
@@ -49,14 +49,14 @@ make ci              # everything CI runs
 
 ## Layout
 
-- `packages/styles` — `@jplimack/styles`: tokens, theme, components, brand, CSS build. Depends on no
+- `packages/styles` — `@tx0tx/styles`: tokens, theme, components, brand, CSS build. Depends on no
   other workspace package.
-- `packages/mcp` — `@jplimack/styles-mcp`: the MCP server and its docs data. Depends on
-  `@jplimack/styles` (built package; source in tests).
+- `packages/mcp` — `@tx0tx/styles-mcp`: the MCP server and its docs data. Depends on
+  `@tx0tx/styles` (built package; source in tests).
 - `apps/gallery` — private Vite app: gallery, docs, brand book, theme editor. Reads library source.
 - `fixtures/*` — Next.js consumer apps that install the packed tarball; never imported by anything.
 - `tools/*` — generators and checks run by `make`; may import library source, never the reverse.
-- Entry points: `@jplimack/styles` (main), `/charts` (Recharts), `/charts/financial`
+- Entry points: `@tx0tx/styles` (main), `/charts` (Recharts), `/charts/financial`
   (lightweight-charts). A component's meta `entry` decides which; the main entry never imports an
   optional peer.
 

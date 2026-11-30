@@ -1,5 +1,5 @@
-import { AssetDownload, BrandSection } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
+import { AssetDownload, BrandSection } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { exportPalette, logoSvg } from "../../logo-svg.ts";
 import { href } from "../../router.ts";
 import { useHueOverrides } from "../../theme-state.tsx";

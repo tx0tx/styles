@@ -1,7 +1,7 @@
-import type { Manifest } from "@jplimack/styles";
 import { jplimack } from "@styles-src/brand/jplimack.ts";
 import { HUES } from "@styles-src/tokens/definitions.ts";
 import { render, screen } from "@testing-library/react";
+import type { Manifest } from "@tx0tx/styles";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../../packages/styles/manifest.generated.json" with { type: "json" };

@@ -256,7 +256,7 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 5.3.0
         version: 5.3.0
-      '@jplimack/styles':
+      '@tx0tx/styles':
         specifier: workspace:*
         version: link:../../packages/styles
       react:
@@ -281,7 +281,7 @@ importers:
       '@fontsource-variable/jetbrains-mono':
         specifier: 5.3.0
         version: 5.3.0
-      '@jplimack/styles':
+      '@tx0tx/styles':
         specifier: workspace:*
         version: link:../styles
       '@tanstack/react-table':
@@ -326,7 +326,7 @@ importers:
 
   packages/mcp:
     dependencies:
-      '@jplimack/styles':
+      '@tx0tx/styles':
         specifier: workspace:*
         version: link:../styles
       '@modelcontextprotocol/sdk':

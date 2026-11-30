@@ -4,8 +4,8 @@ import { CopyButton } from "./copy-button.tsx";
 export function InstallCommand() {
   return (
     <div style={{ display: "flex", gap: "0.75rem", alignItems: "center" }}>
-      <code>pnpm add @jplimack/styles</code>
-      <CopyButton value="pnpm add @jplimack/styles" size="sm" />
+      <code>pnpm add @tx0tx/styles</code>
+      <CopyButton value="pnpm add @tx0tx/styles" size="sm" />
     </div>
   );
 }

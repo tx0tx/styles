@@ -15,7 +15,7 @@ import {
   Toaster,
   ToastProvider,
   useToast,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import { useState } from "react";
 
 const PROJECT = "Atlas redesign";

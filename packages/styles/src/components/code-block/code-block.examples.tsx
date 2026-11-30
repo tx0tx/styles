@@ -44,8 +44,8 @@ export function PreTokenised() {
 
 export function CopyWithoutPrompt() {
   return (
-    <CodeBlock regionLabel="Install command" copyValue="pnpm add @jplimack/styles">
-      {"$ pnpm add @jplimack/styles"}
+    <CodeBlock regionLabel="Install command" copyValue="pnpm add @tx0tx/styles">
+      {"$ pnpm add @tx0tx/styles"}
     </CodeBlock>
   );
 }

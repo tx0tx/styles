@@ -1,12 +1,12 @@
 {
-  "name": "@jplimack/styles",
+  "name": "@tx0tx/styles",
   "version": "0.4.2",
   "description": "Themeable React components, design tokens, fonts and brand tooling.",
   "license": "UNLICENSED",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jplimack/styles.git",
+    "url": "git+https://github.com/tx0tx/styles.git",
     "directory": "packages/styles"
   },
   "publishConfig": {

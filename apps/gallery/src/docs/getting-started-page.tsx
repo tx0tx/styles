@@ -22,7 +22,7 @@ const ENTRY_POINTS = [
   },
 ];
 
-const FIRST_COMPONENT = `import { Button } from "@jplimack/styles";
+const FIRST_COMPONENT = `import { Button } from "@tx0tx/styles";
 
 export default function Page() {
   return <Button>Save changes</Button>;

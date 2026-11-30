@@ -1,5 +1,5 @@
-import { Input, type TokenRecord } from "@jplimack/styles";
-import tokens from "@jplimack/styles/tokens.json";
+import { Input, type TokenRecord } from "@tx0tx/styles";
+import tokens from "@tx0tx/styles/tokens.json";
 import { useState } from "react";
 import { PageHeader } from "../ui.tsx";
 

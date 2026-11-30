@@ -25,9 +25,9 @@ const LUCIDE_DECLARATIONS = "packages/styles/node_modules/lucide-react/dist/luci
 function pathsFor(root: string, entries: readonly [string, string, string]): PackagePaths {
   const [main, charts, financial] = entries;
   return {
-    "@jplimack/styles": [join(root, main)],
-    "@jplimack/styles/charts": [join(root, charts)],
-    "@jplimack/styles/charts/financial": [join(root, financial)],
+    "@tx0tx/styles": [join(root, main)],
+    "@tx0tx/styles/charts": [join(root, charts)],
+    "@tx0tx/styles/charts/financial": [join(root, financial)],
     "lucide-react": [join(root, LUCIDE_DECLARATIONS)],
   };
 }

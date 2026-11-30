@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-import brand from "@jplimack/styles/brand.json" with { type: "json" };
-import manifest from "@jplimack/styles/manifest.json" with { type: "json" };
-import stylesPackage from "@jplimack/styles/package.json" with { type: "json" };
-import tokens from "@jplimack/styles/tokens.json" with { type: "json" };
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import brand from "@tx0tx/styles/brand.json" with { type: "json" };
+import manifest from "@tx0tx/styles/manifest.json" with { type: "json" };
+import stylesPackage from "@tx0tx/styles/package.json" with { type: "json" };
+import tokens from "@tx0tx/styles/tokens.json" with { type: "json" };
 import { CliUsageError, parseCliArgs } from "./cli.ts";
 import type { StylesData } from "./data.ts";
 import { startHttpServer } from "./http.ts";

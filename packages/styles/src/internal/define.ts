@@ -45,7 +45,7 @@ export interface ComponentMeta {
   /** Guidance for people and agents choosing between similar components. */
   usage?: { do?: string[]; dont?: string[] };
   status?: "stable" | "beta";
-  /** Import from `@jplimack/styles/<entry>` instead of the main entry. */
+  /** Import from `@tx0tx/styles/<entry>` instead of the main entry. */
   entry?: EntryPoint;
   /**
    * Enables the gallery playground: the root part is rendered with these props

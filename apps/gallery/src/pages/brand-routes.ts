@@ -1,4 +1,4 @@
-import type { Brand } from "@jplimack/styles/brand";
+import type { Brand } from "@tx0tx/styles/brand";
 import type { ComponentType } from "react";
 import { BRAND_PAGES, type SitePage } from "../site-map.ts";
 

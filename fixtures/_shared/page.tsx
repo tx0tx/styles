@@ -18,7 +18,7 @@ import {
   TabsList,
   TabsPanel,
   ThemeToggle,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 
 /** One of everything, rendered from a server component, to prove the package works in a real app. */
 export default function Page() {

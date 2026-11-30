@@ -1,6 +1,6 @@
-import { type Manifest, ThemeProvider } from "@jplimack/styles";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { type Manifest, ThemeProvider } from "@tx0tx/styles";
 import { describe, expect, it } from "vitest";
 import manifestJson from "../../../../packages/styles/manifest.generated.json" with {
   type: "json",

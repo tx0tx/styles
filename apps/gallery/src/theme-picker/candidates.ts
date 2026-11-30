@@ -1,4 +1,4 @@
-import { themePresets } from "@jplimack/styles/themes";
+import { themePresets } from "@tx0tx/styles/themes";
 
 export const AXIS_IDS = [
   "mood",
@@ -204,7 +204,7 @@ export const BASE_PICKS: Picks = {
 
 /**
  * Each library preset in the picker's vocabulary: how to reach it, so a round can start from it.
- * The presets themselves live in `@jplimack/styles/themes`; a test keeps these in step.
+ * The presets themselves live in `@tx0tx/styles/themes`; a test keeps these in step.
  */
 export const PRESET_PICKS: Record<PresetId, Picks> = {
   classic: {

@@ -1,19 +1,19 @@
-# @jplimack/styles
+# @tx0tx/styles
 
 Themeable React components, design tokens, fonts and a brand book, shared across projects.
 
 - **Components** with light, dark and auto colour schemes built in.
 - **Tokens** as CSS custom properties: change a few seeds and everything follows.
-- **A default look** of warm paper and ink in Inter Tight, with a cyan signal colour for selection and focus, plus ready-made presets in `@jplimack/styles/themes`.
+- **A default look** of warm paper and ink in Inter Tight, with a cyan signal colour for selection and focus, plus ready-made presets in `@tx0tx/styles/themes`.
 - **Gallery and brand book** generated from the components themselves.
 - **MCP server** so coding agents use the library correctly.
 
 ## Use it in an app
 
-The packages are private, on GitHub Packages. Create a GitHub token (classic) with `read:packages`, expose it as `NODE_AUTH_TOKEN`, point the `@jplimack` scope at the registry in `.npmrc`, then:
+The packages are private, on GitHub Packages. Create a GitHub token (classic) with `read:packages`, expose it as `NODE_AUTH_TOKEN`, point the `@tx0tx` scope at the registry in `.npmrc`, then:
 
 ```sh
-pnpm add @jplimack/styles
+pnpm add @tx0tx/styles
 ```
 
 The full instructions live in the gallery's **Docs** section (run `make gallery`):
@@ -33,7 +33,7 @@ The setup text is written once, as data in [`packages/mcp/src/guide.ts`](package
 ```sh
 claude mcp add --transport stdio --scope project \
   --env NODE_AUTH_TOKEN='${NODE_AUTH_TOKEN}' \
-  jplimack-styles -- npx -y @jplimack/styles-mcp
+  jplimack-styles -- npx -y @tx0tx/styles-mcp
 ```
 
 Configuration for other tools, and the list of tools the server exposes, is on the gallery's MCP server page.

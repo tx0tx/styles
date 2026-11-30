@@ -50,7 +50,7 @@ jobs:
         with:
           node-version-file: .node-version
           registry-url: https://npm.pkg.github.com
-          scope: "@jplimack"
+          scope: "@tx0tx"
       - run: make publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

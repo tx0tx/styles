@@ -228,7 +228,7 @@ A decision is ready to be put to a person when:
 - [ ] An outcome, how completion is proven, and the features it implements.
 - [ ] Every feature it implements is covered by at least one task.
 
-## Additions for @jplimack/styles
+## Additions for @tx0tx/styles
 
 Added 2026-11-29 from the first audit (`tasks/backlog/AUDIT-2026-11-29.md`, 92% escape rate). Tasks here are
 built by smaller models (Sonnet, Haiku), so these hold for every task:

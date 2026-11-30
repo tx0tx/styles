@@ -1,3 +1,3 @@
-import type { ThemeOptions } from "@jplimack/styles/create-theme";
+import type { ThemeOptions } from "@tx0tx/styles/create-theme";
 
 export default { name: "acme", hues: { accent: { hue: 30 } } } satisfies ThemeOptions;

@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { Manifest } from "@jplimack/styles";
+import type { Manifest } from "@tx0tx/styles";
 import { describe, expect, it, vi } from "vitest";
 import { manifestPlugin } from "../vite-plugin-manifest.ts";
 import { toManifestIndex } from "./manifest-index.ts";

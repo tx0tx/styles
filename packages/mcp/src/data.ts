@@ -1,4 +1,4 @@
-import type { BrandData, Manifest, TokenRecord } from "@jplimack/styles";
+import type { BrandData, Manifest, TokenRecord } from "@tx0tx/styles";
 
 /** Everything the server knows. Injected so tests can run against fixtures. */
 export interface StylesData {

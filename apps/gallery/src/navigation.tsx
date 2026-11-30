@@ -1,4 +1,4 @@
-import { CATEGORIES, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@jplimack/styles";
+import { CATEGORIES, Collapsible, CollapsibleContent, CollapsibleTrigger } from "@tx0tx/styles";
 import { type ReactNode, useEffect, useState } from "react";
 import type { ComponentSummary } from "./manifest-index.ts";
 import { loadOpenSections, saveOpenSections } from "./nav-state.ts";

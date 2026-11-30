@@ -38,7 +38,7 @@ export function setupGuide(tailwind: TailwindSetup, shadcn: boolean): string {
     section === shadcnSection ? renderSection(section) : renderSection(section, ++step),
   );
   return [
-    "# Set up @jplimack/styles",
+    "# Set up @tx0tx/styles",
     ...rendered,
     renderSection(iconsSection),
     renderSection(rulesSection),

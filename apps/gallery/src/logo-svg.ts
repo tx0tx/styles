@@ -1,6 +1,6 @@
-import type { BrandLogo, LogoPalette } from "@jplimack/styles/brand";
 import { oklchToHex } from "@styles-src/theme/color.ts";
 import { type HueOverrides, resolveSemantic, type Scheme } from "@styles-src/theme/resolve.ts";
+import type { BrandLogo, LogoPalette } from "@tx0tx/styles/brand";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 

@@ -4,9 +4,9 @@
     "noEmit": true,
     "types": ["node"],
     "paths": {
-      "@jplimack/styles": ["../styles/src/index.ts"],
-      "@jplimack/styles/create-theme": ["../styles/src/theme/create-theme.ts"],
-      "@jplimack/styles/brand": ["../styles/src/brand/index.ts"]
+      "@tx0tx/styles": ["../styles/src/index.ts"],
+      "@tx0tx/styles/create-theme": ["../styles/src/theme/create-theme.ts"],
+      "@tx0tx/styles/brand": ["../styles/src/brand/index.ts"]
     }
   },
   "include": ["src"]

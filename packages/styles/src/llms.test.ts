@@ -7,7 +7,7 @@ const lines = text.split("\n");
 
 describe("llms.txt", () => {
   it("llms.txt lists every component with its import", () => {
-    expect(text.startsWith("# @jplimack/styles\n\n> ")).toBe(true);
+    expect(text.startsWith("# @tx0tx/styles\n\n> ")).toBe(true);
     for (const component of manifest.components) {
       const entry = lines.some(
         (line) =>
@@ -19,7 +19,7 @@ describe("llms.txt", () => {
 
   it("llms.txt names the chart and marketing stylesheets", () => {
     expect(lines[2]).toBe(
-      '> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.',
+      '> Themeable React components and design tokens. Import components from "@tx0tx/styles", load "@tx0tx/styles/styles.css" once (plus "@tx0tx/styles/charts.css" for charts and "@tx0tx/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.',
     );
   });
 

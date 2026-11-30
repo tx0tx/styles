@@ -15,7 +15,7 @@ import {
   FormErrorSummary,
   Input,
   Link,
-} from "@jplimack/styles";
+} from "@tx0tx/styles";
 import { useState } from "react";
 
 const LABELS = { email: "Email", password: "Password" };

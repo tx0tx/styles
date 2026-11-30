@@ -1,6 +1,6 @@
-import { BrandSection, DoDont } from "@jplimack/styles";
-import type { Brand } from "@jplimack/styles/brand";
 import * as Icons from "@styles-src/internal/icons.tsx";
+import { BrandSection, DoDont } from "@tx0tx/styles";
+import type { Brand } from "@tx0tx/styles/brand";
 import { PageHeader } from "../../ui.tsx";
 
 const GRID_CELLS = 24;

@@ -1,7 +1,7 @@
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
-import { createTheme } from "@jplimack/styles/create-theme";
+import { createTheme } from "@tx0tx/styles/create-theme";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { run } from "./cli.ts";
 import { buildTheme, themeBuildCommand } from "./theme-build.ts";

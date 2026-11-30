@@ -1,4 +1,4 @@
-import type { BrandData, ComponentDoc, PartDoc, RecipeDoc, TokenRecord } from "@jplimack/styles";
+import type { BrandData, ComponentDoc, PartDoc, RecipeDoc, TokenRecord } from "@tx0tx/styles";
 import { PACKAGE_NAME } from "./guide.ts";
 
 const MAIN_STYLESHEET = `${PACKAGE_NAME}/styles.css`;
@@ -115,7 +115,7 @@ export function formatBrand(brand: BrandData, section: BrandSection | "all"): st
     ].join("\n\n"),
     logo: [
       "## Logo",
-      `Render it with \`<Logo variant="${brand.logos[0]?.variant ?? "primary"}" />\` from \`@jplimack/styles\`; it follows the theme. Variants: ${brand.logos.map((logo) => `"${logo.variant}"`).join(", ")}.`,
+      `Render it with \`<Logo variant="${brand.logos[0]?.variant ?? "primary"}" />\` from \`@tx0tx/styles\`; it follows the theme. Variants: ${brand.logos.map((logo) => `"${logo.variant}"`).join(", ")}.`,
       brand.logos
         .map(
           (logo) =>

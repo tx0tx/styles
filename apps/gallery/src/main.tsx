@@ -1,11 +1,11 @@
-import "@jplimack/styles/fonts/inter-tight.css";
+import "@tx0tx/styles/fonts/inter-tight.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
-import "@jplimack/styles/styles.css";
-import "@jplimack/styles/charts.css";
-import "@jplimack/styles/marketing.css";
+import "@tx0tx/styles/styles.css";
+import "@tx0tx/styles/charts.css";
+import "@tx0tx/styles/marketing.css";
 import "./gallery.css";
 import { className as themeClass } from "virtual:jp-theme";
-import { ThemeProvider } from "@jplimack/styles";
+import { ThemeProvider } from "@tx0tx/styles";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";

@@ -22,9 +22,9 @@ describe("useClipboard", () => {
     const { result } = renderHook(() => useClipboard());
     let ok = false;
     await act(async () => {
-      ok = await result.current.copy("npm i @jplimack/styles");
+      ok = await result.current.copy("npm i @tx0tx/styles");
     });
-    expect(writeText).toHaveBeenCalledWith("npm i @jplimack/styles");
+    expect(writeText).toHaveBeenCalledWith("npm i @tx0tx/styles");
     expect(ok).toBe(true);
     expect(result.current.status).toBe("copied");
   });

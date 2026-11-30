@@ -1,4 +1,4 @@
-import { Tab, Tabs, TabsList, TabsPanel } from "@jplimack/styles";
+import { Tab, Tabs, TabsList, TabsPanel } from "@tx0tx/styles";
 import { CodeBlock, ErrorBoundary, PageHeader, Section } from "../ui.tsx";
 import { EXAMPLES } from "./examples.ts";
 
