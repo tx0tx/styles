@@ -8,7 +8,7 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-002
-decomposed_from: T-0037
+decomposed_from: ""
 implements: []
 depends_on: [T-0210, T-0302, T-0303]
 awaits: []
@@ -17,7 +17,7 @@ touches: [packages/styles/src/internal/define.ts, tools/stylesheets.test.ts, too
 reuses: [T-0210]
 profile: ""
 relates_to: []
-derived_from: "T-0037 via D-010 option A: apps must learn to import charts.css and marketing.css"
+derived_from: "E-002 via D-010 option A: apps must learn to import charts.css and marketing.css"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -71,12 +71,14 @@ AC2 with `marketing` substituted, asserted for `hero` in the same test as AC2.
   test does not typecheck.
 - AC2 — `names the extra stylesheet for chart and marketing components` —
   `packages/mcp/src/server.test.ts`, project `mcp`, existing `call` helper —
-  `call("styles_get_component", { name: "area-chart" })`: `expect(text).toContain("import \`@jplimack/styles/styles.css\` and \`@jplimack/styles/charts.css\` once in the app")`
+  `const { text } = await call("styles_get_component", { name: "area-chart" });` (the helper returns
+  `{ text, isError }`; for the `hero` call use `const hero = await call(…)` and `hero.text`):
+  `expect(text).toContain("import \`@jplimack/styles/styles.css\` and \`@jplimack/styles/charts.css\` once in the app")`
   and `toContain("on Tailwind 3 use \`styles.unlayered.css\` and \`charts.unlayered.css\`")`; then
   for `{ name: "hero" }` the same two assertions with `marketing` in place of `charts` — fails because
   today's line always reads ``import `@jplimack/styles/styles.css` once in the app``.
 - AC3 — `names only the main stylesheet for other components` — same file —
-  `call("styles_get_component", { name: "button" })`:
+  `const { text } = await call("styles_get_component", { name: "button" });`:
   `expect(text).toContain("import \`@jplimack/styles/styles.css\` once in the app")`,
   `expect(text).not.toContain("charts.css")` and `expect(text).not.toContain("marketing.css")`;
   positive control is AC2's test, whose `area-chart` call finds `charts.css` with the same `text` —
@@ -103,6 +105,16 @@ AC2 with `marketing` substituted, asserted for `hero` in the same test as AC2.
 - T-0210 — `stylesheetFor(meta: Pick<ComponentMeta, "entry" | "category">): Stylesheet` in
   `packages/styles/src/internal/define.ts`, the `charts.css`/`marketing.css` exports and their
   unlayered twins, and `tools/stylesheets.test.ts` (its `MANIFEST` constant, typed `Manifest`).
+- T-0302 — ordering only: it added `export const mcpHttpSection: GuideSection` to
+  `packages/mcp/src/guide.ts` and its tests to `guide.test.ts` (with the import
+  `import { DEFAULT_HTTP_PORT, LOOPBACK_HOST, MCP_HTTP_PATH } from "./http-constants.ts";` at the top
+  of `guide.ts`), the same files this task edits; this task starts from its version of both, and
+  `format.ts` importing `guide.ts` creates no cycle because `http-constants.ts` imports nothing.
+- T-0303 — ordering only: `type RecipeDoc` and `type RecipeMeta` in `define.ts`, which made the
+  `tools/manifest.ts` import from `define.ts` end with `type RecipeMeta,` and the first import line of
+  `packages/mcp/src/format.ts` read
+  `import type { BrandData, ComponentDoc, PartDoc, RecipeDoc, TokenRecord } from "@jplimack/styles";`;
+  Build notes 3 and 4 anchor on both.
 
 ## Contract
 Additive: new manifest field `stylesheet` (public via `@jplimack/styles/manifest.json` and the
@@ -131,6 +143,14 @@ T-0210 put its manifest test in `tools/stylesheets.test.ts` (project `tools`), n
 steps 2–5 applied verbatim typecheck (`tools`, `packages/styles`, `packages/mcp`, `apps/gallery`
 tsconfigs) and `vitest run --project mcp --project tools stylesheets guide server` passes 57/57 after
 regenerating the manifest; `llms.generated.txt` is unchanged by the new field.
+Pre-flighted again 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy: `guide.ts` now
+imports `./http-constants.ts` (T-0302), and the `define.ts` import in `tools/manifest.ts` ends with
+`type RecipeMeta,` (T-0303), so Build notes 3 and 4 were re-anchored and Relies on gained T-0302 and
+T-0303. The tests failed first as stated (AC1 on `undefined`; AC2, AC4 and AC5 fail; AC3 passes, being
+a regression guard). After steps 3–5 verbatim: `make generate` changed only the new `stylesheet` field
+in the manifest, `llms.generated.txt` is unchanged, `make typecheck` passes and `make test` passes
+(124 files, with T-0360 and T-0438 applied too). `make lint` reported formatting only, fixed by
+`make fmt`.
 
 ## Build notes
 1. Read `tools/manifest.ts` (the `components.push({...})` block), `packages/mcp/src/format.ts`
@@ -147,7 +167,7 @@ regenerating the manifest; `llms.generated.txt` is unchanged by the new field.
    `make test FILTER=guide` fail.
 3. `define.ts`: add `stylesheet: string` (with the JSDoc in Provides) to `ComponentDoc` directly after
    `css: string;`. `tools/manifest.ts`: add `stylesheetFor,` as the last name of the existing
-   `../packages/styles/src/internal/define.ts` import (after `type PropDoc,`), and in
+   `../packages/styles/src/internal/define.ts` import (after `type RecipeMeta,`), and in
    `components.push({...})` add ``stylesheet: `${PACKAGE_NAME}/${stylesheetFor(meta)}.css`,`` directly
    after the `css:` line. Run `make generate`.
 4. `format.ts`: add below the existing first import line:
@@ -167,7 +187,8 @@ regenerating the manifest; `llms.generated.txt` is unchanged by the new field.
    }
    ```
    and in `formatComponent` replace the array entry that starts ``  `Styles: import `` (one line,
-   between the `component.import` entry and `"## Props"`) with `stylesLine(component),`. `guide.ts` imports nothing, so there is no import cycle.
+   between the `component.import` entry and `"## Props"`) with `stylesLine(component),`. `guide.ts` imports only `./http-constants.ts`, which imports
+   nothing, so there is no import cycle.
 5. `guide.ts` `chartsSection`: directly after the existing `sh` code block (the one whose source is
    `pnpm add recharts react-is` and `pnpm add lightweight-charts`) and before the prose starting
    "The supported ranges", insert these two blocks:
@@ -194,7 +215,13 @@ regenerating the manifest; `llms.generated.txt` is unchanged by the new field.
    the same layer). T-0212, not this task, rewrites the section's first sentence ("`styles.css`
    contains every component."), which only becomes false there.
 6. Gates: `make generate`, `make typecheck`, `make test`, `make mcp-inspect`, `make gallery-build`,
-   `make lint` (unsandboxed).
+   `make fmt` then `make lint` (both unsandboxed; `make fmt` re-wraps the new test lines, which Biome
+   otherwise reports as formatting).
+   Parallel builds: T-0360 also edits `components.push({...})` in `tools/manifest.ts` (after the
+   `examples:` line) and `ComponentDoc` in `define.ts` (after `examples: ExampleDoc[];`), and
+   T-0306–T-0309 add recipes; all of them regenerate `packages/styles/manifest.generated.json`. Insert
+   only where these notes say; when merging, resolve any conflict in `manifest.generated.json` by
+   running `make generate`, never by hand.
 7. Browser check: `make gallery`, then in light and in dark (the top bar's scheme toggle):
    http://localhost:5173/#/docs/getting-started, section "Charts": below the `pnpm add recharts react-is` block
    there is a new prose paragraph and a code block labelled `app/globals.css` with the two `@import`

@@ -2,7 +2,7 @@
 id: T-0201
 title: Keep a visual baseline per colour scheme for every gallery component
 kind: feature
-state: draft
+state: cancelled
 size: S
 project: styles
 repos: [styles]
@@ -169,3 +169,6 @@ All Definition of Ready items hold.
 7. Pitfalls: `FILTER` is a `--grep` substring, so `FILTER=badge` also runs any test whose name contains
    `badge`; that is expected. Commit the PNGs in the same commit as the spec change:
    `test: keep visual baselines for every gallery component`.
+
+## Cancelled
+The owner dropped visual regression testing on 2026-11-30 ("dont worry about visual testing"). Local Docker could not hold the pinned Playwright image.

@@ -5,7 +5,7 @@ type: decision
 state: answered
 answer: "A, weekly plus manual, capped at about $6 a run; the job skips itself when the ANTHROPIC_API_KEY repository secret is absent, so it costs nothing until the owner adds the secret. Ruled by the groomer under the owner's standing approval, 2026-11-29."
 who: user
-blocks: [T-0323]
+blocks: []
 ---
 
 ## Question

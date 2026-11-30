@@ -2,7 +2,7 @@
 id: T-0200
 title: Screenshot one gallery component in a pinned Playwright container
 kind: feature
-state: ready
+state: cancelled
 size: S
 project: styles
 repos: [styles]
@@ -241,3 +241,6 @@ binary and no network; baselines are plain PNGs committed to git.
     QEMU is very slow. Do not name the spec `*.test.ts` (vitest would not run it, but readers would
     expect it to). Never edit a baseline by hand. Commit as
     `test: compare gallery screenshots in a pinned Playwright container`.
+
+## Cancelled
+The owner dropped visual regression testing on 2026-11-30 ("dont worry about visual testing"). Local Docker could not hold the pinned Playwright image.

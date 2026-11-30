@@ -8,16 +8,16 @@ project: styles
 repos: [styles]
 groups: []
 part_of: E-004
-decomposed_from: T-0033
+decomposed_from: ""
 implements: []
 depends_on: [T-0321]
-awaits: [D-020]
+awaits: []
 lanes: []
 touches: [.github/workflows/agent-check.yml, Makefile]
 reuses: [T-0321]
 profile: ""
 relates_to: [T-0322]
-derived_from: "T-0033 draft — a repeatable check, not a one-off"
+derived_from: "E-004: a repeatable agent check, not a one-off"
 groomed_with: ""
 source_key: ""
 metadata: { executor: "sonnet" }
@@ -41,7 +41,7 @@ None: the schedule, budget and flags are fixed by D-020's answer (A); the secret
 
 ## Tests to write first
 - AC1 — each of these exits 0, and each fails before the work because the file does not exist: `grep -qxF '    - cron: 0 6 * * 1' .github/workflows/agent-check.yml`, `grep -qxF '  workflow_dispatch:' …`, `grep -qxF '  contents: read' …`, `grep -qxF '    timeout-minutes: 45' …`, `grep -qxF '        run: make agent-check AGENT_FLAGS=--bare' …`, `grep -qxF '      - if: always() && env.HAS_KEY == '"'"'true'"'"'' …`; then `make lint` (actionlint, yamllint) reports nothing for the file.
-- AC2 — `grep -qxF '# renovate: datasource=npm depName=@anthropic-ai/claude-code' Makefile` and `make agent-check DRY_RUN=1 | grep -qF "\"$PWD/bin/claude-2.1.332\""` both exit 0; the second fails before the work because the dry-run line's first argument is `"claude"` (T-0321's default), not the pinned path.
+- AC2 — `grep -qxF '# renovate: datasource=npm depName=@anthropic-ai/claude-code' Makefile` and `npm_config_cache="$TMPDIR/npm-cache" make agent-check DRY_RUN=1 | grep -qE '^[a-z-]+: "[^"]*/bin/claude-2\.1\.332" '` both exit 0 (run from the checkout's root without setting `CLAUDE`; the pattern holds whatever `LOCALBIN` is); the second fails before the work because each dry-run line's first argument is `"claude"` (T-0321's default), not the pinned path. The first grep fails before because the Makefile has no such line.
 - AC3 — the dispatch run itself: `gh run view <id> --json conclusion -q .conclusion` prints `success` and `gh run download <id> -n agent-check -D "$TMPDIR/agent-check"` yields `report.json`.
 - AC4 — `grep -qxF "      HAS_KEY: \${{ secrets.ANTHROPIC_API_KEY != '' }}" .github/workflows/agent-check.yml` and `grep -qxF '        run: echo "agent check skipped because the ANTHROPIC_API_KEY secret is not set"' …` exit 0 (fail before: no file); and, when the secret is absent at dispatch time, the run log (`gh run view <id> --log`) contains that message.
 
@@ -68,7 +68,11 @@ None: the uploaded report is the record.
 None.
 
 ## Readiness
+All Definition of Ready items hold.
+
+## Readiness notes
 D-020 is answered A (2026-11-29), so this task is as written. Had the answer been B (local only) it would be cancelled; under C (every pull request) the trigger would become `pull_request`.
+Pre-flighted 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy. T-0321 left `CLAUDE ?= claude`, `AGENT_FLAGS ?=`, `DRY_RUN ?=` and `agent-check: build ## …` in the Makefile, and the dry run prints `<slug>: "<claude>" "-p" …` per goal (three goals). The `tools:` line is `tools: $(NODE) $(PNPM) $(TRUNK) ## …` and tool rules take `| $(NODE)`, so Build notes 4 now say so (the earlier text dropped `$(NODE)` and used `| $(LOCALBIN)`). `@anthropic-ai/claude-code@2.1.332` is npm `latest` with bin `claude`, and its `--help` lists `--bare`. With Build notes 4 and 5 applied verbatim: every AC1, AC2 and AC4 grep exits 0, `make help` shows the new `tools` text, the dry run (unsandboxed, npm cache in `$TMPDIR`) installed `bin/claude-2.1.332` and printed the pinned path for all three goals, and Trunk (actionlint, yamllint) reported nothing for the workflow or the Makefile. The live run (AC3, AC4's log) was not run.
 
 ## Build notes
 1. Read `.github/workflows/ci.yml`, the Makefile's top tool pins (`PNPM_VERSION`, `TRUNK_LAUNCHER_VERSION`) and `Tools` section (`npm-install-tool`, the `$(TRUNK)` rule), and T-0321's `agent-check` target.
@@ -81,13 +85,13 @@ D-020 is answered A (2026-11-29), so this task is as written. Had the answer bee
      CLAUDE_CODE_VERSION ?= 2.1.332
      CLAUDE_BIN := $(LOCALBIN)/claude-$(CLAUDE_CODE_VERSION)
      ```
-   - In the Tools section after the `$(TRUNK)` rule:
+   - In the Tools section, after the two-line `$(TRUNK): | $(NODE)` rule and one blank line (the order-only prerequisite is `$(NODE)`, as for `$(PNPM)` and `$(TRUNK)`, because the macro runs the pinned `npm`):
      ```make
-     $(CLAUDE_BIN): | $(LOCALBIN)
+     $(CLAUDE_BIN): | $(NODE)
      	$(call npm-install-tool,$(CLAUDE_BIN),@anthropic-ai/claude-code,$(CLAUDE_CODE_VERSION),claude)
      ```
-   - `tools: $(PNPM) $(TRUNK) $(CLAUDE_BIN)`.
-   - Replace T-0321's `CLAUDE ?= claude` with `CLAUDE ?= $(CLAUDE_BIN)` and change its rule line to `agent-check: build | $(CLAUDE_BIN) ## …` (help text unchanged).
+   - The `tools:` line becomes exactly `tools: $(NODE) $(PNPM) $(TRUNK) $(CLAUDE_BIN) ## Install all pinned tools (Node, pnpm, Trunk, Claude Code) into LOCALBIN.` (one name appended after `$(TRUNK)`, help text gains ", Claude Code"). No parallel task edits this line.
+   - Replace T-0321's `CLAUDE ?= claude` with `CLAUDE ?= $(CLAUDE_BIN)` and change its rule line to `agent-check: build | $(CLAUDE_BIN) ## Have a Claude Code agent restricted to the MCP server build each goal (paid API).` (help text unchanged). Touch no other Makefile line: parallel tasks T-0306–T-0309 do not edit the Makefile, and nothing here moves the `.PHONY: fmt` anchor.
 5. `.github/workflows/agent-check.yml`, exactly (unquoted scalars where yamllint's `only-when-needed` forbids quotes):
    ```yaml
    name: Agent check
@@ -135,5 +139,5 @@ D-020 is answered A (2026-11-29), so this task is as written. Had the answer bee
              retention-days: 14
    ```
    (`--bare` is in Claude Code 2.1.332's `--help`, checked 2026-11-29: it skips hooks and settings and authenticates with the API key.)
-6. Gates: `make lint` (unsandboxed), the AC1, AC2 and AC4 greps, `make agent-check DRY_RUN=1` (unsandboxed: it installs the pinned Claude Code from npm the first time).
-7. AC3 and the live half of AC4 need a push, a merge and a dispatch. Ask the owner to confirm before pushing; without confirmation stop after step 6 and report AC3 and AC4's live run as not run. With it, after merge run `gh workflow run agent-check.yml` once and record the run link in `## Outcome record`: if the secret is set, check AC3; if it is not, check AC4's log message and report AC3 as not run until the owner adds the secret.
+6. Gates: `make lint` (unsandboxed), the AC1 and AC4 file greps, and the AC2 greps with `npm_config_cache="$TMPDIR/npm-cache" make agent-check DRY_RUN=1` (unsandboxed: the first run installs the pinned Claude Code from npm into `bin/`, printing `installing @anthropic-ai/claude-code@2.1.332`; the npm cache is pointed at `$TMPDIR` because `~/.npm` is not writable here). `DRY_RUN=1` spends nothing; never run `make agent-check` without it (each goal is a paid API run).
+7. The builder stops after step 6: no push, no merge, no `gh workflow run`. Report AC3 and the live half of AC4 as not run, handed to the lead. The lead, after merging to main and pushing, runs `gh workflow run agent-check.yml` once and records the run link in `## Outcome record`: if the `ANTHROPIC_API_KEY` secret is set (a paid run of about $6), it checks AC3; if not, it checks AC4's log message and leaves AC3 open until the owner adds the secret.

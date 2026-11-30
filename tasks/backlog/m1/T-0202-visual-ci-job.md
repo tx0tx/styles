@@ -2,7 +2,7 @@
 id: T-0202
 title: Run the visual comparison on every pull request
 kind: chore
-state: draft
+state: cancelled
 size: XS
 project: styles
 repos: [styles]
@@ -136,3 +136,6 @@ All Definition of Ready items hold.
    jobs independent is the existing convention). If AC1 fails only on CI with small diffs, the
    determinism guarantee is broken: do not regenerate baselines on CI; report the diff images.
    Commit as `ci: run the visual comparison on every pull request`.
+
+## Cancelled
+The owner dropped visual regression testing on 2026-11-30 ("dont worry about visual testing"). Local Docker could not hold the pinned Playwright image.

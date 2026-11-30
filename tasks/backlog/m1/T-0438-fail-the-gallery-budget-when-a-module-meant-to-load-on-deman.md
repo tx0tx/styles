@@ -42,12 +42,12 @@ metadata: { executor: "haiku" }
 - Empty `lazyChunks` and `forbiddenInInitial`: no problems from these checks; T-0437's tests and `GALLERY_RULES` use them empty.
 
 ## Tests to write first
-All in `tools/initial-assets.test.ts` (created by T-0437), vitest project `tools`, `make test FILTER=initial-assets`. Each fails before this task because `GalleryRules` has no `lazyChunks`/`forbiddenInInitial` field (the test does not typecheck and vitest reports no problem where one is expected). Write AC2's first.
+All in `tools/initial-assets.test.ts` (created by T-0437), vitest project `tools`, `make test FILTER=initial-assets`; the code is in Build notes 2. The three `reports …` tests fail before this task because `checkGallery` ignores the new fields and returns `problems` equal to `[]` where one problem is expected (vitest does not typecheck; `make typecheck` additionally fails on the unknown fields). The two `accepts …`/`ignores …` tests are the positive controls: they pass before and after, and fail only if the new checks report a chunk or marker outside the first load. Write AC2's first.
 - AC1 — `reports a lazy chunk that was not emitted` — `expect(report.problems).toEqual(["lazy chunk component-page was not emitted"])`.
 - AC2 — `reports a lazy chunk that loads on first paint` — `expect(report.problems).toEqual(["component-page loads on first paint but must load on demand"])`; plus `accepts a lazy chunk that loads on demand` — `expect(report.problems).toEqual([])`.
 - AC3 — `reports a forbidden marker in an initial script` — `expect(report.problems).toEqual(['initial JavaScript contains "partDocs"'])`; plus `ignores a forbidden marker in a lazy chunk` — `expect(report.problems).toEqual([])`.
 
-In every one of these tests, set `initialJs` and `initialCss` to `Number.MAX_SAFE_INTEGER` so the budget checks add no problem.
+In every one of these tests `initialJs` and `initialCss` are `Number.MAX_SAFE_INTEGER`, so the budget checks add no problem.
 
 ## Provides
 - `GalleryRules` in `tools/initial-assets.ts` becomes `export interface GalleryRules { initialJs: number; initialCss: number; lazyChunks: string[]; forbiddenInInitial: string[] }`; `checkGallery` checks the two new fields (AC1–AC3).
@@ -73,12 +73,103 @@ Inline in `tools/initial-assets.test.ts`: an `index.html` with `<script type="mo
 All Definition of Ready items hold.
 
 ## Readiness notes
-Split from T-0350 on 2026-11-29 (more than six criteria): this leaf takes T-0350's AC4, AC5, AC6 and AC7; AC6 ("a lazy chunk that `index.html` does not list gives no problem") is now AC2's positive control, since it was only ever the control for AC4 and AC5. Its code builds on T-0437's `tools/initial-assets.ts`, which does not exist yet; nothing in the current tree is touched beyond those files.
+Split on 2026-11-29 from the original gallery-budget task (more than six criteria; that parent was removed, and its other leaf is T-0437): this leaf takes the parent's AC4, AC5, AC6 and AC7; AC6 ("a lazy chunk that `index.html` does not list gives no problem") is now AC2's positive control, since it was only ever the control for AC4 and AC5. Its code builds on T-0437's `tools/initial-assets.ts`; nothing in the current tree is touched beyond those files.
+Pre-flighted 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy. T-0437 left `GalleryRules { initialJs; initialCss }`, `checkGallery(html, assets, rules)`, `initialAssets` stripping `./` from URLs (so keys are `assets/<file>`), five rule literals in `initial-assets.test.ts`, and `GALLERY_RULES = { initialJs: 910_000, initialCss: 60_000 }`. The earlier "fails before" text claimed every test fails; the two controls pass before, which is now said. Build notes 2–4 were applied verbatim: before step 3, 3 failed and 8 passed; after, 11 passed, `tsc -p tools/tsconfig.json` clean, `make test` passed, and `make gallery-budget` printed `ok   initial JavaScript: 900284 / 910000 bytes gzipped` and `ok   initial CSS: 44353 / 60000 bytes gzipped` (with T-0211 and T-0360 also applied). Executor: haiku (every line is written out).
 
 ## Build notes
 1. Read `tools/initial-assets.ts`, `tools/initial-assets.test.ts` and `tools/gallery-budget.ts` as T-0437 left them.
-2. Write the three tests (five `it` blocks) above; `make test FILTER=initial-assets` fails.
-3. `GalleryRules`: add `lazyChunks: string[];` and `forbiddenInInitial: string[];` after `initialCss`. Add `lazyChunks: [], forbiddenInInitial: []` to every `GalleryRules` object literal in `tools/initial-assets.test.ts` and to `GALLERY_RULES` in `tools/gallery-budget.ts`; `make typecheck` names any literal still missing them.
-4. `checkGallery`: after the CSS check, (e) for each `lazyChunks` prefix `p`: no key of `assets` matches → problem `lazy chunk ${p} was not emitted`; otherwise, a matching key among the initial scripts → `${p} loads on first paint but must load on demand` (once per prefix); (f) each `forbiddenInInitial` marker found in any initial script's text → `initial JavaScript contains "${marker}"` (once per marker). A key matches prefix `p` when it matches `new RegExp(`^assets/${escapeRegExp(p)}-[A-Za-z0-9_-]+\\.js$`)`, with the module-level helper `const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");` (`.` occurs in names like `button.examples`).
-5. Gates: `make typecheck`, `make test`, `make gallery-budget` (must still exit 0), and `make lint` (needs an unsandboxed run; when it cannot run, say so in the report and list it as not run).
+2. Append to the end of `tools/initial-assets.test.ts`, after the closing `});` of `describe("checkGallery", …)`, with a blank line before it:
+   ```ts
+   describe("checkGallery on-demand rules", () => {
+     const ENTRY = '<script type="module" crossorigin src="./assets/index-a.js"></script>';
+     const PRELOAD = '<link rel="modulepreload" crossorigin href="./assets/component-page-Ab1_x.js">';
+     const LAZY = {
+       initialJs: Number.MAX_SAFE_INTEGER,
+       initialCss: Number.MAX_SAFE_INTEGER,
+       lazyChunks: ["component-page"],
+       forbiddenInInitial: [],
+     };
+     const MARKER = {
+       initialJs: Number.MAX_SAFE_INTEGER,
+       initialCss: Number.MAX_SAFE_INTEGER,
+       lazyChunks: [],
+       forbiddenInInitial: ["partDocs"],
+     };
+     const WITH_CHUNK = new Map([
+       ["assets/index-a.js", "entry"],
+       ["assets/component-page-Ab1_x.js", "page"],
+     ]);
+
+     it("reports a lazy chunk that loads on first paint", () => {
+       const report = checkGallery(`${ENTRY}\n${PRELOAD}`, WITH_CHUNK, LAZY);
+       expect(report.problems).toEqual([
+         "component-page loads on first paint but must load on demand",
+       ]);
+     });
+
+     it("accepts a lazy chunk that loads on demand", () => {
+       const report = checkGallery(ENTRY, WITH_CHUNK, LAZY);
+       expect(report.problems).toEqual([]);
+     });
+
+     it("reports a lazy chunk that was not emitted", () => {
+       const report = checkGallery(ENTRY, new Map([["assets/index-a.js", "entry"]]), LAZY);
+       expect(report.problems).toEqual(["lazy chunk component-page was not emitted"]);
+     });
+
+     it("reports a forbidden marker in an initial script", () => {
+       const report = checkGallery(ENTRY, new Map([["assets/index-a.js", "x.partDocs"]]), MARKER);
+       expect(report.problems).toEqual(['initial JavaScript contains "partDocs"']);
+     });
+
+     it("ignores a forbidden marker in a lazy chunk", () => {
+       const assets = new Map([
+         ["assets/index-a.js", "entry"],
+         ["assets/page-b.js", "x.partDocs"],
+       ]);
+       const report = checkGallery(ENTRY, assets, MARKER);
+       expect(report.problems).toEqual([]);
+     });
+   });
+   ```
+   `make test FILTER=initial-assets` then reports 3 failed, 8 passed (the three `reports …` tests fail).
+3. `GalleryRules` in `tools/initial-assets.ts`: add `  lazyChunks: string[];` and `  forbiddenInInitial: string[];` after `  initialCss: number;`. In `tools/initial-assets.test.ts`, the five existing `checkGallery(…, { initialJs: …, initialCss: … })` literals each gain `lazyChunks: [], forbiddenInInitial: []` after `initialCss`, written one property per line as Biome formats them, for example:
+   ```ts
+       const report = checkGallery(HTML, ASSETS, {
+         initialJs: js - 1,
+         initialCss: css,
+         lazyChunks: [],
+         forbiddenInInitial: [],
+       });
+   ```
+   (the other four keep their own `initialJs`/`initialCss` values and their first two arguments). In `tools/gallery-budget.ts` the rules line becomes:
+   ```ts
+   const GALLERY_RULES: GalleryRules = {
+     initialJs: 910_000,
+     initialCss: 60_000,
+     lazyChunks: [],
+     forbiddenInInitial: [],
+   };
+   ```
+   (Leave the budget figures as they are.)
+4. `tools/initial-assets.ts`: add directly after the line `const REMOTE = /^https?:/;`:
+   ```ts
+   const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+   ```
+   and in `checkGallery`, directly after the closing `}` of the `for (const [label, total, budget] of …)` loop and before `return { lines, problems };`:
+   ```ts
+     for (const prefix of rules.lazyChunks) {
+       const chunk = new RegExp(`^assets/${escapeRegExp(prefix)}-[A-Za-z0-9_-]+\\.js$`);
+       const keys = [...assets.keys()].filter((key) => chunk.test(key));
+       if (keys.length === 0) problems.push(`lazy chunk ${prefix} was not emitted`);
+       else if (keys.some((key) => scripts.includes(key)))
+         problems.push(`${prefix} loads on first paint but must load on demand`);
+     }
+     for (const marker of rules.forbiddenInInitial) {
+       if (scripts.some((path) => assets.get(path)?.includes(marker)))
+         problems.push(`initial JavaScript contains "${marker}"`);
+     }
+   ```
+   (`escapeRegExp` makes a prefix such as `button.examples` match literally.) `make test FILTER=initial-assets` passes 11/11.
+5. Gates: `make typecheck`, `make test`, `make gallery-budget` (must still exit 0 and print the two `ok` lines), and `make fmt` then `make lint` (both unsandboxed). No parallel task edits these three files; T-0306–T-0309 add recipes, which grow the gallery's first load, but that is measured on the merged tree, not here.
 6. Pitfalls: `make test FILTER=initial-assets` filters by file name; never hard-code gzip sizes.
