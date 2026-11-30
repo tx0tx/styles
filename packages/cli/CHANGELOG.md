@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/jplimack/styles/compare/styles-cli-v0.4.1...styles-cli-v0.4.2) (2026-11-30)
+
+
+### Features
+
+* jp-styles gallery, brand route table, collapsible gallery sidebar ([7444088](https://github.com/jplimack/styles/commit/7444088da7d65abb68be0bb9bc6f5da4b32bf649))
+
 ## [0.4.1](https://github.com/jplimack/styles/compare/styles-cli-v0.4.0...styles-cli-v0.4.1) (2026-11-30)
 
 

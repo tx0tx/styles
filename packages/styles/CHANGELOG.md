@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/jplimack/styles/compare/styles-v0.4.1...styles-v0.4.2) (2026-11-30)
+
+
+### Bug Fixes
+
+* swap Tree and Kanban arrow keys in right-to-left layouts ([881b357](https://github.com/jplimack/styles/commit/881b357050c99db092f6b26419076dbacb1d4788))
+
 ## [0.4.1](https://github.com/jplimack/styles/compare/styles-v0.4.0...styles-v0.4.1) (2026-11-30)
 
 
