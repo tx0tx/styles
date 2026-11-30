@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/jplimack/styles/compare/styles-cli-v0.4.0...styles-cli-v0.4.1) (2026-11-30)
+
+
+### Features
+
+* composed playgrounds, gallery search, CLI gallery bundle, RTL preview ([d312512](https://github.com/jplimack/styles/commit/d312512553a1c4d572a26676e060754c706da88a))
+
 ## [0.4.0](https://github.com/jplimack/styles/compare/styles-cli-v0.3.4...styles-cli-v0.4.0) (2026-11-30)
 
 
