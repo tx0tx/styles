@@ -2,7 +2,7 @@
 id: T-0320
 title: Verify an agent-written page validates and compiles with one command
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -183,3 +183,9 @@ Pre-flighted 2026-11-29 against main after wave 2: `builtPackagePaths(root: stri
    ```
    In the Makefile, add ` agent-verify-check` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order); and add `, agent-verify-check` to the `check` job's `matrix.target` list in `.github/workflows/ci.yml` as the last entry, directly before its closing `]`; leave every other entry as it is.
 6. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make agent-verify-check`, `make agent-verify PAGE=tools/agent-check/fixtures/valid.page.tsx` (prints the AC1 line), `make test`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

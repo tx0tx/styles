@@ -2,7 +2,7 @@
 id: T-0407
 title: Render the gallery's brand pages with the library brand components
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -157,3 +157,9 @@ logos `primary`, `mark`, `wordmark`; Button usage 3 do + 1 don't. Dark `fg` with
    - `#/`: the Overview hero background is a flat tint in both schemes, no gradient.
    - Open the Theme editor and change the accent hue: the Signal swatch's hex values and the colours in a newly downloaded SVG change with it.
 12. Pitfalls: `logoSvg(logo: BrandLogo, palette: LogoPalette): string` is defined and exported in brand-pages.tsx itself, above `download`; call it there, do not move or redeclare it. Keep imports sorted the way Biome sorts them; do not add `"use client"` in the gallery.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

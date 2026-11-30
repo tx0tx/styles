@@ -2,7 +2,7 @@
 id: T-0303
 title: Generate page recipes into the manifest, starting with a settings page
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -360,3 +360,9 @@ Pre-flighted 2026-11-29 against main after wave 2 (T-0311's guard is in `readExa
    });
    ```
 9. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes`, `make test`, `make pack-check`, `make test-react18` (unsandboxed: it runs `pnpm install`), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

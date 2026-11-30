@@ -2,7 +2,7 @@
 id: T-0423
 title: Render the brand's app icons with make brand-assets
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -480,3 +480,9 @@ Every file below was written on a copy of main (2026-11-29, pinned Node 26.13.1,
    Rendering the colour through Chromium can shift a channel by 1, hence ±1.
 11. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=png`, `make test`, AC1's `cmp`, `make test-e2e FILTER=brand-assets` (unsandboxed: Chromium cannot start inside the command sandbox), `make brand-assets` (unsandboxed) with AC5's `ls` and `git check-ignore`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate (and so AC2, AC3 or AC5) as not run.
 12. Visual check: open `apps/gallery/brand-assets/icon-512.png` and `icon-maskable-512.png` in an image viewer (Preview on macOS): the mark is centred and sharp, the maskable icon's mark sits well inside the edges on a paper background, and the transparent icon has no fringe around its rounded corners.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

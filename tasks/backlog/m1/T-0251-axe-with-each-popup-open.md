@@ -2,7 +2,7 @@
 id: T-0251
 title: Run axe on every example with each click-opened popup open
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -252,3 +252,9 @@ fail with a `label:` entry.
 6. Prove the pass bites (AC5): in `combobox.examples.tsx`, remove `aria-labelledby="combobox-invalid-label"` from the `Invalid` example, run `make test FILTER=manifest`, confirm `Combobox > example Invalid > passes axe with popup 1 of 1 open` fails with an entry starting `label:`, then restore the line and confirm it passes.
 7. Gates: `make generate`, `make typecheck` (also type-checks `tools/` through `tools/tsconfig.json`), `make test`, then `make test-react18`. `make test-react18` reinstalls dependencies and needs an unsandboxed run; if that run is not approved, report it as not run. Report the `make test` `Duration` before (step 1) and after.
 8. Pitfalls: never skip a failing example (invariant: fix it); no sleeps; `restoreMocks` is on globally; `make test FILTER=` filters file names, so `FILTER=manifest` runs the whole generated suite.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

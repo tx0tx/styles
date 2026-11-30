@@ -2,7 +2,7 @@
 id: T-0252
 title: Run axe while each non-click popup is open
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -152,3 +152,9 @@ positive control fails with `expected false to be true` when the `<img>` gets `a
    The Lightbox `Basic` and `Looping` examples open from a `DialogTrigger` (`aria-haspopup`), so T-0251 covers them.
 6. Run `make test FILTER=tooltip`, `FILTER=hover-card`, `FILTER=context-menu`, `FILTER=toast`, `FILTER=command-palette`, `FILTER=lightbox`, then the gates: `make generate`, `make typecheck`, `make test`, then `make test-react18`, which reinstalls dependencies and needs an unsandboxed run; if that run is not approved, report it as not run.
 7. Pitfalls: no sleeps (the timeout is a bound on `waitFor`/`findByRole`, not a wait); one behaviour per test; do not add local observer stubs back to `command-palette.test.tsx` — T-0023 moved them into the shared setup.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.

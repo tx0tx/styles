@@ -2,7 +2,7 @@
 id: T-0436
 title: Close the gaps the wave-2 review found in the build tools and docs
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -245,3 +245,9 @@ Groomed 2026-11-29 from the review draft. Every step was prototyped on a copy of
      });
    ```
 9. Gates, in order: `make fmt` (unsandboxed; Biome reflows the new test lines), `make typecheck`, `make test FILTER=zip`, `make test FILTER=snippet-typecheck`, `make test FILTER=logical-properties`, `make test FILTER=listening`, `make test FILTER=guide`, `make test`, `make mcp-inspect` (prints `mcp (stdio): 10 tools` and `mcp (http): 10 tools`), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ff1f9cd, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2386 passed. `make test-react18`: 2386 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http ok. `make agent-verify-check`: pass. `make test-e2e`: 4 passed. `make generate-check`: pass.
+- The independent review of this wave was stopped at the owner's request before it reported.
