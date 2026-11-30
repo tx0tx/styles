@@ -75,4 +75,4 @@ Do not report success for anything you did not run.
 - A portal target element must have no React-rendered children (React warns when it renders text into a portal container).
 - jsdom's axe cannot scan iframes; use `<video>` or an image placeholder in examples.
 - `biome-ignore` comments that suppress nothing are lint errors. Only add one when you are sure the rule fires; `noArrayIndexKey` does not fire on fixed-length `Array.from` lists.
-- Popups render outside the example container, so the generated axe suite cannot see them open: write a behaviour test that opens each popup and checks its roles and labels.
+- The generated suite opens every `aria-haspopup` element and closed `button[aria-expanded]` and runs axe on the whole document. For a popup that opens on hover, focus or right-click, write a behaviour test that opens it and asserts `axeViolations(document.body)` is empty, and test its roles and labels as before.

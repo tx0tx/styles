@@ -1,5 +1,6 @@
 node_modules/
 dist/
+apps/gallery/brand-assets/
 bin/
 coverage/
 .codemogger/

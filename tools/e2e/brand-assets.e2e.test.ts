@@ -1,0 +1,105 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { type Browser, chromium } from "@playwright/test";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { type AssetRecord, buildBrandAssets } from "../brand-assets-build.ts";
+import { exportTemplatePalette } from "../brand-palette.ts";
+import { pngSize } from "../png.ts";
+
+const APP_ICON_FILES: readonly string[] = [
+  "icon.svg",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+  "icon-maskable-512.png",
+];
+
+let browser: Browser;
+let dir: string;
+let records: AssetRecord[];
+
+async function readPixels(
+  png: Buffer,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): Promise<number[]> {
+  const page = await browser.newPage();
+  try {
+    return await page.evaluate(
+      async ({ dataUrl, x, y, width, height }) => {
+        const image = new Image();
+        image.src = dataUrl;
+        await image.decode();
+        const canvas = new OffscreenCanvas(image.width, image.height);
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("no 2d context");
+        context.drawImage(image, 0, 0);
+        return Array.from(context.getImageData(x, y, width, height).data);
+      },
+      { dataUrl: `data:image/png;base64,${png.toString("base64")}`, x, y, width, height },
+    );
+  } finally {
+    await page.close();
+  }
+}
+
+describe("buildBrandAssets", () => {
+  beforeAll(async () => {
+    browser = await chromium.launch();
+    dir = mkdtempSync(join(tmpdir(), "jp-brand-assets-"));
+    writeFileSync(join(dir, "stale.txt"), "old");
+    records = await buildBrandAssets(dir);
+  });
+  afterAll(async () => {
+    await browser.close();
+    rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("writes every app icon at its size", () => {
+    const icons = records.filter((record) => APP_ICON_FILES.includes(record.file));
+    expect(icons.map((record) => record.file)).toEqual(APP_ICON_FILES);
+    for (const record of icons) expect(record.bytes).toBe(statSync(join(dir, record.file)).size);
+    const sizes = [
+      "apple-touch-icon.png",
+      "icon-192.png",
+      "icon-512.png",
+      "icon-maskable-512.png",
+    ].map((file) => pngSize(readFileSync(join(dir, file))));
+    expect(sizes).toEqual([
+      { width: 180, height: 180 },
+      { width: 192, height: 192 },
+      { width: 512, height: 512 },
+      { width: 512, height: 512 },
+    ]);
+  });
+
+  it("fills touch and maskable icons, leaves others transparent", async () => {
+    const hex = exportTemplatePalette("light").paper;
+    const paper = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16));
+    for (const file of ["apple-touch-icon.png", "icon-maskable-512.png"]) {
+      const [r = -1, g = -1, b = -1, a = -1] = await readPixels(
+        readFileSync(join(dir, file)),
+        0,
+        0,
+        1,
+        1,
+      );
+      for (const [index, channel] of [r, g, b].entries())
+        expect(
+          Math.abs(channel - (paper[index] ?? 0)),
+          `${file} channel ${index}`,
+        ).toBeLessThanOrEqual(1);
+      expect(a).toBe(255);
+    }
+    const [, , , alpha] = await readPixels(readFileSync(join(dir, "icon-192.png")), 0, 0, 1, 1);
+    expect(alpha).toBe(0);
+  });
+
+  it("empties the output directory first", () => {
+    expect(existsSync(join(dir, "stale.txt"))).toBe(false);
+    for (const file of APP_ICON_FILES) expect(existsSync(join(dir, file))).toBe(true);
+  });
+});

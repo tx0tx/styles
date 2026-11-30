@@ -2,6 +2,7 @@ import * as Library from "@jplimack/styles";
 import {
   Badge,
   type ComponentDoc,
+  DoDont,
   Input,
   type PartDoc,
   type PropDoc,
@@ -13,7 +14,7 @@ import {
 } from "@jplimack/styles";
 import { type ComponentType, createElement, useState } from "react";
 import { href } from "../router.ts";
-import { CodeBlock, DoDont, ErrorBoundary, PageHeader, Section } from "../ui.tsx";
+import { CodeBlock, ErrorBoundary, PageHeader, Section } from "../ui.tsx";
 
 const exampleModules = import.meta.glob<Record<string, ComponentType>>(
   "../../../../packages/styles/src/components/*/*.examples.tsx",

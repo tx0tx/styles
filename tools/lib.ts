@@ -6,6 +6,7 @@ export const ROOT = join(import.meta.dirname, "..");
 export const STYLES_DIR = join(ROOT, "packages/styles");
 export const SRC_DIR = join(STYLES_DIR, "src");
 export const COMPONENTS_DIR = join(SRC_DIR, "components");
+export const RECIPES_DIR = join(SRC_DIR, "recipes");
 
 /** Component folder names (kebab-case slugs), sorted. */
 export function componentSlugs(): string[] {

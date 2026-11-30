@@ -98,7 +98,7 @@ export function typecheckSnippets(
     JSON.stringify({
       extends: join(ROOT, "tsconfig.base.json"),
       compilerOptions: { noEmit: true, declaration: false, types: [], paths },
-      include: ["*.tsx"],
+      files: snippets.map(({ id }) => `${id}.tsx`),
     }),
   );
   try {

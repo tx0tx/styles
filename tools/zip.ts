@@ -18,11 +18,18 @@ const LOCAL_HEADER_LENGTH = 30;
 const CENTRAL_HEADER_LENGTH = 46;
 const END_RECORD_LENGTH = 22;
 
+/** Path segments that make a name empty, absolute or escape the archive root. */
+const UNSAFE_SEGMENTS = new Set(["", ".", ".."]);
+const DRIVE_LETTER = /^[A-Za-z]:/;
+
 function assertValidNames(entries: readonly ZipEntry[]): void {
   const seen = new Set<string>();
   for (const { name } of entries) {
     const unsafe =
-      name === "" || name.startsWith("/") || name.includes("\\") || name.split("/").includes("..");
+      name.split("/").some((segment) => UNSAFE_SEGMENTS.has(segment)) ||
+      name.includes("\\") ||
+      name.includes("\0") ||
+      DRIVE_LETTER.test(name);
     if (unsafe || seen.has(name)) throw new Error(`zip: invalid or duplicate entry name: ${name}`);
     seen.add(name);
   }

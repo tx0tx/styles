@@ -56,11 +56,14 @@ describe("zip", () => {
     expect(zip(entries).equals(zip(entries))).toBe(true);
   });
 
-  it.each(["", "/x", "a/../b", "a\\b"])("rejects the unsafe entry name %j", (name) => {
-    expect(() => zip([{ name, data: "x" }])).toThrow(
-      `zip: invalid or duplicate entry name: ${name}`,
-    );
-  });
+  it.each(["", "/x", "a/../b", "a\\b", "a//b", "a/", "./a", "a/./b", "C:/x", "c:x", "a\0b"])(
+    "rejects the unsafe entry name %j",
+    (name) => {
+      expect(() => zip([{ name, data: "x" }])).toThrow(
+        `zip: invalid or duplicate entry name: ${name}`,
+      );
+    },
+  );
 
   it("rejects two entries with the same name", () => {
     expect(() =>
@@ -73,6 +76,15 @@ describe("zip", () => {
 
   it("accepts the valid names in the packing example", () => {
     expect(() => zip(entries)).not.toThrow();
+  });
+
+  it("accepts dot-prefixed segments and a colon after the first character", () => {
+    expect(() =>
+      zip([
+        { name: ".hidden/a.txt", data: "x" },
+        { name: "notes/v1.2:draft.txt", data: "x" },
+      ]),
+    ).not.toThrow();
   });
 
   it("writes an empty archive", () => {

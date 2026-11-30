@@ -1,7 +1,14 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
+import * as examples from "./tooltip.examples.tsx";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip.tsx";
+
+const EXAMPLES = Object.entries(examples) as [string, ComponentType][];
+// Examples keep their own open delays (HoverCard up to 600 ms), so allow longer than the default wait.
+const OPEN_TIMEOUT_MS = 3000;
 
 function Fixture() {
   return (
@@ -89,5 +96,31 @@ describe("Tooltip", () => {
     await userEvent.tab();
     await screen.findByText("Archive conversation");
     expect(screen.getByRole("tooltip")).toHaveTextContent("Archive conversation");
+  });
+});
+
+describe("Tooltip examples", () => {
+  it("axe sees an open tooltip's content", async () => {
+    const user = userEvent.setup();
+    render(
+      <Tooltip>
+        <TooltipTrigger aria-label="Archive">A</TooltipTrigger>
+        <TooltipContent>
+          {/* biome-ignore lint/a11y/useAltText: the missing alt is the violation this test must detect */}
+          <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+        </TooltipContent>
+      </Tooltip>,
+    );
+    await user.tab();
+    await screen.findByRole("tooltip", {}, { timeout: OPEN_TIMEOUT_MS });
+    expect((await axeViolations(document.body)).some((v) => v.startsWith("image-alt:"))).toBe(true);
+  });
+
+  it.each(EXAMPLES)("example %s passes axe with its tooltip open", async (_name, Example) => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.tab();
+    await screen.findByRole("tooltip", {}, { timeout: OPEN_TIMEOUT_MS });
+    expect(await axeViolations(document.body)).toEqual([]);
   });
 });

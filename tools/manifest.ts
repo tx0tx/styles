@@ -7,7 +7,7 @@
  *   <slug>.tsx           prop names, types, defaults and docs (read from TypeScript)
  *   <slug>.examples.tsx  one exported function per example
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import ts from "typescript-api";
 import {
@@ -18,8 +18,18 @@ import {
   type Manifest,
   type PartDoc,
   type PropDoc,
+  type RecipeDoc,
+  type RecipeMeta,
 } from "../packages/styles/src/internal/define.ts";
-import { COMPONENTS_DIR, componentSlugs, fail, loadMeta, SRC_DIR, STYLES_DIR } from "./lib.ts";
+import {
+  COMPONENTS_DIR,
+  componentSlugs,
+  fail,
+  loadMeta,
+  RECIPES_DIR,
+  SRC_DIR,
+  STYLES_DIR,
+} from "./lib.ts";
 
 const PACKAGE_NAME = "@jplimack/styles";
 
@@ -126,10 +136,14 @@ function importPath(meta: ComponentMeta): string {
   return meta.entry ? `${PACKAGE_NAME}/${meta.entry}` : PACKAGE_NAME;
 }
 
-/** Splits an examples file into one self-contained snippet per exported function. */
 function readExamples(slug: string, pathOf: Map<string, string>): ExampleDoc[] {
   const file = join(COMPONENTS_DIR, slug, `${slug}.examples.tsx`);
   if (!existsSync(file)) fail(`components/${slug} is missing ${slug}.examples.tsx`);
+  return readExampleFile(file, `${slug}.examples.tsx`, pathOf);
+}
+
+/** Splits a file into one self-contained snippet per exported function. */
+function readExampleFile(file: string, label: string, pathOf: Map<string, string>): ExampleDoc[] {
   const source = readFileSync(file, "utf8");
 
   const libraryNames: string[] = [];
@@ -149,12 +163,11 @@ function readExamples(slug: string, pathOf: Map<string, string>): ExampleDoc[] {
     const bare = name.replace(/^type\s+/, "");
     const from = pathOf.get(bare) ?? PACKAGE_NAME;
     if (!entryExports.get(from)?.has(bare))
-      fail(`${slug}.examples.tsx imports ${bare}, which ${from} does not export`);
+      fail(`${label} imports ${bare}, which ${from} does not export`);
   }
 
   const starts = [...source.matchAll(EXAMPLE_PATTERN)];
-  if (starts.length === 0)
-    fail(`${slug}.examples.tsx must export at least one \`export function Name()\``);
+  if (starts.length === 0) fail(`${label} must export at least one \`export function Name()\``);
   const firstStart = starts[0]?.index ?? 0;
   const lastImportEnd = [...source.matchAll(IMPORT_PATTERN)].reduce(
     (end, match) => Math.max(end, (match.index ?? 0) + match[0].length),
@@ -210,6 +223,11 @@ const pathOf = new Map<string, string>();
 for (const meta of metas.values()) {
   for (const part of meta.parts ?? [meta.name]) pathOf.set(part, importPath(meta));
 }
+/** The component each exported part belongs to. */
+const componentOf = new Map<string, string>();
+for (const meta of metas.values()) {
+  for (const part of meta.parts ?? [meta.name]) componentOf.set(part, meta.name);
+}
 
 const components: ComponentDoc[] = [];
 for (const slug of slugs) {
@@ -230,11 +248,44 @@ for (const slug of slugs) {
 }
 
 components.sort((a, b) => a.name.localeCompare(b.name));
-const manifest: Manifest = { package: PACKAGE_NAME, components };
+const RECIPE_SUFFIX = ".recipe.tsx";
+const recipeMetas = (
+  (await import(join(RECIPES_DIR, "recipes.meta.ts"))) as { default: RecipeMeta[] }
+).default;
+const recipeFiles = readdirSync(RECIPES_DIR)
+  .filter((file) => file.endsWith(RECIPE_SUFFIX))
+  .sort();
+for (const file of recipeFiles) {
+  const slug = file.slice(0, -RECIPE_SUFFIX.length);
+  if (!recipeMetas.some((meta) => meta.slug === slug))
+    fail(`recipes/${file} has no entry in recipes.meta.ts`);
+}
+const recipes: RecipeDoc[] = [];
+for (const meta of recipeMetas) {
+  const file = `${meta.slug}${RECIPE_SUFFIX}`;
+  if (!recipeFiles.includes(file))
+    fail(`recipes.meta.ts lists "${meta.slug}", but recipes/${file} does not exist`);
+  const docs = readExampleFile(join(RECIPES_DIR, file), file, pathOf);
+  const [doc] = docs;
+  if (docs.length !== 1 || !doc)
+    fail(`${file} must export exactly one \`export function Name()\`, found ${docs.length}`);
+  const used: string[] = [];
+  for (const match of doc.code.matchAll(IMPORT_PATTERN)) {
+    if (!(match[3] ?? "").startsWith(PACKAGE_NAME)) continue;
+    for (const name of (match[2] ?? "").split(",")) {
+      const component = componentOf.get(name.trim());
+      if (component) used.push(component);
+    }
+  }
+  recipes.push({ ...meta, components: [...new Set(used)].sort(), code: doc.code });
+}
+recipes.sort((a, b) => a.slug.localeCompare(b.slug));
+
+const manifest: Manifest = { package: PACKAGE_NAME, components, recipes };
 writeFileSync(
   join(STYLES_DIR, "manifest.generated.json"),
   `${JSON.stringify(manifest, null, 2)}\n`,
 );
 console.log(
-  `manifest: ${components.length} components, ${components.reduce((n, c) => n + c.examples.length, 0)} examples`,
+  `manifest: ${components.length} components, ${components.reduce((n, c) => n + c.examples.length, 0)} examples, ${recipes.length} recipes`,
 );

@@ -7,37 +7,16 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { createServer } from "vite";
-import type { Brand, BrandData, LogoPalette } from "../packages/styles/src/brand/define.ts";
-import { oklchToHex } from "../packages/styles/src/theme/color.ts";
-import { resolveSemantic, type Scheme } from "../packages/styles/src/theme/resolve.ts";
+import type { Brand, BrandData } from "../packages/styles/src/brand/define.ts";
+import type { Scheme } from "../packages/styles/src/theme/resolve.ts";
+import { exportPalette } from "./brand-palette.ts";
 import { SRC_DIR, STYLES_DIR } from "./lib.ts";
+import { withSsrModules } from "./ssr.ts";
 
-function exportPalette(scheme: Scheme): LogoPalette {
-  return {
-    accent: oklchToHex(resolveSemantic("accent", scheme)),
-    onAccent: oklchToHex(resolveSemantic("accent-fg", scheme)),
-    ink: oklchToHex(resolveSemantic("fg", scheme)),
-  };
-}
-
-// The brand module contains JSX, which Node cannot strip on its own; Vite loads it.
-const vite = await createServer({
-  configFile: false,
-  appType: "custom",
-  logLevel: "error",
-  server: { middlewareMode: true, ws: false, watch: null },
-  optimizeDeps: { noDiscovery: true },
-});
-let brand: Brand;
-try {
-  const module = (await vite.ssrLoadModule(join(SRC_DIR, "brand/jplimack.ts"))) as {
-    jplimack: Brand;
-  };
-  brand = module.jplimack;
-} finally {
-  await vite.close();
-}
+const brand = await withSsrModules(
+  async (load) =>
+    ((await load(join(SRC_DIR, "brand/jplimack.ts"))) as { jplimack: Brand }).jplimack,
+);
 
 const data: BrandData = {
   ...brand,

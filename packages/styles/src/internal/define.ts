@@ -101,9 +101,25 @@ export interface ComponentDoc extends ComponentMeta {
   examples: ExampleDoc[];
 }
 
+/** Hand-written description of a page recipe, listed in `recipes.meta.ts`. */
+export interface RecipeMeta {
+  slug: string;
+  title: string;
+  description: string;
+}
+
+/** A page recipe as described in `manifest.generated.json`. */
+export interface RecipeDoc extends RecipeMeta {
+  /** Component names the recipe uses, sorted. */
+  components: string[];
+  /** Self-contained source, importing from the published package. */
+  code: string;
+}
+
 export interface Manifest {
   package: string;
   components: ComponentDoc[];
+  recipes: RecipeDoc[];
 }
 
 /** One design token as published in `tokens.json`. */

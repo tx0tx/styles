@@ -1,11 +1,18 @@
 import {
+  AssetDownload,
   Badge,
+  BrandSection,
   Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
+  ClearSpace,
+  ColorSwatch,
+  DoDont,
+  Palette,
+  TypeSpecimen,
 } from "@jplimack/styles";
 import type { Brand, BrandLogo, LogoPalette } from "@jplimack/styles/brand";
 import {
@@ -27,10 +34,11 @@ import { CHART_COLORS } from "@styles-src/tokens/definitions.ts";
 import { createElement, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { useThemeEditor } from "../theme-state.tsx";
-import { DoDont, PageHeader, Section } from "../ui.tsx";
+import { PageHeader } from "../ui.tsx";
 
 const SCHEMES: readonly Scheme[] = ["light", "dark"];
 const PNG_EXPORT_HEIGHT = 512;
+const CLEAR_SPACE_MARK_REM = 3;
 /** Long enough for the browser to start the download before the URL is released. */
 const DOWNLOAD_URL_LIFETIME_MS = 10_000;
 const WCAG_AA = 4.5;
@@ -110,10 +118,10 @@ export function BrandOverview({ brand }: { brand: Brand }) {
         <p className="g-brand-hero__tagline">{brand.tagline}</p>
       </div>
       <PlaceholderNotice brand={brand} />
-      <Section title="Our story" id="story">
+      <BrandSection title="Our story" id="story">
         <p className="g-lead">{brand.story}</p>
-      </Section>
-      <Section title="Values" id="values">
+      </BrandSection>
+      <BrandSection title="Values" id="values">
         <div className="g-grid-2">
           {brand.values.map((value) => (
             <Card key={value.title}>
@@ -125,7 +133,7 @@ export function BrandOverview({ brand }: { brand: Brand }) {
             </Card>
           ))}
         </div>
-      </Section>
+      </BrandSection>
     </article>
   );
 }
@@ -148,7 +156,7 @@ export function BrandLogoPage({ brand }: { brand: Brand }) {
         </p>
       ) : null}
       {brand.logos.map((logo) => (
-        <Section key={logo.variant} title={logo.label} id={`logo-${logo.variant}`}>
+        <BrandSection key={logo.variant} title={logo.label} id={`logo-${logo.variant}`}>
           <p>{logo.usage}</p>
           <div className="g-grid-2">
             {SCHEMES.map((scheme) => (
@@ -162,26 +170,19 @@ export function BrandLogoPage({ brand }: { brand: Brand }) {
               </div>
             ))}
           </div>
-          <div className="g-actions">
-            <span className="g-meta">Minimum width {logo.minWidth}px</span>
+          <div className="g-grid-2">
             {SCHEMES.map((scheme) => (
-              <Button
+              <AssetDownload
                 key={scheme}
-                size="sm"
-                variant="outline"
-                tone="neutral"
-                onClick={() =>
-                  download(
-                    `${slug}-${logo.variant}-${scheme}.svg`,
-                    new Blob([logoSvg(logo, exportPalette(scheme, hues))], {
-                      type: "image/svg+xml",
-                    }),
-                  )
-                }
-              >
-                SVG for {scheme}
-              </Button>
+                href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(logoSvg(logo, exportPalette(scheme, hues)))}`}
+                filename={`${slug}-${logo.variant}-${scheme}.svg`}
+                label={`${logo.label}, for ${scheme} backgrounds`}
+                format="SVG"
+                detail={`Minimum width ${logo.minWidth}px`}
+              />
             ))}
+          </div>
+          <div className="g-actions">
             <Button
               size="sm"
               variant="outline"
@@ -203,19 +204,19 @@ export function BrandLogoPage({ brand }: { brand: Brand }) {
               PNG
             </Button>
           </div>
-        </Section>
+        </BrandSection>
       ))}
-      <Section title="Clear space" id="clear-space">
-        <p>{brand.logoRules.clearSpace}</p>
-        <div className="g-clear-space">
-          {brand.logos[0] ? (
-            <div className="g-clear-space__zone">
-              {createElement(brand.logos[0].Artwork, { height: "3rem", "aria-hidden": true })}
-            </div>
-          ) : null}
-        </div>
-      </Section>
-      <Section title="Misuse" id="misuse">
+      <BrandSection title="Clear space" id="clear-space">
+        {brand.logos[0] ? (
+          <ClearSpace space={`${CLEAR_SPACE_MARK_REM / 2}rem`} caption={brand.logoRules.clearSpace}>
+            {createElement(brand.logos[0].Artwork, {
+              height: `${CLEAR_SPACE_MARK_REM}rem`,
+              "aria-hidden": true,
+            })}
+          </ClearSpace>
+        ) : null}
+      </BrandSection>
+      <BrandSection title="Misuse" id="misuse">
         <div className="g-grid-2">
           {brand.logoRules.misuse.map((rule) => (
             <DoDont key={rule} kind="dont">
@@ -223,18 +224,8 @@ export function BrandLogoPage({ brand }: { brand: Brand }) {
             </DoDont>
           ))}
         </div>
-      </Section>
+      </BrandSection>
     </article>
-  );
-}
-
-function Swatch({ color, label, detail }: { color: string; label: string; detail: string }) {
-  return (
-    <div className="g-swatch">
-      <div className="g-swatch__chip" style={{ background: color }} />
-      <div className="g-swatch__label">{label}</div>
-      <code className="g-swatch__detail">{detail}</code>
-    </div>
   );
 }
 
@@ -248,45 +239,28 @@ export function BrandColourPage({ brand }: { brand: Brand }) {
         title="Colour"
         lead="Every colour is a token with a light and a dark value. Values below follow the theme editor."
       />
-      <Section title="Brand colours" id="brand-colours">
-        <div className="g-table-wrap">
-          <table className="g-table">
-            <thead>
-              <tr>
-                <th scope="col">Colour</th>
-                <th scope="col">Token</th>
-                <th scope="col">Light</th>
-                <th scope="col">Dark</th>
-                <th scope="col">Use</th>
-              </tr>
-            </thead>
-            <tbody>
-              {brand.colors.map((color) => {
-                const name = color.token.replace(/^color-/, "");
-                return (
-                  <tr key={color.token}>
-                    <th scope="row">
-                      <span className="g-chip" style={{ background: `var(--jp-${color.token})` }} />
-                      {color.name}
-                    </th>
-                    <td>
-                      <code>--jp-{color.token}</code>
-                    </td>
-                    {SCHEMES.map((scheme) => (
-                      <td key={scheme}>
-                        <code>{oklchToHex(resolveSemantic(name, scheme, hues))}</code>
-                      </td>
-                    ))}
-                    <td>{color.usage}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      </Section>
+      <BrandSection title="Brand colours" id="brand-colours">
+        <Palette label="Brand colours">
+          {brand.colors.map((color) => {
+            const name = color.token.replace(/^color-/, "");
+            return (
+              <ColorSwatch
+                key={color.token}
+                color={`var(--jp-${color.token})`}
+                name={color.name}
+                code={`--jp-${color.token}`}
+                values={SCHEMES.map((scheme) => ({
+                  label: scheme === "light" ? "Light" : "Dark",
+                  value: oklchToHex(resolveSemantic(name, scheme, hues)),
+                }))}
+                usage={color.usage}
+              />
+            );
+          })}
+        </Palette>
+      </BrandSection>
 
-      <Section title="Ramps" id="ramps">
+      <BrandSection title="Ramps" id="ramps">
         <p>
           Each ramp is generated from one hue. Change <code>--jp-accent-hue</code> and all twelve
           steps follow. The accent ramp colours selection and the focus ring; the neutral ramp has
@@ -295,21 +269,22 @@ export function BrandColourPage({ brand }: { brand: Brand }) {
         {(Object.keys(HUES) as HueName[]).map((hue) => (
           <div key={hue} className="g-ramp">
             <h3>{hue}</h3>
-            <div className="g-ramp__steps">
+            <Palette label={`${hue} ramp`} layout="ramp">
               {RAMP_STEPS.map((step) => (
-                <Swatch
+                <ColorSwatch
                   key={step}
+                  size="compact"
                   color={`var(--jp-${hue}-${step})`}
-                  label={String(step)}
-                  detail={oklchToHex(resolveRamp(`${hue}-${step}`, hues))}
+                  name={String(step)}
+                  code={oklchToHex(resolveRamp(`${hue}-${step}`, hues))}
                 />
               ))}
-            </div>
+            </Palette>
           </div>
         ))}
-      </Section>
+      </BrandSection>
 
-      <Section title="Contrast" id="contrast">
+      <BrandSection title="Contrast" id="contrast">
         <p>
           Text and background pairs the components rely on, scored against WCAG. All must reach AA (
           {WCAG_AA}:1).
@@ -361,23 +336,24 @@ export function BrandColourPage({ brand }: { brand: Brand }) {
             </tbody>
           </table>
         </div>
-      </Section>
+      </BrandSection>
 
-      <Section title="Chart palette" id="chart-palette">
+      <BrandSection title="Chart palette" id="chart-palette">
         <p>
           Eight categorical colours, ordered so neighbours stay distinguishable. Use them in order.
         </p>
-        <div className="g-ramp__steps">
+        <Palette label="Chart palette" layout="ramp">
           {CHART_COLORS.map((_, index) => (
-            <Swatch
+            <ColorSwatch
               key={index}
+              size="compact"
               color={`var(--jp-chart-${index + 1})`}
-              label={`chart-${index + 1}`}
-              detail={oklchToHex(resolveChart(index, "light"))}
+              name={`chart-${index + 1}`}
+              code={oklchToHex(resolveChart(index, "light"))}
             />
           ))}
-        </div>
-      </Section>
+        </Palette>
+      </BrandSection>
     </article>
   );
 }
@@ -390,26 +366,19 @@ export function BrandTypographyPage({ brand }: { brand: Brand }) {
         title="Typography"
         lead="Three roles, one scale. Swap a font by overriding its token."
       />
-      <Section title="Typefaces" id="typefaces">
+      <BrandSection title="Typefaces" id="typefaces">
         {brand.typography.map((face) => (
-          <div key={face.role} className="g-specimen">
-            <div className="g-specimen__meta">
-              <Badge>{face.role}</Badge>
-              <strong>{face.name}</strong>
-              <code>--jp-{face.token}</code>
-            </div>
-            <p
-              className="g-specimen__sample"
-              data-role={face.role}
-              style={{ fontFamily: `var(--jp-${face.token})` }}
-            >
-              {face.specimen}
-            </p>
-            <p className="g-meta">{face.usage}</p>
-          </div>
+          <TypeSpecimen
+            key={face.role}
+            kind={face.role}
+            name={face.name}
+            token={face.token}
+            sample={face.specimen}
+            usage={face.usage}
+          />
         ))}
-      </Section>
-      <Section title="Scale" id="scale">
+      </BrandSection>
+      <BrandSection title="Scale" id="scale">
         <div className="g-table-wrap">
           <table className="g-table">
             <thead>
@@ -446,7 +415,7 @@ export function BrandTypographyPage({ brand }: { brand: Brand }) {
             </tbody>
           </table>
         </div>
-      </Section>
+      </BrandSection>
     </article>
   );
 }
@@ -455,7 +424,7 @@ export function BrandVoicePage({ brand }: { brand: Brand }) {
   return (
     <article>
       <PageHeader eyebrow="Brand book" title="Voice and tone" lead={brand.voice.summary} />
-      <Section title="Principles" id="principles">
+      <BrandSection title="Principles" id="principles">
         {brand.voice.principles.map((principle) => (
           <div key={principle.title} className="g-principle">
             <h3>{principle.title}</h3>
@@ -466,13 +435,13 @@ export function BrandVoicePage({ brand }: { brand: Brand }) {
             </div>
           </div>
         ))}
-      </Section>
-      <Section title="Vocabulary" id="vocabulary">
+      </BrandSection>
+      <BrandSection title="Vocabulary" id="vocabulary">
         <div className="g-grid-2">
           <DoDont kind="do">{brand.voice.vocabulary.prefer.join(" · ")}</DoDont>
           <DoDont kind="dont">{brand.voice.vocabulary.avoid.join(" · ")}</DoDont>
         </div>
-      </Section>
+      </BrandSection>
     </article>
   );
 }
@@ -491,13 +460,13 @@ export function BrandGuidelinesPage({ brand }: { brand: Brand }) {
         lead="The rules that keep everything else consistent."
       />
       {groups.map((group) => (
-        <Section key={group.title} title={group.title} id={group.title.toLowerCase()}>
+        <BrandSection key={group.title} title={group.title} id={group.title.toLowerCase()}>
           <ul className="g-list">
             {group.items.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-        </Section>
+        </BrandSection>
       ))}
     </article>
   );

@@ -15,6 +15,8 @@ export {
   type Manifest,
   type PartDoc,
   type PropDoc,
+  type RecipeDoc,
+  type RecipeMeta,
   type TokenRecord,
 } from "./internal/define.ts";
 export * from "./theme/index.ts";

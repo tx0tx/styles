@@ -1,6 +1,9 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import type { ComponentType } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
+import * as examples from "./context-menu.examples.tsx";
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -10,6 +13,10 @@ import {
   ContextMenuSubmenuTrigger,
   ContextMenuTrigger,
 } from "./context-menu.tsx";
+
+const EXAMPLES = Object.entries(examples) as [string, ComponentType][];
+// Examples keep their own open delays (HoverCard up to 600 ms), so allow longer than the default wait.
+const OPEN_TIMEOUT_MS = 3000;
 
 function Fixture({ onRename = () => {} }: { onRename?: () => void }) {
   return (
@@ -100,5 +107,15 @@ describe("ContextMenu", () => {
     fireEvent.contextMenu(screen.getByTestId("region"));
     expect(container).toContainElement(await screen.findByRole("menu"));
     container.remove();
+  });
+});
+
+describe("ContextMenu examples", () => {
+  it.each(EXAMPLES)("example %s passes axe with its menu open", async (_name, Example) => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.pointer({ keys: "[MouseRight]", target: screen.getByText(/^Right-click/) });
+    await screen.findByRole("menu", {}, { timeout: OPEN_TIMEOUT_MS });
+    expect(await axeViolations(document.body)).toEqual([]);
   });
 });

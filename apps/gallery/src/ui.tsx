@@ -101,12 +101,3 @@ export function Section({
     </section>
   );
 }
-
-export function DoDont({ kind, children }: { kind: "do" | "dont"; children: ReactNode }) {
-  return (
-    <div className="g-dodont" data-kind={kind}>
-      <span className="g-dodont__tag">{kind === "do" ? "Do" : "Don't"}</span>
-      <div>{children}</div>
-    </div>
-  );
-}

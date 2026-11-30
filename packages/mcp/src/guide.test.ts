@@ -155,6 +155,12 @@ describe("setupGuide", () => {
     expect(guide).toContain("aria-hidden");
   });
 
+  it("says to install lucide-react before pasting examples that import icons", () => {
+    expect(setupGuide("none", false)).toContain(
+      "The component examples, here and from `styles_get_component`, import their icons from lucide-react, so install it before you paste one that does.",
+    );
+  });
+
   it("never contains a literal token", () => {
     expect(setupGuide("none", false)).toContain("${NODE_AUTH_TOKEN}");
   });

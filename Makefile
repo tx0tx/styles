@@ -121,7 +121,7 @@ $(INSTALL_STAMP): $(PACKAGE_JSONS) pnpm-workspace.yaml pnpm-lock.yaml .pnpmfile.
 	@touch "$@"
 
 .PHONY: ci
-ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build test-e2e ## Run everything CI runs.
+ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build test-e2e agent-verify-check ## Run everything CI runs.
 
 ##@ Development
 
@@ -168,6 +168,10 @@ build: generate ## Build every package.
 	$(call pnpm-run,$(MCP),build)
 	$(call pnpm-run,$(CLI),build)
 
+.PHONY: brand-assets
+brand-assets: build playwright-install ## Render favicons, app icons and social images into apps/gallery/brand-assets/.
+	$(NODE) tools/brand-assets.ts
+
 .PHONY: clean
 clean: ## Remove build output, dependencies and installed tools.
 	rm -rf "$(LOCALBIN)" node_modules packages/*/node_modules apps/*/node_modules \
@@ -186,6 +190,15 @@ backlog-check: ## Validate the work graph in tasks/backlog (drafts fail until gr
 .PHONY: backlog-plan
 backlog-plan: ## Show the work graph's waves, critical path and findings.
 	$(BACKLOG) plan
+
+.PHONY: agent-verify
+agent-verify: build ## Check a page against E-004: make agent-verify PAGE=src/page.tsx
+	$(call require-var,PAGE)
+	$(NODE) tools/agent-verify.ts "$(PAGE)"
+
+.PHONY: agent-verify-check
+agent-verify-check: build ## Prove agent-verify accepts a good page and rejects bad ones.
+	$(NODE) tools/agent-verify-check.ts
 
 .PHONY: fmt
 fmt: | $(TRUNK) ## Format everything.

@@ -27,7 +27,7 @@ archived checklist, already imported. Lessons are in `tasks/lessons.md`, decisio
   `packages/styles/src/manifest.test.tsx`, so there is no per-component filter.
 - jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; `tools/test-setup.ts`
   gives every test inert versions. Stub your own only when a test needs the observer to report
-  something. Open popups are invisible to the generated axe suite: test them in behaviour tests.
+  something. The generated suite opens every element with `aria-haspopup` or a closed `button[aria-expanded]` and runs axe on the whole document; popups that open on hover, focus or right-click still need a behaviour test.
 - Node comes from `.node-version`, installed into `bin/` by make (checksum-verified); the system `node`
   is never used, so a broken Homebrew Node does not matter here.
 - `make backlog-*` runs `charlotte-backlog` from PATH; Go installs it to `~/go/bin`, so add that to

@@ -19,6 +19,8 @@ const PHYSICAL_PROPERTY =
   /^(?:(?:margin|padding|border|scroll-margin|scroll-padding)-(?:left|right)(?:-(?:width|style|color))?|left|right|border-(?:top|bottom)-(?:left|right)-radius)$/;
 const PHYSICAL_KEYWORD_PROPERTY = /^(?:text-align|float|clear)$/;
 const PHYSICAL_KEYWORD = /^(?:left|right)\b/;
+const POSITION_PROPERTY = /^(?:background-position(?:-x)?|object-position|mask-position)$/;
+const POSITION_KEYWORD = /\b(?:left|right)\b/;
 
 /** Every declaration of a physical left or right side, with the selector of the rule it is in. */
 function physicalDeclarations(css: string): Declaration[] {
@@ -35,7 +37,8 @@ function physicalDeclarations(css: string): Declaration[] {
     const value = text.slice(colon + 1).trim();
     const physical =
       PHYSICAL_PROPERTY.test(property) ||
-      (PHYSICAL_KEYWORD_PROPERTY.test(property) && PHYSICAL_KEYWORD.test(value));
+      (PHYSICAL_KEYWORD_PROPERTY.test(property) && PHYSICAL_KEYWORD.test(value)) ||
+      (POSITION_PROPERTY.test(property) && POSITION_KEYWORD.test(value));
     if (physical) found.push({ selector: selectors.at(-1) ?? "", property });
   };
   for (const char of source) {
@@ -201,6 +204,9 @@ const PHYSICAL_BY_DESIGN: PhysicalByDesign[] = [
 
 const FIXTURE =
   ".a { margin-left: 1px; padding-inline: 0; text-align: left } @media (min-width: 1px) { .b { right: 0; text-align: start } }";
+const POSITION_FIXTURE =
+  ".a { background-position: right 4px top; object-position: left top; mask-position: 100% 0; box-shadow: 2px 0 red; translate: 4px 0; transform: translateX(4px) }";
+
 const NOPE: PhysicalByDesign = {
   file: "tabs/tabs.css",
   selector: ".nope",
@@ -214,6 +220,13 @@ describe("component stylesheets", () => {
       { selector: ".a", property: "margin-left" },
       { selector: ".a", property: "text-align" },
       { selector: ".b", property: "right" },
+    ]);
+  });
+
+  it("flags left and right positions but cannot judge box-shadow, translate or transform offsets", () => {
+    expect(physicalDeclarations(POSITION_FIXTURE)).toEqual([
+      { selector: ".a", property: "background-position" },
+      { selector: ".a", property: "object-position" },
     ]);
   });
 

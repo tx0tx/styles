@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ROOT } from "./lib.ts";
@@ -56,6 +56,19 @@ describe("typecheckSnippets", () => {
     () => {
       const result = typecheckSnippets([missing], sourcePackagePaths(), workDir);
       expect(result.some((d) => d.id === "missing" && d.message.includes("NotAThing"))).toBe(true);
+    },
+    TSC_TEST_TIMEOUT_MS,
+  );
+
+  it(
+    "ignores .tsx files an earlier run left in the work directory",
+    () => {
+      mkdirSync(workDir, { recursive: true });
+      writeFileSync(join(workDir, "stale.tsx"), 'export const stale: number = "no";');
+      expect(typecheckSnippets([ok], sourcePackagePaths(), workDir)).toEqual([]);
+      expect(typecheckSnippets([bad], sourcePackagePaths(), workDir).map((d) => d.id)).toEqual([
+        "bad",
+      ]);
     },
     TSC_TEST_TIMEOUT_MS,
   );

@@ -1,8 +1,14 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import type { ReactNode } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
+import * as examples from "./toast.examples.tsx";
 import { Toaster, type ToastOptions, ToastProvider, useToast } from "./toast.tsx";
+
+const EXAMPLES = Object.entries(examples) as [string, ComponentType][];
+// Examples keep their own open delays (HoverCard up to 600 ms), so allow longer than the default wait.
+const OPEN_TIMEOUT_MS = 3000;
 
 function Raise({ label = "Raise", ...options }: ToastOptions & { label?: string }) {
   const { add } = useToast();
@@ -81,5 +87,17 @@ describe("Toast", () => {
     expect(await screen.findByRole("alertdialog", { hidden: true })).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Inform" }));
     expect(await screen.findByText("Fine")).toBeInTheDocument();
+  });
+});
+
+describe("Toast examples", () => {
+  it.each(EXAMPLES)("example %s passes axe with its toast shown", async (_name, Example) => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getAllByRole("button")[0] as HTMLElement);
+    await waitFor(() => expect(document.querySelector(".jp-toast")).not.toBeNull(), {
+      timeout: OPEN_TIMEOUT_MS,
+    });
+    expect(await axeViolations(document.body)).toEqual([]);
   });
 });

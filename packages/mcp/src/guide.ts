@@ -588,6 +588,9 @@ export const iconsSection: GuideSection = {
     prose(
       "Components never bundle an icon set. Every prop that takes an icon (`startIcon`, `endIcon`, `icon`, and the children of `IconButton`) accepts any React node. The recommended set is lucide-react, an optional peer dependency: install it only if you use it.",
     ),
+    prose(
+      "The component examples, here and from `styles_get_component`, import their icons from lucide-react, so install it before you paste one that does.",
+    ),
     code("sh", "pnpm add lucide-react"),
     code(
       "tsx",

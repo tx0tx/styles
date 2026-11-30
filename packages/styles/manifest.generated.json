@@ -20149,5 +20149,26 @@
         }
       ]
     }
+  ],
+  "recipes": [
+    {
+      "slug": "settings",
+      "title": "Settings",
+      "description": "Profile, notification and account settings in three cards, with a confirmed account deletion.",
+      "components": [
+        "AlertDialog",
+        "Button",
+        "Card",
+        "Container",
+        "Field",
+        "Fieldset",
+        "Input",
+        "PageHeader",
+        "Select",
+        "Stack",
+        "Switch"
+      ],
+      "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Container, Field, FieldHint, FieldLabel, Fieldset, FieldsetLegend, Input, PageHeader, Select, Stack, Switch } from \"@jplimack/styles\";\n\nconst DIGEST_OPTIONS = [\n  { value: \"daily\", label: \"Every day\" },\n  { value: \"weekly\", label: \"Every Monday\" },\n  { value: \"never\", label: \"Never\" },\n];\n\nexport function SettingsPage() {\n  return (\n    <Container size=\"md\">\n      <Stack gap=\"8\">\n        <PageHeader\n          title=\"Settings\"\n          description=\"Manage your profile, notifications and account.\"\n        />\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Profile</CardTitle>\n          </CardHeader>\n          <CardContent>\n            <Stack gap=\"4\">\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Display name</FieldLabel>\n                    <Input defaultValue=\"Ada Lovelace\" autoComplete=\"name\" {...control} />\n                  </>\n                )}\n              </Field>\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Email</FieldLabel>\n                    <Input\n                      type=\"email\"\n                      defaultValue=\"ada@example.com\"\n                      autoComplete=\"email\"\n                      {...control}\n                    />\n                    <FieldHint>We send receipts and security alerts here.</FieldHint>\n                  </>\n                )}\n              </Field>\n            </Stack>\n          </CardContent>\n          <CardFooter>\n            <Button>Save profile</Button>\n          </CardFooter>\n        </Card>\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Notifications</CardTitle>\n          </CardHeader>\n          <CardContent>\n            <Stack gap=\"6\">\n              <Fieldset>\n                <FieldsetLegend>Email me when</FieldsetLegend>\n                <Stack gap=\"3\">\n                  <Switch defaultChecked>Someone comments on my work</Switch>\n                  <Switch defaultChecked>A teammate joins</Switch>\n                  <Switch>Weekly summary</Switch>\n                </Stack>\n              </Fieldset>\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Digest</FieldLabel>\n                    <Select {...control} items={DIGEST_OPTIONS} defaultValue=\"weekly\" />\n                  </>\n                )}\n              </Field>\n            </Stack>\n          </CardContent>\n        </Card>\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Danger zone</CardTitle>\n            <CardDescription>\n              Deleting your account removes every project and cannot be undone.\n            </CardDescription>\n          </CardHeader>\n          <CardFooter>\n            <AlertDialog>\n              <AlertDialogTrigger render={<Button tone=\"danger\" variant=\"outline\" />}>\n                Delete account\n              </AlertDialogTrigger>\n              <AlertDialogContent>\n                <AlertDialogHeader>\n                  <AlertDialogTitle>Delete your account?</AlertDialogTitle>\n                  <AlertDialogDescription>\n                    This removes your projects, files and billing history. You cannot undo it.\n                  </AlertDialogDescription>\n                </AlertDialogHeader>\n                <AlertDialogFooter>\n                  <AlertDialogCancel>Keep account</AlertDialogCancel>\n                  <AlertDialogAction>Delete account</AlertDialogAction>\n                </AlertDialogFooter>\n              </AlertDialogContent>\n            </AlertDialog>\n          </CardFooter>\n        </Card>\n      </Stack>\n    </Container>\n  );\n}\n"
+    }
   ]
 }

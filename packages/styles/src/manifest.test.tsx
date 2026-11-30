@@ -1,13 +1,15 @@
 /**
  * Generated suites: every example of every component must render on the
- * client, render on the server, and pass axe. Adding a component folder adds
- * its examples here automatically.
+ * client, render on the server, pass axe, and pass axe with each popup open.
+ * Adding a component folder adds its examples here automatically.
  */
-import { render } from "@testing-library/react";
+import { cleanup, render } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
 import type { ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { axeViolations } from "../../../tools/axe.ts";
+import { openPopup, popupTriggers } from "../../../tools/popups.ts";
 import manifest from "../manifest.generated.json" with { type: "json" };
 
 const exampleModules = import.meta.glob<Record<string, ComponentType>>(
@@ -23,6 +25,13 @@ function exampleComponent(slug: string, name: string): ComponentType {
   if (!Example)
     throw new Error(`manifest lists ${slug}/${name} but the examples file does not export it`);
   return Example;
+}
+
+function countPopups(Example: ComponentType): number {
+  const { container } = render(<Example />);
+  const count = popupTriggers(container).length;
+  cleanup();
+  return count;
 }
 
 describe.each(manifest.components)("$name", (component) => {
@@ -54,6 +63,18 @@ describe.each(manifest.components)("$name", (component) => {
       const { container } = render(<Example />);
       expect(await axeViolations(container)).toEqual([]);
     });
+
+    const popupCount = countPopups(Example);
+    for (let index = 0; index < popupCount; index++) {
+      it(`passes axe with popup ${index + 1} of ${popupCount} open`, async () => {
+        const user = userEvent.setup();
+        const { container } = render(<Example />);
+        const trigger = popupTriggers(container)[index];
+        if (!trigger) throw new Error(`expected popup ${index + 1} to exist`);
+        await openPopup(user, trigger);
+        expect(await axeViolations(document.body)).toEqual([]);
+      });
+    }
   });
 });
 

@@ -10,6 +10,7 @@
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/**/*.examples.tsx",
-    "src/**/*.meta.ts"
+    "src/**/*.meta.ts",
+    "src/**/*.recipe.tsx"
   ]
 }

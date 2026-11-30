@@ -2,8 +2,10 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
 import { Button } from "../button/button.tsx";
 import { DialogTrigger } from "../dialog/dialog.tsx";
+import { Controlled } from "./lightbox.examples.tsx";
 import { Lightbox, type LightboxProps } from "./lightbox.tsx";
 
 const ITEMS = [
@@ -185,5 +187,15 @@ describe("Lightbox", () => {
     render(<Viewer container={container} />);
     await openViewer();
     expect(container.querySelector("[role=dialog]")).not.toBeNull();
+  });
+});
+
+describe("Lightbox examples", () => {
+  it("the Controlled example passes axe with the viewer open", async () => {
+    const user = userEvent.setup();
+    render(<Controlled />);
+    await user.click(screen.getByRole("button", { name: "Open at photo 3" }));
+    await screen.findByRole("dialog");
+    expect(await axeViolations(document.body)).toEqual([]);
   });
 });

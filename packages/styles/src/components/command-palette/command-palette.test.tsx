@@ -1,7 +1,9 @@
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { useState } from "react";
+import { type ComponentType, useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
+import * as examples from "./command-palette.examples.tsx";
 import {
   CommandPalette,
   CommandPaletteEmpty,
@@ -12,6 +14,10 @@ import {
   CommandPaletteLoading,
   useCommandPaletteShortcut,
 } from "./command-palette.tsx";
+
+const EXAMPLES = Object.entries(examples) as [string, ComponentType][];
+// Examples keep their own open delays (HoverCard up to 600 ms), so allow longer than the default wait.
+const OPEN_TIMEOUT_MS = 3000;
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -265,5 +271,15 @@ describe("useCommandPaletteShortcut", () => {
     await userEvent.keyboard("{Control>}k{/Control}");
     await userEvent.click(await screen.findByRole("option", { name: "Run it" }));
     expect(screen.getByText("ran")).toBeInTheDocument();
+  });
+});
+
+describe("CommandPalette examples", () => {
+  it.each(EXAMPLES)("example %s passes axe with the palette open", async (_name, Example) => {
+    const user = userEvent.setup();
+    render(<Example />);
+    await user.click(screen.getAllByRole("button")[0] as HTMLElement);
+    await screen.findByRole("dialog", {}, { timeout: OPEN_TIMEOUT_MS });
+    expect(await axeViolations(document.body)).toEqual([]);
   });
 });
