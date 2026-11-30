@@ -12,20 +12,33 @@ import {
   TabsList,
   TabsPanel,
 } from "@jplimack/styles";
-import { type ComponentType, createElement, useState } from "react";
+import {
+  type ComponentType,
+  createElement,
+  type LazyExoticComponent,
+  Suspense,
+  useState,
+} from "react";
+import { lazyExport } from "../lazy-export.ts";
 import { href } from "../router.ts";
 import { CodeBlock, ErrorBoundary, PageHeader, Section } from "../ui.tsx";
 
-const exampleModules = import.meta.glob<Record<string, ComponentType>>(
+const exampleLoaders = import.meta.glob<Record<string, unknown>>(
   "../../../../packages/styles/src/components/*/*.examples.tsx",
-  { eager: true },
 );
 
-function findExample(slug: string, name: string): ComponentType | undefined {
-  const entry = Object.entries(exampleModules).find(([path]) =>
+function ExampleMissing() {
+  return <p>Example not found.</p>;
+}
+
+function findExample(
+  slug: string,
+  name: string,
+): ComponentType | LazyExoticComponent<ComponentType> {
+  const entry = Object.entries(exampleLoaders).find(([path]) =>
     path.endsWith(`/${slug}/${slug}.examples.tsx`),
   );
-  return entry?.[1][name];
+  return entry ? lazyExport(entry[0], entry[1], name, ExampleMissing) : ExampleMissing;
 }
 
 type Control =
@@ -238,7 +251,9 @@ export function ComponentPage({
                 <TabsPanel value="preview" keepMounted>
                   <div className="g-preview" style={{ maxWidth: previewWidth }}>
                     <ErrorBoundary>
-                      {Example ? <Example /> : <p>Example not found.</p>}
+                      <Suspense fallback={<p className="g-meta">Loading example…</p>}>
+                        <Example />
+                      </Suspense>
                     </ErrorBoundary>
                   </div>
                 </TabsPanel>

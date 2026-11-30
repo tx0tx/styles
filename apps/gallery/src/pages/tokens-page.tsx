@@ -5,8 +5,13 @@ import { PageHeader } from "../ui.tsx";
 
 const COLOR_GROUPS = /^(color|chart|ramp-)/;
 
-export function TokensPage() {
-  const [query, setQuery] = useState("");
+export function TokensPage({
+  initialQuery = "",
+}: {
+  /** Filter text the page starts with, from the route's `q` parameter. */
+  initialQuery?: string;
+}) {
+  const [query, setQuery] = useState(initialQuery);
   const needle = query.trim().toLowerCase();
   const visible = (tokens as TokenRecord[]).filter(
     (token) =>

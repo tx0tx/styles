@@ -24,6 +24,8 @@ const GALLERY_RULES: GalleryRules = {
     "theme-picker-page",
     "theme-editor",
     "favicon",
+    "button.examples",
+    "line-chart.examples",
   ],
   forbiddenInInitial: ["renderToStaticMarkup", "Whole pages built only from library components"],
 };

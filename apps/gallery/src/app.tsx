@@ -11,7 +11,16 @@ import {
 import { jplimack } from "@jplimack/styles/brand";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { findRecipe } from "./docs/recipe-routes.ts";
+import { routeQuery } from "./route-query.ts";
 import { href, useRoute } from "./router.ts";
+import {
+  BRAND_PAGES,
+  categoryLabel,
+  componentPath,
+  DOCS_PAGES,
+  EXPLORE_PAGES,
+  FOUNDATION_PAGES,
+} from "./site-map.ts";
 import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
 import { useApplyPickerTheme } from "./theme-picker/use-applied-theme.ts";
 import { ErrorBoundary } from "./ui.tsx";
@@ -74,24 +83,6 @@ const ThemePickerPage = lazy(() =>
 
 const brand = jplimack;
 
-const DOCS_PAGES = [
-  { path: "/docs/getting-started", label: "Getting started" },
-  { path: "/docs/project", label: "Using it in a project" },
-  { path: "/docs/theming", label: "Theming" },
-  { path: "/docs/examples", label: "Examples" },
-  { path: "/docs/recipes", label: "Page recipes" },
-  { path: "/docs/mcp", label: "MCP server" },
-];
-
-const BRAND_PAGES = [
-  { path: "/", label: "Overview" },
-  { path: "/brand/logo", label: "Logo" },
-  { path: "/brand/colour", label: "Colour" },
-  { path: "/brand/typography", label: "Typography" },
-  { path: "/brand/voice", label: "Voice and tone" },
-  { path: "/brand/guidelines", label: "Icons, imagery, motion" },
-];
-
 const PREVIEW_WIDTHS = [
   { value: "100%", label: "Full width" },
   { value: "48rem", label: "Tablet · 768" },
@@ -104,11 +95,6 @@ function PageLoading() {
       Loading…
     </p>
   );
-}
-
-function categoryLabel(category: string): string {
-  const words = category.replace("-", " ");
-  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 function NavLink({ path, label, current }: { path: string; label: string; current: string }) {
@@ -136,14 +122,16 @@ function Navigation({ route, components }: { route: string; components: Componen
       </ul>
       <h2>Explore</h2>
       <ul>
-        <li>
-          <a
-            href={href(PICKER_ROUTE)}
-            aria-current={route.startsWith(PICKER_ROUTE) ? "page" : undefined}
-          >
-            Theme picker
-          </a>
-        </li>
+        {EXPLORE_PAGES.map((page) => (
+          <li key={page.path}>
+            <a
+              href={href(page.path)}
+              aria-current={route.startsWith(page.path) ? "page" : undefined}
+            >
+              {page.label}
+            </a>
+          </li>
+        ))}
       </ul>
       <h2>Brand book</h2>
       <ul>
@@ -155,9 +143,11 @@ function Navigation({ route, components }: { route: string; components: Componen
       </ul>
       <h2>Foundations</h2>
       <ul>
-        <li>
-          <NavLink path="/foundations/tokens" label="Tokens" current={route} />
-        </li>
+        {FOUNDATION_PAGES.map((page) => (
+          <li key={page.path}>
+            <NavLink path={page.path} label={page.label} current={route} />
+          </li>
+        ))}
       </ul>
       {byCategory.map((group) => (
         <div key={group.category}>
@@ -166,7 +156,7 @@ function Navigation({ route, components }: { route: string; components: Componen
             {group.items.map((component) => (
               <li key={component.slug}>
                 <NavLink
-                  path={`/components/${component.slug}`}
+                  path={componentPath(component.slug)}
                   label={component.name}
                   current={route}
                 />
@@ -179,24 +169,33 @@ function Navigation({ route, components }: { route: string; components: Componen
   );
 }
 
-function Page({ route, previewWidth }: { route: string; previewWidth: string }) {
-  if (route.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
-  if (route === "/") return <BrandOverview brand={brand} />;
-  if (route === "/brand/logo") return <BrandLogoPage brand={brand} />;
-  if (route === "/brand/colour") return <BrandColourPage brand={brand} />;
-  if (route === "/brand/typography") return <BrandTypographyPage brand={brand} />;
-  if (route === "/brand/voice") return <BrandVoicePage brand={brand} />;
-  if (route === "/brand/guidelines") return <BrandGuidelinesPage brand={brand} />;
-  if (route === "/docs/getting-started") return <GettingStartedPage />;
-  if (route === "/docs/project") return <ProjectPage />;
-  if (route === "/docs/theming") return <ThemingPage />;
-  if (route === "/docs/examples") return <ExamplesPage />;
-  if (route === "/docs/mcp") return <McpPage />;
-  if (route === "/docs/recipes") return <RecipesIndexPage recipes={manifest.recipes} />;
-  const recipe = findRecipe(manifest.recipes, route);
+function Page({
+  route,
+  path,
+  previewWidth,
+}: {
+  route: string;
+  path: string;
+  previewWidth: string;
+}) {
+  if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
+  if (path === "/") return <BrandOverview brand={brand} />;
+  if (path === "/brand/logo") return <BrandLogoPage brand={brand} />;
+  if (path === "/brand/colour") return <BrandColourPage brand={brand} />;
+  if (path === "/brand/typography") return <BrandTypographyPage brand={brand} />;
+  if (path === "/brand/voice") return <BrandVoicePage brand={brand} />;
+  if (path === "/brand/guidelines") return <BrandGuidelinesPage brand={brand} />;
+  if (path === "/docs/getting-started") return <GettingStartedPage />;
+  if (path === "/docs/project") return <ProjectPage />;
+  if (path === "/docs/theming") return <ThemingPage />;
+  if (path === "/docs/examples") return <ExamplesPage />;
+  if (path === "/docs/mcp") return <McpPage />;
+  if (path === "/docs/recipes") return <RecipesIndexPage recipes={manifest.recipes} />;
+  const recipe = findRecipe(manifest.recipes, path);
   if (recipe) return <RecipePage key={recipe.slug} recipe={recipe} previewWidth={previewWidth} />;
-  if (route === "/foundations/tokens") return <TokensPage />;
-  const slug = /^\/components\/([a-z0-9-]+)$/.exec(route)?.[1];
+  if (path === "/foundations/tokens")
+    return <TokensPage key={route} initialQuery={routeQuery(route, "q")} />;
+  const slug = /^\/components\/([a-z0-9-]+)$/.exec(path)?.[1];
   const component = manifest.components.find((candidate) => candidate.slug === slug);
   if (component)
     return <ComponentPage key={component.slug} component={component} previewWidth={previewWidth} />;
@@ -285,7 +284,7 @@ export function App() {
         <main id="main" className="g-content" tabIndex={-1}>
           <ErrorBoundary key={path}>
             <Suspense fallback={<PageLoading />}>
-              <Page route={route} previewWidth={previewWidth} />
+              <Page route={route} path={path} previewWidth={previewWidth} />
             </Suspense>
           </ErrorBoundary>
         </main>
