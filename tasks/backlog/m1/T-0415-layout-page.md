@@ -2,7 +2,7 @@
 id: T-0415
 title: Add the brand book's Layout and spacing page
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -363,3 +363,7 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 10 (T-0373, T-0410, 
    }
    ```
 8. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-budget` (it builds the gallery first). Then ask for an unsandboxed run of `make fmt` followed by `make lint` (Trunk's cache is outside the sandbox); if it is refused, report lint as not run. No browser check.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 85fc96e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2660 passed. `make test-react18`: 2660 passed. `make gallery-budget`: 153,239 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.
