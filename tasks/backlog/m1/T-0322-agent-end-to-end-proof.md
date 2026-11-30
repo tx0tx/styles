@@ -2,7 +2,7 @@
 id: T-0322
 title: Prove an agent builds a valid page from MCP answers alone
 kind: spike
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -181,3 +181,44 @@ These steps are for the lead, run from the repository root `/Users/jplimack/repo
    its exit code, step 5) and its result.
 8. Do not commit anything under `dist/` (it is git-ignored); commit only the task files, e.g.
    `chore: record the agent-check proof run (T-0322)`.
+
+## Outcome record
+- One run of `make agent-check` (Claude Code 2.1.332, model sonnet), 2026-11-30: every goal ok on the first run, so no rerun. Total cost $0.66.
+- E-004 proven.
+- AC2: the control printed `1:const c = "#ff0000";`. Over the pages, the pattern printed six lines from `dashboard.page.tsx`, all order ids such as `"#1042"` in sample data, not colours; no page hard-codes a colour. The pattern's `#[0-9a-fA-F]{3,8}` also matches numeric ids; a future check should require a colour context.
+
+```json
+{
+  "goals": [
+    {
+      "slug": "dashboard",
+      "ok": true,
+      "mcpToolCalls": 19,
+      "costUsd": 0.2549427,
+      "turns": 20,
+      "problems": []
+    },
+    {
+      "slug": "settings",
+      "ok": true,
+      "mcpToolCalls": 16,
+      "costUsd": 0.1826186,
+      "turns": 17,
+      "problems": []
+    },
+    {
+      "slug": "landing-page",
+      "ok": true,
+      "mcpToolCalls": 17,
+      "costUsd": 0.2206784,
+      "turns": 18,
+      "problems": []
+    }
+  ]
+}
+```
+
+## Evidence
+- `make agent-check DRY_RUN=1`: exit 0, one command line per goal. `bin/claude-2.1.332 --version`: `2.1.332 (Claude Code)`.
+- `make agent-check` run 1: exit 0; `jq '[.goals[] | select(.ok and .mcpToolCalls > 0)] | length'` printed `3` (dashboard 19 MCP calls, settings 16, landing-page 17).
+- AC2 colour search: control matched; pages matched only order ids, no colour.
