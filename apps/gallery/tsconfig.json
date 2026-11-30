@@ -16,5 +16,11 @@
       "@mcp-src/*": ["../../packages/mcp/src/*"]
     }
   },
-  "include": ["src", "vite.config.ts", "vite-plugin-manifest.ts"]
+  "include": [
+    "src",
+    "test-fixtures",
+    "vite.config.ts",
+    "vite-plugin-brand.ts",
+    "vite-plugin-manifest.ts"
+  ]
 }

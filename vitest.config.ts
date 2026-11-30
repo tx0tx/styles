@@ -48,6 +48,10 @@ export default defineConfig({
               find: /^virtual:jp-manifest$/,
               replacement: join(import.meta.dirname, "packages/styles/manifest.generated.json"),
             },
+            {
+              find: /^virtual:jp-brand$/,
+              replacement: join(import.meta.dirname, "apps/gallery/src/default-brand.ts"),
+            },
           ],
         },
         test: {

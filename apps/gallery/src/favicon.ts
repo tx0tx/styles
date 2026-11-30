@@ -1,11 +1,11 @@
-import { jplimack } from "@jplimack/styles/brand";
+import brand from "virtual:jp-brand";
 import { oklchToHex } from "@styles-src/theme/color.ts";
 import { resolveSemantic } from "@styles-src/theme/resolve.ts";
 import { logoSvg } from "./logo-svg.ts";
 
 /** The favicon is the brand mark, rendered from the same artwork as everything else. */
 export function setFavicon(): void {
-  const mark = jplimack.logos.find((logo) => logo.variant === "mark");
+  const mark = brand.logos.find((logo) => logo.variant === "mark");
   if (!mark) return;
   const palette = {
     accent: oklchToHex(resolveSemantic("accent", "light")),

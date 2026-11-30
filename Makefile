@@ -129,8 +129,8 @@ ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-
 ##@ Development
 
 .PHONY: gallery
-gallery: build ## Serve the generated gallery and brand book (builds the package for its fonts).
-	$(call pnpm-run,$(GALLERY),dev)
+gallery: build ## Serve the gallery and brand book. BRAND=path/to/brand.tsx previews another brand (default export).
+	JP_GALLERY_BRAND="$(if $(BRAND),$(abspath $(BRAND)),)" $(call pnpm-run,$(GALLERY),dev)
 
 .PHONY: gallery-build
 gallery-build: build ## Build the static gallery site.

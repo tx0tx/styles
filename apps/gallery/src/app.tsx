@@ -1,3 +1,4 @@
+import brand from "virtual:jp-brand";
 import manifest from "virtual:jp-manifest";
 import {
   Button,
@@ -8,7 +9,6 @@ import {
   Select,
   ThemeToggle,
 } from "@jplimack/styles";
-import { jplimack } from "@jplimack/styles/brand";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { findRecipe } from "./docs/recipe-routes.ts";
 import { routeQuery } from "./route-query.ts";
@@ -80,8 +80,6 @@ const ThemePickerPage = lazy(() =>
     default: module.ThemePickerPage,
   })),
 );
-
-const brand = jplimack;
 
 const PREVIEW_WIDTHS = [
   { value: "100%", label: "Full width" },
@@ -215,6 +213,9 @@ export function App() {
   const [previewWidth, setPreviewWidth] = useState("100%");
   const [editorOpen, setEditorOpen] = useState(false);
   useApplyPickerTheme();
+  useEffect(() => {
+    document.title = `${brand.name} Styles`;
+  }, []);
   // Picks live in the query, so a pick must not look like a page change.
   const path = route.split("?")[0] ?? route;
 
@@ -245,7 +246,7 @@ export function App() {
       </a>
       <div className="g-sidebar">
         <a className="g-sidebar__brand" href={href("/")}>
-          <Logo height="1.75rem" label={`${brand.name} Styles home`} />
+          <Logo height="1.75rem" brand={brand} label={`${brand.name} Styles home`} />
         </a>
         <Input
           type="search"
