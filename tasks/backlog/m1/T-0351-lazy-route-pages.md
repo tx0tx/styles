@@ -2,7 +2,7 @@
 id: T-0351
 title: Load each gallery page on demand
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -540,3 +540,8 @@ pages from `./recipes-page.tsx`. Not run: `make lint` (needs an unsandboxed run)
 11. Pitfalls: React 19 in the gallery, but keep to APIs that exist in React 18 too (`lazy`,
     `Suspense`). Do not add `"use client"` anywhere in the gallery. Declare the `lazy` constants at
     module level, never inside a component.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 4575c99, 2026-11-30.
+- `make gallery-budget`: initial JavaScript 330,045 / 350,000 (was 909,463), CSS 43,247 / 60,000; with static imports it reported the 14 expected errors.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2501 passed. `make test-react18`: 2501 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.
