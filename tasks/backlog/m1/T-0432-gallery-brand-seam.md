@@ -2,7 +2,7 @@
 id: T-0432
 title: Let the gallery render any brand module given at start-up
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -410,3 +410,8 @@ Exemplar: `apps/gallery/vite-plugin-manifest.ts` (virtual module plugin); this i
 10. Run `make test FILTER=brand` (all pass, including `brand-pages.test.tsx`), `make test FILTER=app` (T-0351's `app.test.tsx` still finds "JPlimack" at `#/`), and the two `make -n gallery` commands of AC6.
 11. Gates: `make typecheck`, `make test`, `make gallery-budget` (builds the gallery with the default brand), `make lint` (unsandboxed; when it cannot run, say so in the report). Commit as `feat: let the gallery render any brand module given at start-up`.
 12. Pitfall: `main.tsx` is not changed. Brand-book pages from T-0410 to T-0418 read the `brand` prop passed by `app.tsx`, so whichever of them exist follow the injected brand too.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit aa2dbad, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2533 passed. `make test-react18`: 2533 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make gallery-budget`: 330,609 / 350,000 JS. `make generate-check`: pass.
+- AC6: `make -n gallery BRAND=apps/gallery/test-fixtures/acme-brand.tsx` passes `JP_GALLERY_BRAND` with the absolute path; without BRAND it is empty.
