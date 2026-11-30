@@ -1,6 +1,6 @@
 {
   "name": "@tx0tx/styles",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Themeable React components, design tokens, fonts and brand tooling.",
   "license": "UNLICENSED",
   "type": "module",
