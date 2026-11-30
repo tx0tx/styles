@@ -5,6 +5,8 @@
  * `guide.test.ts` fails when they drift.
  */
 
+import { DEFAULT_HTTP_PORT, LOOPBACK_HOST, MCP_HTTP_PATH } from "./http-constants.ts";
+
 export type TailwindSetup = "none" | "3" | "4";
 
 export type GuideBlock =
@@ -771,6 +773,37 @@ export const mcpClientSections: GuideSection[] = [
     ],
   },
 ];
+
+export const mcpHttpSection: GuideSection = {
+  id: "http",
+  title: "Streamable HTTP",
+  blocks: [
+    prose(
+      "Clients that cannot start a local process can connect over streamable HTTP instead. Start the server in a terminal; it listens on 127.0.0.1 only and keeps no sessions.",
+    ),
+    code("sh", `${MCP_RUN.join(" ")} --http --port ${DEFAULT_HTTP_PORT}`),
+    prose("Then point the client at the URL. Keep the terminal open while you work."),
+    code(
+      "json",
+      JSON.stringify(
+        {
+          mcpServers: {
+            [MCP_SERVER_NAME]: {
+              type: "http",
+              url: `http://${LOOPBACK_HOST}:${DEFAULT_HTTP_PORT}${MCP_HTTP_PATH}`,
+            },
+          },
+        },
+        null,
+        2,
+      ),
+      ".mcp.json",
+    ),
+    prose(
+      "Anything on this machine can reach that port while the server runs, and it has no authentication, so stop it when you are done. Requests from other hosts or web origins are refused.",
+    ),
+  ],
+};
 
 export const mcpRepoSection: GuideSection = {
   id: "repo-config",

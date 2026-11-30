@@ -5,6 +5,7 @@ import {
   type GuideBlock,
   type GuideSection,
   mcpClientSections,
+  mcpHttpSection,
   nextLayoutSection,
   stylesheetSections,
   type TailwindSetup,
@@ -46,6 +47,25 @@ function files(blocks: GuideBlock[]) {
     block.kind === "code" && block.filename ? [{ ...block, filename: block.filename }] : [],
   );
 }
+
+function codeBlock(section: GuideSection, language: string): Extract<GuideBlock, { kind: "code" }> {
+  const block = section.blocks.find(
+    (entry): entry is Extract<GuideBlock, { kind: "code" }> =>
+      entry.kind === "code" && entry.language === language,
+  );
+  if (!block) throw new Error(`${section.id}: no ${language} code block`);
+  return block;
+}
+
+it("the HTTP section uses the server's real port, host and path", () => {
+  expect(codeBlock(mcpHttpSection, "sh").code).toBe(
+    "npx -y @jplimack/styles-mcp --http --port 3100",
+  );
+  expect(codeBlock(mcpHttpSection, "json").filename).toBe(".mcp.json");
+  expect(JSON.parse(codeBlock(mcpHttpSection, "json").code)).toEqual({
+    mcpServers: { "jplimack-styles": { type: "http", url: "http://127.0.0.1:3100/mcp" } },
+  });
+});
 
 describe.each(Object.entries(FIXTURE_FOR))("tailwind %s snippets", (setup, fixture) => {
   for (const block of files(stylesheetSections[setup as TailwindSetup].blocks)) {

@@ -200,6 +200,53 @@ describe("styles MCP server", () => {
     const first = read.contents[0];
     expect(first && "text" in first ? first.text : "").toContain("# Button");
   });
+
+  it("lists every recipe", async () => {
+    const { text, isError } = await call("styles_list_recipes");
+    expect(isError).toBe(false);
+    expect(text.split("\n")).toEqual(
+      manifest.recipes.map((r) => `- **${r.title}** (\`${r.slug}\`): ${r.description}`),
+    );
+  });
+
+  it.each(["settings", "Settings", " settings "])(
+    "returns a recipe's source with instructions to adapt and validate it (%j)",
+    async (name) => {
+      const recipe = manifest.recipes.find((r) => r.slug === "settings");
+      const { text, isError } = await call("styles_get_recipe", { name });
+      expect(isError).toBe(false);
+      expect(text.startsWith("# Settings")).toBe(true);
+      expect(text).toContain(`Components: ${recipe?.components.join(", ")}`);
+      expect(text).toContain(`\`\`\`tsx\n${recipe?.code.trimEnd()}\n\`\`\``);
+      expect(text).toContain(
+        "Read each component with styles_get_component before changing its props.",
+      );
+      expect(text).toContain(
+        'In a Next.js App Router app, put "use client"; at the top of the file that holds this page, because it uses interactive components.',
+      );
+      expect(text).toContain(
+        "Replace the sample copy and data with the app's own, then run styles_validate_usage on the result and fix every issue.",
+      );
+    },
+  );
+
+  it("reports an unknown recipe and names the valid ones", async () => {
+    const { text, isError } = await call("styles_get_recipe", { name: "carousel-page" });
+    expect(isError).toBe(true);
+    expect(text).toBe(
+      `No recipe named "carousel-page". Available: ${manifest.recipes.map((r) => r.slug).join(", ")}.`,
+    );
+  });
+
+  it("the build_page prompt and the instructions start from a recipe", async () => {
+    const result = await client.getPrompt({
+      name: "build_page",
+      arguments: { goal: "team settings" },
+    });
+    const first = result.messages[0]?.content;
+    expect(first?.type === "text" ? first.text : "").toContain("1. Call styles_list_recipes");
+    expect(client.getInstructions()).toContain("For a whole page, start from styles_list_recipes.");
+  });
 });
 
 describe("validateUsage", () => {

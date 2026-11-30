@@ -14,6 +14,7 @@ import { ExamplesPage } from "./docs/examples-page.tsx";
 import { GettingStartedPage } from "./docs/getting-started-page.tsx";
 import { McpPage } from "./docs/mcp-page.tsx";
 import { ProjectPage } from "./docs/project-page.tsx";
+import { findRecipe, RecipePage, RecipesIndexPage } from "./docs/recipes-page.tsx";
 import { ThemingPage } from "./docs/theming-page.tsx";
 import {
   BrandColourPage,
@@ -39,6 +40,7 @@ const DOCS_PAGES = [
   { path: "/docs/project", label: "Using it in a project" },
   { path: "/docs/theming", label: "Theming" },
   { path: "/docs/examples", label: "Examples" },
+  { path: "/docs/recipes", label: "Page recipes" },
   { path: "/docs/mcp", label: "MCP server" },
 ];
 
@@ -143,6 +145,9 @@ function Page({ route, previewWidth }: { route: string; previewWidth: string }) 
   if (route === "/docs/theming") return <ThemingPage />;
   if (route === "/docs/examples") return <ExamplesPage />;
   if (route === "/docs/mcp") return <McpPage />;
+  if (route === "/docs/recipes") return <RecipesIndexPage recipes={manifest.recipes} />;
+  const recipe = findRecipe(manifest.recipes, route);
+  if (recipe) return <RecipePage key={recipe.slug} recipe={recipe} previewWidth={previewWidth} />;
   if (route === "/foundations/tokens") return <TokensPage />;
   const slug = /^\/components\/([a-z0-9-]+)$/.exec(route)?.[1];
   const component = manifest.components.find((candidate) => candidate.slug === slug);

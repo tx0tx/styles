@@ -6,6 +6,8 @@ import {
   formatBrand,
   formatComponent,
   formatComponentList,
+  formatRecipe,
+  formatRecipeList,
   formatToken,
   formatVoice,
 } from "./format.ts";
@@ -48,7 +50,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
     { name: SERVER_NAME, version },
     {
       instructions:
-        "Reference for the @jplimack/styles React design system. Before writing UI: call styles_get_setup_guide once per project, styles_list_components to find components, and styles_get_component for exact props and examples. Use var(--jp-*) tokens for every colour, space, radius and font. Call styles_get_voice before writing interface copy.",
+        "Reference for the @jplimack/styles React design system. For a whole page, start from styles_list_recipes. Before writing UI: call styles_get_setup_guide once per project, styles_list_components to find components, and styles_get_component for exact props and examples. Use var(--jp-*) tokens for every colour, space, radius and font. Call styles_get_voice before writing interface copy.",
     },
   );
 
@@ -59,6 +61,12 @@ export function createStylesServer(data: StylesData, version: string): McpServer
         component.name.toLowerCase() === needle ||
         component.slug === needle ||
         component.partDocs.some((part) => part.name.toLowerCase() === needle),
+    );
+  };
+  const findRecipe = (name: string) => {
+    const needle = name.trim().toLowerCase();
+    return manifest.recipes.find(
+      (recipe) => recipe.slug === needle || recipe.title.toLowerCase() === needle,
     );
   };
   const categories = [...new Set(manifest.components.map((component) => component.category))];
@@ -140,6 +148,42 @@ export function createStylesServer(data: StylesData, version: string): McpServer
         ? text(formatComponent(component))
         : failure(
             `No component named "${name}". Available: ${manifest.components.map((c) => c.name).join(", ")}.`,
+          );
+    },
+  );
+
+  server.registerTool(
+    "styles_list_recipes",
+    {
+      title: "List page recipes",
+      description:
+        "List page recipes: whole pages (dashboard, settings, landing page and more) built only from library components. Start a new page from the closest one.",
+      inputSchema: {},
+      annotations: READ_ONLY,
+    },
+    async () => text(formatRecipeList(manifest.recipes)),
+  );
+
+  server.registerTool(
+    "styles_get_recipe",
+    {
+      title: "Get page recipe",
+      description: "Full source of one page recipe, with the components it uses.",
+      inputSchema: {
+        name: z
+          .string()
+          .min(1)
+          .max(MAX_NAME_LENGTH)
+          .describe("Recipe slug or title, e.g. settings"),
+      },
+      annotations: READ_ONLY,
+    },
+    async ({ name }) => {
+      const recipe = findRecipe(name);
+      return recipe
+        ? text(formatRecipe(recipe))
+        : failure(
+            `No recipe named "${name}". Available: ${manifest.recipes.map((r) => r.slug).join(", ")}.`,
           );
     },
   );
@@ -472,7 +516,7 @@ export function createStylesServer(data: StylesData, version: string): McpServer
           role: "user",
           content: {
             type: "text",
-            text: `Build this page with @jplimack/styles: ${goal}\n\n1. Call styles_list_components and pick the components that fit.\n2. Call styles_get_component for each one and follow its props, examples and accessibility notes exactly.\n3. Use var(--jp-*) tokens for all colours, spacing, radii and fonts; never hard-code values.\n4. Call styles_get_voice and write the copy to match.\n5. Call styles_validate_usage on the finished TSX and fix every issue it reports.`,
+            text: `Build this page with @jplimack/styles: ${goal}\n\n1. Call styles_list_recipes; if one is close to the goal, call styles_get_recipe and start from it.\n2. Call styles_list_components and pick the components that fit.\n3. Call styles_get_component for each one and follow its props, examples and accessibility notes exactly.\n4. Use var(--jp-*) tokens for all colours, spacing, radii and fonts; never hard-code values.\n5. Call styles_get_voice and write the copy to match.\n6. Call styles_validate_usage on the finished TSX and fix every issue it reports.`,
           },
         },
       ],

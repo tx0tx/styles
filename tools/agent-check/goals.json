@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "dashboard",
+    "goal": "An analytics dashboard for an online shop: sidebar navigation, four key figures for this month, and a table of the latest orders with their status."
+  },
+  {
+    "slug": "settings",
+    "goal": "A team settings page: profile fields, email notification switches, and a danger zone to delete the team with a confirmation."
+  },
+  {
+    "slug": "landing-page",
+    "goal": "A landing page for a note-taking app: hero, six features with icons, three pricing plans, four questions and answers, and a footer."
+  }
+]

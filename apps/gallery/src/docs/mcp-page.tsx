@@ -3,6 +3,7 @@ import {
   MCP_PACKAGE_NAME,
   mcpAuthSection,
   mcpClientSections,
+  mcpHttpSection,
   mcpRepoSection,
 } from "@mcp-src/guide.ts";
 import { PROMPT_DOCS, RESOURCE_DOCS, TOOL_DOCS, TRY_IT_PROMPTS } from "@mcp-src/tool-docs.ts";
@@ -19,7 +20,7 @@ export function McpPage() {
       />
       <Section title="What it does" id="what">
         <Prose>
-          {`\`${MCP_PACKAGE_NAME}\` is a Model Context Protocol server that runs on your machine over stdio (binary \`${MCP_BIN_NAME}\`). Without it an agent guesses prop names and hard-codes colours. With it the agent reads the same manifest this gallery is built from, so it uses real props, \`var(--jp-*)\` tokens and the brand's wording, and it can run \`styles_validate_usage\` on what it wrote.`}
+          {`\`${MCP_PACKAGE_NAME}\` is a Model Context Protocol server that runs on your machine over stdio, or over streamable HTTP with \`--http\` (binary \`${MCP_BIN_NAME}\`). Without it an agent guesses prop names and hard-codes colours. With it the agent reads the same manifest this gallery is built from, so it uses real props, \`var(--jp-*)\` tokens and the brand's wording, and it can run \`styles_validate_usage\` on what it wrote.`}
         </Prose>
       </Section>
       <Section title="Authentication" id="auth">
@@ -29,6 +30,7 @@ export function McpPage() {
         {mcpClientSections.map((section) => (
           <GuideSectionView key={section.id} section={section} level={3} />
         ))}
+        <GuideSectionView section={mcpHttpSection} level={3} />
         <GuideSectionView section={mcpRepoSection} level={3} />
       </Section>
       <Section title="Tools" id="tools">

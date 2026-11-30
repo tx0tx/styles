@@ -102,4 +102,18 @@ describe("buildBrandAssets", () => {
     expect(existsSync(join(dir, "stale.txt"))).toBe(false);
     for (const file of APP_ICON_FILES) expect(existsSync(join(dir, file))).toBe(true);
   });
+
+  it("writes a three-size favicon.ico", () => {
+    expect(records[records.findIndex((record) => record.file === "icon.svg") + 1]).toEqual({
+      file: "favicon.ico",
+      label: "Favicon",
+      format: "ICO",
+      bytes: statSync(join(dir, "favicon.ico")).size,
+    });
+    const icon = readFileSync(join(dir, "favicon.ico"));
+    expect(icon.readUInt16LE(4)).toBe(3);
+    expect([icon[6], icon[22], icon[38]]).toEqual([16, 32, 48]);
+    for (const e of [6, 22, 38])
+      expect(icon.readUInt32LE(icon.readUInt32LE(e + 12))).toBe(0x474e5089);
+  });
 });

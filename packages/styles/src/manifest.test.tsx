@@ -106,3 +106,31 @@ it.each(LUCIDE_SLUGS)("%s examples draw decorative 1em lucide icons", (slug) => 
     expect(icon.getAttribute("width")).toBe("1em");
   }
 });
+
+function publishedCode(slug: string, example: string): string {
+  const code = manifest.components
+    .find((candidate) => candidate.slug === slug)
+    ?.examples.find((candidate) => candidate.name === example)?.code;
+  if (code === undefined) throw new Error(`no ${slug} example ${example}`);
+  return code;
+}
+
+it("keeps type-only library imports in published examples", () => {
+  expect(publishedCode("data-table", "LoadingDeployments")).toContain(
+    'import { DataTable, type DataTableColumn } from "@jplimack/styles";',
+  );
+});
+
+it("publishes the shared declarations an example needs, with their imports", () => {
+  expect(publishedCode("data-table", "InvoicesWithSearchAndSelection")).toContain(
+    'import { Badge, DataTable, type DataTableColumn } from "@jplimack/styles";',
+  );
+  const loading = publishedCode("data-table", "LoadingDeployments");
+  expect(loading).toContain("type Deployment = ");
+  expect(loading).toContain("const deployments = ");
+});
+
+it("publishes a declaration that sits between examples with the example that uses it", () => {
+  expect(publishedCode("bar-chart", "HorizontalRanked")).toContain("const TICKETS = ");
+  expect(publishedCode("bar-chart", "Stacked")).not.toContain("TICKETS");
+});

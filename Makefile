@@ -121,7 +121,7 @@ $(INSTALL_STAMP): $(PACKAGE_JSONS) pnpm-workspace.yaml pnpm-lock.yaml .pnpmfile.
 	@touch "$@"
 
 .PHONY: ci
-ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build test-e2e agent-verify-check ## Run everything CI runs.
+ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-budget test-e2e agent-verify-check examples-check ## Run everything CI runs.
 
 ##@ Development
 
@@ -199,6 +199,24 @@ agent-verify: build ## Check a page against E-004: make agent-verify PAGE=src/pa
 .PHONY: agent-verify-check
 agent-verify-check: build ## Prove agent-verify accepts a good page and rejects bad ones.
 	$(NODE) tools/agent-verify-check.ts
+
+.PHONY: examples-check
+examples-check: build ## Typecheck every published example and recipe against the built package.
+	$(NODE) tools/examples-check.ts
+
+CLAUDE ?= claude
+AGENT_MODEL ?= sonnet
+AGENT_BUDGET_USD ?= 2
+AGENT_FLAGS ?=
+DRY_RUN ?=
+
+.PHONY: agent-check
+agent-check: build ## Have a Claude Code agent restricted to the MCP server build each goal (paid API).
+	CLAUDE="$(CLAUDE)" AGENT_MODEL="$(AGENT_MODEL)" AGENT_BUDGET_USD="$(AGENT_BUDGET_USD)" AGENT_FLAGS="$(AGENT_FLAGS)" DRY_RUN="$(DRY_RUN)" $(NODE) tools/agent-check.ts
+
+.PHONY: gallery-budget
+gallery-budget: gallery-build ## Fail if the gallery's first load grows past its gzip budget.
+	$(NODE) tools/gallery-budget.ts
 
 .PHONY: fmt
 fmt: | $(TRUNK) ## Format everything.

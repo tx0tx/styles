@@ -31,3 +31,13 @@ describe.each(PAGES)("%s page", (_name, Page) => {
     expect(await axeViolations(container)).toEqual([]);
   });
 });
+
+it("the MCP page documents streamable HTTP", () => {
+  const html = renderToString(<McpPage />);
+  const connect = html.indexOf("Connect your tool");
+  const http = html.indexOf('<h3 id="guide-http">Streamable HTTP</h3>');
+  expect(connect).not.toBe(-1);
+  expect(http).toBeGreaterThan(connect);
+  expect(http).toBeLessThan(html.indexOf('id="guide-repo-config"'));
+  expect(html).toContain("over stdio, or over streamable HTTP with <code>--http</code>");
+});

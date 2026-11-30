@@ -129,7 +129,6 @@ function titleFromName(name: string): string {
 }
 
 const IMPORT_PATTERN = /^import\s+(type\s+)?\{([^}]+)\}\s+from\s+"([^"]+)";?$/gm;
-const EXAMPLE_PATTERN = /^export function ([A-Z]\w*)\(\)/gm;
 
 /** The import path for a component part, e.g. `@jplimack/styles/charts`. */
 function importPath(meta: ComponentMeta): string {
@@ -142,56 +141,114 @@ function readExamples(slug: string, pathOf: Map<string, string>): ExampleDoc[] {
   return readExampleFile(file, `${slug}.examples.tsx`, pathOf);
 }
 
+/** A name imported from the library, and whether only its type is imported. */
+interface LibraryName {
+  name: string;
+  typeOnly: boolean;
+}
+
+/** A top-level `const`, `type`, `interface` or `function` that is not an example, with its leading comment. */
+interface SharedDeclaration {
+  name: string;
+  text: string;
+}
+
+function isExample(statement: ts.Statement): statement is ts.FunctionDeclaration {
+  return (
+    ts.isFunctionDeclaration(statement) &&
+    statement.name !== undefined &&
+    /^[A-Z]/.test(statement.name.text) &&
+    statement.parameters.length === 0 &&
+    (statement.modifiers ?? []).some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
+  );
+}
+
+function declaredName(statement: ts.Statement): string | undefined {
+  if (
+    ts.isFunctionDeclaration(statement) ||
+    ts.isTypeAliasDeclaration(statement) ||
+    ts.isInterfaceDeclaration(statement)
+  )
+    return statement.name?.text;
+  if (ts.isVariableStatement(statement)) {
+    const [declaration] = statement.declarationList.declarations;
+    return declaration && ts.isIdentifier(declaration.name) ? declaration.name.text : undefined;
+  }
+  return undefined;
+}
+
+const mentions = (identifier: string, text: string) => new RegExp(`\\b${identifier}\\b`).test(text);
+
 /** Splits a file into one self-contained snippet per exported function. */
 function readExampleFile(file: string, label: string, pathOf: Map<string, string>): ExampleDoc[] {
   const source = readFileSync(file, "utf8");
 
-  const libraryNames: string[] = [];
+  const libraryNames: LibraryName[] = [];
   const externalImports: Array<{ names: string[]; from: string }> = [];
   for (const match of source.matchAll(IMPORT_PATTERN)) {
-    const names = (match[2] ?? "")
+    const entries = (match[2] ?? "")
       .split(",")
-      .map((name) => name.trim())
+      .map((entry) => entry.trim())
       .filter(Boolean);
     const from = match[3] ?? "";
-    if (from.startsWith(".")) libraryNames.push(...names);
-    else externalImports.push({ names, from });
+    if (from.startsWith("."))
+      libraryNames.push(
+        ...entries.map((entry) => ({
+          name: entry.replace(/^type\s+/, ""),
+          typeOnly: match[1] !== undefined || entry.startsWith("type "),
+        })),
+      );
+    else externalImports.push({ names: entries, from });
   }
 
-  for (const name of libraryNames) {
-    // The DataTable examples import `type DataTableColumn` inline.
-    const bare = name.replace(/^type\s+/, "");
-    const from = pathOf.get(bare) ?? PACKAGE_NAME;
-    if (!entryExports.get(from)?.has(bare))
-      fail(`${label} imports ${bare}, which ${from} does not export`);
+  for (const { name } of libraryNames) {
+    const from = pathOf.get(name) ?? PACKAGE_NAME;
+    if (!entryExports.get(from)?.has(name))
+      fail(`${label} imports ${name}, which ${from} does not export`);
   }
 
-  const starts = [...source.matchAll(EXAMPLE_PATTERN)];
-  if (starts.length === 0) fail(`${label} must export at least one \`export function Name()\``);
-  const firstStart = starts[0]?.index ?? 0;
-  const lastImportEnd = [...source.matchAll(IMPORT_PATTERN)].reduce(
-    (end, match) => Math.max(end, (match.index ?? 0) + match[0].length),
-    0,
+  const sourceFile = ts.createSourceFile(
+    file,
+    source,
+    ts.ScriptTarget.ES2023,
+    true,
+    ts.ScriptKind.TSX,
   );
-  /** Constants shared between examples, declared between the imports and the first example. */
-  const shared = source.slice(lastImportEnd, firstStart).trim();
+  const examples: Array<{ name: string; body: string }> = [];
+  const shared: SharedDeclaration[] = [];
+  for (const statement of sourceFile.statements) {
+    if (isExample(statement)) {
+      examples.push({ name: statement.name?.text ?? "", body: statement.getText(sourceFile) });
+      continue;
+    }
+    const name = declaredName(statement);
+    if (name) shared.push({ name, text: statement.getFullText(sourceFile).trim() });
+  }
+  if (examples.length === 0) fail(`${label} must export at least one \`export function Name()\``);
 
-  return starts.map((match, index) => {
-    const name = match[1] ?? "";
-    const body = source.slice(match.index, starts[index + 1]?.index ?? source.length).trim();
-    const uses = (identifier: string) =>
-      new RegExp(`\\b${identifier}\\b`).test(`${shared}\n${body}`);
-    const sharedUsed = shared.split(/\n(?=const )/).filter((block) => {
-      const constName = /^const (\w+)/.exec(block)?.[1];
-      return constName ? new RegExp(`\\b${constName}\\b`).test(body) : false;
-    });
+  return examples.map(({ name, body }) => {
+    const chosen = new Set<SharedDeclaration>();
+    let added = true;
+    while (added) {
+      added = false;
+      const reach = [body, ...[...chosen].map((declaration) => declaration.text)].join("\n");
+      for (const declaration of shared) {
+        if (!chosen.has(declaration) && mentions(declaration.name, reach)) {
+          chosen.add(declaration);
+          added = true;
+        }
+      }
+    }
+    const sharedUsed = shared.filter((declaration) => chosen.has(declaration)).map((d) => d.text);
+    const published = [...sharedUsed, body].join("\n");
+    const uses = (identifier: string) => mentions(identifier, published);
     const imports = [
       ...externalImports
         .map(({ names, from }) => ({ names: names.filter(uses), from }))
         .filter(({ names }) => names.length > 0)
         .map(({ names, from }) => `import { ${names.join(", ")} } from "${from}";`),
       ...libraryImports(
-        [...new Set(libraryNames)].filter((n) => new RegExp(`\\b${n}\\b`).test(body)),
+        libraryNames.filter(({ name: libraryName }) => uses(libraryName)),
         pathOf,
       ),
     ];
@@ -201,11 +258,13 @@ function readExampleFile(file: string, label: string, pathOf: Map<string, string
 }
 
 /** One import line per entry point, so a chart example imports Card and LineChart from different paths. */
-function libraryImports(names: string[], pathOf: Map<string, string>): string[] {
+function libraryImports(names: readonly LibraryName[], pathOf: Map<string, string>): string[] {
+  const valueNames = new Set(names.filter((entry) => !entry.typeOnly).map((entry) => entry.name));
   const grouped = new Map<string, string[]>();
-  for (const name of names.sort()) {
+  for (const name of [...new Set(names.map((entry) => entry.name))].sort()) {
     const from = pathOf.get(name) ?? PACKAGE_NAME;
-    grouped.set(from, [...(grouped.get(from) ?? []), name]);
+    const printed = valueNames.has(name) ? name : `type ${name}`;
+    grouped.set(from, [...(grouped.get(from) ?? []), printed]);
   }
   return [...grouped]
     .sort(([a], [b]) => a.localeCompare(b))

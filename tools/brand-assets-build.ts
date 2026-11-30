@@ -4,6 +4,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Brand } from "../packages/styles/src/brand/define.ts";
 import { exportPalette, exportTemplatePalette } from "./brand-palette.ts";
+import { ico } from "./ico.ts";
 import { ROOT, SRC_DIR, STYLES_DIR } from "./lib.ts";
 import { pngSize } from "./png.ts";
 import { rasterise } from "./rasterise.ts";
@@ -20,6 +21,7 @@ export interface AssetRecord {
 
 export const BRAND_ASSETS_DIR = join(ROOT, "apps/gallery/brand-assets");
 export const FONT_CSS_FILE = join(STYLES_DIR, "dist/fonts/inter-tight.css");
+const FAVICON_SIZES = [16, 32, 48] as const;
 
 export async function buildBrandAssets(outDir: string): Promise<AssetRecord[]> {
   rmSync(outDir, { recursive: true, force: true });
@@ -62,6 +64,29 @@ export async function buildBrandAssets(outDir: string): Promise<AssetRecord[]> {
       format: "SVG",
       bytes: Buffer.byteLength(svg),
     });
+    const faviconPngs = await rasterise(
+      FAVICON_SIZES.map((size) => ({
+        svg: renderToStaticMarkup(
+          createElement(AppIcon, { brand, size, palette: exportPalette("light") }),
+        ),
+        width: size,
+        height: size,
+      })),
+      FONT_CSS_FILE,
+    );
+    const faviconImages = FAVICON_SIZES.map((size, index) => {
+      const png = faviconPngs[index];
+      if (!png) throw new Error(`brand-assets: no image for favicon ${size}`);
+      const { width, height } = pngSize(png);
+      if (width !== size || height !== size)
+        throw new Error(
+          `brand-assets: favicon.ico is ${width}×${height}, expected ${size}×${size}`,
+        );
+      return { size, png };
+    });
+    const favicon = ico(faviconImages);
+    writeFileSync(join(outDir, "favicon.ico"), favicon);
+    records.push({ file: "favicon.ico", label: "Favicon", format: "ICO", bytes: favicon.length });
     const pngs = await rasterise(
       ICONS.map((icon) => ({
         svg: renderToStaticMarkup(

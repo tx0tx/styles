@@ -43,6 +43,16 @@ export const TOOL_DOCS: readonly ToolDoc[] = [
     examplePrompt: "Show me the props and examples for the Select component.",
   },
   {
+    name: "styles_list_recipes",
+    purpose: "Lists the page recipes: complete pages composed only of library components.",
+    examplePrompt: "Which page recipes does @jplimack/styles have?",
+  },
+  {
+    name: "styles_get_recipe",
+    purpose: "Returns one recipe's source and the components it uses, ready to adapt.",
+    examplePrompt: "Start our settings page from the library's settings recipe.",
+  },
+  {
     name: "styles_list_tokens",
     purpose: "Lists design tokens (CSS custom properties), filtered by group, tier or text.",
     examplePrompt: "List the semantic colour tokens I can use for text and borders.",

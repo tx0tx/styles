@@ -1,4 +1,4 @@
-import type { BrandData, ComponentDoc, PartDoc, TokenRecord } from "@jplimack/styles";
+import type { BrandData, ComponentDoc, PartDoc, RecipeDoc, TokenRecord } from "@jplimack/styles";
 
 function escapeCell(text: string): string {
   return text.replace(/\|/g, "\\|");
@@ -60,6 +60,25 @@ export function formatComponentList(components: ComponentDoc[]): string {
   if (components.length === 0) return "No components match.";
   return components
     .map((component) => `- **${component.name}** (${component.category}): ${component.description}`)
+    .join("\n");
+}
+
+export function formatRecipe(recipe: RecipeDoc): string {
+  return [
+    `# ${recipe.title}`,
+    recipe.description,
+    `Components: ${recipe.components.join(", ")}`,
+    "Read each component with styles_get_component before changing its props.",
+    `\`\`\`tsx\n${recipe.code.trimEnd()}\n\`\`\``,
+    'In a Next.js App Router app, put "use client"; at the top of the file that holds this page, because it uses interactive components.',
+    "Replace the sample copy and data with the app's own, then run styles_validate_usage on the result and fix every issue.",
+  ].join("\n\n");
+}
+
+export function formatRecipeList(recipes: RecipeDoc[]): string {
+  if (recipes.length === 0) return "No recipes yet.";
+  return recipes
+    .map((recipe) => `- **${recipe.title}** (\`${recipe.slug}\`): ${recipe.description}`)
     .join("\n");
 }
 

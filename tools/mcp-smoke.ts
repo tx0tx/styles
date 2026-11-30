@@ -14,6 +14,8 @@ const CALLS: Array<[tool: string, args: Record<string, unknown>]> = [
   ["styles_list_components", {}],
   ["styles_search_components", { query: "confirm delete" }],
   ["styles_get_component", { name: "Button" }],
+  ["styles_list_recipes", {}],
+  ["styles_get_recipe", { name: "settings" }],
   ["styles_list_tokens", { group: "color" }],
   ["styles_get_token", { name: "color-accent" }],
   ["styles_create_theme", { name: "smoke", accentHue: 150 }],

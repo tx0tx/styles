@@ -6,8 +6,9 @@ import type { Plugin } from "vite";
 const VIRTUAL_ID = "virtual:jp-manifest";
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 const REGENERATE_DEBOUNCE_MS = 150;
-/** Files whose changes alter the manifest or the generated entry points. */
-const SOURCE_PATTERN = /\/components\/[^/]+\/[^/]+\.(meta\.ts|examples\.tsx|tsx|css)$/;
+/** Component and recipe files whose changes alter the manifest or the generated entry points. */
+const SOURCE_PATTERN =
+  /\/(components\/[^/]+\/[^/]+\.(meta\.ts|examples\.tsx|tsx|css)|recipes\/[^/]+\.(recipe\.tsx|meta\.ts))$/;
 
 /**
  * Serves the component manifest as `virtual:jp-manifest` and regenerates it
@@ -17,6 +18,7 @@ const SOURCE_PATTERN = /\/components\/[^/]+\/[^/]+\.(meta\.ts|examples\.tsx|tsx|
 export function manifestPlugin(repoRoot: string): Plugin {
   const manifestFile = join(repoRoot, "packages/styles/manifest.generated.json");
   const componentsDir = join(repoRoot, "packages/styles/src/components");
+  const recipesDir = join(repoRoot, "packages/styles/src/recipes");
   const generators = ["tools/entries.ts", "tools/manifest.ts"].map((tool) => join(repoRoot, tool));
 
   function runGenerator(tool: string): Promise<void> {
@@ -66,11 +68,16 @@ export function manifestPlugin(repoRoot: string): Plugin {
         }
       };
       const regenerate = (file: string) => {
-        if (!file.startsWith(componentsDir) || !SOURCE_PATTERN.test(file)) return;
+        if (
+          !(file.startsWith(componentsDir) || file.startsWith(recipesDir)) ||
+          !SOURCE_PATTERN.test(file)
+        )
+          return;
         clearTimeout(timer);
         timer = setTimeout(run, REGENERATE_DEBOUNCE_MS);
       };
       server.watcher.add(componentsDir);
+      server.watcher.add(recipesDir);
       server.watcher.on("add", regenerate);
       server.watcher.on("change", regenerate);
       server.watcher.on("unlink", regenerate);
