@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.2](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.1...styles-mcp-v0.3.2) (2026-11-30)
+
+
+### Features
+
+* recipes, agent-verify, brand icons, popup accessibility checks and brand-book components ([7c16dcc](https://github.com/jplimack/styles/commit/7c16dcc69916e81126973a4c41ccfda168e27585))
+
 ## [0.3.1](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.0...styles-mcp-v0.3.1) (2026-11-30)
 
 
