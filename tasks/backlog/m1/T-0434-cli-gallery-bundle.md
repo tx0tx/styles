@@ -11,7 +11,7 @@ part_of: E-006
 decomposed_from: T-0118
 implements: []
 depends_on: [T-0300, T-0421, T-0430, T-0433]
-awaits: [D-030]
+awaits: []
 lanes: []
 touches: [tools/cli-gallery.ts, tools/cli-gallery-files.ts, tools/cli-gallery-files.test.ts, packages/cli/package.json, apps/gallery/vite-plugin-manifest.ts, apps/gallery/src/vite-plugin-manifest.test.ts, pnpm-lock.yaml]
 reuses: [T-0430]

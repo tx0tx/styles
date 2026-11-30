@@ -11,7 +11,7 @@ part_of: E-006
 decomposed_from: T-0118
 implements: []
 depends_on: [T-0434, T-0432, T-0433, T-0431]
-awaits: [D-030]
+awaits: []
 lanes: []
 touches: [packages/cli/src/gallery.ts, packages/cli/src/gallery.test.ts, packages/cli/src/cli.ts, packages/cli/src/fixtures, packages/cli/tsconfig.json]
 reuses: [T-0430, T-0432, T-0433, T-0434]

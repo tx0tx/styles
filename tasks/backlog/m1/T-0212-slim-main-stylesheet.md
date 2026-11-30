@@ -2,7 +2,7 @@
 id: T-0212
 title: Leave chart and marketing rules out of styles.css
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -10,13 +10,13 @@ groups: []
 part_of: E-002
 decomposed_from: T-0037
 implements: []
-depends_on: [T-0210, T-0211]
+depends_on: [T-0210, T-0211, T-0351]
 awaits: []
 lanes: []
-touches: [tools/entries.ts, packages/styles/src/styles.generated.css, packages/styles/src/stylesheets.test.ts, apps/gallery/src/main.tsx, apps/gallery/vite.config.ts, packages/mcp/src/guide.ts, packages/mcp/src/guide.test.ts, AGENTS.md]
-reuses: [T-0210, T-0201]
+touches: [tools/entries.ts, packages/styles/src/styles.generated.css, tools/stylesheets.test.ts, tools/css-build.ts, tools/llms.ts, packages/styles/llms.generated.txt, packages/styles/src/llms.test.ts, apps/gallery/src/main.tsx, apps/gallery/vite.config.ts, packages/mcp/src/guide.ts, packages/mcp/src/guide.test.ts, AGENTS.md]
+reuses: [T-0210]
 profile: ""
-relates_to: [T-0201]
+relates_to: []
 derived_from: "T-0037: the bundled stylesheet has at least 20% headroom under its gzip budget"
 groomed_with: ""
 source_key: ""
@@ -27,93 +27,108 @@ metadata: { executor: "sonnet" }
 The bundled stylesheet has at least 20% headroom under its 40 kB gzip budget, so components can keep being added.
 
 ## Out of scope
-- Building and exporting the extra sheets: T-0210. Docs and MCP text naming the sheets: T-0211 (this
-  task only rewrites the one guide sentence the removal makes false, AC6).
-- Recording visual baselines: T-0201; this task must not change them.
+- Building and exporting the extra sheets: T-0210 (done). Per-component stylesheet names in the
+  manifest and MCP answers: T-0211 (done). This task only rewrites the sentences the removal makes
+  false (AC6, AC7) and one source comment.
+- Visual regression: cancelled by the owner (T-0200, T-0201, T-0202); the gallery check here is
+  AC4's selector count in the built CSS, not screenshots. No browser check is run.
 - Lowering the 40,000-byte budget to lock the headroom in: the budget stays; headroom is the target
   at completion.
 - Minifier tuning (merging `forced-colors` media blocks and similar): not needed once the split lands.
 
 ## Acceptance criteria
-- AC1. Given `make generate`, when `styles.generated.css` is read, then it imports no component whose
-  `stylesheetFor(meta)` is not `"styles"`, and still imports every component whose sheet is
-  `"styles"`, plus tokens and base.
-- AC2. Given `make pack-check`, when it runs, then `packages/styles/dist/styles.css` and
-  `packages/styles/dist/styles.unlayered.css` are each at most 32,000 bytes gzipped (expected about
-  30,700) and the run exits 0.
-- AC3. Given the built `dist/styles.css`, when it is searched, then it contains no `.jp-hero{` and no
-  `.jp-candlestick-chart__host`. Positive control: `dist/marketing.css` contains `.jp-hero{` and
-  `dist/charts.css` contains `.jp-candlestick-chart__host` (the same search).
-- AC4. Given T-0201's committed baselines, when `make test-visual` runs after this change, then it
-  exits 0: every chart and marketing component page (for example `#/components/hero` and
-  `#/components/candlestick-chart`) renders pixel-identical to its baseline because the gallery
-  imports the extra sheets. Positive control: T-0201's AC3 showed the same command fails on a
-  one-property change to `badge.css`; here, removing the `charts.css` import from `main.tsx` makes
-  `make test-visual FILTER=chart` fail.
+- AC1. Given `make generate`, when `packages/styles/src/styles.generated.css` is read, then its
+  component import lines are exactly those of the components whose `stylesheetFor(c)` is `"styles"`,
+  sorted by slug, and it still imports the tokens and base sheets.
+- AC2. Given `make pack-check`, when it runs, then the printed sizes of
+  `packages/styles/dist/styles.css` and `packages/styles/dist/styles.unlayered.css` are each at most
+  32,000 bytes gzipped (measured 31,903 and 31,851 on the pre-flight copy) and the run exits 0.
+- AC3. Given the built `packages/styles/dist/styles.css`, when it is searched, then it contains no
+  `.jp-hero{` and no `jp-candlestick-chart__host`. Positive control: the same searches find
+  `.jp-hero{` in `dist/marketing.css` and `jp-candlestick-chart__host` in `dist/charts.css`.
+- AC4. Given `make gallery-build`, when the built `apps/gallery/dist/assets/index-*.css` is
+  searched, then it contains `.jp-hero{` once and `jp-candlestick-chart__host` once, because the
+  gallery imports `charts.css` and `marketing.css`. Positive control: with the two imports removed
+  from `apps/gallery/src/main.tsx`, the same searches count 0 (checked on the pre-flight copy).
 - AC5. Given `make test-consumers`, when the three fixture apps build with their current source (they
-  render no chart or marketing component), then every fixture build exits 0.
+  render no chart or marketing component: `git grep -nE "Hero|PricingTable|Chart|FeatureGrid" -- fixtures`
+  prints nothing), then every fixture build exits 0.
 - AC6. Given `perComponentCssSection` in `packages/mcp/src/guide.ts`, when its first block is read,
-  then it is prose whose text starts with the sentence in Build notes 5.
+  then it is prose whose text starts with the sentence in Build notes 6.
+- AC7. Given `make generate`, when `packages/styles/llms.generated.txt` is read, then its third line
+  is the sentence in Build notes 7 (it names `charts.css` and `marketing.css`).
 
 ## Cases not decided here
-None: every component's sheet is decided by T-0210's `stylesheetFor`; AC1 checks both directions.
+None: every component's sheet is decided by T-0210's `stylesheetFor`; AC1 compares the whole list
+in both directions.
 
 ## Tests to write first
-- AC1 — `main sheet leaves out chart and marketing components` —
-  `packages/styles/src/stylesheets.test.ts` (T-0210's file; reuse its `MANIFEST` and `importLine`),
-  project `styles` — reads `styles.generated.css`, splits it on `"\n"` into `lines`, and asserts
+- AC1 — `main sheet leaves out chart and marketing components` — `tools/stylesheets.test.ts`
+  (vitest project `tools`; reuse the file's `MANIFEST`, `importLine` and `readSheet`) — asserts
   `expect(lines.filter((line) => line.includes("./components/"))).toEqual(MANIFEST.components.filter((c) => stylesheetFor(c) === "styles").map((c) => c.slug).sort().map(importLine))`
   and that `lines` contains `@import "./tokens/tokens.generated.css" layer(jp.tokens);` and
-  `@import "./base/base.css" layer(jp.base);` — fails because `styles.generated.css` still imports
-  all 141 components, including `hero` and `candlestick-chart`.
-- AC2 — `make pack-check` output, recorded in the report: the lines for
-  `packages/styles/dist/styles.css` and `packages/styles/dist/styles.unlayered.css` start with `ok`
-  and show a size of at most `32000`, and the run exits 0 — fails before the work because the size
-  is about 36,544, above `32000`. (The printed budget stays `40000`; the 32,000 limit is read off the
-  size.)
+  `@import "./base/base.css" layer(jp.base);` — fails before because `styles.generated.css` imports
+  all 148 components (124 after), including `hero` and `candlestick-chart`.
+- AC2 — `make pack-check` output, recorded in the report: the two lines
+  `ok   packages/styles/dist/styles.css: <n> / 40000 bytes gzipped` and
+  `ok   packages/styles/dist/styles.unlayered.css: <n> / 40000 bytes gzipped` with each `<n>` at most
+  `32000` — fails before because `<n>` is 37,626 and 37,577 (measured on main at aeed1db).
 - AC3 — `grep -c '\.jp-hero{' packages/styles/dist/styles.css` and
-  `grep -c 'jp-candlestick-chart__host' packages/styles/dist/styles.css` print `0`; the same two
-  greps on `dist/marketing.css` and `dist/charts.css` respectively print `1` or more — fails before
-  the work because `styles.css` still contains both selectors.
-- AC4 — `make test-visual` (T-0201's suite) exits 0 with no baseline file modified
-  (`git status --porcelain tools/visual/__screenshots__` prints nothing); positive control: with the
-  `charts.css` import temporarily removed from `main.tsx`, `make test-visual FILTER=chart` exits
-  non-zero — fails before the gallery imports are added (step 4), because chart and marketing pages
-  render unstyled once step 3 drops them from `styles.generated.css`.
-- AC5 — `make test-consumers` exits 0 — a regression guard: it holds before the work and fails only
-  if the split removes a rule a fixture renders.
+  `grep -c 'jp-candlestick-chart__host' packages/styles/dist/styles.css` each print `0`;
+  `grep -c '\.jp-hero{' packages/styles/dist/marketing.css` and
+  `grep -c 'jp-candlestick-chart__host' packages/styles/dist/charts.css` each print `1` — fails
+  before because `styles.css` contains both selectors.
+- AC4 — after `make gallery-build`, `grep -o '\.jp-hero{' apps/gallery/dist/assets/index-*.css | wc -l`
+  and `grep -o 'jp-candlestick-chart__host' apps/gallery/dist/assets/index-*.css | wc -l` each print
+  `1` — a regression guard: it passes before (the rules come from `styles.css`) and fails after
+  step 3 until step 5 adds the imports.
+- AC5 — `make test-consumers` (unsandboxed) exits 0 — a regression guard: it holds before and fails
+  only if the split removes a rule a fixture renders.
 - AC6 — `first per-component sentence names the extra sheets` — `packages/mcp/src/guide.test.ts`,
-  project `mcp` — `const first = perComponentCssSection.blocks[0];`
+  project `mcp`, first `it` inside the `describe("stylesheet guidance"` block — asserts
   `expect(first?.kind === "prose" && first.text.startsWith(PER_COMPONENT_FIRST_SENTENCE)).toBe(true)`
-  with `PER_COMPONENT_FIRST_SENTENCE` declared in the test as the Build notes 5 sentence — fails
-  because the text starts with "`styles.css` contains every component." today.
+  — fails before because the text starts with "`styles.css` contains every component. To ship".
+- AC7 — `llms.txt names the chart and marketing stylesheets` — `packages/styles/src/llms.test.ts`,
+  project `styles`, asserts `expect(lines[2]).toBe(<Build notes 7 sentence>)` — fails before because
+  that line says `load "@jplimack/styles/styles.css" once, and use`.
 
 ## Provides
 - `styles.css` and `styles.unlayered.css` without chart-entry and marketing component rules (AC1, AC3).
-- Gallery imports of `@jplimack/styles/charts.css` and `@jplimack/styles/marketing.css`, aliased to
-  `packages/styles/src/charts.generated.css` and `marketing.generated.css` (AC4).
-- The first sentence of `perComponentCssSection` naming the extra sheets (AC6).
+- Gallery imports of `@jplimack/styles/charts.css` and `@jplimack/styles/marketing.css`, aliased in
+  `apps/gallery/vite.config.ts` to `packages/styles/src/charts.generated.css` and
+  `marketing.generated.css` (AC4).
+- The first sentence of `perComponentCssSection` naming the extra sheets (AC6), and the llms.txt
+  intro naming them (AC7).
 
 ## Relies on
-- T-0210 — `stylesheetFor`, the generated `charts.generated.css` / `marketing.generated.css`, the
-  `./charts.css` and `./marketing.css` exports, and `packages/styles/src/stylesheets.test.ts`.
-- T-0211 — docs and MCP already tell apps to import the extra sheets (`formatComponent`'s
-  `stylesLine`, `chartsSection`'s `app/globals.css` block, the marketing sentence at the end of
-  `perComponentCssSection`), so this removal is documented when it ships.
-- T-0201 — the committed baselines under `tools/visual/__screenshots__/` and `make test-visual`
-  (from T-0200), which prove AC4.
+- T-0210 — `stylesheetFor(meta: Pick<ComponentMeta, "entry" | "category">): Stylesheet` in
+  `packages/styles/src/internal/define.ts`, the `bySheet` map in `tools/entries.ts`, the generated
+  `charts.generated.css` / `marketing.generated.css`, the `./charts.css` and `./marketing.css`
+  exports, and `tools/stylesheets.test.ts`.
+- T-0211 — the manifest's per-component `stylesheet` field and `formatComponent`'s stylesheet line,
+  so MCP answers already name the extra sheet when this removal ships.
+- T-0351 — `apps/gallery/src/main.tsx` as T-0351 leaves it (`setFavicon` moved to
+  `apps/gallery/src/favicon.ts`, loaded by `void import("./favicon.ts")`); this task edits the same
+  file, so it runs after T-0351 to avoid a merge conflict.
 
 ## Contract
 Breaking change (invariant "Semver through conventional commits"): the meaning of the published
-`styles.css` and `styles.unlayered.css` changes. Commit as
-`feat!: ship chart and marketing styles in their own stylesheets` with a footer
-`BREAKING CHANGE: styles.css no longer contains chart or marketing component rules; import @jplimack/styles/charts.css or @jplimack/styles/marketing.css (or their .unlayered.css twins) where you render them.`
+`styles.css` and `styles.unlayered.css` changes; consumers rendering charts or marketing sections
+must add an import. Commit subject `feat!: ship chart and marketing styles in their own stylesheets`
+with this footer (lines kept under 100 characters for commitlint):
+
+```text
+BREAKING CHANGE: styles.css and styles.unlayered.css no longer contain chart or marketing
+component rules. Import @jplimack/styles/charts.css or @jplimack/styles/marketing.css
+(or their .unlayered.css twins) where you render them.
+```
 
 ## Measurement
 - Budget: `styles.css` and `styles.unlayered.css` ≤ 32,000 bytes gzipped against the 40,000 budget
-  (≥ 20% headroom). Measured on 2026-11-29 by bundling the reduced entry with the build's own
-  lightningcss settings: 30,712 bytes. If the fresh figure exceeds 32,000, stop and report it rather
-  than moving more components.
+  (≥ 20% headroom). Before: 37,626 / 37,577 (`make pack-check` on main, aeed1db). After, on the
+  pre-flight copy with these build notes applied: 31,903 / 31,851. The margin is under 100 bytes:
+  when the fresh `make pack-check` figure exceeds 32,000, stop and report both figures rather than
+  moving more components.
 - Eval gate: None.
 
 ## Telemetry
@@ -123,40 +138,102 @@ None: a UI library emits none.
 None new.
 
 ## Readiness
-Awaits D-010, which is answered A (2026-11-29): as written. Under B replaced by one XS task raising the budget to 46,000. Under
-C re-scoped to charts only, plus a budget raise.
+All Definition of Ready items hold.
+
+## Readiness notes
+D-010 is answered A (2026-11-29): split as written. Pre-flighted 2026-11-29 on a scratch copy of
+main at aeed1db with T-0351 applied first: steps 2–8 applied verbatim; `make generate`, `make test`
+(all files pass), `make pack-check` (31,903 / 31,851), the AC3 and AC4 greps and AC4's control as
+stated. Not run there: `make test-consumers` and `make lint` (they need an unsandboxed run).
+Changes from the earlier draft: the AC1 test lives in `tools/stylesheets.test.ts`, not
+`packages/styles/src`; the entries comment to replace is the current one; the visual-regression
+criterion and the browser check were removed (T-0200, T-0201 and T-0202 cancelled; browser checks
+stopped) in favour of AC4's built-CSS count; AC7 and the `css-build.ts` comment were added because
+both still said `styles.css` holds every component; the dependency on T-0351 serialises the shared
+`main.tsx` edit. Executor: sonnet.
 
 ## Build notes
-1. Read `tools/entries.ts` as T-0210 left it, `apps/gallery/src/main.tsx` and
-   `apps/gallery/vite.config.ts` (the `styles.css` alias is the pattern).
-2. Write the AC1 test; `make test FILTER=stylesheets` fails.
-3. `tools/entries.ts`: build `styles.generated.css` from the slugs whose `stylesheetFor(meta)` is
-   `"styles"`. Replace the comment
-   `// Every component's CSS ships in the main stylesheet: it has no dependencies to make optional.`
+1. Read `tools/entries.ts`, `tools/stylesheets.test.ts`, `apps/gallery/src/main.tsx`,
+   `apps/gallery/vite.config.ts` (the `styles.css` alias is the pattern), `tools/llms.ts` lines
+   60–70 and `packages/mcp/src/guide.ts` `perComponentCssSection`.
+2. In `tools/stylesheets.test.ts`, add as the first `it` inside `describe("generated stylesheets", () => {`:
+   ```ts
+   it("main sheet leaves out chart and marketing components", () => {
+     const lines = readSheet("styles.generated.css");
+     expect(lines.filter((line) => line.includes("./components/"))).toEqual(
+       MANIFEST.components
+         .filter((c) => stylesheetFor(c) === "styles")
+         .map((c) => c.slug)
+         .sort()
+         .map(importLine),
+     );
+     expect(lines).toContain('@import "./tokens/tokens.generated.css" layer(jp.tokens);');
+     expect(lines).toContain('@import "./base/base.css" layer(jp.base);');
+   });
+   ```
+   Run `make test FILTER=stylesheets`: this test fails (148 imports instead of 124).
+3. `tools/entries.ts`: replace the comment line
+   `// styles.css carries every component; charts.css and marketing.css carry their own for apps that skip them.`
    with
    `// Chart-entry and marketing components ship in charts.css and marketing.css (D-010), so apps that render neither do not download their rules.`
-4. Gallery: in `vite.config.ts` add aliases `^@jplimack\/styles\/charts\.css$` →
-   `packages/styles/src/charts.generated.css` and `^@jplimack\/styles\/marketing\.css$` →
-   `packages/styles/src/marketing.generated.css`, before the `^@jplimack\/styles$` entry; in `main.tsx`
-   import `"@jplimack/styles/charts.css"` and `"@jplimack/styles/marketing.css"` right after
-   `"@jplimack/styles/styles.css"`.
-5. `packages/mcp/src/guide.ts` `perComponentCssSection`: in its first prose block replace
+   and in the `css` template literal below it replace `${slugs.map((slug) =>` with
+   `${(bySheet.get("styles") ?? []).map((slug) =>` (the rest of that line unchanged). Run
+   `make generate`, then `make test FILTER=stylesheets` passes.
+4. `tools/css-build.ts` header comment: replace
+   ` *   styles.css             everything, in cascade layers` with
+   ` *   styles.css             every component except chart-entry and marketing ones, in cascade layers`.
+5. Gallery. In `apps/gallery/vite.config.ts`, insert these two entries in `alias` immediately before
+   the entry whose `find` is `/^@jplimack\/styles\/styles\.css$/`:
+   ```ts
+   {
+     find: /^@jplimack\/styles\/charts\.css$/,
+     replacement: join(stylesSrc, "charts.generated.css"),
+   },
+   {
+     find: /^@jplimack\/styles\/marketing\.css$/,
+     replacement: join(stylesSrc, "marketing.generated.css"),
+   },
+   ```
+   In `apps/gallery/src/main.tsx`, directly after the line `import "@jplimack/styles/styles.css";`
+   add `import "@jplimack/styles/charts.css";` and then `import "@jplimack/styles/marketing.css";`.
+6. `packages/mcp/src/guide.ts` `perComponentCssSection`, first `prose(` call: replace
    "`styles.css` contains every component." with
    "`styles.css` contains every component except charts and marketing sections, which ship in `charts.css` and `marketing.css`."
-   (the rest of that block unchanged). Add the AC6 test to `guide.test.ts` (import
-   `perComponentCssSection` from `./guide.ts`).
-6. AGENTS.md Constraints, size budgets line: append "; `charts.css` and `marketing.css` carry chart
-   and marketing component styles (D-010)".
-7. Browser check, `make gallery`, in light and in dark (top-bar theme toggle): open
-   http://localhost:5173/#/components/hero, `#/components/pricing-table`, `#/components/area-chart`,
-   `#/components/candlestick-chart` and `#/components/button`, and look at the Examples section of
-   each. Hero and pricing-table show their bordered, padded layouts in the gallery font; area-chart
-   and candlestick-chart show plotted series in the chart palette inside sized frames; button looks
-   as before. In dark every one of them sits on the warm near-black with light text. An unstyled block
-   (default serif font, no spacing, collapsed chart height) means step 4 is wrong. Record what you saw
-   per page and scheme.
-8. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check` (AC2), `make test-consumers`
-   (unsandboxed), `make gallery-build`, `make test-visual` (AC4, unsandboxed: Docker), `make lint`
-   (unsandboxed).
-9. Pitfalls: `make generate-check` fails until the regenerated `styles.generated.css` is committed.
-   Do not edit `*.generated.*` by hand.
+   (the rest of that string unchanged). In `packages/mcp/src/guide.test.ts`, add above
+   `const MARKETING_SENTENCE =`:
+   ```ts
+   const PER_COMPONENT_FIRST_SENTENCE =
+     "`styles.css` contains every component except charts and marketing sections, which ship in `charts.css` and `marketing.css`.";
+   ```
+   and as the first `it` inside `describe("stylesheet guidance", () => {`:
+   ```ts
+   it("first per-component sentence names the extra sheets", () => {
+     const first = perComponentCssSection.blocks[0];
+     expect(first?.kind === "prose" && first.text.startsWith(PER_COMPONENT_FIRST_SENTENCE)).toBe(
+       true,
+     );
+   });
+   ```
+   (that is Biome's formatting of it; `perComponentCssSection` is already imported in that file.)
+7. `tools/llms.ts`: in the `document` array's second string, replace
+   `load "@jplimack/styles/styles.css" once, and use` with
+   `load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use`.
+   The whole line then reads:
+   `> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.`
+   In `packages/styles/src/llms.test.ts`, add inside `describe("llms.txt", () => {`, after the first `it`:
+   ```ts
+   it("llms.txt names the chart and marketing stylesheets", () => {
+     expect(lines[2]).toBe(
+       '> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.',
+     );
+   });
+   ```
+   Run `make generate` (it rewrites `llms.generated.txt`), then `make test FILTER=llms` passes.
+8. AGENTS.md, Constraints: on the line starting `- Size budgets (gzip):`, replace
+   `` `tokens.css` 6 kB; per-entry JS `` with
+   `` `tokens.css` 6 kB (`charts.css` and `marketing.css` carry chart and marketing component styles, D-010); per-entry JS ``.
+9. Gates, in order: `make generate`, `make typecheck`, `make test`, `make pack-check` (AC2; record
+   the two lines), the AC3 greps, `make gallery-build` and the AC4 greps, `make test-consumers`
+   (unsandboxed, AC5), `make lint` (unsandboxed). Record each command and result in `## Evidence`.
+10. Commit with the message in Contract. Pitfalls: never edit `*.generated.*` by hand; commit the
+    regenerated `styles.generated.css` and `llms.generated.txt`, or `make generate-check` fails.

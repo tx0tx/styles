@@ -11,7 +11,7 @@ part_of: E-003
 decomposed_from: ""
 implements: []
 depends_on: []
-awaits: [D-015]
+awaits: []
 lanes: []
 touches: [packages/styles/src/index.ts, packages/styles/src/direction.test.tsx, packages/styles/src/components/drawer/drawer.meta.ts, packages/styles/manifest.generated.json]
 reuses: []

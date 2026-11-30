@@ -5,7 +5,7 @@ type: approval
 state: answered
 answer: "A: approve; @jplimack/styles-cli declares Vite, @vitejs/plugin-react, React and the library's imports as runtime dependencies (all already pinned in the workspace). Ruled under the owner's standing approval, 2026-11-29."
 who: user
-blocks: [T-0434, T-0435]
+blocks: []
 ---
 
 ## Question

@@ -2,7 +2,7 @@
 id: T-0351
 title: Load each gallery page on demand
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -13,14 +13,15 @@ implements: []
 depends_on: [T-0305, T-0438]
 awaits: []
 lanes: []
-touches: [apps/gallery/src/app.tsx, apps/gallery/src/main.tsx, apps/gallery/src/favicon.ts, apps/gallery/src/logo-svg.ts, apps/gallery/src/pages/brand-pages.tsx, apps/gallery/src/docs/recipe-routes.ts, apps/gallery/src/docs/recipes-page.tsx, apps/gallery/src/docs/recipes-page.test.tsx, tools/gallery-budget.ts]
+touches: [apps/gallery/src/app.tsx, apps/gallery/src/main.tsx, apps/gallery/src/favicon.ts, apps/gallery/src/logo-svg.ts, apps/gallery/src/pages/brand-pages.tsx, apps/gallery/src/docs/recipe-routes.ts, apps/gallery/src/docs/recipes-page.tsx, apps/gallery/src/docs/recipes-page.test.tsx, apps/gallery/src/app.test.tsx, apps/gallery/src/app-chunk-error.test.tsx, vitest.config.ts, tools/gallery-budget.ts]
 reuses: [T-0438]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0042-gallery-code-split.md (draft): 'split component pages, docs, brand book and the theme picker with React.lazy'"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0305, T-0438]
 ---
 
 ## Outcome
@@ -30,69 +31,512 @@ Opening the gallery downloads only the shell and the page being viewed, not ever
 - Component examples, which still load eagerly inside the component page chunk: T-0352.
 - The full manifest, which the shell still imports for the sidebar and routing: T-0353.
 - The search palette and landing page (they arrive lazy from the start): T-0372, T-0374.
-- Visual changes: none intended; the only new UI is a one-line loading status while a page chunk downloads.
+- Visual changes: none intended; the only new UI is a one-line loading status while a page chunk
+  downloads. No browser or screenshot check is run (the owner stopped browser testing); AC3 and AC4
+  are jsdom tests.
 
 ## Acceptance criteria
-- AC1. Given `GALLERY_RULES.lazyChunks` extended with `getting-started-page`, `project-page`, `theming-page`, `examples-page`, `mcp-page`, `recipes-page`, `brand-pages`, `tokens-page`, `component-page`, `theme-picker-page`, `theme-editor` and `favicon`, when `make gallery-budget` runs, then it exits 0 (each chunk is emitted and none is in `index.html`'s initial assets). Positive control: before the imports are made dynamic, the same command exits 2 (the script exits 1; make prints `Error 1` and exits 2) with `error: lazy chunk component-page was not emitted` (and one such line for each of the twelve names).
-- AC2. Given the built gallery, when `make gallery-budget` runs after this change, then the `initial JavaScript` figure it prints is lower than the figure recorded in Build notes 1, and `GALLERY_RULES.initialJs` equals the ratchet of the new figure (T-0437 Build notes 7).
-- AC3. Given the dev gallery (`make gallery`, http://localhost:5173), when each of these routes is opened in light and in dark — `#/docs/getting-started`, `#/docs/project`, `#/docs/theming`, `#/docs/examples`, `#/docs/mcp`, `#/docs/recipes`, `#/docs/recipes/settings`, `#/theme-picker`, `#/`, `#/brand/logo`, `#/brand/colour`, `#/brand/typography`, `#/brand/voice`, `#/brand/guidelines`, `#/foundations/tokens`, and the first component under each sidebar category heading — then the `h1` inside `#main` shows the page's title, the page body matches the screenshot of `#main` that Build notes 1 saved for the same route and scheme before any edit (`$TMPDIR/t0351-before/<name>-<scheme>.png`), the console has no errors, and the colours follow the scheme (light: warm paper background, dark ink text; dark: dark background, light text). With DevTools network throttling "Slow 4G" and the cache disabled, `#main` shows `Loading…` until the page chunk arrives.
-- AC4. Given the built gallery served by Vite's preview server (`make gallery-build`, then the Build notes 10 preview command, http://localhost:4173) and the request URL pattern `*component-page-*.js` blocked in DevTools (Network request blocking), when `#/components/button` is opened, then `#main` shows the existing `ErrorBoundary` notice, `role="alert"`, text starting `This preview failed to render:`, and clicking a sidebar docs link still navigates to that page. Positive control: unblocking and reloading renders the Button page.
+- AC1. Given `GALLERY_RULES.lazyChunks` set to the twelve names `getting-started-page`,
+  `project-page`, `theming-page`, `examples-page`, `mcp-page`, `recipes-page`, `brand-pages`,
+  `tokens-page`, `component-page`, `theme-picker-page`, `theme-editor`, `favicon`, and
+  `GALLERY_RULES.forbiddenInInitial` set to `"renderToStaticMarkup"` and
+  `"Whole pages built only from library components"`, when `make gallery-budget` runs, then it exits
+  0. Positive control: with those rules and the page imports still static (the tree before steps
+  3–7), the same command exits 2 (the script exits 1; make prints `Error 1`) and prints fourteen
+  `error:` lines: `error: lazy chunk <name> was not emitted` for each of the twelve names, then
+  `error: initial JavaScript contains "renderToStaticMarkup"` and
+  `error: initial JavaScript contains "Whole pages built only from library components"`
+  (observed on the pre-flight copy).
+- AC2. Given the change, when `make gallery-budget` runs, then the printed
+  `initial JavaScript: <n>` is lower than the before figure of Measurement (909,463), and
+  `GALLERY_RULES.initialJs` equals the ratchet of `<n>` (T-0437 Build notes 7: round up to the next
+  multiple of 10,000, add 10,000; 330,045 on the pre-flight copy gives `350_000`).
+  `GALLERY_RULES.initialCss` is the ratchet of the printed CSS figure (43,247 gives `60_000`, unchanged).
+- AC3. Given `App` rendered in jsdom at each route in `PAGE_TITLES` (Build notes 9: the six docs
+  routes, `#/docs/recipes/settings`, `#/theme-picker`, the six brand routes, `#/foundations/tokens`,
+  and the first component of each of the 13 categories in `CATEGORIES`), when the page module
+  resolves, then `#main` contains an `h1` whose accessible name is the page's title; and on the
+  first render of `#/docs/getting-started`, `#main` shows a `role="status"` element with text
+  `Loading…` that is gone once the `h1` appears. Opening the theme editor renders the
+  `aside` named "Theme editor".
+- AC4. Given the component page module fails to load (its import rejects), when `#/components/button`
+  is rendered, then `#main` shows the `ErrorBoundary` notice (`role="alert"`, text starting
+  `This preview failed to render:`), and clicking the sidebar link "Getting started" then shows the
+  `h1` "Getting started".
 
 ## Cases not decided here
-None: the only inputs are routes, all listed in AC3; unknown routes keep the existing "Page not found" branch, which is not lazy.
+None: the inputs are routes; AC3 covers one route of every page module and every component
+category; unknown routes keep the existing "Page not found" branch, which is not lazy and is
+unchanged.
 
 ## Tests to write first
-- AC1 — extend `GALLERY_RULES.lazyChunks` in `tools/gallery-budget.ts` first, then run `make gallery-budget` — fails with `error: lazy chunk <name> was not emitted` for each of the twelve names until the imports are dynamic; afterwards exits 0.
-- AC2 — `make gallery-budget` after AC1 passes — compare the printed `initial JavaScript: <n>` with the Build notes 1 figure (`n` must be lower); set `initialJs` to the ratchet of `n`, run again (exit 0). Fails before because Build notes 1's figure is the starting point and the budget still holds T-0438's value. The report quotes both figures.
-- AC3 — browser check in the dev gallery at the routes listed, comparing each against its Build notes 1 screenshot; the report lists each route with "light ok / dark ok" and names any route whose page body differs from its before screenshot. The existing `apps/gallery/src/docs/pages.test.tsx` and `apps/gallery/src/docs/recipes-page.test.tsx` (vitest project `docs`) must still pass, the latter with only its `findRecipe` import path changed, proving the page modules export the same components (regression guard; passes before and after).
-- AC4 — browser check with request blocking against the preview server (http://localhost:4173, the built `apps/gallery/dist`, where the chunk is `assets/component-page-<hash>.js`; the dev server serves `/src/pages/component-page.tsx`, which the pattern does not match); the report records the alert text seen and the positive control.
+- AC1 — set `lazyChunks` and `forbiddenInInitial` in `tools/gallery-budget.ts` first (Build notes 2),
+  then `make gallery-budget` — fails with the fourteen `error:` lines quoted in AC1 because the
+  pages are imported statically; exits 0 after step 7.
+- AC2 — `make gallery-budget` after step 7 prints `ok   initial JavaScript: <n> / 920000 bytes gzipped`
+  with `<n>` below 909,463; set `initialJs` to the ratchet of `<n>` and rerun (exit 0) — fails before
+  because `initialJs` still holds T-0438's `920_000`, not the ratchet of the new figure. The report
+  quotes both figures.
+- AC3 — `apps/gallery/src/app.test.tsx` (vitest project `docs`), 30 tests:
+  `shows a loading status until the page module arrives` asserts
+  `within(main).getByRole("status").textContent` is `"Loading…"`, then the found `h1`'s
+  `textContent` is `"Getting started"`, then `within(main).queryByText("Loading…")` is `null`;
+  `renders %s with its title` (28 rows) asserts `findAllByRole("heading", { level: 1, name: title })`
+  resolves to at least one element; `opens the theme editor on demand` asserts
+  `findByRole("complementary", { name: "Theme editor" })` resolves. Before the change the loading
+  test fails with `Unable to find an accessible element with the role "status"` (the pages render
+  synchronously, there is no Suspense fallback); the 29 others pass before and after (regression
+  guard proving each page module still exports the same component). Observed on the pre-flight copy.
+- AC4 — `apps/gallery/src/app-chunk-error.test.tsx` (project `docs`), one test
+  `shows the error notice when a page chunk fails to load and keeps navigation working`: mocks
+  `./pages/component-page.tsx` with a factory that throws, asserts the alert's `textContent` starts
+  with `"This preview failed to render:"` and that the `h1` named `"Getting started"` appears after
+  the link click — fails before because `app.tsx` imports the page statically, so loading `app.tsx`
+  itself throws (`[vitest] There was an error when mocking a module`, observed) and no test runs.
+- Regression guards that must still pass: `apps/gallery/src/docs/pages.test.tsx`,
+  `apps/gallery/src/pages/brand-pages.test.tsx` and `apps/gallery/src/docs/recipes-page.test.tsx`
+  (the last with only its `findRecipe` import changed, step 5).
 
 ## Provides
-- Every page module is loaded through `React.lazy` from `apps/gallery/src/app.tsx` with the pattern `lazy(() => import("<module>").then((module) => ({ default: module.<Export> })))`; later page tasks (T-0353, T-0372, T-0374) follow it.
-- `apps/gallery/src/logo-svg.ts`: `export function logoSvg(logo: BrandLogo, palette: LogoPalette): string` (moved from `brand-pages.tsx`, same body).
+- Every page module is loaded through `React.lazy` from `apps/gallery/src/app.tsx` with the pattern
+  `lazy(() => import("<module>").then((module) => ({ default: module.<Export> })))`; later page tasks
+  (T-0353, T-0372, T-0374) follow it.
+- `apps/gallery/src/logo-svg.ts`: `export function logoSvg(logo: BrandLogo, palette: LogoPalette): string`
+  (moved from `brand-pages.tsx`, same body).
 - `apps/gallery/src/favicon.ts`: `export function setFavicon(): void` (moved from `main.tsx`, same body).
-- `apps/gallery/src/docs/recipe-routes.ts`: `export function findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` (moved from `recipes-page.tsx`, same body).
-- `PageLoading` in `app.tsx`: `function PageLoading() { return <p className="g-meta" role="status">Loading…</p>; }`, used as every page's Suspense fallback.
+- `apps/gallery/src/docs/recipe-routes.ts`:
+  `export function findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` (moved
+  from `recipes-page.tsx` with its `RECIPE_ROUTE` constant, same body).
+- `PageLoading` in `app.tsx`: a `<p className="g-meta" role="status">Loading…</p>`, used as every
+  page's Suspense fallback.
+- The docs vitest project resolves `virtual:jp-manifest` to `packages/styles/manifest.generated.json`,
+  so tests can render `App`; `apps/gallery/src/app.test.tsx` with its `PAGE_TITLES` table, which
+  later page tasks extend.
+- `GALLERY_RULES` with the twelve `lazyChunks`, the two `forbiddenInInitial` markers and
+  `initialJs: 350_000` (AC1, AC2).
 
 ## Relies on
-- T-0305 — `RecipesIndexPage({ recipes }: { recipes: RecipeDoc[] })`, `RecipePage({ recipe, previewWidth }: { recipe: RecipeDoc; previewWidth: string })` and `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in `apps/gallery/src/docs/recipes-page.tsx`, rendered from `Page` in `app.tsx` for `/docs/recipes` and `/docs/recipes/<slug>`; this task makes the two pages lazy and moves `findRecipe` out so routing does not pull the page module into the first load.
-- T-0438 — `tools/gallery-budget.ts` `GALLERY_RULES.lazyChunks` (a `string[]` of chunk-name prefixes), the `gallery-budget` make target, and the ratchet rule (T-0437 Build notes 7).
+- T-0305 — `RecipesIndexPage({ recipes }: { recipes: RecipeDoc[] })`,
+  `RecipePage({ recipe, previewWidth }: { recipe: RecipeDoc; previewWidth: string })` and
+  `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in
+  `apps/gallery/src/docs/recipes-page.tsx`, rendered from `Page` in `app.tsx` for `/docs/recipes`
+  and `/docs/recipes/<slug>`; this task makes the two pages lazy and moves `findRecipe` out so
+  routing does not pull the page module into the first load.
+- T-0438 — `tools/gallery-budget.ts` `GALLERY_RULES.lazyChunks` and
+  `GALLERY_RULES.forbiddenInInitial` (each a `string[]`), checked by
+  `checkGallery(html, assets, rules)` in `tools/initial-assets.ts` with the messages
+  `lazy chunk ${prefix} was not emitted` and `initial JavaScript contains "${marker}"`, the
+  `gallery-budget` make target, and the ratchet rule (T-0437 Build notes 7).
 
 ## Contract
 None: gallery-internal; nothing published changes.
 
 ## Measurement
-- Benchmark: gallery initial JavaScript, fixture `apps/gallery/dist` from `make gallery-budget`; before figure recorded by Build notes 1; budget: ratchet of the new figure; provisional pending D-025.
+- Benchmark: gallery initial JavaScript, fixture `apps/gallery/dist` from `make gallery-budget`.
+  Before: `ok   initial JavaScript: 909463 / 920000 bytes gzipped` and
+  `ok   initial CSS: 44353 / 60000 bytes gzipped` (`make gallery-budget` on main at aeed1db).
+  After, on the pre-flight copy: 330,045 JS and 43,247 CSS, so `initialJs: 350_000` and
+  `initialCss: 60_000`; provisional pending D-025. The builder re-measures with
+  `make gallery-budget` (Build notes 1 and 8) and applies the rule to its own figures.
 - Eval gate: None: not applicable.
 
 ## Telemetry
 None: a UI library emits none.
 
 ## Fixtures
-None: uses the built gallery.
+None: uses the built gallery and the generated manifest.
 
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flighted 2026-11-29 on a scratch copy of main at aeed1db: Build notes 2–8 applied verbatim.
+Results: the AC1 positive control printed exactly the fourteen errors; after the change Vite 8
+emitted one chunk per name (`brand-pages-*.js` once for all six brand pages; `logo-svg-*.js` as
+its own chunk) and `make gallery-budget` printed 330,045 / 43,247 and exited 0 with `350_000`;
+`make typecheck` and `make test` passed (130 files, 2501 tests); Biome reported no new finding.
+The new tests' before state was confirmed on the original source. Changes from the earlier draft:
+the browser checks (screenshots, network throttling, request blocking) were replaced by the jsdom
+tests AC3 and AC4, which need the `virtual:jp-manifest` alias (`vi.mock` cannot mock an unresolvable
+id; observed); `forbiddenInInitial` markers were added; `recipes-page.test.tsx` keeps importing the
+pages from `./recipes-page.tsx`. Not run: `make lint` (needs an unsandboxed run). Executor: sonnet.
+
 ## Build notes
-1. Before any edit:
-   - Run `make gallery-budget` and write down the printed `initial JavaScript: <n>` figure (the "before" for AC2).
-   - Take the AC3 "before" screenshots: `mkdir -p "$TMPDIR/t0351-before"`, run `make gallery` (leave it running), and open each AC3 route at http://localhost:5173 in a 1280 × 900 browser window. For each route, in light and then in dark (the header's "Colour scheme" toggle), wait until the `h1` inside `#main` is visible, then save a screenshot of the `#main` element (Chrome DevTools: select `#main` in Elements, then Command Menu `⌘⇧P` / `Ctrl+Shift+P` → "Capture node screenshot", or the browser tool's element screenshot) as `$TMPDIR/t0351-before/<name>-<scheme>.png`, where `<name>` is the route without `#/` with `/` replaced by `-` (`docs-getting-started`, `brand-logo`, `components-button`; `home` for `#/`) and `<scheme>` is `light` or `dark`. That is two files per AC3 route; `ls "$TMPDIR/t0351-before" | wc -l` must print twice the number of AC3 routes. Stop the dev server.
-2. Open `apps/gallery/src/app.tsx` (the `Page` function and the imports at the top), `apps/gallery/src/main.tsx`, `apps/gallery/src/pages/brand-pages.tsx` lines 1-60, and `apps/gallery/src/docs/recipes-page.tsx`.
-3. Move `logoSvg` (brand-pages.tsx, with the `createElement` and `renderToStaticMarkup` imports and the `BrandLogo`, `LogoPalette` type imports it needs) into `apps/gallery/src/logo-svg.ts`; brand-pages.tsx imports it from `../logo-svg.ts` and drops imports it no longer uses. Reason: `main.tsx` imports `logoSvg` for the favicon, which pulls every brand page and `react-dom/server` into the first load.
-4. Move `setFavicon` (with its JSDoc) out of `main.tsx` into `apps/gallery/src/favicon.ts`, exported; it imports `jplimack` from `@jplimack/styles/brand`, `oklchToHex` from `@styles-src/theme/color.ts`, `resolveSemantic` from `@styles-src/theme/resolve.ts` and `logoSvg` from `./logo-svg.ts`. In `main.tsx` delete the `setFavicon();` call and those imports, and add `void import("./favicon.ts").then(({ setFavicon }) => setFavicon());` as the last statement, after `createRoot(root).render(...)`.
-5. Move `findRecipe` out of `recipes-page.tsx` into the new `apps/gallery/src/docs/recipe-routes.ts`, same body, importing `type RecipeDoc` from `@jplimack/styles`; `recipes-page.test.tsx` imports it from `./recipe-routes.ts` (its tests are otherwise unchanged). `app.tsx` imports `findRecipe` statically from `./docs/recipe-routes.ts`: a static import from `recipes-page.tsx` would put that module, and every recipe it globs, back in the first load.
-6. In `app.tsx` add `lazy` and `Suspense` to the `react` import and replace the static page imports with one `const` each, for example:
+1. Run `make gallery-budget` and write down the printed `initial JavaScript: <n>` and
+   `initial CSS: <n>` figures (the "before" for AC2; 909,463 and 44,353 at aeed1db).
+2. In `tools/gallery-budget.ts`, replace `lazyChunks: [],` and `forbiddenInInitial: [],` with:
    ```ts
+     lazyChunks: [
+       "getting-started-page",
+       "project-page",
+       "theming-page",
+       "examples-page",
+       "mcp-page",
+       "recipes-page",
+       "brand-pages",
+       "tokens-page",
+       "component-page",
+       "theme-picker-page",
+       "theme-editor",
+       "favicon",
+     ],
+     forbiddenInInitial: ["renderToStaticMarkup", "Whole pages built only from library components"],
+   ```
+   Run `make gallery-budget`: it must exit 2 with the fourteen `error:` lines of AC1.
+   `renderToStaticMarkup` marks `react-dom/server` (pulled in by `logoSvg`); the sentence is the
+   recipes index lead, which marks the recipes page and its eagerly globbed recipes.
+3. Create `apps/gallery/src/logo-svg.ts`:
+   ```ts
+   import type { BrandLogo, LogoPalette } from "@jplimack/styles/brand";
+   import { createElement } from "react";
+   import { renderToStaticMarkup } from "react-dom/server";
+
+   export function logoSvg(logo: BrandLogo, palette: LogoPalette): string {
+     return renderToStaticMarkup(createElement(logo.Artwork, { palette }));
+   }
+   ```
+   In `apps/gallery/src/pages/brand-pages.tsx`: delete the three-line `export function logoSvg(logo: BrandLogo, palette: LogoPalette): string {` block
+   and the blank line after it; delete `import { renderToStaticMarkup } from "react-dom/server";`;
+   change `import type { Brand, BrandLogo, LogoPalette } from "@jplimack/styles/brand";` to
+   `import type { Brand, LogoPalette } from "@jplimack/styles/brand";`; add
+   `import { logoSvg } from "../logo-svg.ts";` directly before
+   `import { useThemeEditor } from "../theme-state.tsx";`. Keep `createElement` in the `react`
+   import (the logo page still uses it).
+4. Create `apps/gallery/src/favicon.ts`:
+   ```ts
+   import { jplimack } from "@jplimack/styles/brand";
+   import { oklchToHex } from "@styles-src/theme/color.ts";
+   import { resolveSemantic } from "@styles-src/theme/resolve.ts";
+   import { logoSvg } from "./logo-svg.ts";
+
+   /** The favicon is the brand mark, rendered from the same artwork as everything else. */
+   export function setFavicon(): void {
+     const mark = jplimack.logos.find((logo) => logo.variant === "mark");
+     if (!mark) return;
+     const palette = {
+       accent: oklchToHex(resolveSemantic("accent", "light")),
+       onAccent: oklchToHex(resolveSemantic("accent-fg", "light")),
+       ink: oklchToHex(resolveSemantic("fg", "light")),
+     };
+     const svg = logoSvg(mark, palette);
+     const link = document.createElement("link");
+     link.rel = "icon";
+     link.href = `data:image/svg+xml,${encodeURIComponent(svg)}`;
+     document.head.append(link);
+   }
+   ```
+   Replace `apps/gallery/src/main.tsx` with:
+   ```tsx
+   import "@jplimack/styles/fonts/inter-tight.css";
+   import "@fontsource-variable/jetbrains-mono/wght.css";
+   import "@jplimack/styles/styles.css";
+   import "./gallery.css";
+   import { ThemeProvider } from "@jplimack/styles";
+   import { StrictMode } from "react";
+   import { createRoot } from "react-dom/client";
+   import { App } from "./app.tsx";
+   import { ThemeEditorProvider } from "./theme-state.tsx";
+
+   const root = document.getElementById("root");
+   if (!root) throw new Error("missing #root element");
+   createRoot(root).render(
+     <StrictMode>
+       <ThemeProvider>
+         <ThemeEditorProvider>
+           <App />
+         </ThemeEditorProvider>
+       </ThemeProvider>
+     </StrictMode>,
+   );
+   void import("./favicon.ts").then(({ setFavicon }) => setFavicon());
+   ```
+5. Create `apps/gallery/src/docs/recipe-routes.ts`:
+   ```ts
+   import type { RecipeDoc } from "@jplimack/styles";
+
+   const RECIPE_ROUTE = /^\/docs\/recipes\/([a-z0-9-]+)$/;
+
+   export function findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined {
+     const slug = RECIPE_ROUTE.exec(route)?.[1];
+     return recipes.find((recipe) => recipe.slug === slug);
+   }
+   ```
+   In `apps/gallery/src/docs/recipes-page.tsx` delete the `const RECIPE_ROUTE = /^\/docs\/recipes\/([a-z0-9-]+)$/;` line and the
+   four-line `export function findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined {` block, each with the blank line after it. In
+   `apps/gallery/src/docs/recipes-page.test.tsx` replace
+   `import { findRecipe, RecipePage, RecipesIndexPage } from "./recipes-page.tsx";` with the two lines
+   `import { findRecipe } from "./recipe-routes.ts";` and
+   `import { RecipePage, RecipesIndexPage } from "./recipes-page.tsx";`.
+6. In `apps/gallery/src/app.tsx`, replace every import line from `import { useEffect, useRef, useState } from "react";`
+   through `import { ErrorBoundary } from "./ui.tsx";` (the page, router, editor and picker imports)
+   with the block below; the `virtual:jp-manifest`, `@jplimack/styles` and `@jplimack/styles/brand`
+   imports above it stay as they are:
+   ```tsx
+   import { lazy, Suspense, useEffect, useRef, useState } from "react";
+   import { findRecipe } from "./docs/recipe-routes.ts";
+   import { href, useRoute } from "./router.ts";
+   import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
+   import { useApplyPickerTheme } from "./theme-picker/use-applied-theme.ts";
+   import { ErrorBoundary } from "./ui.tsx";
+
+   const ExamplesPage = lazy(() =>
+     import("./docs/examples-page.tsx").then((module) => ({ default: module.ExamplesPage })),
+   );
+   const GettingStartedPage = lazy(() =>
+     import("./docs/getting-started-page.tsx").then((module) => ({
+       default: module.GettingStartedPage,
+     })),
+   );
+   const McpPage = lazy(() =>
+     import("./docs/mcp-page.tsx").then((module) => ({ default: module.McpPage })),
+   );
+   const ProjectPage = lazy(() =>
+     import("./docs/project-page.tsx").then((module) => ({ default: module.ProjectPage })),
+   );
+   const RecipePage = lazy(() =>
+     import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipePage })),
+   );
+   const RecipesIndexPage = lazy(() =>
+     import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipesIndexPage })),
+   );
+   const ThemingPage = lazy(() =>
+     import("./docs/theming-page.tsx").then((module) => ({ default: module.ThemingPage })),
+   );
+   const BrandColourPage = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandColourPage })),
+   );
+   const BrandGuidelinesPage = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandGuidelinesPage })),
+   );
+   const BrandLogoPage = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandLogoPage })),
+   );
+   const BrandOverview = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandOverview })),
+   );
+   const BrandTypographyPage = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandTypographyPage })),
+   );
+   const BrandVoicePage = lazy(() =>
+     import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandVoicePage })),
+   );
    const ComponentPage = lazy(() =>
      import("./pages/component-page.tsx").then((module) => ({ default: module.ComponentPage })),
    );
+   const TokensPage = lazy(() =>
+     import("./pages/tokens-page.tsx").then((module) => ({ default: module.TokensPage })),
+   );
+   const ThemeEditor = lazy(() =>
+     import("./theme-editor.tsx").then((module) => ({ default: module.ThemeEditor })),
+   );
+   const ThemePickerPage = lazy(() =>
+     import("./theme-picker/theme-picker-page.tsx").then((module) => ({
+       default: module.ThemePickerPage,
+     })),
+   );
    ```
-   Do this for `GettingStartedPage`, `ProjectPage`, `ThemingPage`, `ExamplesPage`, `McpPage`, `RecipesIndexPage` and `RecipePage` (both from `./docs/recipes-page.tsx`), `BrandOverview`, `BrandLogoPage`, `BrandColourPage`, `BrandTypographyPage`, `BrandVoicePage` and `BrandGuidelinesPage` (each its own `lazy`, all importing `./pages/brand-pages.tsx`), `TokensPage`, `ComponentPage`, `ThemePickerPage` (from `./theme-picker/theme-picker-page.tsx`) and `ThemeEditor` (from `./theme-editor.tsx`). Keep `ROUTE as PICKER_ROUTE` and `useApplyPickerTheme` static (the shell needs them). Declare the `lazy` constants at module level, never inside a component.
-7. Add `PageLoading` (Provides) to `app.tsx`. Wrap `<Page …/>` inside the existing `<ErrorBoundary key={path}>` with `<Suspense fallback={<PageLoading />}>`. Render the editor as `{editorOpen ? <Suspense fallback={null}><ThemeEditor /></Suspense> : null}`.
-8. Append the twelve names from AC1 to `GALLERY_RULES.lazyChunks` and run `make gallery-budget`. Vite names a dynamically imported chunk after the module's file name without extension (`component-page-<hash>.js`, one `brand-pages-<hash>.js` for all six brand pages). When a name is still reported as not emitted after every import in step 6 is dynamic, stop and report the output of `ls apps/gallery/dist/assets` instead of renaming the prefix.
-9. Lower `initialJs` by the ratchet rule (AC2) and quote the before and after figures in the commit message.
-10. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so). Then:
-   - AC3 at http://localhost:5173 (`make gallery`) in light and dark, taking the same `#main` screenshot per route and scheme as Build notes 1 and comparing it with the saved one.
-   - AC4 against the built gallery, never the dev server: run `make gallery-build`, then, from the repository root, `PATH="$(ls -d "$PWD"/bin/node-v26.13.1-*/bin):$PATH" bin/pnpm-12.23.0 --filter @jplimack/styles-gallery run preview` (the gallery's `preview` script, `vite preview`, on the pinned node), open http://localhost:4173/#/components/button with `*component-page-*.js` blocked, record the result, then unblock, reload, and stop the preview server.
-11. Pitfalls: React 19 in the gallery, but keep to APIs that exist in React 18 too (`lazy`, `Suspense`). Do not add `"use client"` anywhere in the gallery. Write imports sorted the way Biome sorts them.
+   The `Page` function body is unchanged: it renders these constants exactly as it rendered the
+   imported components.
+7. In `app.tsx`, add directly before `function categoryLabel(`:
+   ```tsx
+   function PageLoading() {
+     return (
+       <p className="g-meta" role="status">
+         Loading…
+       </p>
+     );
+   }
+
+   ```
+   Replace `<Page route={route} previewWidth={previewWidth} />` (inside `<ErrorBoundary key={path}>`) with
+   ```tsx
+   <Suspense fallback={<PageLoading />}>
+     <Page route={route} previewWidth={previewWidth} />
+   </Suspense>
+   ```
+   and replace `{editorOpen ? <ThemeEditor /> : null}` with
+   ```tsx
+   {editorOpen ? (
+     <Suspense fallback={null}>
+       <ThemeEditor />
+     </Suspense>
+   ) : null}
+   ```
+8. Run `make gallery-budget`; it exits 0 (AC1). Apply the ratchet rule to the printed JavaScript and
+   CSS figures and write them into `initialJs` and `initialCss` (330,045 → `350_000`, 43,247 →
+   `60_000` on the pre-flight copy; use your own printed figures). Run `make gallery-budget` again;
+   it exits 0 (AC2).
+9. Tests. In `vitest.config.ts`, in the `docs` project's `resolve.alias` array, add after the
+   entry whose `find` is `"@styles-src"`:
+   ```ts
+   {
+     find: /^virtual:jp-manifest$/,
+     replacement: join(import.meta.dirname, "packages/styles/manifest.generated.json"),
+   },
+   ```
+   Create `apps/gallery/src/app.test.tsx`:
+   ```tsx
+   import { CATEGORIES, type Manifest, ThemeProvider } from "@jplimack/styles";
+   import { act, render, screen, within } from "@testing-library/react";
+   import { afterEach, describe, expect, it } from "vitest";
+   import manifestJson from "../../../packages/styles/manifest.generated.json" with { type: "json" };
+   import { App } from "./app.tsx";
+   import { ThemeEditorProvider } from "./theme-state.tsx";
+
+   const manifest = manifestJson as Manifest;
+   /** Page modules load through dynamic import; the first import of a large page takes seconds in jsdom. */
+   const FIND_TIMEOUT_MS = 15_000;
+   const TEST_TIMEOUT_MS = 20_000;
+
+   const PAGE_TITLES: Array<[route: string, title: string]> = [
+     ["/docs/getting-started", "Getting started"],
+     ["/docs/project", "Using it in a project"],
+     ["/docs/theming", "Theming"],
+     ["/docs/examples", "Examples"],
+     ["/docs/mcp", "MCP server"],
+     ["/docs/recipes", "Page recipes"],
+     ["/docs/recipes/settings", "Settings"],
+     ["/theme-picker", "Theme picker"],
+     ["/", "JPlimack"],
+     ["/brand/logo", "Logo"],
+     ["/brand/colour", "Colour"],
+     ["/brand/typography", "Typography"],
+     ["/brand/voice", "Voice and tone"],
+     ["/brand/guidelines", "Icons, imagery and motion"],
+     ["/foundations/tokens", "Tokens"],
+     ...CATEGORIES.flatMap((category): Array<[string, string]> => {
+       const first = manifest.components.find((component) => component.category === category);
+       return first ? [[`/components/${first.slug}`, first.name]] : [];
+     }),
+   ];
+
+   function renderAt(route: string): void {
+     window.location.hash = `#${route}`;
+     render(
+       <ThemeProvider>
+         <ThemeEditorProvider>
+           <App />
+         </ThemeEditorProvider>
+       </ThemeProvider>,
+     );
+   }
+
+   /** `#main` by id: component pages such as AppShell render their own `main` landmark in their examples. */
+   function mainElement(): HTMLElement {
+     const main = document.getElementById("main");
+     if (!main) throw new Error("missing #main");
+     return main;
+   }
+
+   afterEach(() => {
+     window.location.hash = "";
+   });
+
+   describe("gallery pages loaded on demand", () => {
+     it(
+       "shows a loading status until the page module arrives",
+       async () => {
+         renderAt("/docs/getting-started");
+         const main = mainElement();
+         expect(within(main).getByRole("status").textContent).toBe("Loading…");
+         const heading = await within(main).findByRole(
+           "heading",
+           { level: 1 },
+           { timeout: FIND_TIMEOUT_MS },
+         );
+         expect(heading.textContent).toBe("Getting started");
+         expect(within(main).queryByText("Loading…")).toBeNull();
+       },
+       TEST_TIMEOUT_MS,
+     );
+
+     it.each(PAGE_TITLES)(
+       "renders %s with its title",
+       async (route, title) => {
+         renderAt(route);
+         // A recipe preview may hold its own h1 with the same name, so the page header is the first match.
+         const headings = await within(mainElement()).findAllByRole(
+           "heading",
+           { level: 1, name: title },
+           { timeout: FIND_TIMEOUT_MS },
+         );
+         expect(headings[0]).toBeInTheDocument();
+       },
+       TEST_TIMEOUT_MS,
+     );
+
+     it(
+       "opens the theme editor on demand",
+       async () => {
+         renderAt("/docs/theming");
+         await act(async () => {
+           screen.getByRole("button", { name: "Theme editor" }).click();
+         });
+         const editor = await screen.findByRole(
+           "complementary",
+           { name: "Theme editor" },
+           { timeout: FIND_TIMEOUT_MS },
+         );
+         expect(editor).toBeInTheDocument();
+       },
+       TEST_TIMEOUT_MS,
+     );
+   });
+   ```
+   The loading test must stay first in the file: `lazy` caches a resolved module, so only the first
+   render of a page shows the fallback. Create `apps/gallery/src/app-chunk-error.test.tsx`:
+   ```tsx
+   import { ThemeProvider } from "@jplimack/styles";
+   import { act, render, screen, within } from "@testing-library/react";
+   import { afterEach, expect, it, vi } from "vitest";
+   import { App } from "./app.tsx";
+   import { ThemeEditorProvider } from "./theme-state.tsx";
+
+   /** Stands in for a page chunk the network failed to deliver: importing it rejects. */
+   vi.mock("./pages/component-page.tsx", () => {
+     throw new Error("chunk blocked");
+   });
+
+   const FIND_TIMEOUT_MS = 15_000;
+   const TEST_TIMEOUT_MS = 20_000;
+
+   afterEach(() => {
+     window.location.hash = "";
+   });
+
+   it(
+     "shows the error notice when a page chunk fails to load and keeps navigation working",
+     async () => {
+       window.location.hash = "#/components/button";
+       render(
+         <ThemeProvider>
+           <ThemeEditorProvider>
+             <App />
+           </ThemeEditorProvider>
+         </ThemeProvider>,
+       );
+       const main = document.getElementById("main");
+       if (!main) throw new Error("missing #main");
+       const alert = await within(main).findByRole("alert", {}, { timeout: FIND_TIMEOUT_MS });
+       expect(alert.textContent?.startsWith("This preview failed to render:")).toBe(true);
+       await act(async () => {
+         screen.getByRole("link", { name: "Getting started" }).click();
+       });
+       const heading = await within(main).findByRole(
+         "heading",
+         { level: 1, name: "Getting started" },
+         { timeout: FIND_TIMEOUT_MS },
+       );
+       expect(heading).toBeInTheDocument();
+     },
+     TEST_TIMEOUT_MS,
+   );
+   ```
+   Run `make test FILTER=app`: 31 tests pass.
+10. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed). Quote the
+    before and after `initial JavaScript` figures in the commit message, e.g.
+    `chore: load each gallery page on demand` with a body line
+    `First-load JavaScript 909,463 -> 330,045 bytes gzipped; budget 920,000 -> 350,000.`
+11. Pitfalls: React 19 in the gallery, but keep to APIs that exist in React 18 too (`lazy`,
+    `Suspense`). Do not add `"use client"` anywhere in the gallery. Declare the `lazy` constants at
+    module level, never inside a component.

@@ -5,7 +5,7 @@ type: decision
 state: answered
 answer: "Re-export Base UI's DirectionProvider from the main entry. Technical ruling by the groomer, 2026-11-29."
 who: user
-blocks: [T-0260, T-0261]
+blocks: []
 ---
 
 ## Question

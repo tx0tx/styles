@@ -11,7 +11,7 @@ part_of: E-003
 decomposed_from: T-0024
 implements: []
 depends_on: [T-0260, T-0361]
-awaits: [D-015]
+awaits: []
 lanes: []
 touches: [apps/gallery/src/app.tsx, apps/gallery/src/pages/component-page.tsx, apps/gallery/src/pages/component-page.test.tsx]
 reuses: []
