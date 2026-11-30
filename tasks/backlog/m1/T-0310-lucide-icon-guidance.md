@@ -2,7 +2,7 @@
 id: T-0310
 title: Document lucide-react as the optional icon set
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -164,3 +164,9 @@ This is the first task of its shape (an optional peer plus a guide section); `ch
    - http://localhost:5173/#/components/button, the "Tones" example: in both schemes the save icon sits before "Save changes" and the arrow after "Continue", each the height of the label's capital letters, vertically centred on the label, drawn in exactly the same colour as that button's label text in both schemes (the icon uses `currentColor`), and no icon is larger than the label (lucide's 24px default would be).
    - http://localhost:5173/#/docs/project: an "Icons" heading after the server/client section, then the prose, a `sh` code block and a `tsx` code block; in both schemes the code blocks use the same background and text colour as the other code blocks on the page.
 8. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`, `make gallery-build`, then the three that need an unsandboxed run: `make test-react18` (reinstalls dependencies), `make test-consumers` (AC5; fixture installs) and `make lint`. If an unsandboxed run is refused, report that gate as not run (for AC5: "AC5 not verified") and finish with the others.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit aae85e8, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

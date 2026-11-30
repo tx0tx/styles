@@ -2,7 +2,7 @@
 id: T-0022
 title: Link field hints and errors in server-rendered HTML
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -132,3 +132,9 @@ All Definition of Ready items hold.
 4. Add an a11y note to `field.meta.ts`: "FieldHint and FieldError placed directly in the Field (or inside plain elements and fragments) are linked in the server-rendered HTML. One returned by your own component is linked after hydration."
 5. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (unsandboxed; React 18 reports attribute mismatches with a different message, so the tests assert only that `console.error` was or was not called, not its text), `make test-consumers` (unsandboxed; the Next.js fixtures server-render Field). The two unsandboxed runs need the owner's approval at the permission prompt; if it is refused, report each as "not run: unsandboxed run not approved" and do not mark the task done.
 6. Pitfalls: Field is already `"use client"`; React 18 support means no `use()`; the render-prop function may be called twice per render — it must stay pure (document nothing new; it already is in every example). No sleeps.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

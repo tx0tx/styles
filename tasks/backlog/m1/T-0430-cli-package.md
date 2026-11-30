@@ -2,7 +2,7 @@
 id: T-0430
 title: Create the @jplimack/styles-cli package with the jp-styles command
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -115,3 +115,9 @@ Preflight 2026-11-29: the Build notes 4 `run` and Build notes 5 `bin.ts` were ty
 10. `make install` (unsandboxed: links the new workspace package and updates `pnpm-lock.yaml`).
 11. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, then `make lint` (unsandboxed). If the unsandboxed `make install` in step 10 is refused, stop there and report that the package could not be linked (nothing else can be verified without it). If only the unsandboxed `make lint` is refused, report lint as not run and finish with the other gates.
 12. Pitfall: the `dist/jplimack-styles-mcp-*.tgz` publint glob already exists; the CLI's tarball name `jplimack-styles-cli-*` does not collide with `jplimack-styles-[0-9]*`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit aae85e8, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

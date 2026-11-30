@@ -2,7 +2,7 @@
 id: T-0414
 title: Let a brand state its layout and spacing rules
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -91,3 +91,9 @@ Exemplar: the existing `motion` field (`define.ts` `motion: string[]`, `jplimack
 5. `make generate` (rewrites `brand.generated.json`; never edit it by hand).
 6. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `generate`, `typecheck`, `test`, `mcp-inspect`. Do not run `make generate-check` locally (it needs git, which the sandbox blocks; CI runs it). Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run.
 7. In the AC3 test build the brand without the key, because `exactOptionalPropertyTypes` rejects `layout: undefined`: `const { layout: _layout, ...withoutLayout } = data.brand;` (the leading underscore keeps the unused-variable lint quiet).
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

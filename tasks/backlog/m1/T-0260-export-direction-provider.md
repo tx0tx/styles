@@ -2,7 +2,7 @@
 id: T-0260
 title: Let apps set right-to-left reading direction through the library
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -97,3 +97,9 @@ D-015 is answered (option A, 2026-11-29); this task is written for that answer. 
 4. Reword `drawer.meta.ts` line 25 to: "`start` and `end` follow the reading direction from `DirectionProvider` (exported by this package); wrap right-to-left apps in it as well as setting `dir`."
 5. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check` (regression gate: `attw` and `publint` exit 0 with the new export), `make test-consumers` (unsandboxed; proves server components still build with the new export in the main entry; Base UI's `DirectionProvider.mjs` starts with `'use client'`). The unsandboxed run needs the owner's approval at the permission prompt; if it is refused, report it as "not run: unsandboxed run not approved" and do not mark the task done.
 6. Pitfalls: the main entry must never import an optional peer (Base UI is a direct dependency, so this is allowed); `DirectionProvider` is a client component from Base UI — do not add `"use client"` to `index.ts`.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

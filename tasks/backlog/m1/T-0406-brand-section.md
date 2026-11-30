@@ -2,7 +2,7 @@
 id: T-0406
 title: Add the BrandSection brand component
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -101,3 +101,9 @@ Exemplar: `packages/styles/src/components/card/*` (server-safe component) and `a
    Every id in this file is unique (`story`, `ramps`, `logos`, `primary-lockup`, `mark`), because the gallery component page renders all examples on one page.
 7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/brand-section and switch the scheme with the `ThemeToggle` in the gallery header. In the `WithDescription` example, light: a thin warm-grey rule across the top, the "Ramps" heading in ink in the heading face, and the description in muted ink below it, no wider than 40rem (`--jp-container-sm`); dark: the same in off-white and muted off-white on the dark page, with the top rule still visible. In `Nested` the two `h3` headings are visibly smaller than the `h2` in both schemes. Then, in DevTools, add `--jp-case-heading: uppercase` to the `:root` styles: every `.jp-brand-section__heading` turns uppercase (it follows the token).
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

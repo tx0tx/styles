@@ -2,7 +2,7 @@
 id: T-0021
 title: Announce tooltip text to screen readers
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -115,3 +115,9 @@ All Definition of Ready items hold.
 5. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (unsandboxed; `useId` formats differ on React 18), `make pack-check`, `make test-consumers` (unsandboxed; proves the RSC-safe fixtures still build). The two unsandboxed runs need the owner's approval at the permission prompt; if it is refused, report each as "not run: unsandboxed run not approved" and do not mark the task done.
 6. Browser check: `make gallery`, open http://localhost:5173/#/components/tooltip and tab to the "Archive" button in the `IconButton` example (its accessible name is "Archive conversation"). The tooltip bubble "Archive conversation (E)" appears above the button, as before (no layout or style change is expected). In light: the bubble is the near-black `--jp-color-fg` fill with near-white text. In dark (ThemeToggle in the top bar): the bubble is the near-white fill with near-black text. In either scheme, Chrome DevTools → Elements → Accessibility pane for the focused trigger shows Description "Archive conversation (E)" while the bubble shows and an empty Description after Escape.
 7. Pitfalls (contract): `forwardRef`, no `use()`; no React-19-only APIs; components keep `useDefaults` on the part that already calls it (`TooltipContent`); no class-name concatenation for variants.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

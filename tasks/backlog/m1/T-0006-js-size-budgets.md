@@ -2,7 +2,7 @@
 id: T-0006
 title: Fail pack-check when a JavaScript entry outgrows its gzip budget
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -176,3 +176,9 @@ All Definition of Ready items hold.
    during the run; say so in a comment. With the owner's go-ahead, commit as
    `chore: budget the JavaScript entries in pack-check`; without it, leave the changes uncommitted and
    say so in the report.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

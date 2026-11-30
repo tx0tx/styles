@@ -2,7 +2,7 @@
 id: T-0402
 title: Add the TypeSpecimen brand component
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -104,3 +104,9 @@ Exemplar: `packages/styles/src/components/aspect-ratio/*` (server-safe component
 7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/type-specimen and switch the scheme with the `ThemeToggle` in the gallery header. In light, the `Display` example's sample (`.jp-type-specimen__sample`) is near-black bold Inter Tight with tight tracking on the paper page and the top rule is a thin warm-grey line; in dark the sample is off-white on the dark page and the rule is still visible. In both, at preview width "Phone · 375" the display sample wraps without horizontal overflow, the `Mono` sample is set in JetBrains Mono, and in each caption the `--jp-font-*` code sits on the same baseline as the name.
 9. Pitfall: `role` is omitted from the native figure props, so `...rest` never sets an ARIA role; do not add `role={role}` to the figure.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

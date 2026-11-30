@@ -2,7 +2,7 @@
 id: T-0013
 title: Page DataTable with the shared Pagination component
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -210,3 +210,9 @@ All Definition of Ready items hold.
     the commit body (commit only with the owner's go-ahead; without it, leave the change uncommitted
     and say so in the report). Do not nest two `<nav>` elements (that is why the wrapper becomes a `div`).
     Popups (the page-size select) are invisible to the axe suite; the existing select test covers it.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 9ec7016, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

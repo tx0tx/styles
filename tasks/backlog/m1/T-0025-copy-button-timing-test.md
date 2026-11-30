@@ -2,7 +2,7 @@
 id: T-0025
 title: Make the CopyButton idle-state test independent of timing
 kind: bug
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -108,3 +108,9 @@ All Definition of Ready items hold.
 4. Prove determinism: run `make test FILTER=copy-button` five times in a row, and once `make test` for the whole suite; all pass. Report the run count.
 5. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (unsandboxed; it needs the owner's approval at the permission prompt; if refused, report it as "not run: unsandboxed run not approved" and do not mark the task done).
 6. Pitfalls: the contract allows no sleeps or real timers in tests; fake timers are allowed. One behaviour per test.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

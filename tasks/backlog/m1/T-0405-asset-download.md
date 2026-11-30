@@ -2,7 +2,7 @@
 id: T-0405
 title: Add the AssetDownload brand component
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -105,3 +105,9 @@ Exemplar: `packages/styles/src/components/link/*` (anchor styling and focus ring
    - `NoDetail`: `<AssetDownload href="#favicon" filename="favicon.ico" label="Favicon" format="ICO" />`
 7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/asset-download and switch the scheme with the `ThemeToggle` in the gallery header. Light: each `a.jp-asset-download` is a white card with a thin border, the label in ink, the format and detail in muted ink, and "Download" with its arrow in the accent text colour; dark: the same on the dark surface, with every text still readable. In both schemes, Tab moves to each example link and shows a focus outline in `--jp-color-ring`; hovering darkens only the border; at preview width "Phone · 375" no example overflows horizontally, a label that does not fit (the `LogoFile` one, "Mark, for light backgrounds", next to its preview) wraps inside the card, and "Download" stays at the end of the row on one line. In the Elements panel, the `LogoFile` preview's `Logo` (rendered with `label=""`) has `aria-hidden="true"`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

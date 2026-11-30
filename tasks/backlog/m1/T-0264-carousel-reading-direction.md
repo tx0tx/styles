@@ -2,7 +2,7 @@
 id: T-0264
 title: Scroll the Carousel in the reading direction
 kind: bug
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -134,3 +134,9 @@ Preflight 2026-11-29: the Build notes 2 test was typechecked against `tsconfig.b
 5. Browser check (left to right only; the right-to-left walk needs T-0261's provider switch and is done by T-0265): `make gallery`, http://localhost:5173/#/components/carousel, once with the top-bar theme toggle on light and once on dark. In the first example, click Next: the next slide comes in from the right and the second dot becomes current, exactly as before the change; ArrowRight with focus inside does the same.
 6. Gates: `make generate`, `make typecheck`, `make test`, then `make test-react18`, which reinstalls dependencies and so needs an unsandboxed run; if that run is refused, report test-react18 as not run and finish with the other gates.
 7. Pitfalls: `restoreMocks: true` in `vitest.config.ts` restores `vi.fn(actual.default)` to that same implementation between tests, so the mock stays transparent; keep this test in its own file.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit aae85e8, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

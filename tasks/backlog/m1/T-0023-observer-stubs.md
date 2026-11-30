@@ -2,7 +2,7 @@
 id: T-0023
 title: Give every test inert layout observers from the shared setup
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -103,3 +103,9 @@ All Definition of Ready items hold.
    Leave the bullet's second sentence (today "Open popups are invisible to the generated axe suite: test them in behaviour tests.", or T-0251's replacement of it) as it is. Keep lines within 100 columns.
 7. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (unsandboxed; it needs the owner's approval at the permission prompt; if refused, report it as "not run: unsandboxed run not approved" and do not mark the task done). The grooming probe rendered every example and ran axe with these stubs active: no violations, no errors; Carousel examples render one dot under Embla with jsdom's zero geometry (they rendered five before), which no generated test checks.
 8. Pitfalls: `restoreMocks: true` (vitest config) does not undo `vi.stubGlobal`; always pair it with `vi.unstubAllGlobals()` in `afterEach`.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

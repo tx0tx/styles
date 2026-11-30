@@ -2,7 +2,7 @@
 id: T-0034
 title: Lead the MCP docs with the portable .mcp.json for VS Code
 kind: chore
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -78,3 +78,9 @@ D-006 is answered (A). Under B the docs would keep `.vscode/mcp.json` first and 
 5. Browser check: `make gallery`, open http://localhost:5173/#/docs/mcp, scroll to the `h3` "VS Code" inside "Connect your tool". In light and in dark: the first `.g-code` block's bar label reads `.mcp.json` and its text starts `{` then `"mcpServers"`; the second's label reads `.vscode/mcp.json`; both code texts are readable against their background. At 375 px width the page has no horizontal scroll (long lines scroll inside the `pre`).
 6. Tests: add `mcpClientSections` to the `./guide.ts` import in `guide.test.ts` and look sections up with a helper that satisfies `noUncheckedIndexedAccess`: `function clientSection(id: string): GuideSection { const found = mcpClientSections.find((section) => section.id === id); if (!found) throw new Error(\`no ${id} section\`); return found; }` (import `type GuideSection` too), then `const vscode = clientSection("vscode");`. Code blocks are read through a second helper, never by indexing or an unguarded `find` (both give `T | undefined`, which does not compile under `noUncheckedIndexedAccess`): `function clientFile(sectionId: string, filename: string): string { const found = files(clientSection(sectionId).blocks).find((block) => block.filename === filename); if (!found) throw new Error(\`no ${filename} block in the ${sectionId} section\`); return found.code; }`. Prose text is `vscode.blocks.flatMap((block) => (block.kind === "prose" ? [block.text] : [])).join("\n")`.
 7. Gates: `make typecheck`, `make test FILTER=guide`, `make test`, `make lint` (unsandboxed).
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

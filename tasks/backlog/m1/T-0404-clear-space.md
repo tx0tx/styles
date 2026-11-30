@@ -2,7 +2,7 @@
 id: T-0404
 title: Add the ClearSpace brand component
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -100,3 +100,9 @@ Exemplar: `packages/styles/src/components/aspect-ratio/*` (server-safe component
    - `DefaultSpace`: `<ClearSpace><Logo variant="wordmark" height="2rem" label="JPlimack wordmark" /></ClearSpace>` (no `space`, no caption).
 7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run. The three generated files in `touches` (`manifest.generated.json`, `components/index.generated.ts`, `styles.generated.css`) are also rewritten by the other brand-component tasks built in parallel (T-0400, T-0402, T-0403, T-0404, T-0405, T-0406); never merge them by hand: after rebasing onto main, run `make -o node_modules/.install-stamp generate` and keep its output.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/clear-space and switch the scheme with the `ThemeToggle` in the gallery header. In the `MarkClearSpace` example, light: a pale tinted stage, inside it a dashed darker-grey outline (`.jp-clear-space__zone`), a slightly darker flat zone, and the mark on a paper-coloured box 1.5rem in from the outline on every side; dark: the same structure in dark tints, with the dashed outline still clearly visible against the stage. No hatching or gradient in either scheme. In DevTools Rendering, set "Emulate CSS media feature forced-colors" to `active`: the artwork box keeps a visible solid edge.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

@@ -2,7 +2,7 @@
 id: T-0250
 title: Keep combobox-style examples labelled while their list is open
 kind: bug
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -148,3 +148,9 @@ All Definition of Ready items hold.
    `"Needs a label: give the visible <label> an id and pass it as aria-labelledby (keep htmlFor so clicking the label focuses the input), or pass aria-label. Base UI hides everything outside the control from assistive technology while the list is open, so a label linked only by htmlFor loses its name then."`
 5. Gates: `make generate`, `make typecheck`, `make test`. Lint is run by the owner (`make lint` needs an unsandboxed run).
 6. Pitfalls: never edit `*.generated.*` files by hand (`make generate` copies the new notes into the manifest); examples stay prop-less `export function`s; no `biome-ignore` unless the rule fires. No visual change, so no browser check is needed.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

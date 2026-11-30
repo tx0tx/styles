@@ -2,7 +2,7 @@
 id: T-0300
 title: Serve the MCP tools over loopback streamable HTTP
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -110,3 +110,9 @@ All Definition of Ready items hold.
 5. Create the server with `createServer({ requestTimeout: REQUEST_TIMEOUT_MS, headersTimeout: HEADERS_TIMEOUT_MS, keepAliveTimeout: KEEP_ALIVE_TIMEOUT_MS }, listener)`; `listen(options.port, LOOPBACK_HOST)`; resolve on `listening` with `url = new URL(\`http://${LOOPBACK_HOST}:${address.port}${MCP_HTTP_PATH}\`)`, where `const address = server.address();` and, because its type is `AddressInfo | string | null`, `if (address === null || typeof address === "string") { reject(new Error("server has no TCP address")); return; }` comes first; reject on `error`. `close()` calls `server.closeAllConnections()` then `server.close()` wrapped in a promise.
 6. In the test, close the server and the client in `afterAll`. Await every request; never wait on a timer.
 7. Gates: `make typecheck`, `make test FILTER=http`, then `make test`, `make lint` (unsandboxed: Trunk's cache). No new dependencies.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

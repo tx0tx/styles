@@ -2,7 +2,7 @@
 id: T-0032
 title: Publish llms.txt with the package
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -113,3 +113,9 @@ All Definition of Ready items hold.
 7. Test reads the file with Vite's raw import, `import text from "../llms.generated.txt?raw";` (typed `string` by the `vite/client` reference in `src/test-env.d.ts`; checked 2026-11-29 that vitest returns a `.txt` file's content this way). Do not use `node:fs` or `import.meta.dirname`: `packages/styles/tsconfig.json` loads no Node types (TypeScript 7 defaults `types` to `[]`), so they do not compile under `make typecheck`. Read the JSON with import attributes, like `manifest.test.tsx`: `import manifest from "../manifest.generated.json" with { type: "json" };` and `import tokens from "./tokens/tokens.generated.json" with { type: "json" };`.
 8. Lessons: GNU make 3.81 — keep `generate` one command per line, no `.ONESHELL`. `make generate-check` uses git: the new generated file must be staged or committed with the change, which needs the owner's go-ahead.
 9. Gates: `make generate`, `make typecheck`, `make test FILTER=llms`, `make test`, `make pack-check`, `make lint` (unsandboxed). `make generate-check` only with the owner's go-ahead to stage the generated files; without it, run `make generate` twice, record `shasum packages/styles/llms.generated.txt` after each run and check the two hashes are equal (the generator is deterministic), and report generate-check as not run.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an Opus review of the wave-1 merge, commit aae85e8, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

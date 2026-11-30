@@ -2,7 +2,7 @@
 id: T-0420
 title: Run browser suites against a pinned Playwright Chromium
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -147,3 +147,9 @@ Exemplar: the first browser-tool task; T-0423 to T-0427 follow its `tools/e2e` l
 6. `.github/workflows/ci.yml`: add `, test-e2e` to the `check` job's `matrix.target` list as the last entry, directly before its closing `]`; leave every other entry as it is. No other CI change: the `bin` cache already covers `bin/ms-playwright`, and `--with-deps` installs Chromium's libraries on the runner.
 7. Gates: `make typecheck` (`tools/tsconfig.json` includes `tools/e2e`), `make test` (must not run e2e), `make test-e2e` (unsandboxed), `make lint` (unsandboxed; actionlint checks the workflow). Pushing to see CI run needs the owner's go-ahead; without it, AC4 is proven by the greps only and the report says CI was not run.
 8. Pitfall: the `bin` cache key is the Makefile hash; a Renovate bump of `@playwright/test` changes only the lockfile, so a cached `bin/` holds the old Chromium and `playwright install` adds the new one beside it. That is correct, not a bug.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit aae85e8, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.

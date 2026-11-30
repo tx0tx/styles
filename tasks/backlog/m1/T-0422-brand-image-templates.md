@@ -2,7 +2,7 @@
 id: T-0422
 title: Draw social cards and app icons from a brand as SVG templates
 kind: library
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -118,3 +118,9 @@ Preflight 2026-11-29: Build notes 3 to 5 were written out as `templates.tsx` in 
 7. `index.ts`: add `export { AppIcon, type AppIconProps, ICON_PADDING, SOCIAL_CARD_HEIGHT, SOCIAL_CARD_WIDTH, SocialCard, type SocialCardProps, type TemplatePalette, THEME_TEMPLATE_PALETTE } from "./templates.tsx";` (sorted as Biome sorts).
 8. Gates: `make generate` (brand.generated.json must be unchanged: these are not brand data), `make typecheck`, `make test`, `make pack-check` (the `./brand` entry gains exports; attw must still pass), then `make lint`, which needs an unsandboxed run; if that run is refused, report lint as not run and finish with the other gates.
 9. Browser check: None in this task. No route shows the templates until T-0416 adds the Applications page previews, which carry the light and dark check; this task's geometry and line breaks are proven by the AC1, AC2 and AC4 assertions.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an Opus review of the wave-1 merge, commit 0e39c7c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2019 passed. `make test-react18`: 2019 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: 10 tools ok. `make test-e2e`: 1 passed. `make gallery-build`: pass.
+- Browser checks listed by the builder are carried to the wave-2 browser pass.
