@@ -2,7 +2,7 @@
 id: T-0320
 title: Verify an agent-written page validates and compiles with one command
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0313]
 profile: ""
 relates_to: [T-0321, T-0314]
 derived_from: "E-004 'Proven when': a page that passes styles_validate_usage and builds"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0313]
 ---
 
 ## Outcome
@@ -139,6 +140,11 @@ export function P() {
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Exemplar: `tools/mcp-smoke.ts` for the stdio MCP client and `tools/snippet-typecheck.ts` for the `tsc` half; `tools/agent-verify-check.ts` is the first fixture-table runner of its shape.
+
+Pre-flighted 2026-11-29 against main after wave 2: `builtPackagePaths(root: string = ROOT)` and `typecheckSnippets` are in `tools/snippet-typecheck.ts`; `server.ts` prints exactly the four `styles_validate_usage` formats in Relies on; `validate.ts` words the AC2 issue `` `variant="primary"` is not valid. Use one of: "solid", "soft", "outline", "ghost", "link". ``; `Pagination`'s `count` is `number`; `require-var` and the `##@ Quality` section (`backlog-plan` last before `fmt`) are in the Makefile; the CI job holding `matrix.target` is `check`. Build notes 2–4 and the five fixtures were applied to a copy of main with the built packages: each fixture gives the AC1–AC5 output (AC2 and AC3 also print a `tsc:` line, which the `contains` checks allow), `agent-verify-check.ts` prints `ok` for all five rows, `tsc -p tools/tsconfig.json` with the fixtures excluded is clean, and Biome lint reports nothing. Both scripts start the MCP server and `tsc`, which run inside the command sandbox.
+
 ## Build notes
 1. Read `tools/mcp-smoke.ts` (client over stdio), `packages/mcp/src/server.ts` (`styles_validate_usage` output strings), T-0313's `tools/snippet-typecheck.ts`, `tools/lib.ts`, `Makefile` (`require-var`, `mcp-inspect`), `.github/workflows/ci.yml`.
 2. `verifyPage(file)` collects every problem rather than stopping at the first:
@@ -176,4 +182,4 @@ All Definition of Ready items hold.
    	$(NODE) tools/agent-verify-check.ts
    ```
    In the Makefile, add ` agent-verify-check` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order); and add `, agent-verify-check` to the `check` job's `matrix.target` list in `.github/workflows/ci.yml` as the last entry, directly before its closing `]`; leave every other entry as it is.
-6. Gates: `make typecheck`, `make agent-verify-check`, `make test`, `make lint` (unsandboxed).
+6. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make agent-verify-check`, `make agent-verify PAGE=tools/agent-check/fixtures/valid.page.tsx` (prints the AC1 line), `make test`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.

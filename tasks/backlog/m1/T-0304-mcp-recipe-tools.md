@@ -10,7 +10,7 @@ groups: []
 part_of: E-004
 decomposed_from: T-0030
 implements: []
-depends_on: [T-0303]
+depends_on: [T-0303, T-0436]
 awaits: []
 lanes: []
 touches: [packages/mcp/src/server.ts, packages/mcp/src/format.ts, packages/mcp/src/tool-docs.ts, packages/mcp/src/server.test.ts, tools/mcp-smoke.ts]

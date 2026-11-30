@@ -2,7 +2,7 @@
 id: T-0303
 title: Generate page recipes into the manifest, starting with a settings page
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0311]
 profile: ""
 relates_to: [T-0304, T-0305, T-0314]
 derived_from: "the page-recipes draft this was decomposed from; ADR-0004 — the manifest drives the gallery, the MCP server and the generated tests"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0311]
 ---
 
 ## Outcome
@@ -35,7 +36,7 @@ The manifest carries tested, paste-ready page recipes, so the MCP server and the
 ## Acceptance criteria
 - AC1. Given `packages/styles/src/recipes/settings.recipe.tsx` and its entry in `recipes.meta.ts`, when `make generate` runs, then `manifest.generated.json` has `recipes: [{ slug: "settings", title: "Settings", description, components, code }]` where every `from "<specifier>"` in `code` is `@jplimack/styles`, `@jplimack/styles/charts`, `@jplimack/styles/charts/financial`, `react` or `lucide-react`, and `components` is exactly `["AlertDialog", "Button", "Card", "Container", "Field", "Fieldset", "Input", "PageHeader", "Select", "Stack", "Switch"]` (component names, not part names such as `CardTitle`, sorted).
 - AC2. Given (a) a `*.recipe.tsx` file with no entry in `recipes.meta.ts`, (b) an entry with no file, or (c) a recipe file with two `export function`s, when `bin/node-v26.13.1-*/bin/node tools/manifest.ts` (the pinned node; `node` on PATH may be another version) runs, then it exits 1 and prints respectively (a) `error: recipes/<file> has no entry in recipes.meta.ts`, (b) `error: recipes.meta.ts lists "<slug>", but recipes/<slug>.recipe.tsx does not exist`, (c) `error: <file> must export exactly one \`export function Name()\`, found 2`. Positive control: with the one valid recipe it exits 0 and its last line ends `, 1 recipes`.
-- AC3. Given the generated suite, when `make test` runs, then every manifest recipe renders with `renderToString` to a non-empty string, renders on the client with zero axe violations, and the suite fails if a `*.recipe.tsx` file is missing from `manifest.recipes` or a manifest recipe has no file.
+- AC3. Given `packages/styles/src/recipes/recipes.test.tsx`, when `make test` runs, then every manifest recipe renders with `renderToString` to a non-empty string, renders on the client with zero axe violations, and the suite fails if a `*.recipe.tsx` file is missing from `manifest.recipes` or a manifest recipe has no file.
 - AC4. Given every manifest recipe, when `validateUsage(manifest, recipe.code)` runs, then `issues` and `unparsed` are `[]` and `checked` is not empty.
 - AC5. Given `make pack-check`, then no `recipes/` file is in `packages/styles/dist`.
 
@@ -84,18 +85,64 @@ The settings recipe is its own fixture.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
 Exemplar: the first recipe; its test file copies the structure of `packages/styles/src/manifest.test.tsx` and later recipe tasks follow this task.
+
+Pre-flighted 2026-11-29 against main after wave 2 (T-0311's guard is in `readExamples`, message `${slug}.examples.tsx imports ${bare}, which ${from} does not export`). Build notes 2–8 were applied verbatim to a copy of main with the pinned Node 26.13.1: `tools/manifest.ts` prints `manifest: 148 components, 536 examples, 1 recipes`; the settings recipe's `components` is exactly the AC1 list and its `code` imports only `@jplimack/styles`; the three AC2 runs exit 1 with the AC2 messages and the clean run exits 0; `recipes.test.tsx` and `packages/mcp/src/recipes.test.ts` pass (8 tests); the whole vitest suite passes apart from two environment-only failures of the copy (symlinked `node_modules`); `tsc` for `packages/styles`, `packages/mcp`, `packages/cli`, `apps/gallery` and `tools` is clean; `tsc -p packages/styles/tsconfig.build.json --listFilesOnly` lists no recipe file; only `manifest.generated.json` changes among generated files. Biome reports formatting only (the `SETTINGS_COMPONENTS` array and the long `throw` line in `recipes.test.tsx`), which `make fmt` fixes.
 
 ## Build notes
 1. Read `tools/manifest.ts` end to end, `tools/lib.ts`, `packages/styles/src/internal/define.ts`, `packages/styles/src/index.ts` (where `Manifest` is exported), `packages/styles/src/manifest.test.tsx` (copy its glob and render pattern), `packages/mcp/src/server.test.ts` (copy its JSON imports and the `as StylesData` cast), `apps/gallery/src/docs/examples/settings-section.tsx` (the `Field` render-function wiring), `.claude/skills/new-component/references/contract.md` (example rules).
 2. Types: add `RecipeMeta` and `RecipeDoc` (Provides) to `define.ts` after `ComponentDoc`, add `recipes: RecipeDoc[];` to `Manifest`, and add `type RecipeDoc,` and `type RecipeMeta,` to the `./internal/define.ts` export list in `index.ts` (alphabetical, after `type PropDoc`). Add `RECIPES_DIR` to `tools/lib.ts`.
 3. Build exclusion, in this order: change `FORBIDDEN_IN_DIST` in `tools/pack-check.ts` to `/\.(test|examples|meta|recipe)\.(js|d\.ts)$/`; after the recipe file exists (step 6) run `make pack-check` and see AC5 fail; then add `"src/**/*.recipe.tsx"` to `packages/styles/tsconfig.build.json` `exclude` (`recipes.meta.ts` is already excluded by `src/**/*.meta.ts`) and see it pass.
-4. Generator (`tools/manifest.ts`):
-   - Rename the body of `readExamples` to `readExampleFile(file, label, pathOf)`: it reads `file`, and every `fail` message that named `${slug}.examples.tsx` uses `label` instead (so T-0311's message is unchanged for components). `readExamples(slug, pathOf)` keeps its `existsSync` check and then returns `readExampleFile(join(COMPONENTS_DIR, slug, \`${slug}.examples.tsx\`), \`${slug}.examples.tsx\`, pathOf)`.
-   - Next to `pathOf`, build `const componentOf = new Map<string, string>();` with `componentOf.set(part, meta.name)` for every `part` of `meta.parts ?? [meta.name]`.
-   - After the components loop: `const recipeMetas = ((await import(join(RECIPES_DIR, "recipes.meta.ts"))) as { default: RecipeMeta[] }).default;` and `const recipeFiles = readdirSync(RECIPES_DIR).filter((f) => f.endsWith(".recipe.tsx")).sort();` (import `readdirSync`, `RECIPES_DIR` and `type RecipeDoc, type RecipeMeta`). For each file whose slug (`file.slice(0, -".recipe.tsx".length)`) has no meta, `fail` with AC2 (a); for each meta whose `${slug}.recipe.tsx` is not in `recipeFiles`, `fail` with AC2 (b).
-   - For each meta: `const docs = readExampleFile(join(RECIPES_DIR, \`${meta.slug}.recipe.tsx\`), \`${meta.slug}.recipe.tsx\`, pathOf);` and `fail` with AC2 (c) when `docs.length !== 1`. `code` is `docs[0].code` (guard the index for `noUncheckedIndexedAccess`). `components` is computed from `code`: for each `IMPORT_PATTERN` match whose specifier starts with `PACKAGE_NAME`, split the names on `,`, trim, drop empties, map through `componentOf`, drop names with no entry, then `[...new Set(names)].sort()`.
-   - Push `{ ...meta, components, code }`, sort `recipes` by `a.slug.localeCompare(b.slug)`, write `{ package: PACKAGE_NAME, components, recipes }`, and change the log to `manifest: ${components.length} components, ${examples} examples, ${recipes.length} recipes`.
+4. Generator (`tools/manifest.ts`), exactly these edits (applied to a copy of main and run on 2026-11-29: `manifest: 148 components, 536 examples, 1 recipes`):
+   - Imports: `existsSync, readdirSync, readFileSync, writeFileSync` from `node:fs`; add `type RecipeDoc,` and `type RecipeMeta,` after `type PropDoc,` in the `define.ts` import; add `RECIPES_DIR` to the `./lib.ts` import (Biome sorts the list: `COMPONENTS_DIR, componentSlugs, fail, loadMeta, RECIPES_DIR, SRC_DIR, STYLES_DIR`).
+   - Split `readExamples`: keep its `` const file = join(COMPONENTS_DIR, slug, `${slug}.examples.tsx`); `` line and the `existsSync` check after it and make its third line `` return readExampleFile(file, `${slug}.examples.tsx`, pathOf); ``. Directly below it add `/** Splits a file into one self-contained snippet per exported function. */` and `function readExampleFile(file: string, label: string, pathOf: Map<string, string>): ExampleDoc[] {` whose body is the rest of the old `readExamples` body, starting at `const source = readFileSync(file, "utf8");`. In that body change the two messages that name the file: `` fail(`${slug}.examples.tsx imports ${bare}, which ${from} does not export`) `` becomes `` fail(`${label} imports ${bare}, which ${from} does not export`) `` and `` fail(`${slug}.examples.tsx must export at least one \`export function Name()\``) `` becomes `` fail(`${label} must export at least one \`export function Name()\``) ``. Component messages are unchanged because `label` is `${slug}.examples.tsx`.
+   - Directly after the `pathOf` loop add:
+     ```ts
+     /** The component each exported part belongs to. */
+     const componentOf = new Map<string, string>();
+     for (const meta of metas.values()) {
+       for (const part of meta.parts ?? [meta.name]) componentOf.set(part, meta.name);
+     }
+     ```
+   - Replace `const manifest: Manifest = { package: PACKAGE_NAME, components };` (keep the `components.sort` line above it) with:
+     ```ts
+     const RECIPE_SUFFIX = ".recipe.tsx";
+     const recipeMetas = (
+       (await import(join(RECIPES_DIR, "recipes.meta.ts"))) as { default: RecipeMeta[] }
+     ).default;
+     const recipeFiles = readdirSync(RECIPES_DIR)
+       .filter((file) => file.endsWith(RECIPE_SUFFIX))
+       .sort();
+     for (const file of recipeFiles) {
+       const slug = file.slice(0, -RECIPE_SUFFIX.length);
+       if (!recipeMetas.some((meta) => meta.slug === slug))
+         fail(`recipes/${file} has no entry in recipes.meta.ts`);
+     }
+     const recipes: RecipeDoc[] = [];
+     for (const meta of recipeMetas) {
+       const file = `${meta.slug}${RECIPE_SUFFIX}`;
+       if (!recipeFiles.includes(file))
+         fail(`recipes.meta.ts lists "${meta.slug}", but recipes/${file} does not exist`);
+       const docs = readExampleFile(join(RECIPES_DIR, file), file, pathOf);
+       const [doc] = docs;
+       if (docs.length !== 1 || !doc)
+         fail(`${file} must export exactly one \`export function Name()\`, found ${docs.length}`);
+       const used: string[] = [];
+       for (const match of doc.code.matchAll(IMPORT_PATTERN)) {
+         if (!(match[3] ?? "").startsWith(PACKAGE_NAME)) continue;
+         for (const name of (match[2] ?? "").split(",")) {
+           const component = componentOf.get(name.trim());
+           if (component) used.push(component);
+         }
+       }
+       recipes.push({ ...meta, components: [...new Set(used)].sort(), code: doc.code });
+     }
+     recipes.sort((a, b) => a.slug.localeCompare(b.slug));
+
+     const manifest: Manifest = { package: PACKAGE_NAME, components, recipes };
+     ```
+   - In the final `console.log`, change the template's ending `` examples` `` to `` examples, ${recipes.length} recipes` ``.
 5. `recipes.meta.ts`:
    ```ts
    import type { RecipeMeta } from "../internal/define.ts";
@@ -312,4 +359,4 @@ Exemplar: the first recipe; its test file copies the structure of `packages/styl
      });
    });
    ```
-9. Gates: `make generate`, `make typecheck`, `make test FILTER=recipes`, `make test`, `make pack-check`, and `make test-react18` (it runs `pnpm install`, which needs an unsandboxed run; if that is denied, report it as not run). `make generate-check` needs the generated files staged, which is a git change: run it only once the owner has said to stage; otherwise report it as not run. `make lint` needs an unsandboxed run; if it is denied, report lint as not run.
+9. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes`, `make test`, `make pack-check`, `make test-react18` (unsandboxed: it runs `pnpm install`), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change.

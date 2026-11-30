@@ -74,7 +74,7 @@ None: gallery-internal; uses public `Collapsible`, `CollapsibleTrigger`, `Collap
 
 ## Measurement
 - Benchmark: None: no hot path.
-- First load: `make gallery-budget` must pass; `Collapsible` joins the shell. Run `make gallery-budget` before any edit and record the printed `initial JavaScript` figure (the before). Expected growth is under 10_000 bytes: when the check fails by up to 10_000 bytes, raise `initialJs` once by the ratchet rule (T-0350) and record both figures in the commit message; when it fails by more, stop and report the figures.
+- First load: `make gallery-budget` must pass; `Collapsible` joins the shell. Run `make gallery-budget` before any edit and record the printed `initial JavaScript` figure (the before). Expected growth is under 10_000 bytes: when the check fails by up to 10_000 bytes, raise `initialJs` once by the ratchet rule (T-0437) and record both figures in the commit message; when it fails by more, stop and report the figures.
 - Eval gate: None: not applicable.
 
 ## Telemetry

@@ -10,11 +10,11 @@ groups: []
 part_of: E-005
 decomposed_from: T-0042
 implements: []
-depends_on: [T-0303, T-0350, T-0351, T-0352]
+depends_on: [T-0303, T-0351, T-0352, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/manifest-index.ts, apps/gallery/src/manifest-index.test.ts, apps/gallery/vite-plugin-manifest.ts, apps/gallery/src/env.d.ts, apps/gallery/src/app.tsx, apps/gallery/src/pages/component-route.tsx, apps/gallery/src/docs/recipe-route.tsx, tools/gallery-budget.ts]
-reuses: [T-0350]
+reuses: [T-0438]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0042-gallery-code-split.md (draft): 'first load has its own budget'"
@@ -58,7 +58,7 @@ Both in `apps/gallery/src/manifest-index.test.ts`, vitest project `docs`, run wi
 - `GALLERY_RULES.lazyChunks` names `component-route` instead of `component-page` and `recipe-route` instead of `recipes-page` (each page is now bundled into its route's chunk).
 
 ## Relies on
-- T-0350 — `GALLERY_RULES.forbiddenInInitial`, `GALLERY_RULES.lazyChunks`, the `gallery-budget` target and the ratchet rule.
+- T-0438 — `GALLERY_RULES.forbiddenInInitial`, `GALLERY_RULES.lazyChunks`, the `gallery-budget` target and the ratchet rule.
 - T-0351 — `ComponentPage`, `RecipesIndexPage` and `RecipePage` loaded with `React.lazy` from `app.tsx`, and `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in `apps/gallery/src/docs/recipe-routes.ts`; this task switches those lazy imports to `ComponentRoute` and `RecipeRoute`. `RecipeDoc` and `Manifest.recipes` come from T-0303 (below).
 - T-0303 — `RecipeDoc` (`slug`, `title`, `description`, `components`, `code`) and `Manifest.recipes: RecipeDoc[]` in `packages/styles/src/internal/define.ts`, exported from `@jplimack/styles`, which the AC1 fixture and `toManifestIndex` use.
 - T-0352 — the gzip measurement of `apps/gallery/dist/assets/component-page-*.js` (T-0352 Measurement), taken before this task makes `component-page.tsx` reachable only through `component-route.tsx`, after which no `component-page-*.js` chunk is emitted; and the non-eager examples glob in `component-page.tsx`, which this task leaves as it is.

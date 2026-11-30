@@ -2,7 +2,7 @@
 id: T-0252
 title: Run axe while each non-click popup is open
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0251]
 derived_from: "E-003 proven-when: axe suites pass including open popups"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0021, T-0023, T-0311]
 ---
 
 ## Outcome
@@ -57,6 +58,7 @@ Write the AC1 positive control first. The per-example tests (AC1 to AC5) are reg
 ## Relies on
 - T-0021 — `TooltipContent` renders its popup with `role="tooltip"` (AC1 waits for it).
 - T-0023 — `tools/test-setup.ts` provides inert `ResizeObserver` and `Element.prototype.scrollIntoView`, and removes the local stubs from `command-palette.test.tsx`; this task edits the same file after it.
+- T-0311 — ordering only: it rewrote `command-palette.examples.tsx` (lucide icons, public names only, checked by its `tools/manifest.ts` guard), which AC4 imports; this task tests that version.
 - `axeViolations(container: Element): Promise<string[]>` from `tools/axe.ts` (exists).
 
 ## Contract
@@ -76,14 +78,16 @@ None: the tests import the existing example modules (`import * as examples from 
 All Definition of Ready items hold.
 
 ## Readiness notes
-Pre-flight 2026-11-29 against the tree after wave 1: example counts are Tooltip 3, HoverCard 3,
+Pre-flight 2026-11-29 against the tree after wave 2 (6206121): example counts are Tooltip 3, HoverCard 3,
 ContextMenu 3, Toast 5, CommandPalette 4, Lightbox 3 (`Basic`, `Looping`, `Controlled`); every
 ContextMenu example's trigger text starts with "Right-click"; Lightbox `Controlled` renders
-`Open at photo {index + 1}` with `index` 2, so its accessible name is "Open at photo 3"; the first
-button of each Toast and CommandPalette example is a plain `Button` with no `aria-haspopup`, so
-T-0251's pass does not open it; `tooltip.tsx` renders `role="tooltip"` (T-0021, done);
-`command-palette.test.tsx` has no local observer stubs left (T-0023, done). The HoverCard block and
-the Tooltip control typecheck against `tsconfig.base.json`.
+`Open at photo {index + 1}` with `index` 2; the first button of each Toast and CommandPalette example
+is a plain `Button` (CommandPalette's examples now use lucide icons after T-0311, triggers unchanged);
+`command-palette.test.tsx` has no local observer stubs. The existing imports match step 2 (`toast`
+imports `type ReactNode`, `command-palette` and `lightbox` import `useState`, the other three import
+nothing from `"react"`). In a copy of the tree, steps 2–5 applied verbatim typecheck against the
+`packages/styles` tsconfig and the six files pass 75/75 (all existing tests plus the 20 new ones); the
+positive control fails with `expected false to be true` when the `<img>` gets `alt=""`.
 
 ## Build notes
 1. Read each test file listed in `touches` first and keep its existing imports, helpers and tests. Read `tools/axe.ts`.

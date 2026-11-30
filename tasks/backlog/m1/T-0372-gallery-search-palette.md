@@ -10,7 +10,7 @@ groups: []
 part_of: E-005
 decomposed_from: T-0040
 implements: []
-depends_on: [T-0350, T-0353, T-0370, T-0371]
+depends_on: [T-0353, T-0370, T-0371, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/search/search-index.ts, apps/gallery/src/search/search-index.test.ts, apps/gallery/src/search/search-palette.tsx, apps/gallery/src/search/search-palette.test.tsx, apps/gallery/src/app.tsx, apps/gallery/src/gallery.css, tools/gallery-budget.ts]
@@ -74,7 +74,7 @@ A developer reaches any component, docs page, brand page or token by pressing �
 - T-0353 — `ComponentSummary` and `ManifestIndex` from `apps/gallery/src/manifest-index.ts`, and the shell's `index` from `virtual:jp-manifest-index`.
 - T-0370 — `DOCS_PAGES`, `EXPLORE_PAGES`, `FOUNDATION_PAGES`, `BRAND_PAGES` (`readonly SitePage[]`), `categoryLabel(category: Category): string`, `componentPath(slug: string): string` from `apps/gallery/src/site-map.ts`.
 - T-0371 — route form `/foundations/tokens?q=<token name>` handled by `Page`, and the `docs` vitest alias for `@jplimack/styles/tokens.json`.
-- T-0350 — `GALLERY_RULES.lazyChunks`, `make gallery-budget` and the ratchet rule.
+- T-0438 — `GALLERY_RULES.lazyChunks`, `make gallery-budget` and the ratchet rule.
 
 ## Contract
 None: gallery-internal; uses only public library exports (`CommandPalette`, `CommandPaletteInput`, `CommandPaletteList`, `CommandPaletteEmpty`, `CommandPaletteGroup`, `CommandPaletteItem`, `useCommandPaletteShortcut`, `Button`, `Kbd`, `TokenRecord`).

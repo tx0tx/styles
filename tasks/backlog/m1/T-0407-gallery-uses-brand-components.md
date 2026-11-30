@@ -2,7 +2,7 @@
 id: T-0407
 title: Render the gallery's brand pages with the library brand components
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0400, T-0401, T-0402, T-0403, T-0404, T-0405, T-0406]
 profile: ""
 relates_to: [T-0351]
 derived_from: "tasks/backlog/m1/T-0050-brand-components.md — 'the gallery currently has ad-hoc versions in brand-pages.tsx and ui.tsx that should be replaced by them'"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0400, T-0401, T-0402, T-0403, T-0404, T-0405, T-0406]
 ---
 
 ## Outcome
@@ -59,7 +60,7 @@ All in `apps/gallery/src/pages/brand-pages.test.tsx` (new; vitest project `docs`
 ## Relies on
 - T-0400 — `ColorSwatch` with `color`, `name`, `code`, `values`, `usage`, `size="compact"`.
 - T-0401 — `Palette` with `label` and `layout="ramp"`, rendering `role="list"`.
-- T-0402 — `TypeSpecimen` with `role`, `name`, `token`, `sample`, `usage`.
+- T-0402 — `TypeSpecimen` with `kind` (`"display" | "body" | "mono"`, the brand face's `role`), `name`, `token`, `sample`, `usage`.
 - T-0403 — `DoDont` with `kind` and `example`.
 - T-0404 — `ClearSpace` with `space` and `caption`.
 - T-0405 — `AssetDownload` with `href`, `filename`, `label`, `format`, `detail`.
@@ -80,6 +81,18 @@ None: a UI library emits none.
 
 ## Readiness
 All Definition of Ready items hold.
+
+## Readiness notes
+Pre-flight 2026-11-29 against the tree after wave 2 (6206121): T-0400 to T-0406 are done and their
+props match Relies on (`TypeSpecimen` takes `kind`, not `role`; `Palette` is a `ul` with
+`aria-label={label}` that wraps each child in an `li`). brand-pages.tsx still has the `Swatch`
+helper, the brand-colour table, `g-ramp__steps`, `g-specimen`, `g-clear-space`, the "SVG for
+{scheme}" buttons and `const slug` in `BrandLogoPage`; component-page.tsx imports `DoDont` from
+`../ui.tsx`; gallery.css has every rule step 8 deletes and the `radial-gradient` in `.g-brand-hero`.
+Counts from `brand.generated.json`: 10 colours, 3 typefaces, 5 misuse rules, 4 voice principles,
+logos `primary`, `mark`, `wordmark`; Button usage 3 do + 1 don't. Dark `fg` with default hues is
+`#f3ecde`. In a copy of the tree, steps 2–7 and the step 9 test file applied verbatim typecheck under
+`apps/gallery/tsconfig.json` and `vitest run --project docs brand-pages` passes 16/16.
 
 ## Build notes
 1. Open `apps/gallery/src/pages/brand-pages.tsx` (whole file), `apps/gallery/src/ui.tsx`, `apps/gallery/src/pages/component-page.tsx` lines 1-20 and 265-285, `apps/gallery/src/gallery.css` lines 370-570, and `apps/gallery/src/docs/pages.test.tsx` (the harness to copy).
@@ -143,4 +156,4 @@ All Definition of Ready items hold.
    - `#/brand/typography`, `#/brand/voice` and `#/components/button` (Usage section): the specimens and every do/don't card render with the library styles (green/red start rule, tag chip) in both schemes.
    - `#/`: the Overview hero background is a flat tint in both schemes, no gradient.
    - Open the Theme editor and change the accent hue: the Signal swatch's hex values and the colours in a newly downloaded SVG change with it.
-12. Pitfalls: call `logoSvg` exactly as brand-pages.tsx already reaches it today (defined in or imported into the module); do not move or redeclare it. Keep imports sorted the way Biome sorts them; do not add `"use client"` in the gallery.
+12. Pitfalls: `logoSvg(logo: BrandLogo, palette: LogoPalette): string` is defined and exported in brand-pages.tsx itself, above `download`; call it there, do not move or redeclare it. Keep imports sorted the way Biome sorts them; do not add `"use client"` in the gallery.

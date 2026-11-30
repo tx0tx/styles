@@ -10,11 +10,11 @@ groups: []
 part_of: E-005
 decomposed_from: T-0042
 implements: []
-depends_on: [T-0350, T-0351]
+depends_on: [T-0351, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/lazy-export.ts, apps/gallery/src/lazy-export.test.tsx, apps/gallery/src/pages/component-page.tsx, tools/gallery-budget.ts]
-reuses: [T-0350]
+reuses: [T-0438]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0042-gallery-code-split.md (draft): 'one chunk is >500 kB today'"
@@ -58,7 +58,7 @@ All in `apps/gallery/src/lazy-export.test.tsx`, vitest project `docs`, run with 
 - `component-page.tsx` loads examples through `import.meta.glob<Record<string, unknown>>("../../../../packages/styles/src/components/*/*.examples.tsx")` (not eager).
 
 ## Relies on
-- T-0350 — `GALLERY_RULES.lazyChunks` in `tools/gallery-budget.ts` and the `gallery-budget` make target.
+- T-0438 — `GALLERY_RULES.lazyChunks` in `tools/gallery-budget.ts` and the `gallery-budget` make target.
 - T-0351 — `ComponentPage` is loaded with `React.lazy` from the gallery shell; this task's Suspense boundaries sit inside it.
 
 ## Contract

@@ -72,7 +72,7 @@ All in `apps/gallery/src/pages/brand-routes.test.tsx` (new; vitest `docs`).
 None: gallery-internal (private app).
 
 ## Measurement
-- Benchmark: None: three small page chunks; `make gallery-budget` (T-0350's target, reached through T-0351) must still pass.
+- Benchmark: None: three small page chunks; `make gallery-budget` (T-0437's target, reached through T-0351) must still pass.
 - Eval gate: None: not applicable.
 
 ## Telemetry
@@ -135,5 +135,5 @@ All Definition of Ready items hold.
    ```
    Imagery: title "Imagery", lead "Real product and real data, cropped tight.", field `brand.imagery`, id `imagery-rules`. Motion: title "Motion", lead "Short, purposeful and always optional.", field `brand.motion`, id `motion-rules`.
 6. Delete `BrandGuidelinesPage` from brand-pages.tsx; move the tests (step "Tests to write first", AC2) and delete `brand-pages.test.tsx`.
-7. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-build`, `gallery-budget` (T-0350's target, present because T-0351 depends on T-0350). Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run.
+7. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-build`, `gallery-budget` (T-0437's target, present because T-0351 depends on T-0437). Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run.
 8. Browser check: before starting the work, run `make gallery` and open http://localhost:5173/#/brand/guidelines: note that it shows the `h1` "Icons, imagery and motion" (the positive control). After the work, with `make gallery` running, click each of the eight links in the sidebar's "Brand book" group, first in light and then in dark (switch with the `ThemeToggle` in the gallery header). For each, the main column shows that page's `h1` (Iconography, Imagery and Motion show a "Rules" section listing the brand's three rules), the clicked link carries `aria-current="page"` in the Elements panel, and text stays readable on the page background in both schemes. Then open `#/brand/guidelines`: it shows "Page not found" in both schemes.

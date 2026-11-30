@@ -103,7 +103,7 @@ directory described under Fixtures.
   `packages/styles/dist/charts/financial/index.generated.js`.
 - The vitest project named `tools` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`), for every `tools/*.test.ts`
   (top level only, so T-0420's `tools/e2e/*.e2e.test.ts` stay out of `make test`). T-0006 is its
-  only owner; T-0313, T-0350 and T-0421 depend on T-0006 and rely on it without editing it.
+  only owner; T-0313, T-0437 and T-0421 depend on T-0006 and rely on it without editing it.
 
 ## Relies on
 None: no other task. Uses `typescript-api` (already a root devDependency, `npm:typescript@6.0.3`, used
@@ -139,7 +139,7 @@ All Definition of Ready items hold.
    and `vitest.config.ts`.
 2. Append one project to `projects` in `vitest.config.ts`, after the `mcp` project:
    `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }`. This task is its only
-   owner; T-0313, T-0350 and T-0421 depend on this task and reuse it. Write
+   owner; T-0313, T-0437 and T-0421 depend on this task and reuse it. Write
    `tools/entry-size.test.ts` with the three tests above; run `make test FILTER=entry-size` and see
    them fail.
 3. Write `tools/entry-size.ts`: iterative depth-first walk from `resolve(entryFile)`; for each file

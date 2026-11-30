@@ -123,7 +123,7 @@ All Definition of Ready items hold.
                playwright-report
              retention-days: 14
    ```
-3. Makefile: add ` test-visual` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order). Do not anchor on `gallery-build`: T-0350 (which lands before this task, through T-0201 → T-0374) has already renamed it to `gallery-budget`.
+3. Makefile: add ` test-visual` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order). Do not anchor on `gallery-build`: T-0437 (which lands before this task, through T-0201 → T-0374) has already renamed it to `gallery-budget`.
 4. Gates: `make lint` (actionlint and yamllint run through Trunk; unsandboxed). AC1 and AC2 need
    remote changes: pushing this branch with a PR, pushing a throwaway branch with a draft PR (CI runs
    on `pull_request`, not on branch pushes), and deleting that branch afterwards. Before the first

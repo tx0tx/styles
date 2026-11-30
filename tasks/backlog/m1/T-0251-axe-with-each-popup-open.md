@@ -2,7 +2,7 @@
 id: T-0251
 title: Run axe on every example with each click-opened popup open
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0201, T-0252]
 derived_from: "E-003 proven-when: axe suites pass including open popups"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0250, T-0311]
 ---
 
 ## Outcome
@@ -62,6 +63,7 @@ The generated suite fails when any example's menu, listbox, dialog, drawer or di
 
 ## Relies on
 - T-0250 — the Combobox `Invalid` example passes axe with its list open; without it AC5 fails on that example (probe result).
+- T-0311 — ordering only: it rewrote the `*.examples.tsx` files the generated pass renders (lucide icons, public names only, checked by its `tools/manifest.ts` guard); AC5 runs against those versions.
 - `axeViolations(container: Element): Promise<string[]>` from `tools/axe.ts` (exists).
 - `Popover`, `PopoverTrigger`, `PopoverContent` from `packages/styles/src/components/popover/popover.tsx` (exist).
 
@@ -83,15 +85,18 @@ None: a UI library emits none.
 All Definition of Ready items hold.
 
 ## Readiness notes
-Pre-flight 2026-11-29 against the tree after wave 1: `manifest.test.tsx` still has exactly the shape
-step 4 edits (first import `import { render } from "@testing-library/react";`, `exampleComponent`,
-`describe.each(component.examples)("example $name", …)`, the test "renders on the client without
-accessibility violations", and the three-line header comment); the `CLAUDE.md` Gotchas bullet (now
-the T-0023 wording) still ends with the sentence step 5 replaces; `contract.md`'s last Extra rule is
-the "Popups render outside the example container, …" bullet; the Combobox `Invalid` example carries
-`aria-labelledby="combobox-invalid-label"` (T-0250, done). `tools/popups.ts` and the full
-`popups.test.tsx` from steps 2–3 typecheck against `tsconfig.base.json`. Not run in pre-flight: the
-generated popup pass itself (AC5), which rests on the grooming probe.
+Pre-flight 2026-11-29 against the tree after wave 2 (6206121): `manifest.test.tsx` has the shape step 4
+edits (first import `import { render } from "@testing-library/react";`, `exampleComponent`,
+`describe.each(component.examples)("example $name", …)` with the test "renders on the client without
+accessibility violations", the five-line header comment), plus T-0311's icon test and `LUCIDE_SLUGS`
+block, which step 4 leaves alone. The `CLAUDE.md` Gotchas sentence step 5 replaces and `contract.md`'s
+last Extra rule ("Popups render outside the example container, …") are present; the Combobox
+`Invalid` example carries `aria-labelledby="combobox-invalid-label"` (T-0250, done). In a copy of the
+tree, steps 2–4 applied verbatim typecheck (`packages/styles` and `tools` tsconfigs); `popups.test.tsx`
+passes 4/4; the generated suite (`vitest run --project styles manifest`) passes 1478/1478, of which 98
+are new `passes axe with popup <i> of <N> open` tests, in 18.8 s for that file; and step 6 (removing
+the Combobox `aria-labelledby`) makes `Combobox > example Invalid > passes axe with popup 1 of 1 open`
+fail with a `label:` entry.
 
 ## Build notes
 1. Read `packages/styles/src/manifest.test.tsx` (whole file), `tools/axe.ts`, `packages/styles/src/components/popover/popover.tsx` and `popover.examples.tsx` (for `Popover` usage), and `tasks/lessons.md`. Run `make test` once and write down the `Duration` it prints: that is the before figure for Measurement.
@@ -208,7 +213,7 @@ generated popup pass itself (AC5), which rests on the grooming probe.
    ```
    `waitFor` keeps its default 1000 ms timeout and rejects with the last error thrown, so the message reaches AC4. Run `make test FILTER=popups` until all four pass.
 4. In `packages/styles/src/manifest.test.tsx`:
-   - change the first import to `import { cleanup, render } from "@testing-library/react";` and add `import { userEvent } from "@testing-library/user-event";` and `import { openPopup, popupTriggers } from "../../../tools/popups.ts";` in sorted position;
+   - change the first import to `import { cleanup, render } from "@testing-library/react";`, add `import { userEvent } from "@testing-library/user-event";` on the line directly after it, and add `import { openPopup, popupTriggers } from "../../../tools/popups.ts";` on the line directly after `import { axeViolations } from "../../../tools/axe.ts";`;
    - add this module-level function below `exampleComponent`:
      ```tsx
      function countPopups(Example: ComponentType): number {
@@ -232,8 +237,15 @@ generated popup pass itself (AC5), which rests on the grooming probe.
        });
      }
      ```
-   - change the header comment's first sentence to "Generated suites: every example of every component must render on the client, render on the server, pass axe, and pass axe with each popup open."
-   Any other block in the file (for example a playground block added by T-0360) stays as it is.
+   - replace the header comment (the first five lines of the file) with:
+     ```tsx
+     /**
+      * Generated suites: every example of every component must render on the
+      * client, render on the server, pass axe, and pass axe with each popup open.
+      * Adding a component folder adds its examples here automatically.
+      */
+     ```
+   Every other block in the file stays as it is (today that is the `"imports no internal icon from the package"` test and the `LUCIDE_SLUGS` block added by T-0311).
 5. Update the docs that state the old gap:
    - In `CLAUDE.md` (Gotchas), in the bullet that starts "jsdom lacks", replace only the sentence "Open popups are invisible to the generated axe suite: test them in behaviour tests." with "The generated suite opens every element with `aria-haspopup` or a closed `button[aria-expanded]` and runs axe on the whole document; popups that open on hover, focus or right-click still need a behaviour test." Leave the bullet's other sentences as they are.
    - In `.claude/skills/new-component/references/contract.md` (Extra rules) replace the last bullet ("Popups render outside the example container, …") with: "The generated suite opens every `aria-haspopup` element and closed `button[aria-expanded]` and runs axe on the whole document. For a popup that opens on hover, focus or right-click, write a behaviour test that opens it and asserts `axeViolations(document.body)` is empty, and test its roles and labels as before." `.claude/skills/` is write-protected by the command sandbox, so this edit needs the owner's approval prompt; if it is refused, leave the file unchanged and put the exact replacement text in the report.

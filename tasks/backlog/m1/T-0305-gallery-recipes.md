@@ -29,7 +29,7 @@ A developer can browse every page recipe in the gallery, see it rendered at the 
 ## Out of scope
 - The recipes themselves — T-0303, T-0306 to T-0309.
 - Moving `DOCS_PAGES` into a site map — T-0370 (it must carry the "Page recipes" entry this task adds); search, landing page and collapsible navigation — T-0372, T-0374, T-0373.
-- A gallery size budget — T-0350.
+- A gallery size budget — T-0437.
 - Lazy loading the recipe pages and moving `findRecipe` into `apps/gallery/src/docs/recipe-routes.ts` — T-0351. Here the recipe modules load eagerly, like component examples.
 - Marking "Page recipes" current on `/docs/recipes/<slug>` sub-routes — not planned: the sidebar keeps its exact-path `NavLink` match.
 

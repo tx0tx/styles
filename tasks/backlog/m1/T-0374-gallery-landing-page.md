@@ -10,7 +10,7 @@ groups: []
 part_of: E-005
 decomposed_from: T-0040
 implements: []
-depends_on: [T-0350, T-0351, T-0353, T-0370, T-0410]
+depends_on: [T-0351, T-0353, T-0370, T-0410, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/pages/home-page.tsx, apps/gallery/src/pages/home-page.test.tsx, apps/gallery/src/app.tsx, apps/gallery/src/site-map.ts, apps/gallery/src/gallery.css, tools/gallery-budget.ts]
@@ -68,7 +68,7 @@ All unit tests in `apps/gallery/src/pages/home-page.test.tsx`, vitest project `d
 - CSS classes in `gallery.css`: `g-home__meta`, `g-home__steps`, `g-home__index`, `g-home__category`, `g-home__count`, `g-home__links`.
 
 ## Relies on
-- T-0350 — `GALLERY_RULES.lazyChunks` and `make gallery-budget`.
+- T-0438 — `GALLERY_RULES.lazyChunks` and `make gallery-budget`.
 - T-0351 — the lazy-page pattern in `app.tsx` (`lazy(() => import(…).then((module) => ({ default: module.X })))` with `PageLoading`).
 - T-0353 — `ManifestIndex` from `apps/gallery/src/manifest-index.ts` and `virtual:jp-manifest-index` in `app.tsx`.
 - T-0410 — `BRAND_ROUTES` in `apps/gallery/src/pages/brand-routes.ts` (`BRAND_PAGES` joined with loaders keyed by `SitePage.label`) and `Page`'s lookup of brand pages by `BRAND_PAGES` path, so changing the Overview's path moves its route with no other routing change.

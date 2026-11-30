@@ -10,11 +10,11 @@ groups: []
 part_of: E-005
 decomposed_from: T-0041
 implements: []
-depends_on: [T-0350]
+depends_on: [T-0437]
 awaits: []
 lanes: []
 touches: [packages/styles/src/internal/define.ts, tools/playground-source.ts, tools/playground-source.test.ts, tools/manifest.ts, tools/pack-check.ts, packages/styles/tsconfig.build.json, packages/styles/src/manifest.test.tsx, packages/styles/src/components/dialog/dialog.playground.tsx, packages/styles/src/components/dialog/dialog.meta.ts, packages/styles/manifest.generated.json, .claude/skills/new-component/references/contract.md]
-reuses: [T-0350]
+reuses: [T-0437]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0041-composed-playground.md (draft): 'decide the mechanism … and specify it'"
@@ -67,7 +67,7 @@ A separate file was chosen over pointing at an existing example because examples
 - JSX indented other than by Biome's four spaces: Biome formats every file on `make fmt`, so only the four-space form is accepted (AC2's shape error).
 
 ## Tests to write first
-- AC1 — `extracts the JSX returned by Playground` — `tools/playground-source.test.ts`, vitest project `tools` (owned by T-0006, reached through T-0350) — `expect(extractPlaygroundJsx("dialog", "Dialog", source)).toBe("<Dialog {...props}>\n  <DialogTrigger>Open</DialogTrigger>\n</Dialog>")`; fails because `./playground-source.ts` does not exist.
+- AC1 — `extracts the JSX returned by Playground` — `tools/playground-source.test.ts`, vitest project `tools` (owned by T-0006, reached through T-0437) — `expect(extractPlaygroundJsx("dialog", "Dialog", source)).toBe("<Dialog {...props}>\n  <DialogTrigger>Open</DialogTrigger>\n</Dialog>")`; fails because `./playground-source.ts` does not exist.
 - AC2 — `rejects a file without the Playground signature`, `rejects statements before the return`, `rejects a parameter typed for another part` — same file — each `expect(() => extractPlaygroundJsx("dialog", "Dialog", source)).toThrow("dialog.playground.tsx must export `export function Playground(props: DialogProps)` whose body is one `return ( … );`")`; fails for the same reason.
 - AC3 — `rejects JSX without a props spread`, `rejects JSX with two props spreads` — same file — `toThrow("dialog.playground.tsx must spread {...props} exactly once, on the Dialog element")`.
 - AC4 — after `make generate`, the two `jq` commands in AC4 print `<Dialog {...props}>` and `false`; before this task the first prints `null`. Recorded in the report.
@@ -85,7 +85,7 @@ A separate file was chosen over pointing at an existing example because examples
 - The file convention, documented in `.claude/skills/new-component/references/contract.md`'s folder contract.
 
 ## Relies on
-- T-0350 — the vitest project `tools` (`environment: "node"`, `include: ["tools/*.test.ts"]`) in `vitest.config.ts`, owned by T-0006 and reached through T-0350 (which depends on T-0006); this task does not edit `vitest.config.ts`.
+- T-0437 — the vitest project `tools` (`environment: "node"`, `include: ["tools/*.test.ts"]`) in `vitest.config.ts`, owned by T-0006 and reached through T-0437 (which depends on T-0006); this task does not edit `vitest.config.ts`.
 
 ## Contract
 Additive, not breaking: a new optional field `playgroundJsx?: string` on the exported type `ComponentDoc` and in the published `manifest.json`. No export, prop, token, class or CSS variable is renamed or removed. Commit as `feat:`.

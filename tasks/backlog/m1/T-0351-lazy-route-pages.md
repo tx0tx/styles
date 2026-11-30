@@ -10,11 +10,11 @@ groups: []
 part_of: E-005
 decomposed_from: T-0042
 implements: []
-depends_on: [T-0305, T-0350]
+depends_on: [T-0305, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/app.tsx, apps/gallery/src/main.tsx, apps/gallery/src/favicon.ts, apps/gallery/src/logo-svg.ts, apps/gallery/src/pages/brand-pages.tsx, apps/gallery/src/docs/recipe-routes.ts, apps/gallery/src/docs/recipes-page.tsx, apps/gallery/src/docs/recipes-page.test.tsx, tools/gallery-budget.ts]
-reuses: [T-0350]
+reuses: [T-0438]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0042-gallery-code-split.md (draft): 'split component pages, docs, brand book and the theme picker with React.lazy'"
@@ -34,7 +34,7 @@ Opening the gallery downloads only the shell and the page being viewed, not ever
 
 ## Acceptance criteria
 - AC1. Given `GALLERY_RULES.lazyChunks` extended with `getting-started-page`, `project-page`, `theming-page`, `examples-page`, `mcp-page`, `recipes-page`, `brand-pages`, `tokens-page`, `component-page`, `theme-picker-page`, `theme-editor` and `favicon`, when `make gallery-budget` runs, then it exits 0 (each chunk is emitted and none is in `index.html`'s initial assets). Positive control: before the imports are made dynamic, the same command exits 2 (the script exits 1; make prints `Error 1` and exits 2) with `error: lazy chunk component-page was not emitted` (and one such line for each of the twelve names).
-- AC2. Given the built gallery, when `make gallery-budget` runs after this change, then the `initial JavaScript` figure it prints is lower than the figure recorded in Build notes 1, and `GALLERY_RULES.initialJs` equals the ratchet of the new figure (T-0350 Build notes 7).
+- AC2. Given the built gallery, when `make gallery-budget` runs after this change, then the `initial JavaScript` figure it prints is lower than the figure recorded in Build notes 1, and `GALLERY_RULES.initialJs` equals the ratchet of the new figure (T-0437 Build notes 7).
 - AC3. Given the dev gallery (`make gallery`, http://localhost:5173), when each of these routes is opened in light and in dark — `#/docs/getting-started`, `#/docs/project`, `#/docs/theming`, `#/docs/examples`, `#/docs/mcp`, `#/docs/recipes`, `#/docs/recipes/settings`, `#/theme-picker`, `#/`, `#/brand/logo`, `#/brand/colour`, `#/brand/typography`, `#/brand/voice`, `#/brand/guidelines`, `#/foundations/tokens`, and the first component under each sidebar category heading — then the `h1` inside `#main` shows the page's title, the page body matches the screenshot of `#main` that Build notes 1 saved for the same route and scheme before any edit (`$TMPDIR/t0351-before/<name>-<scheme>.png`), the console has no errors, and the colours follow the scheme (light: warm paper background, dark ink text; dark: dark background, light text). With DevTools network throttling "Slow 4G" and the cache disabled, `#main` shows `Loading…` until the page chunk arrives.
 - AC4. Given the built gallery served by Vite's preview server (`make gallery-build`, then the Build notes 10 preview command, http://localhost:4173) and the request URL pattern `*component-page-*.js` blocked in DevTools (Network request blocking), when `#/components/button` is opened, then `#main` shows the existing `ErrorBoundary` notice, `role="alert"`, text starting `This preview failed to render:`, and clicking a sidebar docs link still navigates to that page. Positive control: unblocking and reloading renders the Button page.
 
@@ -43,7 +43,7 @@ None: the only inputs are routes, all listed in AC3; unknown routes keep the exi
 
 ## Tests to write first
 - AC1 — extend `GALLERY_RULES.lazyChunks` in `tools/gallery-budget.ts` first, then run `make gallery-budget` — fails with `error: lazy chunk <name> was not emitted` for each of the twelve names until the imports are dynamic; afterwards exits 0.
-- AC2 — `make gallery-budget` after AC1 passes — compare the printed `initial JavaScript: <n>` with the Build notes 1 figure (`n` must be lower); set `initialJs` to the ratchet of `n`, run again (exit 0). Fails before because Build notes 1's figure is the starting point and the budget still holds T-0350's value. The report quotes both figures.
+- AC2 — `make gallery-budget` after AC1 passes — compare the printed `initial JavaScript: <n>` with the Build notes 1 figure (`n` must be lower); set `initialJs` to the ratchet of `n`, run again (exit 0). Fails before because Build notes 1's figure is the starting point and the budget still holds T-0438's value. The report quotes both figures.
 - AC3 — browser check in the dev gallery at the routes listed, comparing each against its Build notes 1 screenshot; the report lists each route with "light ok / dark ok" and names any route whose page body differs from its before screenshot. The existing `apps/gallery/src/docs/pages.test.tsx` and `apps/gallery/src/docs/recipes-page.test.tsx` (vitest project `docs`) must still pass, the latter with only its `findRecipe` import path changed, proving the page modules export the same components (regression guard; passes before and after).
 - AC4 — browser check with request blocking against the preview server (http://localhost:4173, the built `apps/gallery/dist`, where the chunk is `assets/component-page-<hash>.js`; the dev server serves `/src/pages/component-page.tsx`, which the pattern does not match); the report records the alert text seen and the positive control.
 
@@ -56,7 +56,7 @@ None: the only inputs are routes, all listed in AC3; unknown routes keep the exi
 
 ## Relies on
 - T-0305 — `RecipesIndexPage({ recipes }: { recipes: RecipeDoc[] })`, `RecipePage({ recipe, previewWidth }: { recipe: RecipeDoc; previewWidth: string })` and `findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined` in `apps/gallery/src/docs/recipes-page.tsx`, rendered from `Page` in `app.tsx` for `/docs/recipes` and `/docs/recipes/<slug>`; this task makes the two pages lazy and moves `findRecipe` out so routing does not pull the page module into the first load.
-- T-0350 — `tools/gallery-budget.ts` `GALLERY_RULES.lazyChunks` (a `string[]` of chunk-name prefixes), the `gallery-budget` make target, and the ratchet rule (T-0350 Build notes 7).
+- T-0438 — `tools/gallery-budget.ts` `GALLERY_RULES.lazyChunks` (a `string[]` of chunk-name prefixes), the `gallery-budget` make target, and the ratchet rule (T-0437 Build notes 7).
 
 ## Contract
 None: gallery-internal; nothing published changes.
