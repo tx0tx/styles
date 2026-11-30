@@ -13,6 +13,7 @@ export default defineComponent({
     "While `loading` the table has aria-busy and a status region announces `labels.loading`. Skeleton rows are hidden from assistive technology.",
     "With `virtualize`, the table sets aria-rowcount to the full row count and each rendered row sets aria-rowindex, so screen readers report the true position even though most rows are not in the DOM.",
     "The scroll wrapper is keyboard focusable and named by `labels.scrollRegion`. Translate every built-in string through `labels`.",
+    "Paging controls are a Pagination landmark named by `labels.pagination`; page buttons are named by `labels.pageButton` and the current page carries aria-current.",
   ],
   cssVars: {
     "--jp-table-radius": "Corner radius of the table wrapper. Defaults to --jp-radius-md.",
@@ -32,5 +33,5 @@ export default defineComponent({
       "Don't use DataTable for a handful of static rows; use Table.",
     ],
   },
-  related: ["Table", "SearchInput", "Checkbox", "Select", "EmptyState", "Skeleton"],
+  related: ["Table", "SearchInput", "Checkbox", "Select", "EmptyState", "Skeleton", "Pagination"],
 });

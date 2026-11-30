@@ -191,23 +191,55 @@ describe("DataTable paging", () => {
     );
     expect(names()).toEqual(["Priya Raman", "Tomas Lindqvist", "Amara Okafor"]);
     expect(screen.getByText("Page 1 of 3")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+  });
+
+  it("shows numbered page buttons in one Pagination landmark", () => {
+    const { container } = render(
+      <DataTable columns={columns} data={members} getRowId={getRowId} defaultPagination={paged} />,
+    );
+    const landmarks = within(container).getAllByRole("navigation");
+    expect(landmarks).toHaveLength(1);
+    expect(landmarks[0]).toHaveAccessibleName("Pagination");
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "Page 2" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Page 3" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+  });
+
+  it("jumps to a page when its number is clicked", async () => {
+    const onPaginationChange = vi.fn();
+    render(
+      <DataTable
+        columns={columns}
+        data={members}
+        getRowId={getRowId}
+        defaultPagination={paged}
+        onPaginationChange={onPaginationChange}
+      />,
+    );
+    await userEvent.click(screen.getByRole("button", { name: "Page 3" }));
+    expect(names()).toEqual(["Sofia Reyes"]);
+    expect(screen.getByText("Page 3 of 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
+    expect(onPaginationChange).toHaveBeenLastCalledWith({ pageIndex: 2, pageSize: 3 });
   });
 
   it("moves forward and back with the pager buttons", async () => {
     render(
       <DataTable columns={columns} data={members} getRowId={getRowId} defaultPagination={paged} />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(names()).toEqual(["Jordan Ellis", "Mei Tanaka", "Lucas Moreau"]);
     expect(screen.getByText("Page 2 of 3")).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(names()).toEqual(["Sofia Reyes"]);
-    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
 
-    await userEvent.click(screen.getByRole("button", { name: "Previous" }));
+    await userEvent.click(screen.getByRole("button", { name: "Previous page" }));
     expect(screen.getByText("Page 2 of 3")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Page 2" })).toHaveAttribute("aria-current", "page");
   });
 
   it("changes the number of rows per page with the page size select", async () => {
@@ -239,15 +271,22 @@ describe("DataTable paging", () => {
         searchable
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
     await userEvent.type(screen.getByRole("searchbox"), "platform");
     expect(screen.getByText("Page 1 of 1")).toBeInTheDocument();
     expect(names()).toHaveLength(3);
+    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled();
   });
 
   it("shows every row and no pager when paging is off", () => {
-    render(<DataTable columns={columns} data={members} getRowId={getRowId} paginated={false} />);
+    const { container } = render(
+      <DataTable columns={columns} data={members} getRowId={getRowId} paginated={false} />,
+    );
     expect(names()).toHaveLength(members.length);
+    expect(within(container).queryAllByRole("navigation")).toHaveLength(0);
+    expect(screen.queryByRole("button", { name: "Page 1" })).toBeNull();
     expect(screen.queryByRole("navigation", { name: "Pagination" })).toBeNull();
   });
 });
@@ -295,7 +334,7 @@ describe("DataTable selection", () => {
     expect(onSelectionChange).toHaveBeenLastCalledWith(["m1", "m2", "m3"]);
     expect(all).toBeChecked();
 
-    await userEvent.click(screen.getByRole("button", { name: "Next" }));
+    await userEvent.click(screen.getByRole("button", { name: "Next page" }));
     expect(all).not.toBeChecked();
   });
 
@@ -390,16 +429,23 @@ describe("DataTable empty and loading states", () => {
         data={members}
         getRowId={getRowId}
         selectable
+        defaultPagination={{ pageIndex: 0, pageSize: 3 }}
         labels={{
           selectAll: "Alle auswählen",
+          pagination: "Seiten",
+          previousPage: "Zurück",
           nextPage: "Weiter",
+          pageButton: (page) => `Seite ${page}`,
           pageStatus: (page, count) => `Seite ${page} von ${count}`,
         }}
       />,
     );
     expect(screen.getByRole("checkbox", { name: "Alle auswählen" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Weiter" })).toBeInTheDocument();
-    expect(screen.getByText("Seite 1 von 1")).toBeInTheDocument();
+    expect(screen.getByRole("navigation", { name: "Seiten" })).toBeInTheDocument();
+    for (const name of ["Zurück", "Weiter", "Seite 1", "Seite 2", "Seite 3"]) {
+      expect(screen.getByRole("button", { name })).toBeInTheDocument();
+    }
+    expect(screen.getByText("Seite 1 von 3")).toBeInTheDocument();
   });
 });
 

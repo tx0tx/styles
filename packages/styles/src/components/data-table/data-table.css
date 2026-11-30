@@ -90,8 +90,7 @@
   font-size: var(--jp-text-sm);
 }
 
-.jp-data-table__page-size,
-.jp-data-table__page-buttons {
+.jp-data-table__page-size {
   display: flex;
   align-items: center;
   gap: var(--jp-space-2);

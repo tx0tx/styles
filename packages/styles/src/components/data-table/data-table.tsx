@@ -36,17 +36,11 @@ import {
   version,
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.ts";
-import {
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ChevronsUpDownIcon,
-  ChevronUpIcon,
-} from "../../internal/icons.tsx";
+import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from "../../internal/icons.tsx";
 import { useDefaults } from "../../theme/styles-provider.tsx";
-import { Button } from "../button/button.tsx";
 import { Checkbox } from "../checkbox/checkbox.tsx";
 import { EmptyState } from "../empty-state/empty-state.tsx";
+import { Pagination } from "../pagination/pagination.tsx";
 import { SearchInput } from "../search-input/search-input.tsx";
 import { Select } from "../select/select.tsx";
 import { Skeleton } from "../skeleton/skeleton.tsx";
@@ -158,11 +152,13 @@ export interface DataTableLabels<TRow extends RowData = RowData> {
   selectRow: (row: TRow, index: number) => string;
   /** Accessible name of the paging controls. */
   pagination: string;
-  /** Text of the previous-page button. */
+  /** Accessible name of the previous-page button. */
   previousPage: string;
-  /** Text of the next-page button. */
+  /** Accessible name of the next-page button. */
   nextPage: string;
-  /** Text between the paging buttons, given the one-based page and the page count. */
+  /** Accessible name of a page-number button, given the one-based page. */
+  pageButton: (page: number) => string;
+  /** Status text beside the paging control, given the one-based page and the page count. */
   pageStatus: (page: number, pageCount: number) => string;
   /** Label of the page size select. */
   pageSize: string;
@@ -185,8 +181,9 @@ const DEFAULT_LABELS: DataTableLabels = {
   selectAll: "Select all rows on this page",
   selectRow: (_row, index) => `Select row ${index + 1}`,
   pagination: "Pagination",
-  previousPage: "Previous",
-  nextPage: "Next",
+  previousPage: "Previous page",
+  nextPage: "Next page",
+  pageButton: (page) => `Page ${page}`,
   pageStatus: (page, pageCount) => `Page ${page} of ${pageCount}`,
   pageSize: "Rows per page",
   loading: "Loading",
@@ -643,7 +640,7 @@ function DataTableRender<TRow extends RowData>(
       </Table>
       <VisuallyHidden role="status">{loading ? labels.loading : ""}</VisuallyHidden>
       {paging ? (
-        <nav className="jp-data-table__pager" aria-label={labels.pagination}>
+        <div className="jp-data-table__pager">
           <div className="jp-data-table__page-size">
             <span id={pageSizeLabelId} className="jp-data-table__page-size-label">
               {labels.pageSize}
@@ -662,29 +659,17 @@ function DataTableRender<TRow extends RowData>(
           <span className="jp-data-table__page-status" aria-live="polite">
             {labels.pageStatus(pagination.pageIndex + 1, pageCount)}
           </span>
-          <div className="jp-data-table__page-buttons">
-            <Button
-              variant="outline"
-              tone="neutral"
-              size="sm"
-              startIcon={<ChevronLeftIcon />}
-              disabled={!table.getCanPreviousPage()}
-              onClick={() => table.previousPage()}
-            >
-              {labels.previousPage}
-            </Button>
-            <Button
-              variant="outline"
-              tone="neutral"
-              size="sm"
-              endIcon={<ChevronRightIcon />}
-              disabled={!table.getCanNextPage()}
-              onClick={() => table.nextPage()}
-            >
-              {labels.nextPage}
-            </Button>
-          </div>
-        </nav>
+          <Pagination
+            size="sm"
+            count={pageCount}
+            page={pagination.pageIndex + 1}
+            onPageChange={(page) => table.setPageIndex(page - 1)}
+            aria-label={labels.pagination}
+            previousLabel={labels.previousPage}
+            nextLabel={labels.nextPage}
+            pageLabel={labels.pageButton}
+          />
+        </div>
       ) : null}
     </div>
   );
