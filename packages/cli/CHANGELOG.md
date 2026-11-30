@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.2](https://github.com/jplimack/styles/compare/styles-cli-v0.3.1...styles-cli-v0.3.2) (2026-11-30)
+
+
+* **styles-cli:** Synchronize styles versions
+
 ## [0.3.1](https://github.com/jplimack/styles/compare/styles-cli-v0.3.0...styles-cli-v0.3.1) (2026-11-30)
 
 
