@@ -9,10 +9,23 @@ import { ROOT } from "./lib.ts";
 
 /** Budgets in gzip bytes, set by the ratchet rule from the measured first load (D-025). */
 const GALLERY_RULES: GalleryRules = {
-  initialJs: 920_000,
+  initialJs: 350_000,
   initialCss: 60_000,
-  lazyChunks: [],
-  forbiddenInInitial: [],
+  lazyChunks: [
+    "getting-started-page",
+    "project-page",
+    "theming-page",
+    "examples-page",
+    "mcp-page",
+    "recipes-page",
+    "brand-pages",
+    "tokens-page",
+    "component-page",
+    "theme-picker-page",
+    "theme-editor",
+    "favicon",
+  ],
+  forbiddenInInitial: ["renderToStaticMarkup", "Whole pages built only from library components"],
 };
 
 const DIST = join(ROOT, "apps/gallery/dist");

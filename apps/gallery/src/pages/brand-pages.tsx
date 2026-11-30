@@ -14,7 +14,7 @@ import {
   Palette,
   TypeSpecimen,
 } from "@jplimack/styles";
-import type { Brand, BrandLogo, LogoPalette } from "@jplimack/styles/brand";
+import type { Brand, LogoPalette } from "@jplimack/styles/brand";
 import {
   CONTRAST_PAIRS,
   HUES,
@@ -32,7 +32,7 @@ import {
 } from "@styles-src/theme/resolve.ts";
 import { CHART_COLORS } from "@styles-src/tokens/definitions.ts";
 import { createElement, useState } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { logoSvg } from "../logo-svg.ts";
 import { useThemeEditor } from "../theme-state.tsx";
 import { PageHeader } from "../ui.tsx";
 
@@ -56,10 +56,6 @@ function exportPalette(scheme: Scheme, hues: HueOverrides): LogoPalette {
     onAccent: oklchToHex(resolveSemantic("accent-fg", scheme, hues)),
     ink: oklchToHex(resolveSemantic("fg", scheme, hues)),
   };
-}
-
-export function logoSvg(logo: BrandLogo, palette: LogoPalette): string {
-  return renderToStaticMarkup(createElement(logo.Artwork, { palette }));
 }
 
 function download(filename: string, blob: Blob): void {

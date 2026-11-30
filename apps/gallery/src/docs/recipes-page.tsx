@@ -3,8 +3,6 @@ import type { ComponentType } from "react";
 import { href } from "../router.ts";
 import { CodeBlock, ErrorBoundary, PageHeader } from "../ui.tsx";
 
-const RECIPE_ROUTE = /^\/docs\/recipes\/([a-z0-9-]+)$/;
-
 const recipeModules = import.meta.glob<Record<string, ComponentType>>(
   "../../../../packages/styles/src/recipes/*.recipe.tsx",
   { eager: true },
@@ -15,11 +13,6 @@ function recipeComponent(slug: string): ComponentType | undefined {
     path.endsWith(`/${slug}.recipe.tsx`),
   );
   return entry ? Object.values(entry[1])[0] : undefined;
-}
-
-export function findRecipe(recipes: RecipeDoc[], route: string): RecipeDoc | undefined {
-  const slug = RECIPE_ROUTE.exec(route)?.[1];
-  return recipes.find((recipe) => recipe.slug === slug);
 }
 
 export function RecipesIndexPage({ recipes }: { recipes: RecipeDoc[] }) {

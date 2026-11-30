@@ -5,7 +5,8 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../../packages/styles/manifest.generated.json" with { type: "json" };
 import { axeViolations } from "../../../../tools/axe.ts";
-import { findRecipe, RecipePage, RecipesIndexPage } from "./recipes-page.tsx";
+import { findRecipe } from "./recipe-routes.ts";
+import { RecipePage, RecipesIndexPage } from "./recipes-page.tsx";
 
 const { recipes } = manifest as Manifest;
 const found = recipes.find((r) => r.slug === "settings");

@@ -33,6 +33,10 @@ export default defineConfig({
             },
             { find: "@mcp-src", replacement: join(import.meta.dirname, "packages/mcp/src") },
             { find: "@styles-src", replacement: join(import.meta.dirname, "packages/styles/src") },
+            {
+              find: /^virtual:jp-manifest$/,
+              replacement: join(import.meta.dirname, "packages/styles/manifest.generated.json"),
+            },
           ],
         },
         test: {

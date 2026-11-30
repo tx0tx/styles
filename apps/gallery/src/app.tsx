@@ -9,29 +9,68 @@ import {
   ThemeToggle,
 } from "@jplimack/styles";
 import { jplimack } from "@jplimack/styles/brand";
-import { useEffect, useRef, useState } from "react";
-import { ExamplesPage } from "./docs/examples-page.tsx";
-import { GettingStartedPage } from "./docs/getting-started-page.tsx";
-import { McpPage } from "./docs/mcp-page.tsx";
-import { ProjectPage } from "./docs/project-page.tsx";
-import { findRecipe, RecipePage, RecipesIndexPage } from "./docs/recipes-page.tsx";
-import { ThemingPage } from "./docs/theming-page.tsx";
-import {
-  BrandColourPage,
-  BrandGuidelinesPage,
-  BrandLogoPage,
-  BrandOverview,
-  BrandTypographyPage,
-  BrandVoicePage,
-} from "./pages/brand-pages.tsx";
-import { ComponentPage } from "./pages/component-page.tsx";
-import { TokensPage } from "./pages/tokens-page.tsx";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { findRecipe } from "./docs/recipe-routes.ts";
 import { href, useRoute } from "./router.ts";
-import { ThemeEditor } from "./theme-editor.tsx";
 import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
-import { ThemePickerPage } from "./theme-picker/theme-picker-page.tsx";
 import { useApplyPickerTheme } from "./theme-picker/use-applied-theme.ts";
 import { ErrorBoundary } from "./ui.tsx";
+
+const ExamplesPage = lazy(() =>
+  import("./docs/examples-page.tsx").then((module) => ({ default: module.ExamplesPage })),
+);
+const GettingStartedPage = lazy(() =>
+  import("./docs/getting-started-page.tsx").then((module) => ({
+    default: module.GettingStartedPage,
+  })),
+);
+const McpPage = lazy(() =>
+  import("./docs/mcp-page.tsx").then((module) => ({ default: module.McpPage })),
+);
+const ProjectPage = lazy(() =>
+  import("./docs/project-page.tsx").then((module) => ({ default: module.ProjectPage })),
+);
+const RecipePage = lazy(() =>
+  import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipePage })),
+);
+const RecipesIndexPage = lazy(() =>
+  import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipesIndexPage })),
+);
+const ThemingPage = lazy(() =>
+  import("./docs/theming-page.tsx").then((module) => ({ default: module.ThemingPage })),
+);
+const BrandColourPage = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandColourPage })),
+);
+const BrandGuidelinesPage = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandGuidelinesPage })),
+);
+const BrandLogoPage = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandLogoPage })),
+);
+const BrandOverview = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandOverview })),
+);
+const BrandTypographyPage = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandTypographyPage })),
+);
+const BrandVoicePage = lazy(() =>
+  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandVoicePage })),
+);
+const ComponentPage = lazy(() =>
+  import("./pages/component-page.tsx").then((module) => ({ default: module.ComponentPage })),
+);
+const TokensPage = lazy(() =>
+  import("./pages/tokens-page.tsx").then((module) => ({ default: module.TokensPage })),
+);
+const ThemeEditor = lazy(() =>
+  import("./theme-editor.tsx").then((module) => ({ default: module.ThemeEditor })),
+);
+const ThemePickerPage = lazy(() =>
+  import("./theme-picker/theme-picker-page.tsx").then((module) => ({
+    default: module.ThemePickerPage,
+  })),
+);
 
 const brand = jplimack;
 
@@ -58,6 +97,14 @@ const PREVIEW_WIDTHS = [
   { value: "48rem", label: "Tablet · 768" },
   { value: "23.4375rem", label: "Phone · 375" },
 ];
+
+function PageLoading() {
+  return (
+    <p className="g-meta" role="status">
+      Loading…
+    </p>
+  );
+}
 
 function categoryLabel(category: string): string {
   const words = category.replace("-", " ");
@@ -237,11 +284,17 @@ export function App() {
         </header>
         <main id="main" className="g-content" tabIndex={-1}>
           <ErrorBoundary key={path}>
-            <Page route={route} previewWidth={previewWidth} />
+            <Suspense fallback={<PageLoading />}>
+              <Page route={route} previewWidth={previewWidth} />
+            </Suspense>
           </ErrorBoundary>
         </main>
       </div>
-      {editorOpen ? <ThemeEditor /> : null}
+      {editorOpen ? (
+        <Suspense fallback={null}>
+          <ThemeEditor />
+        </Suspense>
+      ) : null}
     </div>
   );
 }
