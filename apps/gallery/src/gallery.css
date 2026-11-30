@@ -1072,3 +1072,50 @@
     line-height: var(--jp-leading-xl);
   }
 }
+
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
+  html {
+    print-color-adjust: exact;
+  }
+  .g-sidebar,
+  .g-topbar,
+  .g-editor,
+  .g-skip,
+  .g-print-hide {
+    display: none;
+  }
+  .g-shell,
+  .g-shell[data-editor-open] {
+    display: block;
+  }
+  .g-content {
+    max-width: none;
+    padding: 0;
+  }
+  .g-print-page + .g-print-page {
+    break-before: page;
+  }
+  .jp-brand-section__heading,
+  .g-page-header {
+    break-after: avoid;
+  }
+  .jp-color-swatch,
+  .jp-type-specimen,
+  .jp-do-dont,
+  .jp-clear-space,
+  .jp-asset-download,
+  .g-logo-tile,
+  .g-table tr,
+  figure {
+    break-inside: avoid;
+  }
+}

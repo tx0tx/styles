@@ -1,6 +1,7 @@
 import { AssetDownload, BrandSection } from "@jplimack/styles";
 import type { Brand } from "@jplimack/styles/brand";
 import { exportPalette, logoSvg } from "../../logo-svg.ts";
+import { href } from "../../router.ts";
 import { useHueOverrides } from "../../theme-state.tsx";
 import { PageHeader } from "../../ui.tsx";
 import { GENERATED_ASSETS, GENERATED_URLS } from "./generated-assets.ts";
@@ -90,6 +91,15 @@ export function BrandDownloadsPage({
             })}
           </div>
         )}
+      </BrandSection>
+      <BrandSection
+        id="downloads-pdf"
+        title="Brand book PDF"
+        description="Every page of this book on A4, light, ready to share."
+      >
+        <p>
+          <a href={href("/brand/print")}>Open the print view</a>, then choose Save as PDF.
+        </p>
       </BrandSection>
     </article>
   );

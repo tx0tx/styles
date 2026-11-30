@@ -43,6 +43,9 @@ const BRAND_PAGE_COMPONENTS = new Map(
     lazy(() => entry.load().then((Page) => ({ default: Page }))),
   ]),
 );
+const BrandPrintPage = lazy(() =>
+  import("./pages/brand/print-page.tsx").then((module) => ({ default: module.BrandPrintPage })),
+);
 const ComponentRoute = lazy(() =>
   import("./pages/component-route.tsx").then((module) => ({ default: module.ComponentRoute })),
 );
@@ -97,6 +100,7 @@ function Page({
 }) {
   if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
   if (path === "/") return <HomePage index={index} brandName={brand.name} />;
+  if (path === "/brand/print") return <BrandPrintPage brand={brand} />;
   const BrandPage = BRAND_PAGE_COMPONENTS.get(path);
   if (BrandPage) return <BrandPage brand={brand} />;
   if (path === "/docs/getting-started") return <GettingStartedPage />;

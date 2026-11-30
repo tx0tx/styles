@@ -1,5 +1,5 @@
 import { jplimack } from "@styles-src/brand/jplimack.ts";
-import { render } from "@testing-library/react";
+import { render, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ThemeEditorProvider } from "../../theme-state.tsx";
 import { BrandDownloadsPage, type GeneratedAssets } from "./downloads-page.tsx";
@@ -89,5 +89,17 @@ describe("downloads page", () => {
       "Generated files appear here after make brand-assets.",
     );
     expect(generated.querySelectorAll("a.jp-asset-download")).toHaveLength(0);
+  });
+});
+
+describe("downloads page PDF link", () => {
+  it("links the print view from Downloads", () => {
+    const pdf = section(undefined, {}, "downloads-pdf");
+    expect(pdf.querySelector("#downloads-pdf")?.textContent).toBe("Brand book PDF");
+    expect(
+      within(pdf as HTMLElement)
+        .getByRole("link", { name: "Open the print view" })
+        .getAttribute("href"),
+    ).toBe("#/brand/print");
   });
 });
