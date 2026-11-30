@@ -2,7 +2,7 @@
 id: T-0304
 title: Serve page recipes from the MCP server
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0320, T-0301]
 derived_from: "the page-recipes draft this was decomposed from — agents fetch dashboard, settings and landing-page compositions from the MCP server"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0303, T-0436]
 ---
 
 ## Outcome
@@ -30,7 +31,7 @@ An agent can list the page recipes and fetch one recipe's complete source from t
 - Writing recipes — T-0303 (settings), T-0306 to T-0309.
 - A `styles://recipes/{name}` resource — not planned; the tools are enough and keep `RESOURCE_DOCS` unchanged.
 - The gallery recipe pages — T-0305. The gallery's MCP page lists `TOOL_DOCS` and picks up the two new rows with no edit.
-- The HTTP transport and its `--http` flag — T-0300, T-0301 (T-0301 also edits `tools/mcp-smoke.ts`, in a different place).
+- The HTTP transport and its `--http` flag — T-0300, T-0301 (both done; `tools/mcp-smoke.ts` already runs every `CALLS` entry over stdio and http, so the two new entries are smoked on both).
 
 ## Acceptance criteria
 - AC1. Given the server over the real manifest, when `styles_list_recipes` is called with no arguments, then the result is not an error and its text is exactly one line per `manifest.recipes` entry, in manifest order, each formatted `- **<title>** (\`<slug>\`): <description>`.
@@ -46,7 +47,7 @@ An agent can list the page recipes and fetch one recipe's complete source from t
 
 ## Tests to write first
 - AC1 — "lists every recipe" in `packages/mcp/src/server.test.ts` (vitest project `mcp`): `const { text, isError } = await call("styles_list_recipes")`; asserts `isError` `toBe(false)` and `text.split("\n")` `toEqual(manifest.recipes.map((r) => \`- **${r.title}** (\\\`${r.slug}\\\`): ${r.description}\`))`. Fails until done because the tool is not registered: the SDK returns `isError: true` with "Tool styles_list_recipes not found".
-- AC2 — "returns a recipe's source with instructions to adapt and validate it", `it.each(["settings", "Settings", " settings "])`, same file: with `const recipe = manifest.recipes.find((r) => r.slug === "settings")`, asserts `isError` `toBe(false)`, `text.startsWith("# Settings")` `toBe(true)`, and `text` `toContain` each of `` `Components: ${recipe?.components.join(", ")}` ``, `` `\`\`\`tsx\n${recipe?.code.trimEnd()}\n\`\`\`` `` and the three sentences of Build notes 3 verbatim. Fails because the tool is not registered.
+- AC2 — "returns a recipe's source with instructions to adapt and validate it (%j)", `it.each(["settings", "Settings", " settings "])`, same file (code in Build notes 7): with `const recipe = manifest.recipes.find((r) => r.slug === "settings")`, asserts `isError` `toBe(false)`, `text.startsWith("# Settings")` `toBe(true)`, and `text` `toContain` each of `` `Components: ${recipe?.components.join(", ")}` ``, `` `\`\`\`tsx\n${recipe?.code.trimEnd()}\n\`\`\`` `` and the three sentences of Build notes 3 verbatim. Fails because the tool is not registered.
 - AC3 — "reports an unknown recipe and names the valid ones", same file: asserts `isError` `toBe(true)` and `text` `toBe(\`No recipe named "carousel-page". Available: ${manifest.recipes.map((r) => r.slug).join(", ")}.\`)`. Fails because the not-registered error text differs.
 - AC4 — "the build_page prompt and the instructions start from a recipe", same file: `const result = await client.getPrompt({ name: "build_page", arguments: { goal: "team settings" } }); const first = result.messages[0]?.content;` asserts `first?.type === "text" ? first.text : ""` `toContain("1. Call styles_list_recipes")` and `client.getInstructions()` `toContain("For a whole page, start from styles_list_recipes.")`. Fails because neither text mentions recipes today. Part (a) is the existing `tool-docs.test.ts` test, which fails after the tools are registered and before `TOOL_DOCS` is updated; part (d) is `make mcp-inspect`, which fails with `mcp-smoke does not call: styles_list_recipes, styles_get_recipe` until `CALLS` is updated.
 
@@ -56,6 +57,7 @@ An agent can list the page recipes and fetch one recipe's complete source from t
 - `TOOL_DOCS` entries for both tools; `CALLS` entries in `tools/mcp-smoke.ts`: `["styles_list_recipes", {}]`, `["styles_get_recipe", { name: "settings" }]`.
 
 ## Relies on
+- T-0436 — `tools/mcp-smoke.ts` started through `waitForListening(child: ChildProcess, timeoutMs: number): Promise<string>`, the version of the file whose `CALLS` list this task extends (both tasks edit it).
 - T-0303 — `Manifest` gains `recipes: RecipeDoc[]` (sorted by `slug`), `export interface RecipeDoc extends RecipeMeta { components: string[]; code: string }` with `export interface RecipeMeta { slug: string; title: string; description: string }`, both exported as types from `packages/styles/src/index.ts`; the `settings` recipe (title "Settings").
 
 ## Contract
@@ -74,7 +76,8 @@ The real manifest, imported as in `server.test.ts`.
 ## Readiness
 All Definition of Ready items hold.
 
-Exemplar: `styles_get_component` and `styles_list_components` in `packages/mcp/src/server.ts`, whose registration, lookup and failure text this task copies.
+## Readiness notes
+Exemplar: `styles_get_component` and `styles_list_components` in `packages/mcp/src/server.ts`, whose registration, lookup and failure text this task copies. Pre-flighted 2026-11-29 against main after wave 3 (a35c1f2) on a scratch copy: `findComponent`, `text`, `failure`, `READ_ONLY` and `MAX_NAME_LENGTH = 100` exist in `server.ts`; `format.ts` imports `type { BrandData, ComponentDoc, PartDoc, TokenRecord }` from `@jplimack/styles`, which exports `RecipeDoc`; the SDK (1.32.2) `Client` has `getInstructions(): string | undefined`; `server.test.ts` has the `call` helper and a module-level `client`; `tools/mcp-smoke.ts` fails with `mcp-smoke does not call: …` for an unsmoked tool. Build notes 2–6 and the tests in Build notes 7 applied: `make test FILTER=server` 40 passed, `make test FILTER=tool-docs` 4 passed, `make test` all passed, `tsc` clean, `make mcp-inspect` prints `ok styles_list_recipes` and `ok styles_get_recipe` over stdio and http and reports 12 tools. The manifest has one recipe (`settings`) today. Executor: sonnet.
 
 ## Build notes
 1. Read `packages/mcp/src/server.ts` (`styles_get_component` for lookup, `failure`, `text`, `READ_ONLY`, `MAX_NAME_LENGTH`; `styles_get_voice` for a tool with `inputSchema: {}`), `format.ts`, `tool-docs.ts`, `tool-docs.test.ts`, `tools/mcp-smoke.ts`.
@@ -106,4 +109,53 @@ Exemplar: `styles_get_component` and `styles_list_components` in `packages/mcp/s
 4. `TOOL_DOCS`, inserted after `styles_get_component`: `{ name: "styles_list_recipes", purpose: "Lists the page recipes: complete pages composed only of library components.", examplePrompt: "Which page recipes does @jplimack/styles have?" }` and `{ name: "styles_get_recipe", purpose: "Returns one recipe's source and the components it uses, ready to adapt.", examplePrompt: "Start our settings page from the library's settings recipe." }`.
 5. `build_page` prompt: the text after the goal becomes `\n\n1. Call styles_list_recipes; if one is close to the goal, call styles_get_recipe and start from it.\n2. Call styles_list_components and pick the components that fit.\n3. Call styles_get_component for each one and follow its props, examples and accessibility notes exactly.\n4. Use var(--jp-*) tokens for all colours, spacing, radii and fonts; never hard-code values.\n5. Call styles_get_voice and write the copy to match.\n6. Call styles_validate_usage on the finished TSX and fix every issue it reports.`. Server `instructions`: insert ` For a whole page, start from styles_list_recipes.` after the first sentence, `Reference for the @jplimack/styles React design system.`
 6. `tools/mcp-smoke.ts`: add the two `CALLS` entries from Provides after `["styles_get_component", { name: "Button" }]`.
-7. Gates: `make typecheck`, `make test FILTER=server`, `make test FILTER=tool-docs`, `make test`, `make mcp-inspect`. `make lint` needs an unsandboxed run; if it is denied, report lint as not run.
+7. The tests (write these first; they go inside the existing `describe("styles MCP server", …)` block of `packages/mcp/src/server.test.ts`, as its last tests; `manifest`, `call` and `client` are already in scope). In `server.ts`, write the `styles_get_recipe` `name` schema over five lines (`z` / `.string()` / `.min(1)` / `.max(MAX_NAME_LENGTH)` / `.describe(…)`) as `styles_get_component` does; Biome requires it.
+   ```ts
+   it("lists every recipe", async () => {
+     const { text, isError } = await call("styles_list_recipes");
+     expect(isError).toBe(false);
+     expect(text.split("\n")).toEqual(
+       manifest.recipes.map((r) => `- **${r.title}** (\`${r.slug}\`): ${r.description}`),
+     );
+   });
+
+   it.each(["settings", "Settings", " settings "])(
+     "returns a recipe's source with instructions to adapt and validate it (%j)",
+     async (name) => {
+       const recipe = manifest.recipes.find((r) => r.slug === "settings");
+       const { text, isError } = await call("styles_get_recipe", { name });
+       expect(isError).toBe(false);
+       expect(text.startsWith("# Settings")).toBe(true);
+       expect(text).toContain(`Components: ${recipe?.components.join(", ")}`);
+       expect(text).toContain(`\`\`\`tsx\n${recipe?.code.trimEnd()}\n\`\`\``);
+       expect(text).toContain(
+         "Read each component with styles_get_component before changing its props.",
+       );
+       expect(text).toContain(
+         'In a Next.js App Router app, put "use client"; at the top of the file that holds this page, because it uses interactive components.',
+       );
+       expect(text).toContain(
+         "Replace the sample copy and data with the app's own, then run styles_validate_usage on the result and fix every issue.",
+       );
+     },
+   );
+
+   it("reports an unknown recipe and names the valid ones", async () => {
+     const { text, isError } = await call("styles_get_recipe", { name: "carousel-page" });
+     expect(isError).toBe(true);
+     expect(text).toBe(
+       `No recipe named "carousel-page". Available: ${manifest.recipes.map((r) => r.slug).join(", ")}.`,
+     );
+   });
+
+   it("the build_page prompt and the instructions start from a recipe", async () => {
+     const result = await client.getPrompt({
+       name: "build_page",
+       arguments: { goal: "team settings" },
+     });
+     const first = result.messages[0]?.content;
+     expect(first?.type === "text" ? first.text : "").toContain("1. Call styles_list_recipes");
+     expect(client.getInstructions()).toContain("For a whole page, start from styles_list_recipes.");
+   });
+   ```
+8. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=server`, `make test FILTER=tool-docs`, `make test`, `make mcp-inspect`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.

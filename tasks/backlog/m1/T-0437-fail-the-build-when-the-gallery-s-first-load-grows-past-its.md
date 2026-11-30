@@ -2,7 +2,7 @@
 id: T-0437
 title: Fail the build when the gallery's first load grows past its gzip budget
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ touches: [tools/initial-assets.ts, tools/initial-assets.test.ts, tools/gallery-b
 reuses: [T-0006]
 relates_to: [T-0438, T-0006, T-0212]
 derived_from: "E-005 (Docs never drift): the gallery code-split plan (T-0351, T-0352, T-0353) needs its first-load budget checked by a make target"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0006, T-0320, T-0423]
 ---
 
 ## Outcome
@@ -66,13 +67,15 @@ All in `tools/initial-assets.test.ts`, vitest project `tools`, run with `make te
 - The ratchet rule (Build notes 7), which T-0438's dependants apply when they change the first load.
 
 ## Relies on
+- T-0320 — the Make target `agent-verify-check` in the `##@ Quality` section and on the `ci:` line, and its CI matrix entry: this task inserts before `.PHONY: fmt`, which now follows that recipe, and edits the same `ci:` line.
+- T-0423 — the Makefile target `brand-assets: build playwright-install`, the other wave-3 Makefile edit this task's Makefile change is made on top of.
 - T-0006 — the vitest project named `tools` that runs `tools/*.test.ts` (`{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }` in `vitest.config.ts`).
 
 ## Contract
 None: build tooling only; no package export, prop, token or CSS variable changes.
 
 ## Measurement
-- Benchmark: gallery first load, fixture `apps/gallery/dist` from `make gallery-build`. Before figure, recorded 2026-11-29 on the wave 2 build (commit 6206121) by running `make gallery-build`, then `cd apps/gallery/dist/assets && ../../../../bin/node-v26.13.1-*/bin/node -e 'const { gzipSync } = require("node:zlib"); const fs = require("node:fs"); for (const f of fs.readdirSync(".").filter((f) => /\.(js|css)$/.test(f))) console.log(f, gzipSync(fs.readFileSync(f)).length)'` (the same measure the tool uses; `gzip -c` gives slightly different figures, do not use it): one script `index-*.js` 893_030 bytes and one stylesheet `index-*.css` 44_662 bytes; `index.html` loads exactly those two (no modulepreload). Starting budgets by the ratchet rule (Build notes 7): `initialJs: 910_000`, `initialCss: 60_000` — provisional (D-025). Build notes 8 re-measures with `make gallery-budget` and applies the rule to the printed figures.
+- Benchmark: gallery first load, fixture `apps/gallery/dist` from `make gallery-build`. Before figure, re-recorded 2026-11-29 on the wave 3 build (commit a35c1f2): one script `index-*.js` 893_764 bytes and one stylesheet `index-*.css` 44_353 bytes, and `index.html` loads exactly those two plus one inline `<script>` without `type="module"` (the theme script, not counted). The earlier wave 2 figure was recorded on 6206121 by running `make gallery-build`, then `cd apps/gallery/dist/assets && ../../../../bin/node-v26.13.1-*/bin/node -e 'const { gzipSync } = require("node:zlib"); const fs = require("node:fs"); for (const f of fs.readdirSync(".").filter((f) => /\.(js|css)$/.test(f))) console.log(f, gzipSync(fs.readFileSync(f)).length)'` (the same measure the tool uses; `gzip -c` gives slightly different figures, do not use it): one script `index-*.js` 893_030 bytes and one stylesheet `index-*.css` 44_662 bytes; `index.html` loads exactly those two (no modulepreload). Starting budgets by the ratchet rule (Build notes 7): `initialJs: 910_000`, `initialCss: 60_000` — provisional (D-025). Build notes 8 re-measures with `make gallery-budget` and applies the rule to the printed figures.
 - Eval gate: None: not a retrieval or agent feature.
 
 ## Telemetry
@@ -87,16 +90,193 @@ All Definition of Ready items hold.
 ## Readiness notes
 Split from T-0350 on 2026-11-29 (more than six criteria): this leaf takes T-0350's AC1, AC2, AC3 and AC8 (renumbered AC1–AC4) and its two extra tests; T-0438 takes the lazy-chunk and forbidden-marker criteria. Pre-flight against the tree after wave 2 (6206121): the `tools` vitest project exists; `tools/pack-check.ts` has the `gzipSync`, `${status.padEnd(4)} … bytes gzipped`, `error: ${problem}` and `process.exit(1)` pattern; `ROOT` is exported from `tools/lib.ts`; the Makefile `ci:` line contains `gallery-build` and `##@ Quality` ends with `backlog-plan` before `fmt`; `.github/workflows/ci.yml` job `gallery` has `name: make gallery-build` and `run: make gallery-build`. The first-load figures were re-measured after wave 2 (JavaScript grew from 889_987 to 893_030 bytes), which moves the starting `initialJs` from 900_000 to 910_000. The budget figure is provisional (D-025, which blocks nothing).
 
+Pre-flighted again 2026-11-29 against main after wave 3 (a35c1f2) on a scratch copy. Wave 3 (T-0320) put `agent-verify` and `agent-verify-check` between `backlog-plan` and `.PHONY: fmt`, so the Makefile anchor is now "directly before `.PHONY: fmt`". The `ci:` line still contains `gallery-build` once; the CI `gallery` job still has `name: make gallery-build` and the step `- run: make gallery-build`. The three files in Build notes 3–5 were applied verbatim: `make test FILTER=initial-assets` 6 passed, `tsc -p tools/tsconfig.json` clean, Biome clean, `make gallery-budget` printed `ok   initial JavaScript: 893764 / 910000 bytes gzipped`, `ok   initial CSS: 44353 / 60000 bytes gzipped` and `gallery-budget: first load is within budget`; with `initialJs: 1` it exited 2 with `error: initial JavaScript is 893764 bytes gzipped, over its 1-byte budget` on stderr. With T-0302, T-0305 and T-0314 also applied the JavaScript measured 899_682, still inside 910_000. Executor: haiku (every file is written out).
+
 ## Build notes
 1. Read `tools/pack-check.ts` (the budget pattern: `gzipSync`, `ok`/`over` lines via `status.padEnd(4)`, `error:` lines, `process.exit(1)`) and `tools/lib.ts` (`ROOT`). Copy that style.
 2. `vitest.config.ts`: do not edit it. It already has the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }` (added by T-0006, done).
-3. Write `tools/initial-assets.test.ts` first (`import { gzipSync } from "node:zlib";`, `import { describe, expect, it } from "vitest";`, relative import `./initial-assets.ts`). Then `tools/initial-assets.ts` with these regexes over tags: `/<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g`, `/<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g`, `/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g`. Skip URLs matching `/^https?:/`; strip a leading `./`; scripts are the module script(s) first, then preloads; de-duplicate keeping first appearance. Read capture groups as `match[1] ?? ""` (`noUncheckedIndexedAccess`).
-4. `checkGallery`, in this order: (a) no initial script → problem `no initial script found in index.html`; (b) each initial asset absent from `assets` → `index.html references <path> but it was not built` (size 0); (c) JS total vs `initialJs` → line `${status.padEnd(4)} initial JavaScript: ${total} / ${budget} bytes gzipped` (`status` is `ok` or `over`) and, when over, problem `initial JavaScript is ${total} bytes gzipped, over its ${budget}-byte budget`; (d) the same for CSS with the words `initial CSS`. T-0438 appends its two checks after (d).
-5. `tools/gallery-budget.ts`: `const DIST = join(ROOT, "apps/gallery/dist")`; read `index.html` and every file in `join(DIST, "assets")` ending `.js` or `.css` into the map under the key `assets/<file name>`; call `checkGallery(html, assets, GALLERY_RULES)`; print each `lines` entry with `console.log`; print each problem as `error: <problem>` with `console.error`; `process.exit(1)` if any problem, else print `gallery-budget: first load is within budget`.
-6. `GALLERY_RULES` is `const GALLERY_RULES: GalleryRules = { initialJs: 910_000, initialCss: 60_000 };` (figures from step 8).
+3. Write `tools/initial-assets.test.ts` first, exactly (Biome-formatted as written):
+   ```ts
+   import { gzipSync } from "node:zlib";
+   import { describe, expect, it } from "vitest";
+   import { checkGallery, initialAssets } from "./initial-assets.ts";
+
+   const gz = (text: string) => gzipSync(Buffer.from(text)).length;
+
+   const HTML = [
+     '<script type="module" crossorigin src="./assets/index-a.js"></script>',
+     '<link rel="modulepreload" crossorigin href="./assets/x.js">',
+     '<link rel="modulepreload" crossorigin href="./assets/x.js">',
+     '<link rel="modulepreload" crossorigin href="./assets/y.js">',
+     '<link rel="stylesheet" href="https://fonts.example/a.css">',
+     '<link rel="stylesheet" crossorigin href="./assets/index-b.css">',
+   ].join("\n");
+
+   const ASSETS = new Map([
+     ["assets/index-a.js", "a".repeat(5000)],
+     ["assets/x.js", "x".repeat(4000)],
+     ["assets/y.js", "y".repeat(3000)],
+     ["assets/index-b.css", "b".repeat(2000)],
+   ]);
+   const js = gz("a".repeat(5000)) + gz("x".repeat(4000)) + gz("y".repeat(3000));
+   const css = gz("b".repeat(2000));
+
+   describe("initialAssets", () => {
+     it("lists the entry script, preloaded chunks and stylesheets in order", () => {
+       expect(initialAssets(HTML)).toEqual({
+         scripts: ["assets/index-a.js", "assets/x.js", "assets/y.js"],
+         stylesheets: ["assets/index-b.css"],
+       });
+     });
+   });
+
+   describe("checkGallery", () => {
+     it("reports initial JavaScript over budget", () => {
+       const report = checkGallery(HTML, ASSETS, { initialJs: js - 1, initialCss: css });
+       expect(report.problems).toEqual([
+         `initial JavaScript is ${js} bytes gzipped, over its ${js - 1}-byte budget`,
+       ]);
+     });
+
+     it("passes when both totals are within budget", () => {
+       const report = checkGallery(HTML, ASSETS, { initialJs: js, initialCss: css });
+       expect(report.problems).toEqual([]);
+     });
+
+     it("reports initial CSS over budget", () => {
+       const report = checkGallery(HTML, ASSETS, { initialJs: js, initialCss: css - 1 });
+       expect(report.problems).toEqual([
+         `initial CSS is ${css} bytes gzipped, over its ${css - 1}-byte budget`,
+       ]);
+     });
+
+     it("reports a build with no entry script", () => {
+       const report = checkGallery('<link rel="stylesheet" href="./assets/index-b.css">', ASSETS, {
+         initialJs: js,
+         initialCss: css,
+       });
+       expect(report.problems).toContain("no initial script found in index.html");
+     });
+
+     it("reports an initial asset that was not built", () => {
+       const assets = new Map(ASSETS);
+       assets.delete("assets/x.js");
+       const report = checkGallery(HTML, assets, { initialJs: js, initialCss: css });
+       expect(report.problems).toContain("index.html references assets/x.js but it was not built");
+     });
+   });
+   ```
+4. `tools/initial-assets.ts`, exactly. `checkGallery` reports, in this order: (a) no initial script; (b) each initial asset absent from `assets` (counted as 0 bytes); (c) JavaScript over budget; (d) CSS over budget. T-0438 appends its two checks after the budget loop.
+   ```ts
+   /**
+    * Finds the JavaScript and CSS a built gallery loads before its first render, and checks their
+    * gzipped size against a budget.
+    */
+   import { gzipSync } from "node:zlib";
+
+   export interface InitialAssets {
+     scripts: string[];
+     stylesheets: string[];
+   }
+
+   export interface GalleryRules {
+     initialJs: number;
+     initialCss: number;
+   }
+
+   export interface GalleryReport {
+     lines: string[];
+     problems: string[];
+   }
+
+   const MODULE_SCRIPT = /<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g;
+   const MODULE_PRELOAD = /<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g;
+   const STYLESHEET = /<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g;
+   const REMOTE = /^https?:/;
+
+   function localUrls(html: string, patterns: readonly RegExp[]): string[] {
+     const urls: string[] = [];
+     for (const pattern of patterns) {
+       for (const match of html.matchAll(pattern)) {
+         const url = match[1] ?? "";
+         if (url === "" || REMOTE.test(url)) continue;
+         const path = url.replace(/^\.\//, "");
+         if (!urls.includes(path)) urls.push(path);
+       }
+     }
+     return urls;
+   }
+
+   /** The module scripts, then the preloaded chunks, then the stylesheets that `index.html` loads. */
+   export function initialAssets(html: string): InitialAssets {
+     return {
+       scripts: localUrls(html, [MODULE_SCRIPT, MODULE_PRELOAD]),
+       stylesheets: localUrls(html, [STYLESHEET]),
+     };
+   }
+
+   export function checkGallery(
+     html: string,
+     assets: ReadonlyMap<string, string>,
+     rules: GalleryRules,
+   ): GalleryReport {
+     const { scripts, stylesheets } = initialAssets(html);
+     const lines: string[] = [];
+     const problems: string[] = [];
+     if (scripts.length === 0) problems.push("no initial script found in index.html");
+     const sizeOf = (path: string): number => {
+       const text = assets.get(path);
+       if (text === undefined) {
+         problems.push(`index.html references ${path} but it was not built`);
+         return 0;
+       }
+       return gzipSync(Buffer.from(text)).length;
+     };
+     const jsTotal = scripts.reduce((sum, path) => sum + sizeOf(path), 0);
+     const cssTotal = stylesheets.reduce((sum, path) => sum + sizeOf(path), 0);
+     for (const [label, total, budget] of [
+       ["initial JavaScript", jsTotal, rules.initialJs],
+       ["initial CSS", cssTotal, rules.initialCss],
+     ] as const) {
+       const status = total > budget ? "over" : "ok";
+       lines.push(`${status.padEnd(4)} ${label}: ${total} / ${budget} bytes gzipped`);
+       if (total > budget)
+         problems.push(`${label} is ${total} bytes gzipped, over its ${budget}-byte budget`);
+     }
+     return { lines, problems };
+   }
+   ```
+5. `tools/gallery-budget.ts`, exactly:
+   ```ts
+   /**
+    * Fails when the JavaScript or CSS the built gallery loads before its first render grows past
+    * its gzip budget. Run by `make gallery-budget` after `make gallery-build`.
+    */
+   import { readdirSync, readFileSync } from "node:fs";
+   import { join } from "node:path";
+   import { checkGallery, type GalleryRules } from "./initial-assets.ts";
+   import { ROOT } from "./lib.ts";
+
+   /** Budgets in gzip bytes, set by the ratchet rule from the measured first load (D-025). */
+   const GALLERY_RULES: GalleryRules = { initialJs: 910_000, initialCss: 60_000 };
+
+   const DIST = join(ROOT, "apps/gallery/dist");
+   const html = readFileSync(join(DIST, "index.html"), "utf8");
+   const assets = new Map<string, string>();
+   for (const file of readdirSync(join(DIST, "assets"))) {
+     if (file.endsWith(".js") || file.endsWith(".css"))
+       assets.set(`assets/${file}`, readFileSync(join(DIST, "assets", file), "utf8"));
+   }
+   const report = checkGallery(html, assets, GALLERY_RULES);
+   for (const line of report.lines) console.log(line);
+   for (const problem of report.problems) console.error(`error: ${problem}`);
+   if (report.problems.length > 0) process.exit(1);
+   console.log("gallery-budget: first load is within budget");
+   ```
+6. The `GALLERY_RULES` figures in step 5 are the ratchet results for the a35c1f2 tree; step 8 re-measures and replaces them.
 7. Ratchet rule (used here and by every later task that changes the first load): take the measured gzip bytes printed by `make gallery-budget`, round up to the next multiple of 10_000, add 10_000. Example: 893_030 → 900_000 → 910_000; an exact multiple such as 890_000 stays 890_000 and becomes 900_000.
-8. Run `make gallery-budget`, apply the ratchet rule to the two printed measurements, and write the two results into `GALLERY_RULES` in place of the step 6 figures (on the 6206121 tree the results are `910_000` and `60_000`, the step 6 figures themselves); run `make gallery-budget` again (it must exit 0), and quote both measurements in the report. The `ok`/`over` lines print before any `error:` line, so the measurements are readable even from a failing run.
-9. Makefile, under `##@ Quality`, directly after the `backlog-plan` recipe and before `.PHONY: fmt`:
+8. Run `make gallery-budget`, apply the ratchet rule to the two printed measurements, and write the two results into `GALLERY_RULES` in place of the step 5 figures (on the a35c1f2 tree the measurements are 893_764 and 44_353 and the results are `910_000` and `60_000`, the step 5 figures themselves); run `make gallery-budget` again (it must exit 0), and quote both measurements in the report. The `ok`/`over` lines print before any `error:` line, so the measurements are readable even from a failing run.
+9. Makefile, in the `##@ Quality` section, directly before the line `.PHONY: fmt` (today that is after T-0320's `agent-verify-check` recipe; other tasks also insert before `.PHONY: fmt`, so keep a blank line after the new recipe):
    ```make
    .PHONY: gallery-budget
    gallery-budget: gallery-build ## Fail if the gallery's first load grows past its gzip budget.
@@ -104,5 +284,5 @@ Split from T-0350 on 2026-11-29 (more than six criteria): this leaf takes T-0350
    ```
    In the `ci:` prerequisites replace the one name `gallery-build` with `gallery-budget`, in place; leave every other name on that line as it is (other tasks add names there in no fixed order, always as the last name, never anchored on `gallery-build`).
 10. `.github/workflows/ci.yml`, job `gallery`: change `name: make gallery-build` to `name: make gallery-budget` and the step `run: make gallery-build` to `run: make gallery-budget` (it builds first, so the artifact upload still finds `apps/gallery/dist`). Do not change pins or other jobs (the Makefile and CI must call the same target).
-11. Gates: `make typecheck` (the tools tsconfig includes the new files), `make test`, `make gallery-budget`, and `make lint` (needs an unsandboxed run; when it cannot run, say so in the report and list it as not run).
+11. Gates, in order: `make fmt` (unsandboxed), `make typecheck` (the tools tsconfig includes the new files), `make test FILTER=initial-assets`, `make test`, `make gallery-budget`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
 12. Pitfalls: GNU make 3.81 (no `.ONESHELL`); recipe lines are tabs. `make test FILTER=initial-assets` filters by file name.

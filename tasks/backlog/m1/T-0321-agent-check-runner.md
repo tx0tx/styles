@@ -2,7 +2,7 @@
 id: T-0321
 title: Run a coding agent restricted to the MCP server with make agent-check
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0320]
 profile: ""
 relates_to: [T-0322, T-0323]
 derived_from: "T-0033 draft — make the proof a repeatable scripted check, not a one-off"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0313, T-0320]
 ---
 
 ## Outcome
@@ -45,11 +46,11 @@ The owner can rerun the E-004 proof at any time with `make agent-check`, which h
 - Non-determinism: a single failed goal is a real failure of the proof; reruns are the owner's call (T-0322 records how many runs it took).
 
 ## Tests to write first
-All unit tests live in `tools/agent-check.test.ts` (vitest project `tools`, owned by T-0006 and reached through T-0313) and fail until implemented because `./agent-check.ts` does not exist.
+All unit tests live in `tools/agent-check.test.ts` (vitest project `tools`, `include: ["tools/*.test.ts"]`, owned by T-0006 and reached through T-0313), inside `describe("agent-check")`, importing `describe`, `expect`, `it` from `"vitest"` and `claudeArgs`, `lastTsxBlock`, `parseStream` from `"./agent-check.ts"`. They fail until implemented because `./agent-check.ts` does not exist.
 - AC1 — "builds the restricted claude argument list" — `expect(claudeArgs("Build it", "/tmp/mcp.json", { model: "sonnet", budgetUsd: "2", extraFlags: "--bare" })).toEqual(["-p", "Build it", "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config", "--mcp-config", "/tmp/mcp.json", "--tools", "", "--allowedTools", "mcp__jplimack-styles", "--setting-sources", "", "--max-budget-usd", "2", "--model", "sonnet", "--bare"])`; a second assertion with `extraFlags: ""` expects the same array without `"--bare"`.
-- AC2 — "extracts the last tsx fence" — `lastTsxBlock("a\n```tsx\nfirst\n```\nb\n```tsx\nsecond\n```\n")` is `"second\n"`; `lastTsxBlock("```ts\nx\n```\n")` is `undefined`; `lastTsxBlock("")` is `undefined`.
-- AC3 — "reads cost, turns and MCP calls from stream-json" — `parseStream` of the three canned lines in Fixtures equals `{ result: "done", isError: false, subtype: "success", costUsd: 0.42, turns: 7, durationMs: 81000, mcpToolCalls: 1 }` (the canned assistant message has one `mcp__jplimack-styles__styles_get_component` block and one `Read` block, so a count of 2 means the name filter is missing).
-- AC4 — `make agent-check DRY_RUN=1 CLAUDE=/nonexistent/claude` exits 0, its output contains `"--strict-mcp-config"` three times (one per goal) and `test -f dist/agent-check/mcp.json` succeeds; then `make agent-check CLAUDE=/nonexistent/claude` exits 2 (GNU make exits 2 when a recipe fails; the runner's own status 1 shows in make's last line, which the check asserts ends with `agent-check] Error 1`) and `jq -r '.goals[0].problems[0]' dist/agent-check/report.json` contains `ENOENT`. Fails before the work because the target does not exist.
+- AC2 — "extracts the last tsx fence" — `expect(lastTsxBlock("a\n```tsx\nfirst\n```\nb\n```tsx\nsecond\n```\n")).toBe("second\n")`; `expect(lastTsxBlock("```ts\nx\n```\n")).toBeUndefined()`; `expect(lastTsxBlock("")).toBeUndefined()`.
+- AC3 — "reads cost, turns and MCP calls from stream-json" — `expect(parseStream(STREAM)).toEqual(...)`: `parseStream` of the three canned lines in Fixtures equals `{ result: "done", isError: false, subtype: "success", costUsd: 0.42, turns: 7, durationMs: 81000, mcpToolCalls: 1 }` (the canned assistant message has one `mcp__jplimack-styles__styles_get_component` block and one `Read` block, so a count of 2 means the name filter is missing).
+- AC4 — a shell check, not a vitest test: `make agent-check DRY_RUN=1 CLAUDE=/nonexistent/claude` exits 0, its output contains `"--strict-mcp-config"` three times (one per goal) and `test -f dist/agent-check/mcp.json` succeeds; then `make agent-check CLAUDE=/nonexistent/claude` exits 2 (GNU make exits 2 when a recipe fails; the runner's own status 1 shows in make's last line, which the check asserts ends with `agent-check] Error 1`) and `jq -r '.goals[0].problems[0]' dist/agent-check/report.json` contains `ENOENT`. Fails before the work because the target does not exist.
 
 ## Provides
 - `tools/agent-check.ts` (importing it has no side effects):
@@ -69,7 +70,7 @@ All unit tests live in `tools/agent-check.test.ts` (vitest project `tools`, owne
 ## Relies on
 - T-0320 — `export async function verifyPage(file: string): Promise<VerifyResult>` with `export interface VerifyResult { file: string; ok: boolean; checked: string[]; problems: string[] }` from `tools/agent-verify.ts`, importable without running its CLI.
 - T-0313 — the vitest project `tools` (`include: ["tools/*.test.ts"]`) that runs `tools/agent-check.test.ts`; T-0006 owns it, and this task reaches it through T-0313 (which depends on T-0006).
-- Existing: `ROOT` and `fail` from `tools/lib.ts`; `packages/mcp/dist/bin.js` from `make build`.
+- Existing: `ROOT` from `tools/lib.ts`; `packages/mcp/dist/bin.js` from `make build`.
 - External: Claude Code CLI on PATH; flags verified on 2026-11-29 with `claude --help` (version 2.1.332): `-p`, `--output-format stream-json`, `--verbose`, `--mcp-config`, `--strict-mcp-config`, `--tools ""`, `--allowedTools`, `--max-budget-usd`, `--model`, `--no-session-persistence`, `--setting-sources`, `--bare`.
 
 ## Contract
@@ -92,8 +93,13 @@ None: the report file is the record.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+- Exemplar: T-0320 (`tools/agent-verify.ts`: an importable module with a CLI guard, plus a make target in `##@ Quality`).
+- Pre-flighted 2026-11-29 against the code after wave 3: `verifyPage` and `VerifyResult` are exported from `tools/agent-verify.ts` exactly as Relies on states; the vitest `tools` project exists; `agent-verify-check` is the last recipe before `.PHONY: fmt` in `##@ Quality`; `claude --help` (2.1.332) lists every flag in Relies on. Build notes 3–7 applied to a scratch copy typecheck under `tools/tsconfig.json`, pass `biome lint`, AC1–AC3 pass in vitest `tools`, and AC4 behaves as stated (dry run exits 0 with three `"--strict-mcp-config"`; the real run with `/nonexistent/claude` exits 2, last line `make: *** [agent-check] Error 1`, first problem `spawnSync /nonexistent/claude ENOENT`). The paid run was not tried.
+- `styles_list_recipes` does not exist yet (T-0304); that only makes real goals fail, which Out of scope accepts.
+
 ## Build notes
-1. Read T-0320's `tools/agent-verify.ts`, `tools/mcp-smoke.ts`, `tools/fixture-check.ts` (child processes), `tools/lib.ts`, and run `claude --help` to confirm the flags listed under Relies on still exist; if any is missing, stop and report it rather than substitute.
+1. Read T-0320's `tools/agent-verify.ts` (its CLI guard is the pattern), `tools/lib.ts` (`ROOT`). The flags under Relies on were confirmed against `claude --help` 2.1.332; use them as written.
 2. `goals.json`, exactly:
    ```json
    [
@@ -102,16 +108,27 @@ All Definition of Ready items hold.
      { "slug": "landing-page", "goal": "A landing page for a note-taking app: hero, six features with icons, three pricing plans, four questions and answers, and a footer." }
    ]
    ```
-3. `agentPrompt(goal)` returns `${goal}\n\n` followed by: `Use only the jplimack-styles MCP tools to learn the library: start with styles_list_recipes and styles_get_setup_guide, read every component you use with styles_get_component, and run styles_validate_usage on your page until it reports no problems. Reply with the finished page as one ` + "```tsx" + ` code block containing a complete file that exports the page component. Import only from "@jplimack/styles", "react" and "lucide-react".` `claudeArgs(prompt, configPath, s)` returns `["-p", prompt, "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config", "--mcp-config", configPath, "--tools", "", "--allowedTools", "mcp__jplimack-styles", "--setting-sources", "", "--max-budget-usd", s.budgetUsd, "--model", s.model, ...s.extraFlags.split(" ").filter(Boolean)]`.
+3. `agentPrompt` and `claudeArgs`, exactly (one template literal, so Biome's `useTemplate` has nothing to report):
+   ```ts
+   export function agentPrompt(goal: string): string {
+     return `${goal}\n\nUse only the jplimack-styles MCP tools to learn the library: start with styles_list_recipes and styles_get_setup_guide, read every component you use with styles_get_component, and run styles_validate_usage on your page until it reports no problems. Reply with the finished page as one \`\`\`tsx code block containing a complete file that exports the page component. Import only from "@jplimack/styles", "react" and "lucide-react".`;
+   }
+
+   export function claudeArgs(prompt: string, configPath: string, settings: AgentSettings): string[] {
+     return ["-p", prompt, "--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config", "--mcp-config", configPath, "--tools", "", "--allowedTools", "mcp__jplimack-styles", "--setting-sources", "", "--max-budget-usd", settings.budgetUsd, "--model", settings.model, ...settings.extraFlags.split(" ").filter(Boolean)];
+   }
+   ```
 4. `lastTsxBlock`: `const blocks = [...text.matchAll(/```tsx\n([\s\S]*?)```/g)]; return blocks.at(-1)?.[1];`
-5. `parseStream`: split on `"\n"`, skip empty lines, `JSON.parse` each as `Record<string, unknown>`. For `type === "assistant"`, count entries of `message.content` (narrow with `Array.isArray`) whose `type === "tool_use"` and whose `name` is a string starting with `mcp__jplimack-styles__`. From the last `type === "result"` line read `result` (default `""`), `is_error`, `subtype`, `total_cost_usd`, `num_turns`, `duration_ms` (numbers default to `0`). No result line → throw `new Error("no result message in claude output")` (the runner catches it and records it as that goal's problem).
+5. `parseStream`: split on `"\n"`, skip empty lines, `JSON.parse` each as `Record<string, unknown>`. For `type === "assistant"`, count entries of `message.content` (narrow with `Array.isArray`) whose `type === "tool_use"` and whose `name` is a string starting with `mcp__jplimack-styles__`. From the last `type === "result"` line read `result` (default `""`), `is_error`, `subtype`, `total_cost_usd`, `num_turns`, `duration_ms` (numbers default to `0`). `is_error` is `true` only when the field is the boolean `true`; `result` and `subtype` default to `""` when not strings. No result line → throw `new Error("no result message in claude output")`.
 6. Runner (the CLI guard of T-0320 Build notes 3: `const entry = process.argv[1]; if (entry !== undefined && import.meta.url === pathToFileURL(entry).href) { … }`):
-   - Settings from `process.env` with the Makefile defaults as fallbacks: `CLAUDE ?? "claude"`, `AGENT_MODEL ?? "sonnet"`, `AGENT_BUDGET_USD ?? "2"`, `AGENT_FLAGS ?? ""`, `DRY_RUN` truthy when non-empty.
+   - Imports: `spawnSync` from `node:child_process`; `mkdirSync`, `readFileSync`, `rmSync`, `writeFileSync` from `node:fs`; `join` from `node:path`; `pathToFileURL` from `node:url`; `verifyPage` from `./agent-verify.ts`; `ROOT` from `./lib.ts`.
+   - Settings from `process.env` with the Makefile defaults as fallbacks: `const claude = process.env.CLAUDE || "claude";`, `const settings: AgentSettings = { model: process.env.AGENT_MODEL || "sonnet", budgetUsd: process.env.AGENT_BUDGET_USD || "2", extraFlags: process.env.AGENT_FLAGS ?? "" };`, `const dryRun = (process.env.DRY_RUN ?? "") !== "";`.
    - `const OUT = join(ROOT, "dist/agent-check")`; `mkdirSync(OUT, { recursive: true })`; write `join(OUT, "mcp.json")` with `{ "mcpServers": { "jplimack-styles": { "type": "stdio", "command": process.execPath, "args": [join(ROOT, "packages/mcp/dist/bin.js")] } } }` (the local build, so the check tests this checkout).
-   - Per goal: `const work = join(OUT, "work", slug); rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true });`. Dry run: print `${slug}: ${[claude, ...args].map((a) => JSON.stringify(a)).join(" ")}` and continue. Otherwise `spawnSync(claude, args, { cwd: work, encoding: "utf8", timeout: AGENT_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES })` with `const AGENT_TIMEOUT_MS = 600_000` and `const MAX_OUTPUT_BYTES = 64 * 1024 * 1024`. `result.error` → problem `result.error.message`. Otherwise `parseStream(result.stdout)`; `isError` → problem `agent stopped: ${subtype}`; else `lastTsxBlock(result)`: `undefined` → problem `no tsx code block in the agent's answer`; else write `join(OUT, \`${slug}.page.tsx\`)` and append `verifyPage(file).problems`. `ok = problems.length === 0`.
-   - Print per goal `${slug}: ${ok ? "ok" : "failed"} (${mcpToolCalls} MCP calls, $${costUsd.toFixed(2)}, ${turns} turns)`, then each problem indented by two spaces.
-   - Not a dry run: `claudeVersion` = trimmed stdout of `spawnSync(claude, ["--version"], { encoding: "utf8" })`, or `unavailable: <error message>` when it has `error`; write `report.json` as `JSON.stringify(report, null, 2)` with `ranAt: new Date().toISOString()`; `process.exitCode = 1` unless every goal is `ok`. Dry run: exit 0, no report.
-7. Makefile, in the Quality section after T-0320's `agent-verify-check`:
+   - Read the goals with `JSON.parse(readFileSync(join(ROOT, "tools/agent-check/goals.json"), "utf8")) as Array<{ slug: string; goal: string }>`. Per goal: `const work = join(OUT, "work", slug); rmSync(work, { recursive: true, force: true }); mkdirSync(work, { recursive: true }); const args = claudeArgs(agentPrompt(goal), join(OUT, "mcp.json"), settings);`. Dry run: print `${slug}: ${[claude, ...args].map((a) => JSON.stringify(a)).join(" ")}` and `continue`.
+   - Otherwise start from `const problems: string[] = []; let summary: StreamSummary = { result: "", isError: false, subtype: "", costUsd: 0, turns: 0, durationMs: 0, mcpToolCalls: 0 };` and run `const run = spawnSync(claude, args, { cwd: work, encoding: "utf8", timeout: AGENT_TIMEOUT_MS, maxBuffer: MAX_OUTPUT_BYTES });` with module constants `const AGENT_TIMEOUT_MS = 600_000;` and `const MAX_OUTPUT_BYTES = 64 * 1024 * 1024;`. If `run.error` → `problems.push(run.error.message)`. Else, inside `try { … } catch (error) { problems.push(error instanceof Error ? error.message : String(error)); }`: `summary = parseStream(run.stdout)`; `summary.isError` → problem `agent stopped: ${summary.subtype}`; else `const page = lastTsxBlock(summary.result)`: `undefined` → problem `no tsx code block in the agent's answer`; else `const file = join(OUT, \`${slug}.page.tsx\`); writeFileSync(file, page); problems.push(...(await verifyPage(file)).problems);`. Then `const ok = problems.length === 0;` and push `{ slug, goal, ok, problems, mcpToolCalls: summary.mcpToolCalls, costUsd: summary.costUsd, turns: summary.turns, durationMs: summary.durationMs }` onto `goals: GoalReport[]`.
+   - Print per goal `${slug}: ${ok ? "ok" : "failed"} (${summary.mcpToolCalls} MCP calls, $${summary.costUsd.toFixed(2)}, ${summary.turns} turns)`, then each problem indented by two spaces.
+   - Not a dry run: `claudeVersion` = trimmed stdout of `spawnSync(claude, ["--version"], { encoding: "utf8" })`, or `unavailable: <error message>` when it has `error`; write `join(OUT, "report.json")` as `JSON.stringify(report, null, 2)` where `const report: AgentReport = { model: settings.model, claudeVersion, ranAt: new Date().toISOString(), goals };`; `process.exitCode = 1` unless every goal is `ok`. Dry run: exit 0, no report.
+7. Makefile, in `##@ Quality`, between the `agent-verify-check` recipe (`$(NODE) tools/agent-verify-check.ts`) and `.PHONY: fmt`, with one blank line before and after:
    ```make
    CLAUDE ?= claude
    AGENT_MODEL ?= sonnet
@@ -123,4 +140,4 @@ All Definition of Ready items hold.
    agent-check: build ## Have a Claude Code agent restricted to the MCP server build each goal (paid API).
    	CLAUDE="$(CLAUDE)" AGENT_MODEL="$(AGENT_MODEL)" AGENT_BUDGET_USD="$(AGENT_BUDGET_USD)" AGENT_FLAGS="$(AGENT_FLAGS)" DRY_RUN="$(DRY_RUN)" $(NODE) tools/agent-check.ts
    ```
-8. Gates: `make typecheck`, `make test FILTER=agent-check`, AC4's two commands, `make lint` (unsandboxed). Then one real `make agent-check` (paid; needs network, so unsandboxed, and the owner's Claude login): ask the owner to confirm before running it. With confirmation, run it once and check that `jq '.goals | length' dist/agent-check/report.json` prints `3` and every goal has the eight `GoalReport` keys; `make agent-check` may exit 2 because a goal failed (the runner exits 1; see Out of scope); that status is reported, not fixed here. Without confirmation, or without a login, report the real run as not run; the task is otherwise done.
+8. Gates: `make typecheck`, `make test FILTER=agent-check`, AC4's two commands, `make lint` (unsandboxed). Do not run the paid `make agent-check` against the real `claude`: it spends API money and needs the owner's login, and T-0322 runs it once recipes and icons exist. Report the real run as not run.

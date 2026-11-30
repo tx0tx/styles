@@ -15,3 +15,4 @@
 - Before adding a backlog task, take the next free ID from `ls tasks/backlog/*/` — two tasks once got IDs that were already taken.
 - Grooming all 88 tasks on paper did not converge: escape rate 92% before the fix pass and 96% after, 32% blocking. What escaped were conflicts between tasks (shared CI lines, chunk names, loading states, copied file lists), not defects inside one task. Specify and pre-flight one wave at a time against real code, and serialise tasks that touch the same hot files.
 - Prescribed edits to shared lines (the Makefile `ci:` prerequisites, the CI matrix list) are written as additive edits, never as a literal rewrite of the whole line.
+- The owner may switch branches in the main checkout while builders run; wave 3 was once committed to their branch and `git push origin main` pushed nothing. Before committing, run `git branch --show-current` and stop unless it is `main`; read commit and push output instead of discarding it.

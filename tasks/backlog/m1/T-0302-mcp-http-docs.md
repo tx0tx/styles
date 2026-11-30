@@ -2,7 +2,7 @@
 id: T-0302
 title: Document the streamable HTTP mode on the MCP docs page
 kind: chore
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0034]
 derived_from: "T-0031 draft — clients that cannot spawn processes"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0300, T-0301, T-0436]
 ---
 
 ## Outcome
@@ -52,7 +53,9 @@ None: the section is static text; every value in it comes from a constant checke
   }
 
   it("the HTTP section uses the server's real port, host and path", () => {
-    expect(codeBlock(mcpHttpSection, "sh").code).toBe("npx -y @jplimack/styles-mcp --http --port 3100");
+    expect(codeBlock(mcpHttpSection, "sh").code).toBe(
+      "npx -y @jplimack/styles-mcp --http --port 3100",
+    );
     expect(codeBlock(mcpHttpSection, "json").filename).toBe(".mcp.json");
     expect(JSON.parse(codeBlock(mcpHttpSection, "json").code)).toEqual({
       mcpServers: { "jplimack-styles": { type: "http", url: "http://127.0.0.1:3100/mcp" } },
@@ -77,6 +80,7 @@ None: the section is static text; every value in it comes from a constant checke
 
 ## Relies on
 - T-0301 — the `--http` and `--port` flags parsed by `parseCliArgs(argv: readonly string[]): CliOptions`, which the documented command `npx -y @jplimack/styles-mcp --http --port 3100` uses.
+- T-0436 — ordering only: it edited `packages/mcp/src/guide.ts` and `packages/mcp/src/guide.test.ts` (the lucide install note, tested by `"says to install lucide-react before pasting examples that import icons"`), the same files this task edits, so this task starts from its version of both.
 - T-0300 — `DEFAULT_HTTP_PORT`, `LOOPBACK_HOST`, `MCP_HTTP_PATH` from `packages/mcp/src/http-constants.ts`. Import from that file only: `http.ts` pulls in `node:http`, which must not reach the gallery bundle.
 
 ## Contract
@@ -96,7 +100,7 @@ None.
 All Definition of Ready items hold.
 
 ## Readiness notes
-Pre-flighted 2026-11-29 against main after wave 2: `http-constants.ts` exports `MCP_HTTP_PATH = "/mcp"`, `DEFAULT_HTTP_PORT = 3100`, `LOOPBACK_HOST = "127.0.0.1"`; `MCP_RUN` is `["npx", "-y", MCP_PACKAGE_NAME]` (module-private, guide.ts line 615); `GuideSectionView` takes `level?: 2 | 3` and renders `<h3 id="guide-${section.id}">`; `mcpRepoSection.id` is `"repo-config"`. Build notes 2–3 and both tests were applied to a copy of main: the two new tests and all of `guide.test.ts` and `pages.test.tsx` pass (30 tests), and `tsc` for `packages/mcp` and `apps/gallery` is clean. Biome only reflows the new test lines (`make fmt`). Exemplar: `mcpRepoSection` in `guide.ts` (a `GuideSection` with a `.mcp.json` code block built by `JSON.stringify`) and the existing `"the project page explains icons"` test in `pages.test.tsx`.
+Re-checked 2026-11-29 against main after wave 3 (a35c1f2) on a scratch copy: guide.ts still has no imports, `mcpClientSections` (line 655) is followed by `mcpRepoSection`, `prose`/`code` helpers at lines 37–39, `guide.test.ts` imports `type GuideBlock`, `type GuideSection` and `mcpClientSections` and has no `codeBlock` helper; Build notes 2–3 and both tests applied: `make test FILTER=guide` 19 passed, `make test FILTER=pages` 28 passed, `tsc` clean for every workspace and `tools`, `make gallery-build` succeeds, Biome clean on the touched files (the test above is already Biome-formatted). Earlier pre-flight, after wave 2: `http-constants.ts` exports `MCP_HTTP_PATH = "/mcp"`, `DEFAULT_HTTP_PORT = 3100`, `LOOPBACK_HOST = "127.0.0.1"`; `MCP_RUN` is `["npx", "-y", MCP_PACKAGE_NAME]` (module-private, guide.ts line 615); `GuideSectionView` takes `level?: 2 | 3` and renders `<h3 id="guide-${section.id}">`; `mcpRepoSection.id` is `"repo-config"`. Build notes 2–3 and both tests were applied to a copy of main: the two new tests and all of `guide.test.ts` and `pages.test.tsx` pass (30 tests), and `tsc` for `packages/mcp` and `apps/gallery` is clean. Biome only reflows the new test lines (`make fmt`). Exemplar: `mcpRepoSection` in `guide.ts` (a `GuideSection` with a `.mcp.json` code block built by `JSON.stringify`) and the existing `"the project page explains icons"` test in `pages.test.tsx`.
 
 ## Build notes
 1. Read `packages/mcp/src/guide.ts` (`mcpClientSections`, `prose`/`code` helpers, `MCP_RUN`), `apps/gallery/src/docs/mcp-page.tsx`, `apps/gallery/src/docs/guide-view.tsx`.
