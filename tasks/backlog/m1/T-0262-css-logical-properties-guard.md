@@ -2,7 +2,7 @@
 id: T-0262
 title: Fail the suite when component CSS uses a physical side where direction matters
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -301,3 +301,8 @@ All Definition of Ready items hold.
 5. Fix the two: in `dialog.css` replace `right: var(--jp-space-4);` with `inset-inline-end: var(--jp-space-4);`. In `tabs.css`, in `.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator`, replace `right: 0;` and `left: auto;` with `inset-inline-end: 0;` and `inset-inline-start: auto;` (the more specific vertical rule overrides the base rule's `left: 0` in left-to-right, and in right-to-left both resolve to the left edge).
 6. Browser check: `make gallery`, once with the top-bar theme toggle on light and once on dark. http://localhost:5173/#/components/dialog: open the `Confirmation` example's dialog; the close button (X) sits in the top-right corner, `var(--jp-space-4)` from the top and right edges, as before the change. http://localhost:5173/#/components/tabs, the `Vertical` example (underline variant by default): the 2 px indicator bar sits on the right edge of the tab list, next to the panel, as before. Then in DevTools set `dir="rtl"` on that example's `.g-preview` element (Elements panel, edit attribute) and on `<html>` for the dialog (`document.documentElement.dir = "rtl"` in the console, since the dialog is portalled to `body`): the close button moves to the top-left corner and the tabs indicator to the left edge of the tab list.
 7. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`, then `make lint`, which needs an unsandboxed run; if that run is not approved, report lint as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

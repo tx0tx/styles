@@ -2,7 +2,7 @@
 id: T-0210
 title: Publish separate stylesheets for chart and marketing components
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -208,3 +208,8 @@ All Definition of Ready items hold.
 9. Pitfalls: never hand-edit `*.generated.css`. `tools/` may import library source; the library
    never imports `tools/`. The `.tmp.css` temporary entries must sit beside the real entry so relative
    imports resolve (existing comment in css-build.ts).
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

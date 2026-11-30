@@ -2,7 +2,7 @@
 id: T-0263
 title: Mirror directional chevrons in right-to-left layout
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -168,3 +168,8 @@ All Definition of Ready items hold.
 4. In `breadcrumbs.tsx`, change the `separator` JSDoc's first line to "What is drawn between items. It is hidden from assistive technology. An SVG separator is mirrored in right-to-left layouts." (keep `@default <ChevronRightIcon />` on its own line), then `make generate`.
 5. Browser check: `make gallery`, once with the top-bar theme toggle on light and once on dark, on http://localhost:5173/#/components/pagination, `#/components/breadcrumbs` and `#/components/sidebar`. Left to right: Previous points left, Next right, breadcrumb chevrons right, the expanded sidebar toggle's double chevron left — as before. Then in DevTools set `dir="rtl"` on each example's `.g-preview` element: Previous points right, Next left, First/Last double chevrons outward (right/left), breadcrumb chevrons left, the expanded sidebar toggle's double chevron right.
 6. Gates: `make generate`, `make typecheck` (`tools/tsconfig.json` covers `tools/*.test.ts`), `make test`, `make pack-check`, then `make lint`, which needs an unsandboxed run; if that run is not approved, report lint as not run.
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

@@ -2,7 +2,7 @@
 id: T-0311
 title: Published component examples import only names the package exports
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -151,3 +151,8 @@ All Definition of Ready items hold.
 4. `.claude/skills/new-component/references/contract.md` rule 15 (line 57) tells component builders to import icons from `internal/icons.tsx`. Rule 15 also holds the shared-files and `useControllableState` rules, which stay. Replace only these two sentences of it: "First check `internal/icons.tsx`: it already has many icons, import from it. For a missing icon, add it to a new file `packages/styles/src/internal/icons-<your-batch>.tsx` in the same style (24x24 viewBox, `currentColor`, `aria-hidden`); it gets merged into icons.tsx later." with: "In `*.examples.tsx`, use lucide-react icons (`import { PlusIcon } from "lucide-react"`, written `<PlusIcon size="1em" aria-hidden />`). Inside a component's own code, use `internal/icons.tsx`: it already has many icons, import from it. For an icon it lacks, add it to a new file `packages/styles/src/internal/icons-<your-batch>.tsx` in the same style (24x24 viewBox, `currentColor`, `aria-hidden`); it gets merged into icons.tsx later." T-0251 edits the same file (the last "Extra rules" bullet), so re-read the file before editing. The command sandbox denies writes under `.claude/skills`; make this edit with an approved unsandboxed write. If that write is refused, leave the file unchanged, finish the rest of the task, and report the exact replacement text for the owner to apply.
 5. Browser check: `make gallery`, then with the gallery's scheme switch on light and then on dark open http://localhost:5173/#/components/<slug> for `app-shell`, `sidebar`, `icon-button`, `fab`, `bottom-nav`, `feature-grid`, `command-palette` (open the "Groups with icons and shortcuts" palette), `toggle-group`, `tree`, `timeline`, `cta`, `toggle` and `visually-hidden` (all 13 converted components). In each example, in both schemes, every icon is the same height as the text beside it (or fills the icon button's glyph area), vertically centred, drawn in the same colour as the adjacent text (`currentColor`), with no icon at lucide's 24px default size and no missing icon.
 6. Gates: `make generate`, `make typecheck`, `make test`, `make test-react18` (it runs `pnpm install`, which needs an unsandboxed run; if that is denied, report it as not run), `make gallery-build`, `make lint` (unsandboxed). `make generate-check` needs the generated files staged, which is a git change: run it only once the owner has said to stage; otherwise run `make generate` a second time, confirm `shasum packages/styles/manifest.generated.json` is unchanged between the two runs, and report generate-check as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

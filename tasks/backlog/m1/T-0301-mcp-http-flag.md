@@ -2,7 +2,7 @@
 id: T-0301
 title: Start the MCP server over HTTP with the --http flag
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -82,3 +82,8 @@ All Definition of Ready items hold.
 4. `mcp-smoke.ts`: move the existing body into `async function smoke(client: Client, label: "stdio" | "http")` (same untested-tool check and per-tool `ok` lines, summary `mcp (<label>): N tools, N resources, N prompts`). Run it with the stdio transport, then spawn `process.execPath` with `[bin, "--http", "--port", "0"]` (`stdio: ["ignore", "inherit", "pipe"]`), read stderr lines until one matches `/listening on (http:\/\/\S+)/` (fail after `HTTP_START_TIMEOUT_MS = 10_000` via a `setTimeout` that rejects — this is a timeout guard in a tool, not a test sleep), connect a new `Client` (same name and version as the stdio one) with `new StreamableHTTPClientTransport(new URL(match[1] ?? ""))` (`?? ""` because capture groups are `string | undefined` under `noUncheckedIndexedAccess`; the regex guarantees the group), imported from `@modelcontextprotocol/sdk/client/streamableHttp.js`, run `smoke`, then kill the child in `finally`. Read the child's stderr with `createInterface({ input: child.stderr })` from `node:readline`, echoing each line to `process.stderr`, and clear the timeout once the line is found. Because `fail()` calls `process.exit`, which skips `finally`, also register `process.on("exit", () => { child.kill(); })` right after spawning, so a failing tool never leaves the server running.
 5. Node `parseArgs` treats `--port -1` as an ambiguous option value and throws a `TypeError` whose message starts `Option '--port' argument is ambiguous`; `--port abc` and `--port 3.5` reach the integer check (all verified with the pinned Node 26.13.1). Both paths end in `CliUsageError`, so AC2 does not depend on which one fires.
 6. Gates: `make typecheck`, `make test FILTER=packages/mcp/src/cli` (plain `FILTER=cli` also runs `packages/cli/src/cli.test.ts`), `make test`, `make mcp-inspect`, `make pack-check`, `make lint` (unsandboxed).
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

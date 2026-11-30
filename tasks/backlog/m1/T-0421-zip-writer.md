@@ -2,7 +2,7 @@
 id: T-0421
 title: Write zip archives from build tools with node:zlib alone
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -88,3 +88,8 @@ Exemplar: `tools/lib.ts` for style and T-0006's `tools/entry-size.ts` with `tool
    - Byte offsets (write with `Buffer.alloc(n)` and `writeUInt16LE`/`writeUInt32LE`): local header: signature 0 (u32), version 4, flags 6, method 8, time 10, date 12, crc 14 (u32), compressed size 18 (u32), uncompressed size 22 (u32), name length 26, extra length 28. Central header: signature 0 (u32), version made by 4, version needed 6, flags 8, method 10, time 12, date 14, crc 16 (u32), compressed size 20 (u32), uncompressed size 24 (u32), name length 28, extra 30, comment 32, disk 34, internal attrs 36, external attrs 38 (u32), local header offset 42 (u32). End record: signature 0 (u32), disk 4, disk with CD 6, entries on disk 8, total entries 10, CD size 12 (u32), CD offset 16 (u32), comment length 20. Unlisted widths are u16. A local header offset is the running total of `30 + name bytes + compressed bytes` of the entries before it.
 4. `tools/zip.test.ts`: `import { execFileSync } from "node:child_process";`, `import { mkdtempSync, rmSync, writeFileSync } from "node:fs";`, `import { tmpdir } from "node:os";`, `import { join } from "node:path";`, `import { afterEach, describe, expect, it } from "vitest";`, `import { zip, type ZipEntry } from "./zip.ts";`. Write archives with `mkdtempSync(join(tmpdir(), "zip-"))` and `writeFileSync`; read back with `execFileSync("unzip", ["-p", file, "a.txt"], { encoding: "utf8" })`. Clean up with `rmSync(dir, { recursive: true })` in `afterEach`. Declare AC1's entries once at the top of the file as `const entries: ZipEntry[] = [{ name: "a.txt", data: "hello" }, { name: "dir/b.svg", data: "<svg/>" }, { name: "é.txt", data: new Uint8Array([1, 2, 3]) }];` so the `ZipEntry` import is used (Biome rejects an unused import).
 5. Gates: `make typecheck` (tools/tsconfig.json covers `tools/`), `make test` (now runs the `tools` project), `make lint` (unsandboxed).
+
+## Evidence
+- Built by a Haiku builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

@@ -2,7 +2,7 @@
 id: T-0401
 title: Add the Palette brand component
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -140,3 +140,8 @@ examples typecheck against `tsconfig.base.json`.
    - `ChartColours`: module-level `const CHART_SERIES = [1, 2, 3, 4, 5, 6, 7, 8] as const;` and `<Palette label="Chart colours" layout="ramp">{CHART_SERIES.map((series) => <ColorSwatch key={series} size="compact" color={`var(--jp-chart-${series})`} name={`chart-${series}`} />)}</Palette>`.
 7. Gates: `make generate`, `make typecheck`, `make test`, `make build` then the gzip command in Measurement, `make pack-check`. Do not run `make lint` or `make fmt` (the component contract forbids it in a builder's worktree); format as Biome would and report lint as not run.
 8. Browser check: `make gallery`, open http://localhost:5173/#/components/palette, and switch the scheme with the `ThemeToggle` in the gallery header. In light, the `AccentRamp` example (`.jp-palette[data-layout="ramp"]`) runs from near-white at 0 to deep teal at 950 and every chip's border shows against the paper page; in dark the chip colours are the same (primitive ramp steps do not change with the scheme) and the step names and chip borders stay readable on the dark page. In both schemes, in a browser window at least 1280 px wide with preview width "Full width", the twelve steps sit on one line; at "Phone · 375" they wrap into rows of equal-width chips, and the `BrandColours` cards reflow to one column. Gaps are even and nothing overflows the preview.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

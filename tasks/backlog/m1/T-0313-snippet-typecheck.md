@@ -2,7 +2,7 @@
 id: T-0313
 title: Typecheck TSX snippets the way a consumer app compiles them
 kind: library
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -92,3 +92,8 @@ All Definition of Ready items hold.
 4. Parse lines with `/^(.+?)\((\d+),\d+\): error TS\d+: (.*)$/`; `id` = `basename(file, ".tsx")` when `dirname(resolve(workDir, file)) === resolve(workDir)` (tsc prints paths relative to its `cwd`), else `"(other)"`. Continuation lines (starting with whitespace) are appended to the previous message. If the exit was non-zero and nothing parsed, throw `new Error(\`tsc failed: ${stdout}\`)`.
 5. `vitest.config.ts`: do not edit it. It already has the `tools` project `{ test: { name: "tools", environment: "node", include: ["tools/*.test.ts"] } }` (added by T-0006, done). The project sets no `testTimeout`, so vitest's 5 s default applies, and one `tsc` run over library source takes about 2.5 s (measured 2026-11-29 with the pinned tsc); give the AC1 and AC2 tests an explicit timeout: `const TSC_TEST_TIMEOUT_MS = 60_000;` passed as the third argument of `it(name, fn, TSC_TEST_TIMEOUT_MS)`.
 6. Gates: `make typecheck` (tools are typechecked by `tools/tsconfig.json`), `make test FILTER=snippet`, `make test`, `make lint` (unsandboxed).
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.

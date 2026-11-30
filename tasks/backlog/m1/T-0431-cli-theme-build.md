@@ -2,7 +2,7 @@
 id: T-0431
 title: Build a theme stylesheet with jp-styles theme build
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -103,3 +103,8 @@ Exemplar: T-0430 (`Command` shape and `cli.test.ts`); this is the first command.
 7. Fixtures and `tsconfig.build.json` exclude as in Fixtures. The fixtures typecheck through `packages/cli/tsconfig.json`'s `@jplimack/styles/create-theme` path (T-0430).
 8. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, and `tar -tzf dist/jplimack-styles-cli-*.tgz | grep -c fixtures` prints `0`, `make lint` (unsandboxed).
 9. Manual check: `make build && bin/node-v26.13.1-*/bin/node packages/cli/dist/bin.js theme build packages/cli/src/fixtures/theme-options.ts --out "$TMPDIR/acme.css" && head -1 "$TMPDIR/acme.css"` prints `.jp-theme-acme,`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, merged after an independent Opus review of the wave-2 diff, commit 0562cc9, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2226 passed. `make test-react18`: 2226 passed.
+- `make pack-check`: pass. `make test-consumers`: 3 fixtures built. `make mcp-inspect`: stdio and http, 10 tools. `make generate-check`: pass.
