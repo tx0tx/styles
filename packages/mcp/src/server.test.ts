@@ -300,3 +300,27 @@ describe("validateUsage", () => {
     );
   });
 });
+
+describe("stylesheet line", () => {
+  it("names the extra stylesheet for chart and marketing components", async () => {
+    const { text } = await call("styles_get_component", { name: "area-chart" });
+    expect(text).toContain(
+      "import `@jplimack/styles/styles.css` and `@jplimack/styles/charts.css` once in the app",
+    );
+    expect(text).toContain("on Tailwind 3 use `styles.unlayered.css` and `charts.unlayered.css`");
+    const hero = await call("styles_get_component", { name: "hero" });
+    expect(hero.text).toContain(
+      "import `@jplimack/styles/styles.css` and `@jplimack/styles/marketing.css` once in the app",
+    );
+    expect(hero.text).toContain(
+      "on Tailwind 3 use `styles.unlayered.css` and `marketing.unlayered.css`",
+    );
+  });
+
+  it("names only the main stylesheet for other components", async () => {
+    const { text } = await call("styles_get_component", { name: "button" });
+    expect(text).toContain("import `@jplimack/styles/styles.css` once in the app");
+    expect(text).not.toContain("charts.css");
+    expect(text).not.toContain("marketing.css");
+  });
+});

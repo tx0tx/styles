@@ -1,4 +1,17 @@
 import type { BrandData, ComponentDoc, PartDoc, RecipeDoc, TokenRecord } from "@jplimack/styles";
+import { PACKAGE_NAME } from "./guide.ts";
+
+const MAIN_STYLESHEET = `${PACKAGE_NAME}/styles.css`;
+
+/** The "Styles:" line: the main sheet, plus the extra sheet a chart or marketing component needs. */
+function stylesLine(component: ComponentDoc): string {
+  const alone = `or \`${component.css}\` for this component alone.`;
+  if (component.stylesheet === MAIN_STYLESHEET) {
+    return `Styles: import \`${MAIN_STYLESHEET}\` once in the app, ${alone}`;
+  }
+  const name = component.stylesheet.slice(`${PACKAGE_NAME}/`.length, -".css".length);
+  return `Styles: import \`${MAIN_STYLESHEET}\` and \`${component.stylesheet}\` once in the app (on Tailwind 3 use \`styles.unlayered.css\` and \`${name}.unlayered.css\`), ${alone}`;
+}
 
 function escapeCell(text: string): string {
   return text.replace(/\|/g, "\\|");
@@ -32,7 +45,7 @@ export function formatComponent(component: ComponentDoc): string {
     component.description,
     `Category: ${component.category}`,
     `\`\`\`tsx\n${component.import}\n\`\`\``,
-    `Styles: import \`@jplimack/styles/styles.css\` once in the app, or \`${component.css}\` for this component alone.`,
+    stylesLine(component),
     "## Props",
     ...component.partDocs.map(propsTable),
     "## Examples",

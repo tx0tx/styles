@@ -37,4 +37,5 @@ export default defineComponent({
     ],
   },
   related: ["Button"],
+  playground: {},
 });

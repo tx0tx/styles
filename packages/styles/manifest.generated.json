@@ -38,6 +38,7 @@
       "slug": "accordion",
       "import": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/accordion.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Accordion",
@@ -195,6 +196,7 @@
       "slug": "alert",
       "import": "import { Alert, AlertTitle, AlertDescription, AlertActions } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/alert.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Alert",
@@ -323,6 +325,7 @@
       "slug": "alert-dialog",
       "import": "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/alert-dialog.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "AlertDialog",
@@ -486,6 +489,7 @@
       "slug": "app-shell",
       "import": "import { AppShell, AppShellHeader, AppShellSidebar, AppShellMain, AppShellAside, AppShellFooter } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/app-shell.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "AppShell",
@@ -632,6 +636,7 @@
       "slug": "area-chart",
       "import": "import { AreaChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/area-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "AreaChart",
@@ -794,6 +799,7 @@
       "slug": "aspect-ratio",
       "import": "import { AspectRatio } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/aspect-ratio.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "AspectRatio",
@@ -867,6 +873,7 @@
       "slug": "asset-download",
       "import": "import { AssetDownload } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/asset-download.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "AssetDownload",
@@ -980,6 +987,7 @@
       "slug": "avatar",
       "import": "import { Avatar } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/avatar.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Avatar",
@@ -1091,6 +1099,7 @@
       "slug": "avatar-group",
       "import": "import { AvatarGroup } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/avatar-group.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "AvatarGroup",
@@ -1173,6 +1182,7 @@
       "slug": "badge",
       "import": "import { Badge } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/badge.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Badge",
@@ -1271,6 +1281,7 @@
       "slug": "banner",
       "import": "import { Banner } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/banner.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Banner",
@@ -1413,6 +1424,7 @@
       "slug": "bar-chart",
       "import": "import { BarChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/bar-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "BarChart",
@@ -1589,6 +1601,7 @@
       "slug": "bento-grid",
       "import": "import { BentoGrid, BentoItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/bento-grid.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "BentoGrid",
@@ -1703,6 +1716,7 @@
       "slug": "blockquote",
       "import": "import { Blockquote, BlockquoteCitation } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/blockquote.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Blockquote",
@@ -1777,6 +1791,7 @@
       "slug": "bottom-nav",
       "import": "import { BottomNav, BottomNavItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/bottom-nav.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "BottomNav",
@@ -1893,6 +1908,7 @@
       "slug": "brand-section",
       "import": "import { BrandSection } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/brand-section.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "BrandSection",
@@ -1986,6 +2002,7 @@
       "slug": "breadcrumbs",
       "import": "import { Breadcrumbs, BreadcrumbItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/breadcrumbs.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Breadcrumbs",
@@ -2121,6 +2138,7 @@
       "slug": "button",
       "import": "import { Button } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/button.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Button",
@@ -2252,6 +2270,7 @@
       "slug": "button-group",
       "import": "import { ButtonGroup } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/button-group.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ButtonGroup",
@@ -2339,6 +2358,7 @@
       "slug": "calendar",
       "import": "import { Calendar } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/calendar.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Calendar",
@@ -2538,6 +2558,7 @@
       "slug": "callout",
       "import": "import { Callout } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/callout.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Callout",
@@ -2654,6 +2675,7 @@
       "slug": "candlestick-chart",
       "import": "import { CandlestickChart } from \"@jplimack/styles/charts/financial\";",
       "css": "@jplimack/styles/css/candlestick-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "CandlestickChart",
@@ -2787,6 +2809,7 @@
       "slug": "card",
       "import": "import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/card.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Card",
@@ -2914,6 +2937,7 @@
       "slug": "carousel",
       "import": "import { Carousel, CarouselContent, CarouselSlide, CarouselPrevious, CarouselNext, CarouselDots } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/carousel.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Carousel",
@@ -3173,6 +3197,7 @@
       "slug": "chart-container",
       "import": "import { ChartContainer, ChartLegend, ChartTooltipContent, ChartDataTable } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/chart-container.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "ChartContainer",
@@ -3420,6 +3445,7 @@
       "slug": "checkbox",
       "import": "import { Checkbox, CheckboxGroup } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/checkbox.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Checkbox",
@@ -3626,6 +3652,7 @@
       "slug": "clear-space",
       "import": "import { ClearSpace } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/clear-space.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ClearSpace",
@@ -3696,6 +3723,7 @@
       "slug": "code",
       "import": "import { Code } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/code.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Code",
@@ -3759,6 +3787,7 @@
       "slug": "code-block",
       "import": "import { CodeBlock } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/code-block.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "CodeBlock",
@@ -3906,6 +3935,7 @@
       "slug": "collapsible",
       "import": "import { Collapsible, CollapsibleTrigger, CollapsibleContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/collapsible.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Collapsible",
@@ -4024,6 +4054,7 @@
       "slug": "color-picker",
       "import": "import { ColorPicker } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/color-picker.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ColorPicker",
@@ -4190,6 +4221,7 @@
       "slug": "color-swatch",
       "import": "import { ColorSwatch } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/color-swatch.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ColorSwatch",
@@ -4293,6 +4325,7 @@
       "slug": "combobox",
       "import": "import { Combobox } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/combobox.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Combobox",
@@ -4479,6 +4512,7 @@
       "slug": "command-palette",
       "import": "import { CommandPalette, CommandPaletteInput, CommandPaletteList, CommandPaletteGroup, CommandPaletteItem, CommandPaletteEmpty, CommandPaletteLoading } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/command-palette.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "CommandPalette",
@@ -4735,6 +4769,7 @@
       "slug": "compare",
       "import": "import { Compare } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/compare.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Compare",
@@ -4881,6 +4916,7 @@
       "slug": "container",
       "import": "import { Container } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/container.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Container",
@@ -4965,6 +5001,7 @@
       "slug": "context-menu",
       "import": "import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLinkItem, ContextMenuGroup, ContextMenuGroupLabel, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSubmenu, ContextMenuSubmenuTrigger, ContextMenuShortcut } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/context-menu.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ContextMenu",
@@ -5312,6 +5349,7 @@
       "slug": "copy-button",
       "import": "import { CopyButton } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/copy-button.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "CopyButton",
@@ -5460,6 +5498,7 @@
       "slug": "cta",
       "import": "import { CTA } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/cta.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "CTA",
@@ -5569,6 +5608,7 @@
       "slug": "data-table",
       "import": "import { DataTable } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/data-table.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "DataTable",
@@ -5882,6 +5922,7 @@
       "slug": "date-picker",
       "import": "import { DatePicker } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/date-picker.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "DatePicker",
@@ -6109,6 +6150,7 @@
       "slug": "date-range-picker",
       "import": "import { DateRangePicker } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/date-range-picker.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "DateRangePicker",
@@ -6334,6 +6376,7 @@
       "slug": "description-list",
       "import": "import { DescriptionList, DescriptionTerm, DescriptionDetails } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/description-list.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "DescriptionList",
@@ -6427,9 +6470,11 @@
       "related": [
         "Button"
       ],
+      "playground": {},
       "slug": "dialog",
       "import": "import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/dialog.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Dialog",
@@ -6567,7 +6612,8 @@
           "title": "Sizes",
           "code": "import { Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from \"@jplimack/styles\";\n\nexport function Sizes() {\n  return (\n    <div style={{ display: \"flex\", gap: \"0.75rem\", flexWrap: \"wrap\" }}>\n      {([\"sm\", \"md\", \"lg\"] as const).map((size) => (\n        <Dialog key={size}>\n          <DialogTrigger render={<Button variant=\"outline\" />}>Open {size}</DialogTrigger>\n          <DialogContent size={size}>\n            <DialogHeader>\n              <DialogTitle>Size {size}</DialogTitle>\n              <DialogDescription>\n                The dialog grows to this width when space allows.\n              </DialogDescription>\n            </DialogHeader>\n            <DialogBody>Content goes here.</DialogBody>\n          </DialogContent>\n        </Dialog>\n      ))}\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Dialog {...props}>\n  <DialogTrigger render={<Button tone=\"danger\" variant=\"outline\" />}>\n    Delete project\n  </DialogTrigger>\n  <DialogContent size=\"sm\">\n    <DialogHeader>\n      <DialogTitle>Delete this project?</DialogTitle>\n      <DialogDescription>\n        This removes the project and its 14 deployments. You can't undo this.\n      </DialogDescription>\n    </DialogHeader>\n    <DialogFooter style={{ paddingTop: \"1.5rem\" }}>\n      <DialogClose render={<Button variant=\"ghost\" tone=\"neutral\" />}>Cancel</DialogClose>\n      <DialogClose render={<Button tone=\"danger\" />}>Delete project</DialogClose>\n    </DialogFooter>\n  </DialogContent>\n</Dialog>"
     },
     {
       "name": "Diff",
@@ -6608,6 +6654,7 @@
       "slug": "diff",
       "import": "import { Diff } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/diff.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Diff",
@@ -6710,6 +6757,7 @@
       "slug": "divider",
       "import": "import { Divider } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/divider.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Divider",
@@ -6785,6 +6833,7 @@
       "slug": "do-dont",
       "import": "import { DoDont } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/do-dont.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "DoDont",
@@ -6884,6 +6933,7 @@
       "slug": "drawer",
       "import": "import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/drawer.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Drawer",
@@ -7070,6 +7120,7 @@
       "slug": "empty-state",
       "import": "import { EmptyState } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/empty-state.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "EmptyState",
@@ -7175,6 +7226,7 @@
       "slug": "error-state",
       "import": "import { ErrorState } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/error-state.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ErrorState",
@@ -7301,6 +7353,7 @@
       "slug": "fab",
       "import": "import { Fab } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/fab.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Fab",
@@ -7419,6 +7472,7 @@
       "slug": "faq",
       "import": "import { FAQ } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/faq.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "FAQ",
@@ -7521,6 +7575,7 @@
       "slug": "feature-grid",
       "import": "import { FeatureGrid, Feature } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/feature-grid.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "FeatureGrid",
@@ -7656,6 +7711,7 @@
       "slug": "field",
       "import": "import { Field, FieldLabel, FieldHint, FieldError } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/field.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Field",
@@ -7812,6 +7868,7 @@
       "slug": "fieldset",
       "import": "import { Fieldset, FieldsetLegend } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/fieldset.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Fieldset",
@@ -7897,6 +7954,7 @@
       "slug": "file-upload",
       "import": "import { FileUpload } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/file-upload.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "FileUpload",
@@ -8088,6 +8146,7 @@
       "slug": "focus-trap",
       "import": "import { FocusTrap } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/focus-trap.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "FocusTrap",
@@ -8165,6 +8224,7 @@
       "slug": "footer",
       "import": "import { Footer, FooterColumn, FooterBottom } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/footer.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Footer",
@@ -8268,6 +8328,7 @@
       "slug": "form",
       "import": "import { Form, FormErrorSummary } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/form.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Form",
@@ -8370,6 +8431,7 @@
       "slug": "funnel-chart",
       "import": "import { FunnelChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/funnel-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "FunnelChart",
@@ -8510,6 +8572,7 @@
       "slug": "gallery-grid",
       "import": "import { GalleryGrid, GalleryItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/gallery-grid.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "GalleryGrid",
@@ -8618,6 +8681,7 @@
       "slug": "gauge",
       "import": "import { Gauge } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/gauge.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "Gauge",
@@ -8733,6 +8797,7 @@
       "slug": "grid",
       "import": "import { Grid } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/grid.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Grid",
@@ -8816,6 +8881,7 @@
       "slug": "heading",
       "import": "import { Heading } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/heading.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Heading",
@@ -8931,6 +8997,7 @@
       "slug": "heatmap",
       "import": "import { Heatmap } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/heatmap.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "Heatmap",
@@ -9101,6 +9168,7 @@
       "slug": "hero",
       "import": "import { Hero, HeroEyebrow, HeroTitle, HeroDescription, HeroActions, HeroMedia } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/hero.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "Hero",
@@ -9219,6 +9287,7 @@
       "slug": "hover-card",
       "import": "import { HoverCard, HoverCardTrigger, HoverCardContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/hover-card.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "HoverCard",
@@ -9372,6 +9441,7 @@
       "slug": "icon-button",
       "import": "import { IconButton } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/icon-button.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "IconButton",
@@ -9485,6 +9555,7 @@
       "slug": "image",
       "import": "import { Image } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/image.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Image",
@@ -9600,6 +9671,7 @@
       "slug": "inline",
       "import": "import { Inline } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/inline.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Inline",
@@ -9693,6 +9765,7 @@
       "slug": "input",
       "import": "import { Input } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/input.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Input",
@@ -9782,6 +9855,7 @@
       "slug": "kanban",
       "import": "import { Kanban, KanbanColumn, KanbanCard } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/kanban.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Kanban",
@@ -9941,6 +10015,7 @@
       "slug": "kbd",
       "import": "import { Kbd } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/kbd.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Kbd",
@@ -9998,6 +10073,7 @@
       "slug": "lead",
       "import": "import { Lead } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/lead.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Lead",
@@ -10058,6 +10134,7 @@
       "slug": "lightbox",
       "import": "import { Lightbox } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/lightbox.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Lightbox",
@@ -10262,6 +10339,7 @@
       "slug": "line-chart",
       "import": "import { LineChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/line-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "LineChart",
@@ -10442,6 +10520,7 @@
       "slug": "link",
       "import": "import { Link } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/link.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Link",
@@ -10550,6 +10629,7 @@
       "slug": "list",
       "import": "import { List, ListItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/list.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "List",
@@ -10654,6 +10734,7 @@
       "slug": "loading-overlay",
       "import": "import { LoadingOverlay } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/loading-overlay.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "LoadingOverlay",
@@ -10727,6 +10808,7 @@
       "slug": "logo",
       "import": "import { Logo } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/logo.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Logo",
@@ -10832,6 +10914,7 @@
       "slug": "logo-cloud",
       "import": "import { LogoCloud } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/logo-cloud.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "LogoCloud",
@@ -10922,6 +11005,7 @@
       "slug": "marquee",
       "import": "import { Marquee } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/marquee.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "Marquee",
@@ -10996,6 +11080,7 @@
       "slug": "masonry",
       "import": "import { Masonry } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/masonry.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Masonry",
@@ -11102,6 +11187,7 @@
       "slug": "menu",
       "import": "import { Menu, MenuTrigger, MenuContent, MenuItem, MenuLinkItem, MenuGroup, MenuGroupLabel, MenuSeparator, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSubmenu, MenuSubmenuTrigger, MenuShortcut } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/menu.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Menu",
@@ -11493,6 +11579,7 @@
       "slug": "menubar",
       "import": "import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/menubar.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Menubar",
@@ -11649,6 +11736,7 @@
       "slug": "multi-select",
       "import": "import { MultiSelect } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/multi-select.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "MultiSelect",
@@ -11856,6 +11944,7 @@
       "slug": "navbar",
       "import": "import { Navbar, NavbarBrand, NavbarNav, NavbarItem, NavbarActions, NavbarMenuToggle } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/navbar.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Navbar",
@@ -12051,6 +12140,7 @@
       "slug": "navigation-menu",
       "import": "import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuGrid, NavigationMenuGroup, NavigationMenuFeatured } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/navigation-menu.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "NavigationMenu",
@@ -12260,6 +12350,7 @@
       "slug": "newsletter",
       "import": "import { Newsletter } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/newsletter.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "Newsletter",
@@ -12429,6 +12520,7 @@
       "slug": "number-input",
       "import": "import { NumberInput } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/number-input.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "NumberInput",
@@ -12607,6 +12699,7 @@
       "slug": "page-header",
       "import": "import { PageHeader } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/page-header.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "PageHeader",
@@ -12716,6 +12809,7 @@
       "slug": "pagination",
       "import": "import { Pagination } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/pagination.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Pagination",
@@ -12896,6 +12990,7 @@
       "slug": "palette",
       "import": "import { Palette } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/palette.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Palette",
@@ -12986,6 +13081,7 @@
       "slug": "pie-chart",
       "import": "import { PieChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/pie-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "PieChart",
@@ -13153,6 +13249,7 @@
       "slug": "pin-input",
       "import": "import { PinInput } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/pin-input.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "PinInput",
@@ -13351,6 +13448,7 @@
       "slug": "popover",
       "import": "import { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription, PopoverClose } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/popover.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Popover",
@@ -13542,6 +13640,7 @@
       "slug": "portal",
       "import": "import { Portal } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/portal.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Portal",
@@ -13619,6 +13718,7 @@
       "slug": "pricing-table",
       "import": "import { PricingTable, PricingPlan } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/pricing-table.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "PricingTable",
@@ -13850,6 +13950,7 @@
       "slug": "progress",
       "import": "import { Progress } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/progress.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Progress",
@@ -13977,6 +14078,7 @@
       "slug": "progress-ring",
       "import": "import { ProgressRing } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/progress-ring.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ProgressRing",
@@ -14107,6 +14209,7 @@
       "slug": "prose",
       "import": "import { Prose } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/prose.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Prose",
@@ -14201,6 +14304,7 @@
       "slug": "radar-chart",
       "import": "import { RadarChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/radar-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "RadarChart",
@@ -14353,6 +14457,7 @@
       "slug": "radio",
       "import": "import { RadioGroup, Radio } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/radio.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "RadioGroup",
@@ -14517,6 +14622,7 @@
       "slug": "range-slider",
       "import": "import { RangeSlider } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/range-slider.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "RangeSlider",
@@ -14690,6 +14796,7 @@
       "slug": "resizable",
       "import": "import { ResizablePanels, ResizablePanel, ResizableHandle } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/resizable.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ResizablePanels",
@@ -14846,6 +14953,7 @@
       "slug": "scatter-chart",
       "import": "import { ScatterChart } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/scatter-chart.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "ScatterChart",
@@ -15007,6 +15115,7 @@
       "slug": "scroll-area",
       "import": "import { ScrollArea } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/scroll-area.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ScrollArea",
@@ -15074,6 +15183,7 @@
       "slug": "search-input",
       "import": "import { SearchInput } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/search-input.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "SearchInput",
@@ -15208,6 +15318,7 @@
       "slug": "section",
       "import": "import { Section } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/section.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Section",
@@ -15278,6 +15389,7 @@
       "slug": "select",
       "import": "import { Select } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/select.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Select",
@@ -15459,6 +15571,7 @@
       "slug": "sheet",
       "import": "import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/sheet.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Sheet",
@@ -15663,6 +15776,7 @@
       "slug": "sidebar",
       "import": "import { Sidebar, SidebarHeader, SidebarToggle, SidebarSection, SidebarItem, SidebarFooter } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/sidebar.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Sidebar",
@@ -15932,6 +16046,7 @@
       "slug": "skeleton",
       "import": "import { Skeleton } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/skeleton.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Skeleton",
@@ -16019,6 +16134,7 @@
       "slug": "skip-link",
       "import": "import { SkipLink } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/skip-link.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "SkipLink",
@@ -16087,6 +16203,7 @@
       "slug": "slider",
       "import": "import { Slider } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/slider.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Slider",
@@ -16260,6 +16377,7 @@
       "slug": "sparkline",
       "import": "import { Sparkline } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/sparkline.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "Sparkline",
@@ -16375,6 +16493,7 @@
       "slug": "spinner",
       "import": "import { Spinner } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/spinner.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Spinner",
@@ -16459,6 +16578,7 @@
       "slug": "split",
       "import": "import { Split, SplitMain, SplitAside } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/split.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Split",
@@ -16558,6 +16678,7 @@
       "slug": "split-button",
       "import": "import { SplitButton } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/split-button.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "SplitButton",
@@ -16689,6 +16810,7 @@
       "slug": "stack",
       "import": "import { Stack } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/stack.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Stack",
@@ -16779,6 +16901,7 @@
       "slug": "stat",
       "import": "import { Stat, StatLabel, StatValue, StatDelta, StatHelp } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/stat.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Stat",
@@ -16910,6 +17033,7 @@
       "slug": "stats-band",
       "import": "import { StatsBand } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/stats-band.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "StatsBand",
@@ -16985,6 +17109,7 @@
       "slug": "status-dot",
       "import": "import { StatusDot } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/status-dot.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "StatusDot",
@@ -17083,6 +17208,7 @@
       "slug": "stepper",
       "import": "import { Stepper, Step } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/stepper.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Stepper",
@@ -17227,6 +17353,7 @@
       "slug": "sticky",
       "import": "import { Sticky } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/sticky.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Sticky",
@@ -17303,6 +17430,7 @@
       "slug": "sub-nav",
       "import": "import { SubNav, SubNavItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/sub-nav.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "SubNav",
@@ -17397,6 +17525,7 @@
       "slug": "switch",
       "import": "import { Switch } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/switch.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Switch",
@@ -17535,6 +17664,7 @@
       "slug": "table",
       "import": "import { Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/table.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Table",
@@ -17734,6 +17864,7 @@
       "slug": "table-of-contents",
       "import": "import { TableOfContents } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/table-of-contents.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "TableOfContents",
@@ -17826,6 +17957,7 @@
       "slug": "tabs",
       "import": "import { Tabs, TabsList, Tab, TabsPanel } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tabs.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Tabs",
@@ -17973,6 +18105,7 @@
       "slug": "tag",
       "import": "import { Tag } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tag.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Tag",
@@ -18109,6 +18242,7 @@
       "slug": "tag-input",
       "import": "import { TagInput } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tag-input.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "TagInput",
@@ -18301,6 +18435,7 @@
       "slug": "testimonial",
       "import": "import { Testimonial, TestimonialGrid } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/testimonial.css",
+      "stylesheet": "@jplimack/styles/marketing.css",
       "partDocs": [
         {
           "name": "Testimonial",
@@ -18399,6 +18534,7 @@
       "slug": "text",
       "import": "import { Text } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/text.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Text",
@@ -18511,6 +18647,7 @@
       "slug": "textarea",
       "import": "import { Textarea } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/textarea.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Textarea",
@@ -18594,6 +18731,7 @@
       "slug": "theme-toggle",
       "import": "import { ThemeToggle } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/theme-toggle.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ThemeToggle",
@@ -18665,6 +18803,7 @@
       "slug": "thumbnail-strip",
       "import": "import { ThumbnailStrip, ThumbnailStripItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/thumbnail-strip.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ThumbnailStrip",
@@ -18763,6 +18902,7 @@
       "slug": "timeline",
       "import": "import { Timeline, TimelineItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/timeline.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Timeline",
@@ -18860,6 +19000,7 @@
       "slug": "time-picker",
       "import": "import { TimePicker } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/time-picker.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "TimePicker",
@@ -19044,6 +19185,7 @@
       "slug": "toast",
       "import": "import { ToastProvider, Toaster } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/toast.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ToastProvider",
@@ -19171,6 +19313,7 @@
       "slug": "toggle",
       "import": "import { Toggle } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/toggle.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Toggle",
@@ -19286,6 +19429,7 @@
       "slug": "toggle-group",
       "import": "import { ToggleGroup, ToggleGroupItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/toggle-group.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "ToggleGroup",
@@ -19420,6 +19564,7 @@
       "slug": "tooltip",
       "import": "import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tooltip.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Tooltip",
@@ -19618,6 +19763,7 @@
       "slug": "tree",
       "import": "import { Tree, TreeItem } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tree.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Tree",
@@ -19787,6 +19933,7 @@
       "slug": "treemap",
       "import": "import { Treemap } from \"@jplimack/styles/charts\";",
       "css": "@jplimack/styles/css/treemap.css",
+      "stylesheet": "@jplimack/styles/charts.css",
       "partDocs": [
         {
           "name": "Treemap",
@@ -19941,6 +20088,7 @@
       "slug": "type-specimen",
       "import": "import { TypeSpecimen } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/type-specimen.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "TypeSpecimen",
@@ -20040,6 +20188,7 @@
       "slug": "video",
       "import": "import { Video } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/video.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "Video",
@@ -20125,6 +20274,7 @@
       "slug": "visually-hidden",
       "import": "import { VisuallyHidden } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/visually-hidden.css",
+      "stylesheet": "@jplimack/styles/styles.css",
       "partDocs": [
         {
           "name": "VisuallyHidden",
@@ -20152,6 +20302,65 @@
   ],
   "recipes": [
     {
+      "slug": "dashboard",
+      "title": "Dashboard",
+      "description": "An app shell with sidebar navigation, four key figures and a table of recent orders.",
+      "components": [
+        "AppShell",
+        "Avatar",
+        "Badge",
+        "Button",
+        "Card",
+        "DataTable",
+        "Grid",
+        "Logo",
+        "Navbar",
+        "PageHeader",
+        "Sidebar",
+        "Stack",
+        "Stat"
+      ],
+      "code": "import { DownloadIcon, LayoutDashboardIcon, PackageIcon, SettingsIcon, ShoppingCartIcon, UsersIcon } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { AppShell, AppShellHeader, AppShellMain, AppShellSidebar, Avatar, Badge, Button, Card, CardContent, CardHeader, CardTitle, DataTable, Grid, Logo, Navbar, NavbarActions, NavbarBrand, PageHeader, Sidebar, SidebarItem, SidebarSection, Stack, Stat, StatDelta, StatHelp, StatLabel, StatValue, useMediaQuery } from \"@jplimack/styles\";\n\nconst CURRENCY = new Intl.NumberFormat(\"en-US\", { style: \"currency\", currency: \"USD\" });\n\nconst ORDERS = [\n  { id: \"#1042\", customer: \"Northwind Traders\", status: \"Paid\", total: 129.5 },\n  { id: \"#1041\", customer: \"Globex Logistics\", status: \"Pending\", total: 42 },\n  { id: \"#1040\", customer: \"Initech Software\", status: \"Paid\", total: 310.25 },\n  { id: \"#1039\", customer: \"Umbrella Health\", status: \"Refunded\", total: 18.99 },\n  { id: \"#1038\", customer: \"Stark Fabrication\", status: \"Paid\", total: 76.4 },\n  { id: \"#1037\", customer: \"Wayne Freight\", status: \"Pending\", total: 254 },\n];\n\nexport function DashboardPage() {\n  const [sidebarOpen, setSidebarOpen] = useState(false);\n  const mobile = useMediaQuery(\"(width < 48rem)\");\n  return (\n    <AppShell>\n      <AppShellHeader>\n        <Navbar>\n          {mobile ? (\n            <Button variant=\"ghost\" tone=\"neutral\" size=\"sm\" onClick={() => setSidebarOpen(true)}>\n              Menu\n            </Button>\n          ) : null}\n          <NavbarBrand href=\"/\">\n            <Logo />\n          </NavbarBrand>\n          <NavbarActions>\n            <Avatar name=\"Ada Lovelace\" size=\"sm\" />\n          </NavbarActions>\n        </Navbar>\n      </AppShellHeader>\n      <AppShellSidebar>\n        <Sidebar aria-label=\"Main\" mobileOpen={sidebarOpen} onMobileOpenChange={setSidebarOpen}>\n          <SidebarSection title=\"Store\">\n            <SidebarItem href=\"/\" icon={<LayoutDashboardIcon size=\"1em\" aria-hidden />} current>\n              Overview\n            </SidebarItem>\n            <SidebarItem\n              href=\"/orders\"\n              icon={<ShoppingCartIcon size=\"1em\" aria-hidden />}\n              badge={<Badge size=\"sm\">12</Badge>}\n            >\n              Orders\n            </SidebarItem>\n            <SidebarItem href=\"/customers\" icon={<UsersIcon size=\"1em\" aria-hidden />}>\n              Customers\n            </SidebarItem>\n            <SidebarItem href=\"/products\" icon={<PackageIcon size=\"1em\" aria-hidden />}>\n              Products\n            </SidebarItem>\n          </SidebarSection>\n          <SidebarSection title=\"Account\">\n            <SidebarItem href=\"/settings\" icon={<SettingsIcon size=\"1em\" aria-hidden />}>\n              Settings\n            </SidebarItem>\n          </SidebarSection>\n        </Sidebar>\n      </AppShellSidebar>\n      <AppShellMain>\n        <Stack gap=\"8\">\n          <PageHeader\n            title=\"Overview\"\n            description=\"Store performance for November 2026.\"\n            actions={\n              <Button variant=\"outline\" startIcon={<DownloadIcon size=\"1em\" aria-hidden />}>\n                Export\n              </Button>\n            }\n          />\n          <Grid minItemWidth=\"14rem\" gap=\"4\">\n            <Card>\n              <Stat>\n                <StatLabel>Revenue</StatLabel>\n                <StatValue>$48,210</StatValue>\n                <StatDelta direction=\"up\">12.4%</StatDelta>\n                <StatHelp>vs October</StatHelp>\n              </Stat>\n            </Card>\n            <Card>\n              <Stat>\n                <StatLabel>Orders</StatLabel>\n                <StatValue>1,284</StatValue>\n                <StatDelta direction=\"up\">4.1%</StatDelta>\n                <StatHelp>vs October</StatHelp>\n              </Stat>\n            </Card>\n            <Card>\n              <Stat>\n                <StatLabel>Average order</StatLabel>\n                <StatValue>$37.55</StatValue>\n                <StatDelta direction=\"down\">1.2%</StatDelta>\n                <StatHelp>vs October</StatHelp>\n              </Stat>\n            </Card>\n            <Card>\n              <Stat>\n                <StatLabel>Refunds</StatLabel>\n                <StatValue>18</StatValue>\n                <StatDelta direction=\"down\" positiveIsGood={false}>\n                  3\n                </StatDelta>\n                <StatHelp>vs October</StatHelp>\n              </Stat>\n            </Card>\n          </Grid>\n          <Card>\n            <CardHeader>\n              <CardTitle level={2}>Recent orders</CardTitle>\n            </CardHeader>\n            <CardContent>\n              <DataTable\n                caption=\"Recent orders\"\n                data={ORDERS}\n                getRowId={(row) => row.id}\n                columns={[\n                  { id: \"id\", header: \"Order\", accessor: \"id\" },\n                  { id: \"customer\", header: \"Customer\", accessor: \"customer\" },\n                  {\n                    id: \"status\",\n                    header: \"Status\",\n                    accessor: \"status\",\n                    cell: ({ row }) => (\n                      <Badge\n                        tone={\n                          row.status === \"Paid\"\n                            ? \"success\"\n                            : row.status === \"Pending\"\n                              ? \"warning\"\n                              : \"neutral\"\n                        }\n                      >\n                        {row.status}\n                      </Badge>\n                    ),\n                  },\n                  {\n                    id: \"total\",\n                    header: \"Total\",\n                    accessor: \"total\",\n                    align: \"end\",\n                    cell: ({ value }) => CURRENCY.format(value as number),\n                  },\n                ]}\n              />\n            </CardContent>\n          </Card>\n        </Stack>\n      </AppShellMain>\n    </AppShell>\n  );\n}\n"
+    },
+    {
+      "slug": "landing-page",
+      "title": "Landing page",
+      "description": "A product page with a hero, three-column features, monthly or yearly pricing, questions and a closing call to action.",
+      "components": [
+        "Button",
+        "CTA",
+        "FAQ",
+        "FeatureGrid",
+        "Footer",
+        "Hero",
+        "Link",
+        "Logo",
+        "Navbar",
+        "PricingTable"
+      ],
+      "code": "import { HistoryIcon, LockIcon, SearchIcon, TagIcon, UsersIcon, ZapIcon } from \"lucide-react\";\nimport { Button, CTA, FAQ, Feature, FeatureGrid, Footer, FooterBottom, FooterColumn, Hero, HeroActions, HeroDescription, HeroEyebrow, HeroTitle, Link, Logo, Navbar, NavbarActions, NavbarBrand, NavbarItem, NavbarMenuToggle, NavbarNav, PricingPlan, PricingTable } from \"@jplimack/styles\";\n\nconst QUESTIONS = [\n  {\n    question: \"Can I import from other apps?\",\n    answer:\n      \"Yes. Quill imports Markdown, Notion and Google Docs exports, and keeps their headings and links.\",\n  },\n  {\n    question: \"Is there a free plan?\",\n    answer:\n      \"Yes. The Free plan covers up to three people with 1 GB of storage, for as long as you like.\",\n  },\n  {\n    question: \"Where is my data stored?\",\n    answer:\n      \"In data centres in the EU or the US, chosen when you create your workspace, encrypted at rest.\",\n  },\n  {\n    question: \"Can I cancel any time?\",\n    answer:\n      \"Yes. Cancel from the billing page and keep access until the end of the period you paid for.\",\n  },\n];\n\nexport function LandingPage() {\n  return (\n    <>\n      <Navbar>\n        <NavbarBrand href=\"/\">\n          <Logo />\n        </NavbarBrand>\n        <NavbarNav>\n          <NavbarItem href=\"#features\">Features</NavbarItem>\n          <NavbarItem href=\"#pricing\">Pricing</NavbarItem>\n          <NavbarItem href=\"#faq\">Questions</NavbarItem>\n        </NavbarNav>\n        <NavbarActions>\n          <Button variant=\"ghost\" size=\"sm\">\n            Sign in\n          </Button>\n          <Button size=\"sm\">Start free</Button>\n        </NavbarActions>\n        <NavbarMenuToggle />\n      </Navbar>\n      <main>\n        <Hero variant=\"centered\">\n          <HeroEyebrow>Notes for teams</HeroEyebrow>\n          <HeroTitle>Write it down once. Find it forever.</HeroTitle>\n          <HeroDescription>\n            Quill keeps meeting notes, specs and decisions in one searchable place, with history for\n            every change.\n          </HeroDescription>\n          <HeroActions>\n            <Button size=\"lg\">Start free</Button>\n            <Button size=\"lg\" variant=\"outline\">\n              See pricing\n            </Button>\n          </HeroActions>\n        </Hero>\n        <FeatureGrid id=\"features\" title=\"Why teams switch\" columns={3}>\n          <Feature\n            icon={<SearchIcon size=\"1em\" aria-hidden />}\n            title=\"Search everything\"\n            description=\"Find any note by a word, a person or a date in under a second.\"\n          />\n          <Feature\n            icon={<UsersIcon size=\"1em\" aria-hidden />}\n            title=\"Write together\"\n            description=\"See teammates' cursors and edits live, with comments beside the text.\"\n          />\n          <Feature\n            icon={<HistoryIcon size=\"1em\" aria-hidden />}\n            title=\"Every version kept\"\n            description=\"Step back through every change and restore any earlier version.\"\n          />\n          <Feature\n            icon={<LockIcon size=\"1em\" aria-hidden />}\n            title=\"Private by default\"\n            description=\"Notes are visible only to the people and groups you share them with.\"\n          />\n          <Feature\n            icon={<ZapIcon size=\"1em\" aria-hidden />}\n            title=\"Fast on any device\"\n            description=\"Opens instantly on phone, tablet and desktop, and works offline.\"\n          />\n          <Feature\n            icon={<TagIcon size=\"1em\" aria-hidden />}\n            title=\"Organise with tags\"\n            description=\"Group notes across teams with tags instead of folders.\"\n          />\n        </FeatureGrid>\n        <PricingTable id=\"pricing\" title=\"Pricing\" billingToggle yearlySavings=\"Save 2 months\">\n          <PricingPlan\n            name=\"Free\"\n            price=\"$0\"\n            yearlyPrice=\"$0\"\n            description=\"For small teams getting started.\"\n            features={[\n              { label: \"Up to 3 members\" },\n              { label: \"1 GB storage\" },\n              { label: \"Version history\", included: false },\n              { label: \"Single sign-on\", included: false },\n            ]}\n            cta={\n              <Button variant=\"outline\" tone=\"neutral\" fullWidth aria-label=\"Start with Free\">\n                Start free\n              </Button>\n            }\n          />\n          <PricingPlan\n            featured\n            name=\"Team\"\n            price=\"$8\"\n            yearlyPrice=\"$80\"\n            description=\"For teams that write every day.\"\n            features={[\n              { label: \"Unlimited members\" },\n              { label: \"100 GB storage\" },\n              { label: \"Version history for 1 year\" },\n              { label: \"Single sign-on\", included: false },\n            ]}\n            cta={\n              <Button fullWidth aria-label=\"Choose Team\">\n                Choose plan\n              </Button>\n            }\n          />\n          <PricingPlan\n            name=\"Business\"\n            price=\"$16\"\n            yearlyPrice=\"$160\"\n            description=\"For companies with security reviews.\"\n            features={[\n              { label: \"Unlimited members\" },\n              { label: \"1 TB storage\" },\n              { label: \"Unlimited version history\" },\n              { label: \"Single sign-on\" },\n              { label: \"Audit log\" },\n            ]}\n            cta={\n              <Button variant=\"outline\" tone=\"neutral\" fullWidth aria-label=\"Choose Business\">\n                Choose plan\n              </Button>\n            }\n          />\n        </PricingTable>\n        <FAQ id=\"faq\" title=\"Questions\" items={QUESTIONS} />\n        <CTA\n          title=\"Start writing today\"\n          description=\"Free for up to three people. No card needed.\"\n          tone=\"subtle\"\n          actions={<Button>Start free</Button>}\n        />\n      </main>\n      <Footer brand={<Logo />}>\n        <FooterColumn title=\"Product\">\n          <Link href=\"#features\" underline=\"hover\" tone=\"neutral\">\n            Features\n          </Link>\n          <Link href=\"#pricing\" underline=\"hover\" tone=\"neutral\">\n            Pricing\n          </Link>\n          <Link href=\"/changelog\" underline=\"hover\" tone=\"neutral\">\n            Changelog\n          </Link>\n        </FooterColumn>\n        <FooterColumn title=\"Company\">\n          <Link href=\"/about\" underline=\"hover\" tone=\"neutral\">\n            About\n          </Link>\n          <Link href=\"/careers\" underline=\"hover\" tone=\"neutral\">\n            Careers\n          </Link>\n          <Link href=\"/contact\" underline=\"hover\" tone=\"neutral\">\n            Contact\n          </Link>\n        </FooterColumn>\n        <FooterColumn title=\"Legal\">\n          <Link href=\"/privacy\" underline=\"hover\" tone=\"neutral\">\n            Privacy\n          </Link>\n          <Link href=\"/terms\" underline=\"hover\" tone=\"neutral\">\n            Terms\n          </Link>\n        </FooterColumn>\n        <FooterBottom>\n          <span>© 2026 Quill Ltd.</span>\n        </FooterBottom>\n      </Footer>\n    </>\n  );\n}\n"
+    },
+    {
+      "slug": "resource-list",
+      "title": "Resource list",
+      "description": "A searchable, filterable table of records with status badges, owners, an empty result and paging.",
+      "components": [
+        "Avatar",
+        "Badge",
+        "Button",
+        "Container",
+        "DataTable",
+        "EmptyState",
+        "Field",
+        "Inline",
+        "PageHeader",
+        "SearchInput",
+        "Select",
+        "Stack"
+      ],
+      "code": "import { PlusIcon } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { Avatar, Badge, Button, Container, DataTable, EmptyState, Field, FieldLabel, Inline, PageHeader, SearchInput, Select, Stack } from \"@jplimack/styles\";\n\nconst PROJECTS = [\n  { id: \"atlas\", name: \"Atlas\", owner: \"Ada Lovelace\", status: \"Active\", updated: \"2026-11-27\" },\n  { id: \"beacon\", name: \"Beacon\", owner: \"Grace Hopper\", status: \"Paused\", updated: \"2026-11-20\" },\n  { id: \"cobalt\", name: \"Cobalt\", owner: \"Alan Turing\", status: \"Active\", updated: \"2026-11-26\" },\n  {\n    id: \"delta\",\n    name: \"Delta\",\n    owner: \"Katherine Johnson\",\n    status: \"Archived\",\n    updated: \"2026-09-14\",\n  },\n  { id: \"ember\", name: \"Ember\", owner: \"Ada Lovelace\", status: \"Active\", updated: \"2026-11-25\" },\n  {\n    id: \"fjord\",\n    name: \"Fjord\",\n    owner: \"Margaret Hamilton\",\n    status: \"Paused\",\n    updated: \"2026-11-02\",\n  },\n  {\n    id: \"granite\",\n    name: \"Granite\",\n    owner: \"Alan Turing\",\n    status: \"Archived\",\n    updated: \"2026-08-30\",\n  },\n  { id: \"harbor\", name: \"Harbor\", owner: \"Grace Hopper\", status: \"Active\", updated: \"2026-11-28\" },\n  {\n    id: \"iris\",\n    name: \"Iris\",\n    owner: \"Katherine Johnson\",\n    status: \"Active\",\n    updated: \"2026-11-18\",\n  },\n  {\n    id: \"juniper\",\n    name: \"Juniper\",\n    owner: \"Margaret Hamilton\",\n    status: \"Paused\",\n    updated: \"2026-10-21\",\n  },\n];\n\nconst STATUS_OPTIONS = [\n  { value: \"all\", label: \"All\" },\n  { value: \"Active\", label: \"Active\" },\n  { value: \"Paused\", label: \"Paused\" },\n  { value: \"Archived\", label: \"Archived\" },\n];\n\nexport function ResourceListPage() {\n  const [query, setQuery] = useState(\"\");\n  const [status, setStatus] = useState(\"all\");\n  const needle = query.trim().toLowerCase();\n  const rows = PROJECTS.filter(\n    (project) =>\n      (status === \"all\" || project.status === status) &&\n      (project.name.toLowerCase().includes(needle) || project.owner.toLowerCase().includes(needle)),\n  );\n  const reset = () => {\n    setQuery(\"\");\n    setStatus(\"all\");\n  };\n\n  return (\n    <Container size=\"lg\">\n      <Stack gap=\"6\">\n        <PageHeader\n          title=\"Projects\"\n          description=\"Everything your team is working on.\"\n          actions={<Button startIcon={<PlusIcon size=\"1em\" aria-hidden />}>New project</Button>}\n        />\n        <Inline gap=\"3\" align=\"end\">\n          <SearchInput\n            aria-label=\"Search projects\"\n            value={query}\n            onValueChange={setQuery}\n            onClear={() => setQuery(\"\")}\n          />\n          <Field>\n            {(control) => (\n              <>\n                <FieldLabel>Status</FieldLabel>\n                <Select\n                  {...control}\n                  items={STATUS_OPTIONS}\n                  value={status}\n                  onValueChange={(value) => setStatus(value ?? \"all\")}\n                />\n              </>\n            )}\n          </Field>\n        </Inline>\n        <DataTable\n          caption=\"Projects\"\n          data={rows}\n          getRowId={(row) => row.id}\n          defaultPagination={{ pageIndex: 0, pageSize: 5 }}\n          empty={\n            <EmptyState\n              headingLevel={2}\n              title=\"No projects match\"\n              description=\"Try a different name or status.\"\n              action={\n                <Button variant=\"outline\" onClick={reset}>\n                  Reset filters\n                </Button>\n              }\n            />\n          }\n          columns={[\n            { id: \"name\", header: \"Name\", accessor: \"name\" },\n            {\n              id: \"owner\",\n              header: \"Owner\",\n              accessor: \"owner\",\n              cell: ({ row }) => (\n                <Inline gap=\"2\">\n                  <Avatar name={row.owner} size=\"sm\" aria-hidden />\n                  <span>{row.owner}</span>\n                </Inline>\n              ),\n            },\n            {\n              id: \"status\",\n              header: \"Status\",\n              accessor: \"status\",\n              cell: ({ row }) => (\n                <Badge\n                  tone={\n                    row.status === \"Active\"\n                      ? \"success\"\n                      : row.status === \"Paused\"\n                        ? \"warning\"\n                        : \"neutral\"\n                  }\n                >\n                  {row.status}\n                </Badge>\n              ),\n            },\n            { id: \"updated\", header: \"Updated\", accessor: \"updated\" },\n          ]}\n        />\n      </Stack>\n    </Container>\n  );\n}\n"
+    },
+    {
       "slug": "settings",
       "title": "Settings",
       "description": "Profile, notification and account settings in three cards, with a confirmed account deletion.",
@@ -20169,6 +20378,26 @@
         "Switch"
       ],
       "code": "import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Container, Field, FieldHint, FieldLabel, Fieldset, FieldsetLegend, Input, PageHeader, Select, Stack, Switch } from \"@jplimack/styles\";\n\nconst DIGEST_OPTIONS = [\n  { value: \"daily\", label: \"Every day\" },\n  { value: \"weekly\", label: \"Every Monday\" },\n  { value: \"never\", label: \"Never\" },\n];\n\nexport function SettingsPage() {\n  return (\n    <Container size=\"md\">\n      <Stack gap=\"8\">\n        <PageHeader\n          title=\"Settings\"\n          description=\"Manage your profile, notifications and account.\"\n        />\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Profile</CardTitle>\n          </CardHeader>\n          <CardContent>\n            <Stack gap=\"4\">\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Display name</FieldLabel>\n                    <Input defaultValue=\"Ada Lovelace\" autoComplete=\"name\" {...control} />\n                  </>\n                )}\n              </Field>\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Email</FieldLabel>\n                    <Input\n                      type=\"email\"\n                      defaultValue=\"ada@example.com\"\n                      autoComplete=\"email\"\n                      {...control}\n                    />\n                    <FieldHint>We send receipts and security alerts here.</FieldHint>\n                  </>\n                )}\n              </Field>\n            </Stack>\n          </CardContent>\n          <CardFooter>\n            <Button>Save profile</Button>\n          </CardFooter>\n        </Card>\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Notifications</CardTitle>\n          </CardHeader>\n          <CardContent>\n            <Stack gap=\"6\">\n              <Fieldset>\n                <FieldsetLegend>Email me when</FieldsetLegend>\n                <Stack gap=\"3\">\n                  <Switch defaultChecked>Someone comments on my work</Switch>\n                  <Switch defaultChecked>A teammate joins</Switch>\n                  <Switch>Weekly summary</Switch>\n                </Stack>\n              </Fieldset>\n              <Field>\n                {(control) => (\n                  <>\n                    <FieldLabel>Digest</FieldLabel>\n                    <Select {...control} items={DIGEST_OPTIONS} defaultValue=\"weekly\" />\n                  </>\n                )}\n              </Field>\n            </Stack>\n          </CardContent>\n        </Card>\n        <Card>\n          <CardHeader>\n            <CardTitle level={2}>Danger zone</CardTitle>\n            <CardDescription>\n              Deleting your account removes every project and cannot be undone.\n            </CardDescription>\n          </CardHeader>\n          <CardFooter>\n            <AlertDialog>\n              <AlertDialogTrigger render={<Button tone=\"danger\" variant=\"outline\" />}>\n                Delete account\n              </AlertDialogTrigger>\n              <AlertDialogContent>\n                <AlertDialogHeader>\n                  <AlertDialogTitle>Delete your account?</AlertDialogTitle>\n                  <AlertDialogDescription>\n                    This removes your projects, files and billing history. You cannot undo it.\n                  </AlertDialogDescription>\n                </AlertDialogHeader>\n                <AlertDialogFooter>\n                  <AlertDialogCancel>Keep account</AlertDialogCancel>\n                  <AlertDialogAction>Delete account</AlertDialogAction>\n                </AlertDialogFooter>\n              </AlertDialogContent>\n            </AlertDialog>\n          </CardFooter>\n        </Card>\n      </Stack>\n    </Container>\n  );\n}\n"
+    },
+    {
+      "slug": "sign-in",
+      "title": "Sign in",
+      "description": "A centred sign-in page with validation on submit, an error summary and recovery links.",
+      "components": [
+        "Button",
+        "Card",
+        "Checkbox",
+        "Container",
+        "Field",
+        "Form",
+        "Heading",
+        "Input",
+        "Link",
+        "Logo",
+        "Stack",
+        "Text"
+      ],
+      "code": "import { useState } from \"react\";\nimport { Button, Card, CardContent, Checkbox, Container, Field, FieldError, FieldLabel, Form, FormErrorSummary, Heading, Input, Link, Logo, Stack, Text } from \"@jplimack/styles\";\n\nconst LABELS = { email: \"Email\", password: \"Password\" };\n\nexport function SignInPage() {\n  const [errors, setErrors] = useState<Record<string, string>>({});\n  const [signedIn, setSignedIn] = useState(false);\n\n  return (\n    <main>\n      <Container size=\"sm\">\n        <Stack gap=\"6\">\n          <Logo />\n          <Heading level={1}>Sign in to Quill</Heading>\n          <Card>\n            <CardContent>\n              <Form\n                noValidate\n                errors={errors}\n                onSubmit={(event) => {\n                  event.preventDefault();\n                  const data = new FormData(event.currentTarget);\n                  const email = String(data.get(\"email\") ?? \"\");\n                  const password = String(data.get(\"password\") ?? \"\");\n                  const next: Record<string, string> = {};\n                  if (email === \"\") next.email = \"Enter your email address\";\n                  else if (!email.includes(\"@\"))\n                    next.email = \"Enter an email address like name@example.com\";\n                  if (password === \"\") next.password = \"Enter your password\";\n                  setErrors(next);\n                  setSignedIn(Object.keys(next).length === 0);\n                }}\n              >\n                <FormErrorSummary labels={LABELS} />\n                <Field name=\"email\" required>\n                  {(control) => (\n                    <>\n                      <FieldLabel>Email</FieldLabel>\n                      <Input name=\"email\" type=\"email\" autoComplete=\"email\" {...control} />\n                      <FieldError />\n                    </>\n                  )}\n                </Field>\n                <Field name=\"password\" required>\n                  {(control) => (\n                    <>\n                      <FieldLabel>Password</FieldLabel>\n                      <Input\n                        name=\"password\"\n                        type=\"password\"\n                        autoComplete=\"current-password\"\n                        {...control}\n                      />\n                      <FieldError />\n                    </>\n                  )}\n                </Field>\n                <Link href=\"/forgot-password\">Forgot your password?</Link>\n                <Checkbox name=\"remember\">Keep me signed in</Checkbox>\n                <Button type=\"submit\" fullWidth>\n                  Sign in\n                </Button>\n                <Text role=\"status\">{signedIn ? \"Signed in.\" : null}</Text>\n              </Form>\n            </CardContent>\n          </Card>\n          <Text>\n            New to Quill? <Link href=\"/sign-up\">Create an account</Link>\n          </Text>\n        </Stack>\n      </Container>\n    </main>\n  );\n}\n"
     }
   ]
 }

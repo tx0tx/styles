@@ -284,6 +284,9 @@ export const perComponentCssSection: GuideSection = {
     prose(
       "This skips the base styles that `styles.css` includes, so keep the app's own reset. The JavaScript is tree-shakeable already; only the CSS needs this step.",
     ),
+    prose(
+      "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@jplimack/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.",
+    ),
   ],
 };
 
@@ -576,6 +579,15 @@ export const chartsSection: GuideSection = {
       "sh",
       `pnpm add recharts react-is
 pnpm add lightweight-charts`,
+    ),
+    prose(
+      "Chart styles ship in their own sheet. Import it after the main stylesheet; on Tailwind 3 import `charts.unlayered.css` after `styles.unlayered.css`.",
+    ),
+    code(
+      "css",
+      `@import "@jplimack/styles/styles.css";
+@import "@jplimack/styles/charts.css";`,
+      "app/globals.css",
     ),
     prose(
       "The supported ranges are `recharts` ^3.11.3, `react-is` ^18.2.0 or ^19.0.0 and `lightweight-charts` ^5.3.0.",

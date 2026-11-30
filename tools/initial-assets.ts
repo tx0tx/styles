@@ -12,6 +12,8 @@ export interface InitialAssets {
 export interface GalleryRules {
   initialJs: number;
   initialCss: number;
+  lazyChunks: string[];
+  forbiddenInInitial: string[];
 }
 
 export interface GalleryReport {
@@ -23,6 +25,7 @@ const MODULE_SCRIPT = /<script\b[^>]*\btype="module"[^>]*\bsrc="([^"]+)"/g;
 const MODULE_PRELOAD = /<link\b[^>]*\brel="modulepreload"[^>]*\bhref="([^"]+)"/g;
 const STYLESHEET = /<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"/g;
 const REMOTE = /^https?:/;
+const escapeRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 function localUrls(html: string, patterns: readonly RegExp[]): string[] {
   const urls: string[] = [];
@@ -72,6 +75,17 @@ export function checkGallery(
     lines.push(`${status.padEnd(4)} ${label}: ${total} / ${budget} bytes gzipped`);
     if (total > budget)
       problems.push(`${label} is ${total} bytes gzipped, over its ${budget}-byte budget`);
+  }
+  for (const prefix of rules.lazyChunks) {
+    const chunk = new RegExp(`^assets/${escapeRegExp(prefix)}-[A-Za-z0-9_-]+\\.js$`);
+    const keys = [...assets.keys()].filter((key) => chunk.test(key));
+    if (keys.length === 0) problems.push(`lazy chunk ${prefix} was not emitted`);
+    else if (keys.some((key) => scripts.includes(key)))
+      problems.push(`${prefix} loads on first paint but must load on demand`);
+  }
+  for (const marker of rules.forbiddenInInitial) {
+    if (scripts.some((path) => assets.get(path)?.includes(marker)))
+      problems.push(`initial JavaScript contains "${marker}"`);
   }
   return { lines, problems };
 }

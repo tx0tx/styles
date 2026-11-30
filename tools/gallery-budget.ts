@@ -8,7 +8,12 @@ import { checkGallery, type GalleryRules } from "./initial-assets.ts";
 import { ROOT } from "./lib.ts";
 
 /** Budgets in gzip bytes, set by the ratchet rule from the measured first load (D-025). */
-const GALLERY_RULES: GalleryRules = { initialJs: 910_000, initialCss: 60_000 };
+const GALLERY_RULES: GalleryRules = {
+  initialJs: 920_000,
+  initialCss: 60_000,
+  lazyChunks: [],
+  forbiddenInInitial: [],
+};
 
 const DIST = join(ROOT, "apps/gallery/dist");
 const html = readFileSync(join(DIST, "index.html"), "utf8");

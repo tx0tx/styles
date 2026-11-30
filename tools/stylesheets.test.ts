@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Manifest } from "../packages/styles/src/internal/define.ts";
+import { type Manifest, stylesheetFor } from "../packages/styles/src/internal/define.ts";
 import { SRC_DIR, STYLES_DIR } from "./lib.ts";
 
 const MANIFEST = JSON.parse(
@@ -42,4 +42,15 @@ describe("generated stylesheets", () => {
         .map(importLine),
     );
   });
+});
+
+it("records the stylesheet each component needs", () => {
+  const bySlug = new Map(MANIFEST.components.map((c) => [c.slug, c.stylesheet]));
+  expect(bySlug.get("area-chart")).toBe("@jplimack/styles/charts.css");
+  expect(bySlug.get("candlestick-chart")).toBe("@jplimack/styles/charts.css");
+  expect(bySlug.get("hero")).toBe("@jplimack/styles/marketing.css");
+  expect(bySlug.get("button")).toBe("@jplimack/styles/styles.css");
+  for (const c of MANIFEST.components) {
+    expect(c.stylesheet).toBe(`@jplimack/styles/${stylesheetFor(c)}.css`);
+  }
 });

@@ -50,7 +50,8 @@ export interface ComponentMeta {
   /**
    * Enables the gallery playground: the root part is rendered with these props
    * and a control is generated for every prop whose type is a string union,
-   * boolean, string or number.
+   * boolean, string or number. When `<slug>.playground.tsx` exists, the gallery renders its
+   * `Playground` export with these props instead of the bare root; see the component contract.
    */
   playground?: { props?: Record<string, unknown>; children?: string };
 }
@@ -97,8 +98,12 @@ export interface ComponentDoc extends ComponentMeta {
   import: string;
   /** Specifier of the component's own stylesheet. */
   css: string;
+  /** Specifier of the published stylesheet that carries this component, besides `styles.css` when different. */
+  stylesheet: string;
   partDocs: PartDoc[];
   examples: ExampleDoc[];
+  /** JSX of `<slug>.playground.tsx` with `{...props}` where the root part's props go. */
+  playgroundJsx?: string;
 }
 
 /** Hand-written description of a page recipe, listed in `recipes.meta.ts`. */

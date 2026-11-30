@@ -134,3 +134,37 @@ it("publishes a declaration that sits between examples with the example that use
   expect(publishedCode("bar-chart", "HorizontalRanked")).toContain("const TICKETS = ");
   expect(publishedCode("bar-chart", "Stacked")).not.toContain("TICKETS");
 });
+
+const playgroundModules = import.meta.glob<{ Playground: ComponentType<Record<string, unknown>> }>(
+  "./components/*/*.playground.tsx",
+  { eager: true },
+);
+const composed = manifest.components.filter((component) => "playgroundJsx" in component);
+
+function playgroundComponent(slug: string): ComponentType<Record<string, unknown>> {
+  const Playground = playgroundModules[`./components/${slug}/${slug}.playground.tsx`]?.Playground;
+  if (!Playground)
+    throw new Error(
+      `manifest lists a playground for ${slug} but ${slug}.playground.tsx does not export Playground`,
+    );
+  return Playground;
+}
+
+it("has at least one composed playground", () => {
+  expect(composed.length).toBeGreaterThan(0);
+});
+
+describe.each(composed)("$name playground", (component) => {
+  const Playground = playgroundComponent(component.slug);
+  const props: Record<string, unknown> =
+    (component as { playground?: { props?: Record<string, unknown> } }).playground?.props ?? {};
+
+  it("renders on the server", () => {
+    expect(renderToString(<Playground {...props} />)).not.toBe("");
+  });
+
+  it("renders on the client without accessibility violations", async () => {
+    const { container } = render(<Playground {...props} />);
+    expect(await axeViolations(container)).toEqual([]);
+  });
+});

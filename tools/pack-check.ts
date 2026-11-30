@@ -28,7 +28,7 @@ const JS_ENTRY_BUDGETS: Record<string, number> = {
   "packages/styles/dist/charts/index.generated.js": 12_500,
   "packages/styles/dist/charts/financial/index.generated.js": 7_500,
 };
-const FORBIDDEN_IN_DIST = /\.(test|examples|meta|recipe)\.(js|d\.ts)$/;
+const FORBIDDEN_IN_DIST = /\.(test|examples|meta|recipe|playground)\.(js|d\.ts)$/;
 
 const problems: string[] = [];
 

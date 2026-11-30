@@ -6,6 +6,7 @@
  *   <slug>.meta.ts       hand-written description, a11y notes, usage guidance
  *   <slug>.tsx           prop names, types, defaults and docs (read from TypeScript)
  *   <slug>.examples.tsx  one exported function per example
+ *   <slug>.playground.tsx optional composed playground (see playground-source.ts)
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -20,6 +21,7 @@ import {
   type PropDoc,
   type RecipeDoc,
   type RecipeMeta,
+  stylesheetFor,
 } from "../packages/styles/src/internal/define.ts";
 import {
   COMPONENTS_DIR,
@@ -30,6 +32,7 @@ import {
   SRC_DIR,
   STYLES_DIR,
 } from "./lib.ts";
+import { extractPlaygroundJsx } from "./playground-source.ts";
 
 const PACKAGE_NAME = "@jplimack/styles";
 
@@ -296,13 +299,26 @@ for (const slug of slugs) {
     fail(`${slug}: meta.a11y must describe keyboard and screen-reader behaviour`);
   const parts = meta.parts ?? [meta.name];
   if (parts[0] !== meta.name) fail(`${slug}: meta.parts must start with "${meta.name}"`);
+  const playgroundFile = join(COMPONENTS_DIR, slug, `${slug}.playground.tsx`);
+  let playgroundJsx: string | undefined;
+  if (existsSync(playgroundFile)) {
+    if (!meta.playground || meta.playground.children !== undefined)
+      fail(`${slug}: a playground file needs meta.playground without children`);
+    try {
+      playgroundJsx = extractPlaygroundJsx(slug, meta.name, readFileSync(playgroundFile, "utf8"));
+    } catch (error) {
+      fail((error as Error).message);
+    }
+  }
   components.push({
     ...meta,
     slug,
     import: `import { ${parts.join(", ")} } from "${importPath(meta)}";`,
     css: `${PACKAGE_NAME}/css/${slug}.css`,
+    stylesheet: `${PACKAGE_NAME}/${stylesheetFor(meta)}.css`,
     partDocs: parts.map((part) => readPart(slug, part)),
     examples: readExamples(slug, pathOf),
+    ...(playgroundJsx ? { playgroundJsx } : {}),
   });
 }
 

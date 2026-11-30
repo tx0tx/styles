@@ -29,6 +29,9 @@ TRUNK_LAUNCHER_VERSION ?= 1.3.4
 
 PNPM ?= $(LOCALBIN)/pnpm-$(PNPM_VERSION)
 TRUNK ?= $(LOCALBIN)/trunk-$(TRUNK_LAUNCHER_VERSION)
+# renovate: datasource=npm depName=@anthropic-ai/claude-code
+CLAUDE_CODE_VERSION ?= 2.1.332
+CLAUDE_BIN := $(LOCALBIN)/claude-$(CLAUDE_CODE_VERSION)
 
 STYLES := @jplimack/styles
 MCP := @jplimack/styles-mcp
@@ -204,14 +207,14 @@ agent-verify-check: build ## Prove agent-verify accepts a good page and rejects 
 examples-check: build ## Typecheck every published example and recipe against the built package.
 	$(NODE) tools/examples-check.ts
 
-CLAUDE ?= claude
+CLAUDE ?= $(CLAUDE_BIN)
 AGENT_MODEL ?= sonnet
 AGENT_BUDGET_USD ?= 2
 AGENT_FLAGS ?=
 DRY_RUN ?=
 
 .PHONY: agent-check
-agent-check: build ## Have a Claude Code agent restricted to the MCP server build each goal (paid API).
+agent-check: build | $(CLAUDE_BIN) ## Have a Claude Code agent restricted to the MCP server build each goal (paid API).
 	CLAUDE="$(CLAUDE)" AGENT_MODEL="$(AGENT_MODEL)" AGENT_BUDGET_USD="$(AGENT_BUDGET_USD)" AGENT_FLAGS="$(AGENT_FLAGS)" DRY_RUN="$(DRY_RUN)" $(NODE) tools/agent-check.ts
 
 .PHONY: gallery-budget
@@ -322,5 +325,8 @@ $(PNPM): | $(NODE)
 $(TRUNK): | $(NODE)
 	$(call npm-install-tool,$(TRUNK),@trunkio/launcher,$(TRUNK_LAUNCHER_VERSION),trunk)
 
+$(CLAUDE_BIN): | $(NODE)
+	$(call npm-install-tool,$(CLAUDE_BIN),@anthropic-ai/claude-code,$(CLAUDE_CODE_VERSION),claude)
+
 .PHONY: tools
-tools: $(NODE) $(PNPM) $(TRUNK) ## Install all pinned tools (Node, pnpm, Trunk) into LOCALBIN.
+tools: $(NODE) $(PNPM) $(TRUNK) $(CLAUDE_BIN) ## Install all pinned tools (Node, pnpm, Trunk, Claude Code) into LOCALBIN.

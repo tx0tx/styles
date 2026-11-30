@@ -2,11 +2,13 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  chartsSection,
   type GuideBlock,
   type GuideSection,
   mcpClientSections,
   mcpHttpSection,
   nextLayoutSection,
+  perComponentCssSection,
   stylesheetSections,
   type TailwindSetup,
 } from "./guide.ts";
@@ -183,5 +185,31 @@ describe("setupGuide", () => {
 
   it("never contains a literal token", () => {
     expect(setupGuide("none", false)).toContain("${NODE_AUTH_TOKEN}");
+  });
+});
+
+const MARKETING_SENTENCE =
+  "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@jplimack/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.";
+
+describe("stylesheet guidance", () => {
+  it("charts section shows the stylesheet imports", () => {
+    expect(chartsSection.blocks).toContainEqual({
+      kind: "code",
+      language: "css",
+      filename: "app/globals.css",
+      code: '@import "@jplimack/styles/styles.css";\n@import "@jplimack/styles/charts.css";',
+    });
+    expect(
+      chartsSection.blocks.some(
+        (block) => block.kind === "prose" && block.text.includes("charts.unlayered.css"),
+      ),
+    ).toBe(true);
+  });
+
+  it("per-component section names the marketing sheet", () => {
+    expect(perComponentCssSection.blocks.at(-1)).toEqual({
+      kind: "prose",
+      text: MARKETING_SENTENCE,
+    });
   });
 });

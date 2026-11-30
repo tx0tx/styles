@@ -22,7 +22,19 @@ const SETTINGS_COMPONENTS = [
 ];
 /** Components each recipe must use. A new recipe adds its row before its file. */
 const EXPECTED_COMPONENTS: Record<string, string[]> = {
+  dashboard: ["AppShell", "Navbar", "Sidebar", "PageHeader", "Stat", "Card", "DataTable", "Badge"],
+  "landing-page": ["Navbar", "Hero", "FeatureGrid", "PricingTable", "FAQ", "CTA", "Footer"],
+  "resource-list": [
+    "PageHeader",
+    "SearchInput",
+    "Select",
+    "DataTable",
+    "Badge",
+    "Avatar",
+    "EmptyState",
+  ],
   settings: ["Card", "Field", "PageHeader", "Switch"],
+  "sign-in": ["Card", "Form", "Field", "Input", "Checkbox", "Button", "Link", "Logo"],
 };
 
 const recipeModules = import.meta.glob<Record<string, ComponentType>>("./*.recipe.tsx", {
