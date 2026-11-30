@@ -2,7 +2,7 @@
 id: T-0424
 title: Render the brand's social card PNG with make brand-assets
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -116,3 +116,8 @@ All Definition of Ready items hold.
    `font-sans`'s value starts `"Inter Tight Variable"`, the family `FONT_CSS_FILE` declares, so the rasteriser loads it; the component's default `var(--jp-font-display)` would not resolve because the raster page loads no token CSS.
 4. Gates: `make typecheck`, `make test`, `make test-e2e FILTER=brand-assets` (Chromium launches only outside the sandbox: run it unsandboxed), `make lint` (unsandboxed). When an unsandboxed run is refused, report AC1, AC2 and AC3 as not run.
 5. Visual check after `make brand-assets` (unsandboxed): open `apps/gallery/brand-assets/social-card.png` with the Read tool (it shows images): the "JP" mark and "JPlimack" wordmark top left at x 80; the headline in bold, tightly spaced Inter Tight with its first line ending near x 875 (the pre-flight render; a system fallback font runs visibly wider), on two lines ("Software that stays out of" / "your way."), left-aligned with the lockup; one thin light rule across the card near the bottom with a short, thicker bar at its left end; no gradient, shadow or glow. The card is light only (Out of scope), so there is no dark check.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit e6b75ea, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-e2e`: 8 passed (3 new). `social-card.png` is 30,858 bytes, under 150 kB.
+- The visual check was not run: the owner asked to stop browser testing.
