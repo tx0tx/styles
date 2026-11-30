@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.2...styles-mcp-v0.3.3) (2026-11-30)
+
+
+### Features
+
+* recipe MCP tools, gallery recipes, snippet check, gallery budget, favicon ([b6dbf17](https://github.com/jplimack/styles/commit/b6dbf17a332ae2ccdd277bec29cc8023610b0242))
+
 ## [0.3.2](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.1...styles-mcp-v0.3.2) (2026-11-30)
 
 
