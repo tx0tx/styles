@@ -2,7 +2,7 @@
 id: T-0416
 title: Show the brand's application templates on the brand book's Applications page
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -526,3 +526,7 @@ Merged with T-0417 on 2026-11-30 (owner ruling: both browser criteria dropped). 
    }
    ```
 8. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-budget`. Then, in unsandboxed runs (Trunk's cache is outside the sandbox), `make fmt` followed by `make lint`; if the unsandboxed run is refused, report lint as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 17c0d4c, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2668 passed. `make test-react18`: 2668 passed. `make gallery-budget`: 153,323 / 160,000 JS. `make generate-check`: pass.
