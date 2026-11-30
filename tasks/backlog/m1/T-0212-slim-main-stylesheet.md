@@ -18,9 +18,10 @@ reuses: [T-0210]
 profile: ""
 relates_to: []
 derived_from: "T-0037: the bundled stylesheet has at least 20% headroom under its gzip budget"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0210, T-0211]
 ---
 
 ## Outcome
@@ -29,7 +30,7 @@ The bundled stylesheet has at least 20% headroom under its 40 kB gzip budget, so
 ## Out of scope
 - Building and exporting the extra sheets: T-0210 (done). Per-component stylesheet names in the
   manifest and MCP answers: T-0211 (done). This task only rewrites the sentences the removal makes
-  false (AC6, AC7) and one source comment.
+  false (AC6, AC6) and one source comment.
 - Visual regression: cancelled by the owner (T-0200, T-0201, T-0202); the gallery check here is
   AC4's selector count in the built CSS, not screenshots. No browser check is run.
 - Lowering the 40,000-byte budget to lock the headroom in: the budget stays; headroom is the target
@@ -53,10 +54,11 @@ The bundled stylesheet has at least 20% headroom under its 40 kB gzip budget, so
 - AC5. Given `make test-consumers`, when the three fixture apps build with their current source (they
   render no chart or marketing component: `git grep -nE "Hero|PricingTable|Chart|FeatureGrid" -- fixtures`
   prints nothing), then every fixture build exits 0.
-- AC6. Given `perComponentCssSection` in `packages/mcp/src/guide.ts`, when its first block is read,
-  then it is prose whose text starts with the sentence in Build notes 6.
-- AC7. Given `make generate`, when `packages/styles/llms.generated.txt` is read, then its third line
-  is the sentence in Build notes 7 (it names `charts.css` and `marketing.css`).
+- AC6. Given `perComponentCssSection` in `packages/mcp/src/guide.ts` and the output of
+  `make generate`, when the section's first block and the third line of
+  `packages/styles/llms.generated.txt` are read, then the block is prose starting with the sentence
+  in Build notes 6, and the line is the sentence in Build notes 7 (it names `charts.css` and
+  `marketing.css`).
 
 ## Cases not decided here
 None: every component's sheet is decided by T-0210's `stylesheetFor`; AC1 compares the whole list
@@ -88,7 +90,7 @@ in both directions.
   project `mcp`, first `it` inside the `describe("stylesheet guidance"` block — asserts
   `expect(first?.kind === "prose" && first.text.startsWith(PER_COMPONENT_FIRST_SENTENCE)).toBe(true)`
   — fails before because the text starts with "`styles.css` contains every component. To ship".
-- AC7 — `llms.txt names the chart and marketing stylesheets` — `packages/styles/src/llms.test.ts`,
+- AC6 — `llms.txt names the chart and marketing stylesheets` — `packages/styles/src/llms.test.ts`,
   project `styles`, asserts `expect(lines[2]).toBe(<Build notes 7 sentence>)` — fails before because
   that line says `load "@jplimack/styles/styles.css" once, and use`.
 
@@ -98,7 +100,7 @@ in both directions.
   `apps/gallery/vite.config.ts` to `packages/styles/src/charts.generated.css` and
   `marketing.generated.css` (AC4).
 - The first sentence of `perComponentCssSection` naming the extra sheets (AC6), and the llms.txt
-  intro naming them (AC7).
+  intro naming them (AC6).
 
 ## Relies on
 - T-0210 — `stylesheetFor(meta: Pick<ComponentMeta, "entry" | "category">): Stylesheet` in
@@ -148,7 +150,7 @@ stated. Not run there: `make test-consumers` and `make lint` (they need an unsan
 Changes from the earlier draft: the AC1 test lives in `tools/stylesheets.test.ts`, not
 `packages/styles/src`; the entries comment to replace is the current one; the visual-regression
 criterion and the browser check were removed (T-0200, T-0201 and T-0202 cancelled; browser checks
-stopped) in favour of AC4's built-CSS count; AC7 and the `css-build.ts` comment were added because
+stopped) in favour of AC4's built-CSS count; AC6 and the `css-build.ts` comment were added because
 both still said `styles.css` holds every component; the dependency on T-0351 serialises the shared
 `main.tsx` edit. Executor: sonnet.
 
