@@ -2,7 +2,7 @@
 id: T-0425
 title: Bundle every brand asset into one zip with an index
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -123,3 +123,7 @@ All Definition of Ready items hold.
    `records` here is the array built so far (no zip yet).
 3. Gates: `make typecheck`, `make test`, `make test-e2e FILTER=brand-assets` (Chromium launches only outside the sandbox: run it unsandboxed), `make lint` (unsandboxed). When an unsandboxed run is refused, report AC1, AC2 and AC3 as not run.
 4. Check after `make brand-assets` (unsandboxed): `unzip -l apps/gallery/brand-assets/jplimack-brand-assets.zip` ends with `14 files` (icon.svg, favicon.ico, four app-icon PNGs, social-card.png, six logo SVGs, README.txt), and `unzip -t` on it prints `No errors detected`.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 074458e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-e2e`: 11 passed (3 new). The zip has 14 entries, 64,036 bytes, under 1 MB.
