@@ -16,12 +16,14 @@ import {
   type ComponentType,
   createElement,
   type LazyExoticComponent,
+  type ReactNode,
   Suspense,
   useState,
 } from "react";
 import { lazyExport } from "../lazy-export.ts";
 import { href } from "../router.ts";
 import { CodeBlock, ErrorBoundary, PageHeader, Section } from "../ui.tsx";
+import { composeSnippet, formatJsx } from "./playground-code.ts";
 
 const exampleLoaders = import.meta.glob<Record<string, unknown>>(
   "../../../../packages/styles/src/components/*/*.examples.tsx",
@@ -39,6 +41,27 @@ function findExample(
     path.endsWith(`/${slug}/${slug}.examples.tsx`),
   );
   return entry ? lazyExport(entry[0], entry[1], name, ExampleMissing) : ExampleMissing;
+}
+
+const playgroundLoaders = import.meta.glob<Record<string, unknown>>(
+  "../../../../packages/styles/src/components/*/*.playground.tsx",
+);
+
+function PlaygroundMissing() {
+  return <p>Playground not found.</p>;
+}
+
+function composedPlayground(
+  slug: string,
+):
+  | ComponentType<Record<string, unknown>>
+  | LazyExoticComponent<ComponentType<Record<string, unknown>>> {
+  const entry = Object.entries(playgroundLoaders).find(([path]) =>
+    path.endsWith(`/${slug}/${slug}.playground.tsx`),
+  );
+  return entry
+    ? lazyExport<Record<string, unknown>>(entry[0], entry[1], "Playground", PlaygroundMissing)
+    : PlaygroundMissing;
 }
 
 type Control =
@@ -70,23 +93,6 @@ function parseDefault(prop: PropDoc): unknown {
   return Number.isNaN(numeric) ? undefined : numeric;
 }
 
-function formatJsx(
-  name: string,
-  values: Record<string, unknown>,
-  children: string | undefined,
-): string {
-  const attributes = Object.entries(values)
-    .filter(([, value]) => value !== undefined && value !== "" && value !== false)
-    .map(([key, value]) => {
-      if (value === true) return key;
-      if (typeof value !== "string") return `${key}={${String(value)}}`;
-      // A quote or newline cannot sit inside a JSX string attribute.
-      return /["\n]/.test(value) ? `${key}={${JSON.stringify(value)}}` : `${key}="${value}"`;
-    });
-  const open = [name, ...attributes].join(" ");
-  return children ? `<${open}>${children}</${name}>` : `<${open} />`;
-}
-
 function Playground({ component }: { component: ComponentDoc }) {
   const root = component.partDocs[0];
   const controls = (root?.props ?? []).flatMap((prop) => {
@@ -100,7 +106,8 @@ function Playground({ component }: { component: ComponentDoc }) {
   const Root = (Library as unknown as Record<string, ComponentType<Record<string, unknown>>>)[
     component.name
   ];
-  if (!Root || !component.playground) return null;
+  if (!component.playground) return null;
+  const initial = component.playground.props ?? {};
   const changed = Object.fromEntries(
     controls.flatMap(({ prop }) => {
       const value = values[prop.name];
@@ -108,13 +115,26 @@ function Playground({ component }: { component: ComponentDoc }) {
     }),
   );
   const children = component.playground.children;
+  let preview: ReactNode;
+  let code: string;
+  if (component.playgroundJsx) {
+    const Composed = composedPlayground(component.slug);
+    preview = (
+      <Suspense fallback={<p className="g-meta">Loading playground…</p>}>
+        <Composed {...initial} {...changed} />
+      </Suspense>
+    );
+    code = composeSnippet(component.playgroundJsx, { ...initial, ...changed });
+  } else {
+    if (!Root) return null;
+    preview = createElement(Root, { ...initial, ...changed }, children);
+    code = formatJsx(component.name, changed, children);
+  }
 
   return (
     <div className="g-playground">
       <div className="g-preview">
-        <ErrorBoundary key={JSON.stringify(changed)}>
-          {createElement(Root, { ...component.playground.props, ...changed }, children)}
-        </ErrorBoundary>
+        <ErrorBoundary key={JSON.stringify(changed)}>{preview}</ErrorBoundary>
       </div>
       <form className="g-controls" onSubmit={(event) => event.preventDefault()}>
         {controls.map(({ prop, control }) => {
@@ -161,7 +181,7 @@ function Playground({ component }: { component: ComponentDoc }) {
           );
         })}
       </form>
-      <CodeBlock code={formatJsx(component.name, changed, children)} label="JSX" />
+      <CodeBlock code={code} label="JSX" />
     </div>
   );
 }

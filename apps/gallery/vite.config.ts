@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { brandPlugin } from "./vite-plugin-brand.ts";
 import { manifestPlugin } from "./vite-plugin-manifest.ts";
+import { themePlugin } from "./vite-plugin-theme.ts";
 
 const repoRoot = join(import.meta.dirname, "../..");
 const stylesSrc = join(repoRoot, "packages/styles/src");
@@ -13,6 +14,8 @@ const brandModule = brandFile
   ? resolve(brandFile)
   : join(import.meta.dirname, "src/default-brand.ts");
 const brandExport = (brandFile && process.env.JP_GALLERY_BRAND_EXPORT) || "default";
+// An empty JP_GALLERY_THEME counts as unset: the gallery shows the default theme.
+const themeFile = process.env.JP_GALLERY_THEME ? resolve(process.env.JP_GALLERY_THEME) : undefined;
 
 export default defineConfig({
   // Relative asset paths, so the built site works from any sub-path or a file server.
@@ -21,6 +24,7 @@ export default defineConfig({
     react(),
     manifestPlugin(repoRoot),
     brandPlugin({ module: brandModule, exportName: brandExport }),
+    themePlugin(themeFile ? { cssFile: themeFile } : {}),
   ],
   resolve: {
     // Read the library from source so edits hot-reload without a build.
@@ -49,5 +53,7 @@ export default defineConfig({
       { find: "@mcp-src", replacement: mcpSrc },
     ],
   },
-  server: { fs: { allow: [repoRoot, dirname(brandModule)] } },
+  server: {
+    fs: { allow: [repoRoot, dirname(brandModule), ...(themeFile ? [dirname(themeFile)] : [])] },
+  },
 });

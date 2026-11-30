@@ -87,6 +87,20 @@ describe("gallery pages loaded on demand", () => {
     TEST_TIMEOUT_MS,
   );
 
+  it.each(["/components/nope", "/docs/recipes/nope"])(
+    "shows Page not found at %s",
+    async (route) => {
+      renderAt(route);
+      const heading = await within(mainElement()).findByRole(
+        "heading",
+        { level: 1 },
+        { timeout: FIND_TIMEOUT_MS },
+      );
+      expect(heading.textContent).toBe("Page not found");
+    },
+    TEST_TIMEOUT_MS,
+  );
+
   it(
     "opens the theme editor on demand",
     async () => {

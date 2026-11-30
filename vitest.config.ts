@@ -49,6 +49,11 @@ export default defineConfig({
               replacement: join(import.meta.dirname, "packages/styles/manifest.generated.json"),
             },
             {
+              // A superset of the index: the shell reads only the index's fields from it.
+              find: /^virtual:jp-manifest-index$/,
+              replacement: join(import.meta.dirname, "packages/styles/manifest.generated.json"),
+            },
+            {
               find: /^virtual:jp-brand$/,
               replacement: join(import.meta.dirname, "apps/gallery/src/default-brand.ts"),
             },

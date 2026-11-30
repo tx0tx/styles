@@ -21,6 +21,7 @@
     "test-fixtures",
     "vite.config.ts",
     "vite-plugin-brand.ts",
-    "vite-plugin-manifest.ts"
+    "vite-plugin-manifest.ts",
+    "vite-plugin-theme.ts"
   ]
 }

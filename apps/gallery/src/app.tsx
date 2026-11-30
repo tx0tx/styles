@@ -1,16 +1,8 @@
 import brand from "virtual:jp-brand";
-import manifest from "virtual:jp-manifest";
-import {
-  Button,
-  CATEGORIES,
-  type ComponentDoc,
-  Input,
-  Logo,
-  Select,
-  ThemeToggle,
-} from "@jplimack/styles";
+import index from "virtual:jp-manifest-index";
+import { Button, CATEGORIES, Input, Logo, Select, ThemeToggle } from "@jplimack/styles";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { findRecipe } from "./docs/recipe-routes.ts";
+import type { ComponentSummary } from "./manifest-index.ts";
 import { routeQuery } from "./route-query.ts";
 import { href, useRoute } from "./router.ts";
 import {
@@ -39,11 +31,8 @@ const McpPage = lazy(() =>
 const ProjectPage = lazy(() =>
   import("./docs/project-page.tsx").then((module) => ({ default: module.ProjectPage })),
 );
-const RecipePage = lazy(() =>
-  import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipePage })),
-);
-const RecipesIndexPage = lazy(() =>
-  import("./docs/recipes-page.tsx").then((module) => ({ default: module.RecipesIndexPage })),
+const RecipeRoute = lazy(() =>
+  import("./docs/recipe-route.tsx").then((module) => ({ default: module.RecipeRoute })),
 );
 const ThemingPage = lazy(() =>
   import("./docs/theming-page.tsx").then((module) => ({ default: module.ThemingPage })),
@@ -66,8 +55,8 @@ const BrandTypographyPage = lazy(() =>
 const BrandVoicePage = lazy(() =>
   import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandVoicePage })),
 );
-const ComponentPage = lazy(() =>
-  import("./pages/component-page.tsx").then((module) => ({ default: module.ComponentPage })),
+const ComponentRoute = lazy(() =>
+  import("./pages/component-route.tsx").then((module) => ({ default: module.ComponentRoute })),
 );
 const TokensPage = lazy(() =>
   import("./pages/tokens-page.tsx").then((module) => ({ default: module.TokensPage })),
@@ -103,7 +92,7 @@ function NavLink({ path, label, current }: { path: string; label: string; curren
   );
 }
 
-function Navigation({ route, components }: { route: string; components: ComponentDoc[] }) {
+function Navigation({ route, components }: { route: string; components: ComponentSummary[] }) {
   const byCategory = CATEGORIES.map((category) => ({
     category,
     items: components.filter((component) => component.category === category),
@@ -188,15 +177,14 @@ function Page({
   if (path === "/docs/theming") return <ThemingPage />;
   if (path === "/docs/examples") return <ExamplesPage />;
   if (path === "/docs/mcp") return <McpPage />;
-  if (path === "/docs/recipes") return <RecipesIndexPage recipes={manifest.recipes} />;
-  const recipe = findRecipe(manifest.recipes, path);
-  if (recipe) return <RecipePage key={recipe.slug} recipe={recipe} previewWidth={previewWidth} />;
+  const recipeSlug = /^\/docs\/recipes\/([a-z0-9-]+)$/.exec(path)?.[1];
+  if (path === "/docs/recipes" || index.recipes.some((recipe) => recipe.slug === recipeSlug))
+    return <RecipeRoute route={path} previewWidth={previewWidth} />;
   if (path === "/foundations/tokens")
     return <TokensPage key={route} initialQuery={routeQuery(route, "q")} />;
   const slug = /^\/components\/([a-z0-9-]+)$/.exec(path)?.[1];
-  const component = manifest.components.find((candidate) => candidate.slug === slug);
-  if (component)
-    return <ComponentPage key={component.slug} component={component} previewWidth={previewWidth} />;
+  if (slug && index.components.some((component) => component.slug === slug))
+    return <ComponentRoute slug={slug} previewWidth={previewWidth} />;
   return (
     <article>
       <h1>Page not found</h1>
@@ -220,7 +208,7 @@ export function App() {
   const path = route.split("?")[0] ?? route;
 
   const needle = query.trim().toLowerCase();
-  const components = manifest.components.filter(
+  const components = index.components.filter(
     (component) =>
       needle === "" ||
       component.name.toLowerCase().includes(needle) ||
@@ -261,7 +249,7 @@ export function App() {
       <div className="g-main">
         <header className="g-topbar">
           <span className="g-meta">
-            {manifest.components.length} components · {manifest.package}
+            {index.components.length} components · {index.package}
           </span>
           <div className="g-topbar__tools">
             <Select

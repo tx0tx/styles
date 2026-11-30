@@ -1,5 +1,6 @@
 import { type Manifest, ThemeProvider } from "@jplimack/styles";
 import { render, screen, waitFor, within } from "@testing-library/react";
+import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import manifestJson from "../../../../packages/styles/manifest.generated.json" with {
   type: "json",
@@ -15,6 +16,14 @@ function componentDoc(slug: string) {
   const component = manifest.components.find((candidate) => candidate.slug === slug);
   if (!component) throw new Error(`no component ${slug} in the manifest`);
   return component;
+}
+
+function renderPage(slug: string) {
+  return render(
+    <ThemeProvider>
+      <ComponentPage component={componentDoc(slug)} previewWidth="100%" />
+    </ThemeProvider>,
+  );
 }
 
 /** The example previews only: the playground has a `.g-preview` of its own. */
@@ -76,4 +85,31 @@ describe("component page examples", () => {
     },
     TEST_TIMEOUT_MS,
   );
+});
+
+describe("component page playground", () => {
+  it(
+    "shows the composed preview and its code for Dialog",
+    async () => {
+      const { container } = renderPage("dialog");
+      const preview = container.querySelector(".g-playground .g-preview") as HTMLElement;
+      await within(preview).findByRole(
+        "button",
+        { name: "Delete project" },
+        { timeout: FIND_TIMEOUT_MS },
+      );
+      const code = container.querySelector(".g-playground .g-code code") as HTMLElement;
+      expect(code.textContent?.startsWith("<Dialog>\n  <DialogTrigger")).toBe(true);
+      await userEvent.click(screen.getByLabelText("modal"));
+      expect(code.textContent).toContain("<Dialog modal={false}>");
+    },
+    TEST_TIMEOUT_MS,
+  );
+
+  it("keeps the bare-root playground for Button", () => {
+    const { container } = renderPage("button");
+    expect(container.querySelector(".g-playground .g-code code")?.textContent).toBe(
+      "<Button>Save changes</Button>",
+    );
+  });
 });
