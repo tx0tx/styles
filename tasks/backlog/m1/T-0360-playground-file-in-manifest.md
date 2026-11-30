@@ -2,7 +2,7 @@
 id: T-0360
 title: Record a component's composed playground in the manifest
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -275,3 +275,8 @@ Pre-flighted 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy. T
 9. Gates: `make generate`; then check with `jq '[.components[] | select(has("playgroundJsx")) | .slug]' packages/styles/manifest.generated.json` that the output is `["dialog"]` (the only manifest change); `make typecheck`, `make test`, `make pack-check`, `make test-consumers`, `make fmt` then `make lint` (both unsandboxed; `make fmt` re-wraps the appended test block). `make generate-check` needs git staging and is not run here.
    Parallel builds: T-0211 also edits `components.push({...})` (after the `css:` line) and `ComponentDoc` (after `css: string;`), and its `stylesheet` field and T-0306–T-0309's recipes also regenerate `manifest.generated.json`. Insert only where these notes say; when merging, resolve any conflict in `manifest.generated.json` by running `make generate`, never by hand.
 10. Pitfalls: never edit `manifest.generated.json` by hand (invariant). The playground file is not an example, so do not name it `*.examples.tsx`. Dialog's playground is server-safe like its example: Dialog renders closed.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.

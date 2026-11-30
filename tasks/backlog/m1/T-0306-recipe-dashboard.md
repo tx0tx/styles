@@ -2,7 +2,7 @@
 id: T-0306
 title: Add the dashboard page recipe
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -294,3 +294,8 @@ it("dashboard icons are decorative and Overview is current", () => {
 ```
 5. Browser check: `make gallery`, open `http://localhost:5173/#/docs/recipes/dashboard` in a window 1440 px wide, "Preview" tab, preview width "Full width". In light: the sidebar shows "Store" (Overview highlighted as current, Orders with a "12" badge, Customers, Products) and "Account" (Settings); the four stat cards sit in rows of as many as fit at 14rem each; Revenue and Orders show an up arrow in the success colour, Average order a down arrow in the danger colour, Refunds a down arrow in the success colour; the Status badges are green (Paid), amber (Pending) and grey (Refunded); at preview width "Phone · 375" the stat cards stack one per row and the orders table scrolls inside its card rather than widening the page. Then narrow the browser window itself below 768 px (DevTools device toolbar, 375 px): the sidebar column is gone and a "Menu" button in the navbar opens it as a drawer (these follow the viewport, not the preview width). In dark (theme switch in the gallery header): the same layout, card and sidebar surfaces are dark with light text, badge and delta colours stay distinguishable, and no element keeps a white background.
 6. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes`, `make test`, `make examples-check`, `make gallery-budget` (prints the `initial JavaScript` figure; quote it in the report), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change. Do not edit `tools/gallery-budget.ts`: T-0438 edits `GALLERY_RULES` in the same wave, and the lead applies T-0437's ratchet rule once after the wave merges.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.

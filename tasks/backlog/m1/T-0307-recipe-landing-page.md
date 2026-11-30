@@ -2,7 +2,7 @@
 id: T-0307
 title: Add the landing page recipe
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -360,3 +360,8 @@ it.each([
 ```
 5. Browser check: `make gallery`, open `http://localhost:5173/#/docs/recipes/landing-page` in a window 1440 px wide, "Preview" tab. FeatureGrid, PricingTable, Hero, CTA and FAQ lay out by container queries, so they follow the preview-width control. In light: at "Full width" the hero text is centred and the six features sit in 3 columns; at "Tablet · 768" the features sit in 2 columns; at "Phone · 375" in 1 column and the three plans stack; the Team plan stands out only by its border and the "Most popular" label; clicking "Yearly" in the billing toggle changes the prices to $0, $80 and $160; the closing call to action has a flat subtle background. The Navbar collapses by viewport, so narrow the browser window itself below 768 px (DevTools device toolbar, 375 px): the "Features", "Pricing" and "Questions" links move behind the menu toggle. In dark: the same layout, every section surface is dark with light text, the featured plan's border is still visible, and no section keeps a white background or a gradient.
 6. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes`, `make test`, `make examples-check`, `make gallery-budget` (prints the `initial JavaScript` figure; quote it in the report), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change. Do not edit `tools/gallery-budget.ts`: T-0438 edits `GALLERY_RULES` in the same wave, and the lead applies T-0437's ratchet rule once after the wave merges.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.

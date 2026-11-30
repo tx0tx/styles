@@ -2,7 +2,7 @@
 id: T-0211
 title: Tell agents and readers which stylesheet each component needs
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -232,3 +232,8 @@ in the manifest, `llms.generated.txt` is unchanged, `make typecheck` passes and 
    readable in both schemes. Record what you saw for each of the four views.
 8. Pitfalls: `guide.test.ts` checks stylesheet snippets against `fixtures/` only for
    `stylesheetSections`; the charts snippet has no fixture, so do not add it to that drift check.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.

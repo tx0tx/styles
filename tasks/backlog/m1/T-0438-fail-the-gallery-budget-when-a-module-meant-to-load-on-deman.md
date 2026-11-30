@@ -2,7 +2,7 @@
 id: T-0438
 title: Fail the gallery budget when a module meant to load on demand is in the first load
 kind: chore
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -174,3 +174,8 @@ Pre-flighted 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy. T
    (`escapeRegExp` makes a prefix such as `button.examples` match literally.) `make test FILTER=initial-assets` passes 11/11.
 5. Gates: `make typecheck`, `make test`, `make gallery-budget` (must still exit 0 and print the two `ok` lines), and `make fmt` then `make lint` (both unsandboxed). No parallel task edits these three files; T-0306–T-0309 add recipes, which grow the gallery's first load, but that is measured on the merged tree, not here.
 6. Pitfalls: `make test FILTER=initial-assets` filters by file name; never hard-code gzip sizes.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.

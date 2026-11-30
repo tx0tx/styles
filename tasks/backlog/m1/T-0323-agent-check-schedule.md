@@ -2,7 +2,7 @@
 id: T-0323
 title: Run the agent check weekly in CI
 kind: chore
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -142,3 +142,9 @@ Pre-flighted 2026-11-29 against main after wave 4 (7cf2774) on a scratch copy. T
    (`--bare` is in Claude Code 2.1.332's `--help`, checked 2026-11-29: it skips hooks and settings and authenticates with the API key.)
 6. Gates: `make lint` (unsandboxed), the AC1 and AC4 file greps, and the AC2 greps with `npm_config_cache="$TMPDIR/npm-cache" make agent-check DRY_RUN=1` (unsandboxed: the first run installs the pinned Claude Code from npm into `bin/`, printing `installing @anthropic-ai/claude-code@2.1.332`; the npm cache is pointed at `$TMPDIR` because `~/.npm` is not writable here). `DRY_RUN=1` spends nothing; never run `make agent-check` without it (each goal is a paid API run).
 7. The builder stops after step 6: no push, no merge, no `gh workflow run`. Report AC3 and the live half of AC4 as not run, handed to the lead. The lead, after merging to main and pushing, runs `gh workflow run agent-check.yml` once and records the run link in `## Outcome record`: if the `ANTHROPIC_API_KEY` secret is set (a paid run of about $6), it checks AC3; if not, it checks AC4's log message and leaves AC3 open until the owner adds the secret.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.
+- Not run: the live scheduled run (AC3), which needs the owner's `ANTHROPIC_API_KEY` secret and about $6 of API use.

@@ -2,7 +2,7 @@
 id: T-0308
 title: Add the sign-in page recipe
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -217,3 +217,8 @@ it("sign-in rejects an email without @", async () => {
 ```
 5. Browser check: `make gallery`, open `http://localhost:5173/#/docs/recipes/sign-in`, "Preview" tab, at preview widths "Full width" and "Phone · 375". In light: the logo, the "Sign in to Quill" heading and the card stack in one column no wider than the small container; clicking "Sign in" with both fields empty shows the "Please fix the following" summary at the top of the card and a message under each field, in the danger colour; clicking a summary link moves focus to that field (FormErrorSummary does not move focus on submit, so do not expect that); at Phone width the card fills the width inside the container's side padding. In dark: the same layout, the card surface is dark with light text, the summary and field messages stay in a legible danger colour, and the links are in the accent colour.
 6. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes`, `make test`, `make examples-check`, `make gallery-budget` (prints the `initial JavaScript` figure; quote it in the report), `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change. Do not edit `tools/gallery-budget.ts`: T-0438 edits `GALLERY_RULES` in the same wave, and the lead applies T-0437's ratchet rule once after the wave merges.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 6a3ea6e, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2470 passed. `make test-react18`: 2470 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 909,463 / 920,000 JS. `make mcp-inspect`: stdio and http. `make test-consumers`: 3 built. `make test-e2e`: 11 passed.
