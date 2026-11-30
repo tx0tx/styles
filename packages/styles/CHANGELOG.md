@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.5.0](https://github.com/tx0tx/styles/compare/styles-v0.4.2...styles-v0.5.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* install @tx0tx/styles (and -mcp, -cli), point the @tx0tx scope at
+
+### Features
+
+* publish the packages under the [@tx0tx](https://github.com/tx0tx) scope ([3c78003](https://github.com/tx0tx/styles/commit/3c780038f56c962e2f08b819284e907d25ad6f29))
+
 ## [0.4.2](https://github.com/jplimack/styles/compare/styles-v0.4.1...styles-v0.4.2) (2026-11-30)
 
 
