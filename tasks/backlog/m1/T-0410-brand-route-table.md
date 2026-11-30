@@ -13,7 +13,7 @@ implements: []
 depends_on: [T-0351, T-0370, T-0372, T-0407]
 awaits: []
 lanes: []
-touches: [apps/gallery/src/app.tsx, apps/gallery/src/site-map.ts, apps/gallery/src/pages/brand-routes.ts, apps/gallery/src/pages/brand-routes.test.tsx, apps/gallery/src/pages/brand-pages.tsx, apps/gallery/src/pages/brand-pages.test.tsx, apps/gallery/src/pages/brand]
+touches: [apps/gallery/src/app.tsx, apps/gallery/src/app.test.tsx, apps/gallery/src/app-nav.test.tsx, apps/gallery/src/site-map.ts, apps/gallery/src/pages/brand-routes.ts, apps/gallery/src/pages/brand-routes.test.tsx, apps/gallery/src/pages/brand-pages.tsx, apps/gallery/src/pages/brand-pages.test.tsx, apps/gallery/src/pages/brand]
 reuses: [T-0406, T-0370]
 profile: ""
 relates_to: [T-0374]
@@ -35,7 +35,7 @@ A new brand-book page appears in the gallery's sidebar, search, routing and page
 - AC1. Given `BRAND_PAGES` (from `apps/gallery/src/site-map.ts`) and `BRAND_LOADERS` (from `apps/gallery/src/pages/brand-routes.ts`), when compared, then every `BRAND_PAGES` label has exactly one loader and every loader key is a `BRAND_PAGES` label; `BRAND_ROUTES` lists the pages in `BRAND_PAGES` order with labels `Overview, Logo, Colour, Typography, Voice and tone, Iconography, Imagery, Motion`, and no path is `/brand/guidelines`.
 - AC2. Given each entry of `BRAND_ROUTES`, when `await route.load()` is rendered with `jplimack` inside `ThemeEditorProvider`, then the server HTML contains `<h1`, the client render has exactly one `h1`, and axe reports no violations.
 - AC3. Given a brand whose `iconography`, `imagery` and `motion` each hold two rules, when the Iconography, Imagery and Motion pages render, then each shows a `BrandSection` titled "Rules" (ids `iconography-rules`, `imagery-rules`, `motion-rules`) listing exactly those two rules as `li` elements.
-- AC4. Given `make gallery`, when the sidebar's Brand book links are followed in light and dark, then each of the eight pages renders its own `h1`, the clicked link has `aria-current="page"`, and `#/brand/guidelines` shows "Page not found". Positive control: before the change `#/brand/guidelines` shows the `h1` "Icons, imagery and motion".
+- AC4. Given `App` rendered at `#/brand/guidelines`, when the page settles, then the `#main` level-1 heading is "Page not found"; and at each of `#/brand/iconography`, `#/brand/imagery`, `#/brand/motion` it is "Iconography", "Imagery", "Motion". Positive control: before the change `#/brand/guidelines` renders the `h1` "Icons, imagery and motion" (the existing `PAGE_TITLES` case in `app.test.tsx`).
 
 ## Cases not decided here
 - A brand with an empty `iconography`/`imagery`/`motion` array: decided here — the "Rules" section renders an empty list; no placeholder copy.
@@ -47,7 +47,8 @@ All in `apps/gallery/src/pages/brand-routes.test.tsx` (new; vitest `docs`).
 - AC1 — "has one loader per brand page" (write this one first) — asserts `new Set(BRAND_PAGES.map((page) => page.label)).size` equals `BRAND_PAGES.length`, `Object.keys(BRAND_LOADERS).sort()` equals `BRAND_PAGES.map((page) => page.label).sort()`, `BRAND_ROUTES.map((route) => route.label)` equals `["Overview", "Logo", "Colour", "Typography", "Voice and tone", "Iconography", "Imagery", "Motion"]`, and `BRAND_ROUTES.some((route) => route.path === "/brand/guidelines")` is `false` — fails before the work because `./brand-routes.ts` does not exist (the import fails).
 - AC2 — `describe.each(BRAND_ROUTES)("$label brand page", (route) => {})` holding "renders on the server", which asserts `renderToString(<ThemeEditorProvider><Page brand={jplimack} /></ThemeEditorProvider>)` contains `"<h1"` for `const Page = await route.load()`, and "has one h1 and no accessibility violations", which asserts `container.querySelectorAll("h1")` has length 1 and `await axeViolations(container)` equals `[]` — fails before the work because `./brand-routes.ts` does not exist. In the same step, move T-0407's AC1–AC4 tests ("colour page draws swatches with the library", "typography page uses type specimens", "logo page frames clear space and offers SVG downloads", "do and don't guidance uses the library DoDont") from `brand-pages.test.tsx` into this file unchanged, drop its `BRAND_PAGE_CASES` harness (replaced by this one), and delete `brand-pages.test.tsx`.
 - AC3 — "lists each rule on the iconography, imagery and motion pages" — renders each of `BrandIconographyPage`, `BrandImageryPage`, `BrandMotionPage` with `const brand = { ...jplimack, iconography: ["A", "B"], imagery: ["C", "D"], motion: ["E", "F"] }` and asserts `Array.from(container.querySelectorAll('section[aria-labelledby="<page>-rules"] li'), (item) => item.textContent)` equals `["A", "B"]`, `["C", "D"]` and `["E", "F"]` respectively, and that `container.querySelector("#<page>-rules")?.textContent` equals `"Rules"` — fails before the work because `./brand/iconography-page.tsx` and the other two modules do not exist.
-- AC4 — browser check (Build notes 8), recorded in the report with what was seen in light and in dark.
+- AC4 — in `apps/gallery/src/app.test.tsx` (existing; vitest `docs`, `make test FILTER=app.test`): add `"/brand/guidelines"` to the list of the existing `it.each(["/components/nope", "/docs/recipes/nope"])("shows Page not found at %s", …)`, which asserts the first `#main` level-1 heading's `textContent` is `"Page not found"`; and in `PAGE_TITLES` replace `["/brand/guidelines", "Icons, imagery and motion"],` with `["/brand/iconography", "Iconography"],`, `["/brand/imagery", "Imagery"],`, `["/brand/motion", "Motion"],` (the existing "renders %s with its title" test finds a level-1 heading with that name in `#main`). The not-found case fails before the work because `/brand/guidelines` renders `BrandGuidelinesPage`; the three title cases fail because those routes show "Page not found".
+- Existing test kept passing — `apps/gallery/src/app-nav.test.tsx` `PAGE_LINKS` lists `"Icons, imagery, motion"`; replace that one line with the three lines `"Iconography",`, `"Imagery",`, `"Motion",` (same position).
 
 ## Provides
 - `apps/gallery/src/pages/brand-routes.ts`:
@@ -84,6 +85,9 @@ None: a UI library emits none.
 ## Readiness
 All Definition of Ready items hold.
 
+## Readiness notes
+Pre-flighted 2026-11-30 in a scratch copy of main plus wave 9 (T-0372, T-0434, T-0261, T-0362 to T-0365), alone and merged with T-0373: the build notes were applied as written; `make typecheck`, `make test` (all suites) and `make gallery-budget` passed (`initial JavaScript` 148302 before, 148578 after this task alone). The merge with T-0373 is described in Build notes step 4. Exemplar: `apps/gallery/src/docs/recipe-routes.ts` (a route table of lazy loaders).
+
 ## Build notes
 1. Open `apps/gallery/src/app.tsx` (after T-0351 and T-0370: lazy page declarations, `Page`), `apps/gallery/src/site-map.ts` (`BRAND_PAGES`), `apps/gallery/src/pages/brand-pages.tsx` (`BrandGuidelinesPage`), `apps/gallery/src/pages/brand-pages.test.tsx` (T-0407).
 2. `site-map.ts`: replace the `/brand/guidelines` entry with the three entries in Provides, in that order, keeping the rest unchanged.
@@ -119,7 +123,16 @@ All Definition of Ready items hold.
      return load ? [{ ...page, load }] : [];
    });
    ```
-4. `app.tsx`: delete the `lazy` declarations of the six brand page components (`BrandOverview`, `BrandLogoPage`, `BrandColourPage`, `BrandTypographyPage`, `BrandVoicePage`, `BrandGuidelinesPage`) and every branch of `Page` that renders one of them (the Overview's branch tests `/`; the other five test their `/brand/<page>` paths). Add `import { BRAND_ROUTES } from "./pages/brand-routes.ts";` (sorted with the other imports) and, at module scope, `const BRAND_PAGE_COMPONENTS = new Map(BRAND_ROUTES.map((entry) => [entry.path, lazy(() => entry.load().then((Page) => ({ default: Page })))]));` and in `Page`, after the picker branch: `const BrandPage = BRAND_PAGE_COMPONENTS.get(route); if (BrandPage) return <BrandPage brand={brand} />;`. The sidebar already renders `BRAND_PAGES` (T-0370); do not touch it.
+4. `app.tsx`: delete the six `lazy` declarations of the brand page components (`BrandColourPage`, `BrandGuidelinesPage`, `BrandLogoPage`, `BrandOverview`, `BrandTypographyPage`, `BrandVoicePage`) and the six lines of `Page` that render them (`if (path === "/") return <BrandOverview brand={brand} />;` through `if (path === "/brand/guidelines") return <BrandGuidelinesPage brand={brand} />;`, right after the picker line). Insert `import { BRAND_ROUTES } from "./pages/brand-routes.ts";` directly above `import { routeQuery } from "./route-query.ts";`. Insert directly above `const ComponentRoute = lazy(`:
+   ```tsx
+   const BRAND_PAGE_COMPONENTS = new Map(
+     BRAND_ROUTES.map((entry) => [
+       entry.path,
+       lazy(() => entry.load().then((Page) => ({ default: Page }))),
+     ]),
+   );
+   ```
+   In `Page`, in place of the six deleted lines (after `if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;`): `const BrandPage = BRAND_PAGE_COMPONENTS.get(path);` and `if (BrandPage) return <BrandPage brand={brand} />;`. Key by `path` (the route without its `?query`), as every other branch of `Page` does, never by `route`. The sidebar already renders `BRAND_PAGES` (T-0370, moved to `navigation.tsx` by T-0373); do not touch it. Merge with T-0373 (parallel): T-0373 replaces the `import type { ComponentSummary } from "./manifest-index.ts";` line just above your new import with `import { Navigation } from "./navigation.tsx";`, so `git merge-file` reports one conflict there; the resolved lines are `import { Navigation } from "./navigation.tsx";`, `import { BRAND_ROUTES } from "./pages/brand-routes.ts";`, `import { routeQuery } from "./route-query.ts";` (no `ComponentSummary` import). Every other hunk of both tasks merges cleanly.
 5. Create the three page files. Each: `import { BrandSection } from "@jplimack/styles"; import type { Brand } from "@jplimack/styles/brand"; import { PageHeader } from "../../ui.tsx";` and, for Iconography:
    ```tsx
    export function BrandIconographyPage({ brand }: { brand: Brand }) {
@@ -135,5 +148,5 @@ All Definition of Ready items hold.
    ```
    Imagery: title "Imagery", lead "Real product and real data, cropped tight.", field `brand.imagery`, id `imagery-rules`. Motion: title "Motion", lead "Short, purposeful and always optional.", field `brand.motion`, id `motion-rules`.
 6. Delete `BrandGuidelinesPage` from brand-pages.tsx; move the tests (step "Tests to write first", AC2) and delete `brand-pages.test.tsx`.
-7. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-build`, `gallery-budget` (T-0437's target, present because T-0351 depends on T-0437). Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run.
-8. Browser check: before starting the work, run `make gallery` and open http://localhost:5173/#/brand/guidelines: note that it shows the `h1` "Icons, imagery and motion" (the positive control). After the work, with `make gallery` running, click each of the eight links in the sidebar's "Brand book" group, first in light and then in dark (switch with the `ThemeToggle` in the gallery header). For each, the main column shows that page's `h1` (Iconography, Imagery and Motion show a "Rules" section listing the brand's three rules), the clicked link carries `aria-current="page"` in the Elements panel, and text stays readable on the page background in both schemes. Then open `#/brand/guidelines`: it shows "Page not found" in both schemes.
+7. Edit `app.test.tsx` and `app-nav.test.tsx` as in Tests to write first (AC4 and the existing-test line).
+8. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-build`, `gallery-budget`. Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run. No browser check.

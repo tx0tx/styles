@@ -2,7 +2,7 @@
 id: T-0265
 title: Check components in right-to-left layout or forced colours with automated tests
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -221,3 +221,8 @@ All Definition of Ready items hold.
    ```
    Run `make test FILTER=forced-colors`: 2 pass.
 7. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`, `make backlog-check`, then `make lint` in an unsandboxed run (Trunk writes to `~/.cache/trunk`). Record each result in `## Evidence`. Commit as `fix: follow the reading direction in Tree and Kanban arrow keys`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 86e7d79, 2026-11-30.
+- Tree and Kanban RTL tests failed before the fix and pass after. `tools/forced-colors.test.ts` passes, with a failing fixture as its positive control.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2605 passed. `make test-react18`: 2605 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make generate-check`: pass.
