@@ -145,6 +145,16 @@ describe("setupGuide", () => {
     expect(guide).toContain("## 4. Brand it");
   });
 
+  it("explains icons before the rules", () => {
+    const guide = setupGuide("4", false);
+    expect(guide).toContain("\n## Icons\n");
+    expect(guide.indexOf("\n## Icons\n")).toBeLessThan(
+      guide.indexOf("## Rules for writing UI with this library"),
+    );
+    expect(guide).toContain('size="1em"');
+    expect(guide).toContain("aria-hidden");
+  });
+
   it("never contains a literal token", () => {
     expect(setupGuide("none", false)).toContain("${NODE_AUTH_TOKEN}");
   });

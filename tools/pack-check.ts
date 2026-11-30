@@ -10,12 +10,13 @@ import { gzipSync } from "node:zlib";
 import { entryGraph } from "./entry-size.ts";
 import { ROOT } from "./lib.ts";
 
-const PACKAGES = ["packages/styles", "packages/mcp"];
+const PACKAGES = ["packages/styles", "packages/mcp", "packages/cli"];
 /** Gzipped byte budgets. Raise deliberately, with the reason in the commit. */
 const SIZE_BUDGETS: Record<string, number> = {
   "packages/styles/dist/styles.css": 40_000,
   "packages/styles/dist/styles.unlayered.css": 40_000,
   "packages/styles/dist/tokens.css": 6_000,
+  "packages/styles/llms.generated.txt": 20_000,
 };
 /** Gzipped bytes of each entry's published module graph, dependencies excluded. Raise deliberately, with the reason in the commit. */
 const JS_ENTRY_BUDGETS: Record<string, number> = {

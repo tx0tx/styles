@@ -2,6 +2,7 @@ import {
   cssVariablesSection,
   type GuideBlock,
   type GuideSection,
+  iconsSection,
   installSection,
   nextLayoutSection,
   rulesSection,
@@ -36,5 +37,10 @@ export function setupGuide(tailwind: TailwindSetup, shadcn: boolean): string {
   const rendered = steps.map((section) =>
     section === shadcnSection ? renderSection(section) : renderSection(section, ++step),
   );
-  return ["# Set up @jplimack/styles", ...rendered, renderSection(rulesSection)].join("\n\n");
+  return [
+    "# Set up @jplimack/styles",
+    ...rendered,
+    renderSection(iconsSection),
+    renderSection(rulesSection),
+  ].join("\n\n");
 }

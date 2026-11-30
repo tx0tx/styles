@@ -16,6 +16,7 @@ export default defineComponent({
   a11y: [
     'Follows the WAI-ARIA carousel pattern: the root is a region with `aria-roledescription="carousel"` and each slide is a group with `aria-roledescription="slide"` named "N of M". Give the carousel an `aria-label`, and translate `roleDescription`, `slideRoleDescription` and `slideLabel`.',
     "ArrowLeft and ArrowRight move between slides while focus is inside the carousel (swapped in right-to-left layouts). Previous and Next are real buttons; at the ends of a non-looping carousel they are `aria-disabled` rather than `disabled`, so focus is not lost.",
+    "Slides scroll in the reading direction supplied by Base UI's DirectionProvider; wrap right-to-left apps in it as well as setting `dir`.",
     "Autoplay is off by default. When enabled, a pause button appears before the slides; the slides also stop while the pointer is over the carousel or focus is inside it, and autoplay does not run, and the button is not shown, when the user prefers reduced motion.",
     'While slides are advancing by themselves the track is `aria-live="off"`; otherwise it is `polite` so manual changes are announced.',
     'CarouselDots is a group of buttons named "Go to slide N of M" with `aria-current` on the active one. Translate `label` and `dotLabel`.',

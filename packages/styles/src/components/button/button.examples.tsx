@@ -1,3 +1,4 @@
+import { ArrowRightIcon, SaveIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "./button.tsx";
 
@@ -16,8 +17,12 @@ export function Variants() {
 export function Tones() {
   return (
     <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
-      <Button tone="accent">Save changes</Button>
-      <Button tone="neutral">Continue</Button>
+      <Button tone="accent" startIcon={<SaveIcon size="1em" aria-hidden />}>
+        Save changes
+      </Button>
+      <Button tone="neutral" endIcon={<ArrowRightIcon size="1em" aria-hidden />}>
+        Continue
+      </Button>
       <Button tone="danger">Delete project</Button>
       <Button tone="danger" variant="soft">
         Remove

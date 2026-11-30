@@ -1,5 +1,6 @@
 "use client";
 
+import { useDirection } from "@base-ui/react/direction-provider";
 import useEmblaCarousel, { type UseEmblaCarouselType } from "embla-carousel-react";
 import {
   Children,
@@ -149,8 +150,10 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
   } = useDefaults("Carousel", props);
 
   const startIndex = useRef(value ?? defaultValue).current;
+  const direction = useDirection();
   const options = useMemo(
     () => ({
+      direction,
       // Embla constructs these observers unconditionally. Without them (old engines, jsdom) it
       // stays inactive and the carousel renders its first slide instead of throwing.
       active: REQUIRED_OBSERVERS.every((name) => typeof globalThis[name] === "function"),
@@ -159,7 +162,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
       align: "start" as const,
       containScroll: loop ? (false as const) : ("trimSnaps" as const),
     }),
-    [loop, startIndex],
+    [direction, loop, startIndex],
   );
   const [emblaRef, api] = useEmblaCarousel(options);
   const [index, setIndex] = useControllableState({

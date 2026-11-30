@@ -32,10 +32,11 @@ TRUNK ?= $(LOCALBIN)/trunk-$(TRUNK_LAUNCHER_VERSION)
 
 STYLES := @jplimack/styles
 MCP := @jplimack/styles-mcp
+CLI := @jplimack/styles-cli
 GALLERY := @jplimack/styles-gallery
 FIXTURES := $(filter-out fixtures/_shared,$(wildcard fixtures/*))
 # Stylesheet and data exports have no types for attw to resolve.
-ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css tokens.css tokens.json manifest.json \
+ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css tokens.css tokens.json manifest.json llms.txt \
 	brand.json compat/shadcn.css tailwind.css package.json
 GENERATED := packages/styles/src/tokens/tokens.generated.css \
 	packages/styles/src/tokens/tokens.generated.json \
@@ -45,6 +46,7 @@ GENERATED := packages/styles/src/tokens/tokens.generated.css \
 	packages/styles/src/charts/index.generated.ts \
 	packages/styles/src/charts/financial/index.generated.ts \
 	packages/styles/manifest.generated.json \
+	packages/styles/llms.generated.txt \
 	packages/styles/brand.generated.json
 INSTALL_STAMP := node_modules/.install-stamp
 PACKAGE_JSONS := package.json $(wildcard packages/*/package.json apps/*/package.json)
@@ -117,7 +119,7 @@ $(INSTALL_STAMP): $(PACKAGE_JSONS) pnpm-workspace.yaml pnpm-lock.yaml .pnpmfile.
 	@touch "$@"
 
 .PHONY: ci
-ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build ## Run everything CI runs.
+ci: lint generate-check typecheck test test-react18 pack-check mcp-inspect test-consumers gallery-build test-e2e ## Run everything CI runs.
 
 ##@ Development
 
@@ -152,6 +154,7 @@ generate: $(INSTALL_STAMP) ## Regenerate tokens, CSS entry points and the compon
 	$(NODE) tools/entries.ts
 	$(NODE) tools/manifest.ts
 	$(NODE) tools/brand.ts
+	$(NODE) tools/llms.ts
 
 .PHONY: generate-check
 generate-check: generate ## Fail if generated files are stale.
@@ -161,6 +164,7 @@ generate-check: generate ## Fail if generated files are stale.
 build: generate ## Build every package.
 	$(call pnpm-run,$(STYLES),build)
 	$(call pnpm-run,$(MCP),build)
+	$(call pnpm-run,$(CLI),build)
 
 .PHONY: clean
 clean: ## Remove build output, dependencies and installed tools.
@@ -218,6 +222,10 @@ test-react18: generate ## Run the suites with the whole workspace resolved again
 test-consumers: pack ## Install the packed library into each fixture app and build it.
 	$(call for-each-fixture,PNPM="$(PNPM)" $(NODE) "$(CURDIR)/tools/fixture-check.ts")
 
+.PHONY: test-e2e
+test-e2e: build playwright-install ## Run the browser suites in Chromium. Scope with FILTER=chromium.
+	JP_E2E=1 $(PNPM) exec vitest run --project e2e $(FILTER)
+
 ##@ Release checks
 
 .PHONY: pack
@@ -225,12 +233,14 @@ pack: build ## Pack publishable tarballs into dist/.
 	rm -rf dist && mkdir -p dist
 	cd packages/styles && $(PNPM) pack --pack-destination "$(CURDIR)/dist"
 	cd packages/mcp && $(PNPM) pack --pack-destination "$(CURDIR)/dist"
+	cd packages/cli && $(PNPM) pack --pack-destination "$(CURDIR)/dist"
 
 .PHONY: pack-check
 pack-check: pack ## Validate package exports, types, contents and size budgets.
 	$(NODE) tools/pack-check.ts
 	$(PNPM) exec publint dist/jplimack-styles-[0-9]*.tgz
 	$(PNPM) exec publint dist/jplimack-styles-mcp-*.tgz
+	$(PNPM) exec publint dist/jplimack-styles-cli-*.tgz
 	$(PNPM) exec attw dist/jplimack-styles-[0-9]*.tgz --profile esm-only --exclude-entrypoints $(ATTW_NON_JS_ENTRYPOINTS)
 
 .PHONY: renovate-validate
@@ -239,17 +249,24 @@ renovate-validate: $(INSTALL_STAMP) ## Validate renovate.json5.
 
 .PHONY: release-dry-run
 release-dry-run: pack ## Show what would be published, without publishing.
-	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" publish --dry-run --no-git-checks
+	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" --filter "$(CLI)" publish --dry-run --no-git-checks
 
 .PHONY: publish
 publish: test pack-check ## Publish packages to GitHub Packages (CI only).
 	@[ -n "$(CI)" ] || { echo "publish runs from CI only"; exit 1; }
-	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" publish --no-git-checks
+	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" --filter "$(CLI)" publish --no-git-checks
 
 ##@ Tools
 
 # renovate: datasource=npm depName=renovate
 RENOVATE_VERSION ?= 45.4.0
+
+# Playwright's Chromium lives beside the other pinned tools, so CI caches it with bin/.
+export PLAYWRIGHT_BROWSERS_PATH := $(LOCALBIN)/ms-playwright
+
+.PHONY: playwright-install
+playwright-install: $(INSTALL_STAMP) ## Install the Chromium that Playwright drives (and its system libraries in CI).
+	$(PNPM) exec playwright install $(if $(CI),--with-deps,) chromium
 
 $(LOCALBIN):
 	mkdir -p "$@"

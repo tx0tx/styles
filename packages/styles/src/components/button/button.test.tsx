@@ -1,9 +1,20 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { Tones } from "./button.examples.tsx";
 import { Button } from "./button.tsx";
 
 describe("Button", () => {
+  it("Button icons are decorative and follow the font size", () => {
+    const { container } = render(<Tones />);
+    const icons = Array.from(container.querySelectorAll("svg"));
+    expect(icons).toHaveLength(2);
+    for (const icon of icons) {
+      expect(icon.getAttribute("aria-hidden")).toBe("true");
+      expect(icon.getAttribute("width")).toBe("1em");
+    }
+  });
+
   it("calls onClick when clicked", async () => {
     const onClick = vi.fn();
     render(<Button onClick={onClick}>Save</Button>);

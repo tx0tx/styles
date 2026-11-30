@@ -1,0 +1,325 @@
+# @jplimack/styles
+
+> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once, and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.
+
+Exact props and runnable examples for every component are in "@jplimack/styles/manifest.json". The MCP server "@jplimack/styles-mcp" (binary jp-styles-mcp) serves the same data and can validate JSX with styles_validate_usage.
+
+## Components
+
+### Typography
+- **Blockquote**: A quotation set apart with a leading rule, with an optional citation part for the source. `import { Blockquote, BlockquoteCitation } from "@jplimack/styles";`
+- **Code**: Inline code for commands, identifiers, file names and values that appear inside a sentence. `import { Code } from "@jplimack/styles";`
+- **Heading**: A heading whose semantic level (h1 to h6) is chosen separately from its visual size, so the document outline and the design can each be right. `import { Heading } from "@jplimack/styles";`
+- **Kbd**: A single keyboard key. Place several side by side to document a shortcut or key sequence. `import { Kbd } from "@jplimack/styles";`
+- **Lead**: A larger introductory paragraph that sits under a page or section heading and summarises what follows. `import { Lead } from "@jplimack/styles";`
+- **Link**: An anchor with an underline policy and tone, an `external` mode for new-tab links, and a `render` prop for router links. `import { Link } from "@jplimack/styles";`
+- **List**: Ordered, unordered or unmarked lists with adjustable spacing, and list items that can carry a leading icon. `import { List, ListItem } from "@jplimack/styles";`
+- **Prose**: A wrapper that styles plain HTML children (headings, paragraphs, lists, links, code, quotes, tables, images) so rendered markdown and CMS content look right with no per-element classes. `import { Prose } from "@jplimack/styles";`
+- **Text**: Body text with size, tone and weight from the design tokens, plus single-line truncation and multi-line clamping. `import { Text } from "@jplimack/styles";`
+
+### Actions
+- **Button**: Triggers an action such as submitting a form or opening a dialog. For navigation, keep the Button look and pass a link through `render`. `import { Button } from "@jplimack/styles";`
+- **ButtonGroup**: Places related buttons together. Set `attached` to fuse them into one segmented control with shared borders. For a pressed/unpressed choice use ToggleGroup instead. `import { ButtonGroup } from "@jplimack/styles";`; Required: `aria-label`
+- **CopyButton**: Copies a string to the clipboard and shows a short-lived copied state, or a failed state when the browser refuses. Built on useClipboard. `import { CopyButton } from "@jplimack/styles";`; Required: `value`
+- **Fab**: A floating action button pinned to a corner of the viewport for the one primary action of a screen, such as compose or add. Use `extended` to show the label beside the icon. `import { Fab } from "@jplimack/styles";`; Required: `icon`, `label`
+- **IconButton**: A square or round button that shows a single icon. It is a Button underneath, so it shares the variant, tone and size vocabulary and its loading and disabled behaviour. `import { IconButton } from "@jplimack/styles";`; Required: `aria-label`
+- **SplitButton**: A primary action with a small menu of related alternatives attached to it, such as "Merge" with "Squash and merge". Built on Base UI Menu. `import { SplitButton } from "@jplimack/styles";`; Required: `aria-label`, `items`
+- **Toggle**: A button with an on and an off state, such as bold, mute or favourite. Built on Base UI Toggle. For a setting that applies on submit, use Switch or Checkbox instead. `import { Toggle } from "@jplimack/styles";`
+- **ToggleGroup**: A set of toggle buttons that share selection. Single-select works like a segmented control; `multiple` suits formatting toolbars. Built on Base UI ToggleGroup. `import { ToggleGroup, ToggleGroupItem } from "@jplimack/styles";`; Required: `value`
+
+### Forms
+- **Checkbox**: A box that is checked, unchecked or mixed. Use it for independent yes/no choices and for picking several options from a list; CheckboxGroup keeps the list's values together. `import { Checkbox, CheckboxGroup } from "@jplimack/styles";`
+- **ColorPicker**: A swatch button that opens a popup for choosing a colour: a saturation and lightness area, a hue slider, a validated hex field and optional preset swatches. The value is a hex string. `import { ColorPicker } from "@jplimack/styles";`
+- **Combobox**: A text input joined to a list of options that filters as the user types. Reach for it instead of Select when there are too many options to scan. Takes the same `items` as Select. `import { Combobox } from "@jplimack/styles";`; Required: `items`
+- **DatePicker**: An input-like button that opens a Calendar in a popover and shows the chosen date formatted for the user's locale. The value is a `Date` or `null`. `import { DatePicker } from "@jplimack/styles";`
+- **DateRangePicker**: An input-like button that opens a two-month Calendar to pick a start and end date, with a slot for preset ranges such as "Last 7 days". The value is `{ from, to }` with `Date | null` ends. `import { DateRangePicker } from "@jplimack/styles";`
+- **Field**: Connects a label, hint and error message to the control inside it: the label's htmlFor, aria-describedby and the invalid state are wired for you. Works with Input, Select and every other control in the library. `import { Field, FieldLabel, FieldHint, FieldError } from "@jplimack/styles";`
+- **Fieldset**: Groups related fields under a legend, such as an address or a set of radios. It is a native <fieldset>, so assistive tech announces the legend before each control inside. `import { Fieldset, FieldsetLegend } from "@jplimack/styles";`
+- **FileUpload**: A dropzone with a browse button that validates files by type, size and count, reports why a file was rejected, and lists the accepted files with a remove button each. `import { FileUpload } from "@jplimack/styles";`
+- **Form**: A <form> that spaces its fields and hands an `errors` map to the Fields named in it. FormErrorSummary lists every error with a link that moves focus to the invalid field. `import { Form, FormErrorSummary } from "@jplimack/styles";`
+- **Input**: A single-line text field for names, emails, search terms and other short values. It is a native <input>, so every input attribute works. `import { Input } from "@jplimack/styles";`
+- **MultiSelect**: Picks several options from a filterable list and shows each choice as a removable chip in the field. Takes the same `items` as Select and Combobox. `import { MultiSelect } from "@jplimack/styles";`; Required: `items`
+- **NumberInput**: A numeric field with minus and plus buttons, arrow-key stepping, bounds and locale-aware formatting for percentages, currency and units. `import { NumberInput } from "@jplimack/styles";`
+- **PinInput**: A row of single-character boxes for one-time codes and verification PINs. Typing advances, Backspace steps back, and pasting or autofill fills every box. `import { PinInput } from "@jplimack/styles";`
+- **RadioGroup**: Picks exactly one of a few options that are all visible at once. RadioGroup owns the value; each Radio is one option with its label. `import { RadioGroup, Radio } from "@jplimack/styles";`; Required: `value`
+- **RangeSlider**: Picks a span between two numbers with a low and a high thumb, such as a price range or a time window. The thumbs can be kept a minimum distance apart. `import { RangeSlider } from "@jplimack/styles";`
+- **SearchInput**: A text field for searching, with a leading icon, a clear button, an Enter-to-search callback and an optional loading state. It is an Input underneath, so it lines up with other controls. `import { SearchInput } from "@jplimack/styles";`
+- **Select**: Picks one option from a list that opens on demand. Data-driven: pass `items` and it renders the options, groups and selected label. `import { Select } from "@jplimack/styles";`; Required: `items`
+- **Slider**: Picks one number from a range by dragging a thumb or pressing keys. Best for approximate values where the exact number matters less than the feel, such as volume or opacity. `import { Slider } from "@jplimack/styles";`
+- **Switch**: A setting that is on or off and takes effect as soon as it is flipped, such as notifications or a feature toggle. `import { Switch } from "@jplimack/styles";`
+- **TagInput**: Collects free-text tags such as keywords, email addresses or recipients. Enter or a comma turns the typed text into a tag; pasting a list splits it into several. `import { TagInput } from "@jplimack/styles";`
+- **Textarea**: A multi-line text field for comments, descriptions and other free text. It is a native <textarea>, sized and styled like Input, with an optional auto-grow mode. `import { Textarea } from "@jplimack/styles";`
+- **TimePicker**: Edits a time of day as separate hour, minute and optional second fields, in a 12 or 24-hour display. The value is always a 24-hour "HH:mm" string. `import { TimePicker } from "@jplimack/styles";`
+
+### Navigation
+- **BottomNav**: A tab bar along the bottom of a small screen with an icon over a label for each of three to five top-level destinations. It pads for the device's safe area so it clears home indicators and notches. `import { BottomNav, BottomNavItem } from "@jplimack/styles";`; Required: `icon`
+- **Breadcrumbs**: Shows where the current page sits in the site hierarchy, with a link back to every level. When the path is longer than `maxItems`, the middle levels collapse into an ellipsis menu. `import { Breadcrumbs, BreadcrumbItem } from "@jplimack/styles";`
+- **CommandPalette**: A searchable list of commands in a dialog, opened with Cmd+K or Ctrl+K. Typing filters the items, the arrow keys move the selection and Enter runs it. Built on cmdk, shown in the Dialog component. `import { CommandPalette, CommandPaletteInput, CommandPaletteList, CommandPaletteGroup, CommandPaletteItem, CommandPaletteEmpty, CommandPaletteLoading } from "@jplimack/styles";`
+- **ContextMenu**: A menu that opens at the pointer on right-click or long press over a region, for secondary actions on that region. It shares every item part with Menu. `import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuLinkItem, ContextMenuGroup, ContextMenuGroupLabel, ContextMenuSeparator, ContextMenuCheckboxItem, ContextMenuRadioGroup, ContextMenuRadioItem, ContextMenuSubmenu, ContextMenuSubmenuTrigger, ContextMenuShortcut } from "@jplimack/styles";`; Required: `value`
+- **Footer**: A site footer with a brand slot, titled columns of links and a legal row. It has no client code, so it renders in server components. `import { Footer, FooterColumn, FooterBottom } from "@jplimack/styles";`; Required: `title`
+- **Menu**: A dropdown list of actions that opens from a button: plain items, links, checkbox and radio items, groups, submenus and shortcut hints. Use it for commands, not for choosing a value; use Select for that. `import { Menu, MenuTrigger, MenuContent, MenuItem, MenuLinkItem, MenuGroup, MenuGroupLabel, MenuSeparator, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSubmenu, MenuSubmenuTrigger, MenuShortcut } from "@jplimack/styles";`; Required: `value`
+- **Menubar**: A horizontal bar of menus in the style of a desktop app's File, Edit and View bar. Use it for apps with many commands; use Menu for a single dropdown. `import { Menubar, MenubarMenu, MenubarTrigger, MenubarContent } from "@jplimack/styles";`
+- **Navbar**: The top bar of an app or site with a brand, navigation links and actions. Below a breakpoint the links collapse into a Drawer opened by a menu button. `import { Navbar, NavbarBrand, NavbarNav, NavbarItem, NavbarActions, NavbarMenuToggle } from "@jplimack/styles";`
+- **NavigationMenu**: A site navigation bar whose triggers open one shared mega-menu panel. The panel animates its size as you move between items and can hold link grids, titled groups and a featured card. `import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuTrigger, NavigationMenuContent, NavigationMenuLink, NavigationMenuGrid, NavigationMenuGroup, NavigationMenuFeatured } from "@jplimack/styles";`; Required: `heading`
+- **Pagination**: Moves between pages of a long list. Numbered controls collapse long ranges into ellipses; a compact variant shows "Page 3 of 12". Use buttons with `onPageChange`, or real links with `getHref`. `import { Pagination } from "@jplimack/styles";`; Required: `count`
+- **Sidebar**: Vertical app navigation with grouped sections, icons, badges and nested items. It collapses to an icon-only rail with tooltips, and below the medium breakpoint it renders inside a Drawer. `import { Sidebar, SidebarHeader, SidebarToggle, SidebarSection, SidebarItem, SidebarFooter } from "@jplimack/styles";`
+- **SkipLink**: A link that is invisible until a keyboard user tabs to it, then jumps past repeated navigation to the main content. Put it first in the page. `import { SkipLink } from "@jplimack/styles";`; Required: `targetId`
+- **Stepper**: Shows progress through an ordered process such as checkout or onboarding. Steps before `current` are complete, the current step is highlighted and later steps are upcoming; any step can be flagged as an error. `import { Stepper, Step } from "@jplimack/styles";`; Required: `label`
+- **SubNav**: Secondary navigation between the sections of one area, such as Overview, Members and Settings under a project header. It scrolls sideways when the links overflow and keeps the current link in view. `import { SubNav, SubNavItem } from "@jplimack/styles";`; Required: `aria-label`
+- **TableOfContents**: An in-page outline: links to the headings of the current page, nested by level, with the heading being read highlighted as the reader scrolls. `import { TableOfContents } from "@jplimack/styles";`; Required: `items`
+- **Tabs**: Switches between views of related content in place. Each Tab's `value` matches a TabsPanel's `value`. `import { Tabs, TabsList, Tab, TabsPanel } from "@jplimack/styles";`; Required: `value`
+
+### Overlays
+- **AlertDialog**: A blocking question the user must answer before continuing, such as deleting data or discarding changes. Unlike Dialog it ignores outside clicks and has no close button. `import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@jplimack/styles";`
+- **Dialog**: A modal window that asks for a decision or a short task, such as a confirmation or a small form. The page behind is inert until it closes. `import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose } from "@jplimack/styles";`
+- **Drawer**: The library's slide-out: a panel that enters from the start, end, top or bottom edge for navigation, filters or a detail view, and can be swiped away. Use Sheet for the small-screen bottom variant with a drag handle and snap heights. `import { Drawer, DrawerTrigger, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose } from "@jplimack/styles";`
+- **HoverCard**: A rich preview that appears when a link is hovered or focused, such as a profile summary or a page excerpt. It enhances a link for sighted users and never replaces the destination. `import { HoverCard, HoverCardTrigger, HoverCardContent } from "@jplimack/styles";`
+- **Popover**: A floating panel anchored to a button, for content that needs interaction or more room than a tooltip: a small form, a colour picker, a list of options. It opens on press and can hold focusable controls. `import { Popover, PopoverTrigger, PopoverContent, PopoverTitle, PopoverDescription, PopoverClose } from "@jplimack/styles";`
+- **Sheet**: A bottom sheet for small screens: it rises from the bottom edge with a drag handle, can rest at several snap heights and is dragged down to dismiss. Drawer is the edge-anchored slide-out for any side; Sheet is the touch-first bottom preset. `import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetBody, SheetFooter, SheetClose } from "@jplimack/styles";`
+- **ToastProvider**: Brief, non-blocking messages that confirm an action or report a background result. Put one ToastProvider and one Toaster near the root, then raise toasts from anywhere with the `useToast()` hook. `import { ToastProvider, Toaster } from "@jplimack/styles";`
+- **Tooltip**: A short text hint that appears when a control is hovered or keyboard-focused, such as the name of an icon-only button. It never holds interactive content. `import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@jplimack/styles";`
+
+### Feedback
+- **Alert**: An inline message about the state of a page, form or task, with a tone, an icon and an optional dismiss button. Use Callout for editorial notes and Banner for page-wide announcements. `import { Alert, AlertTitle, AlertDescription, AlertActions } from "@jplimack/styles";`
+- **Banner**: A full-width announcement for the whole page or a section: a new release, an outage, a promotion. It is an Alert with edge-to-edge layout, an optional action and a sticky option. `import { Banner } from "@jplimack/styles";`
+- **Callout**: An editorial note, tip or warning for documentation and long-form content. It is static content, not a live message; use Alert for feedback about what just happened. `import { Callout } from "@jplimack/styles";`
+- **EmptyState**: Fills an empty list, table, search result or first-run screen with an icon, an explanation and the next step. Use ErrorState when loading failed. `import { EmptyState } from "@jplimack/styles";`; Required: `title`
+- **ErrorState**: The pattern for content that failed to load: what went wrong, a retry button and optional technical detail. Use Alert for errors in a form or after a user action. `import { ErrorState } from "@jplimack/styles";`
+- **LoadingOverlay**: Wraps a region such as a card, table or form and covers it with a spinner while it reloads. The covered content cannot be clicked, focused or read until loading ends. `import { LoadingOverlay } from "@jplimack/styles";`
+- **Progress**: A horizontal bar showing how far a long-running task has got. Pass `value={null}` for an indeterminate bar when the amount of work is unknown. Built on Base UI Progress. `import { Progress } from "@jplimack/styles";`; Required: `value`
+- **ProgressRing**: A circular progress indicator for compact spaces such as cards, avatars and buttons, with a slot for a centred label. Use Progress for a full-width bar. `import { ProgressRing } from "@jplimack/styles";`; Required: `label`, `value`
+- **Skeleton**: A placeholder shape that holds the layout of content while it loads: lines of text, avatars and image blocks with a soft shimmer. `import { Skeleton } from "@jplimack/styles";`
+- **Spinner**: A looping indicator that something is loading, for work of unknown length that affects a small area. Use Skeleton to hold the shape of content and Progress when you can measure. `import { Spinner } from "@jplimack/styles";`
+- **StatusDot**: A small coloured dot paired with a text label for the state of a service, user or job: online, degraded, offline. Use Badge when the status needs more visual weight. `import { StatusDot } from "@jplimack/styles";`; Required: `label`
+
+### Data display
+- **Accordion**: Headed sections that expand and collapse, one at a time or several together. Use it for FAQs and long settings pages where users scan headings. `import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@jplimack/styles";`
+- **Avatar**: A person or entity picture that falls back to initials on a name-derived colour while the image loads or when it fails. Optionally shows a presence status. `import { Avatar } from "@jplimack/styles";`; Required: `name`
+- **AvatarGroup**: A row of overlapping Avatars for collaborators or assignees. Past `max`, the rest collapse into a labelled "+N" counter. `import { AvatarGroup } from "@jplimack/styles";`
+- **Badge**: A short, non-interactive label for a status, category or count. Use it beside the thing it describes. `import { Badge } from "@jplimack/styles";`
+- **Calendar**: A month grid for picking one day, several days or a range. Built on react-day-picker and styled with the library's tokens; use it inline, or through DatePicker and DateRangePicker. `import { Calendar } from "@jplimack/styles";`
+- **Card**: A surface that groups related content and actions: a summary, a form section, a list item with detail. `import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@jplimack/styles";`
+- **CodeBlock**: Multi-line code with an optional filename bar, line numbers, highlighted lines, a wrap toggle and a copy button. It bundles no syntax highlighter: pass plain text, or tokens you produced yourself. `import { CodeBlock } from "@jplimack/styles";`
+- **Collapsible**: One region that a trigger shows and hides, such as "Advanced options" or a long list's overflow. Use Accordion for a set of related sections. `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@jplimack/styles";`
+- **DataTable**: A data grid for records with sorting, search, per-column filters, paging, row selection, loading and empty states, and optional row virtualisation. Describe columns with a plain list; no TanStack knowledge needed. `import { DataTable } from "@jplimack/styles";`; Required: `columns`, `data`
+- **DescriptionList**: A native description list of terms and details for record properties, settings summaries and metadata. Use `stacked` in narrow containers. `import { DescriptionList, DescriptionTerm, DescriptionDetails } from "@jplimack/styles";`
+- **Diff**: A line-by-line comparison of two texts in a unified or side-by-side view, with line numbers and +/- markers. Use it for config changes, document revisions and review summaries. `import { Diff } from "@jplimack/styles";`; Required: `newText`, `oldText`
+- **Kanban**: A board of columns and cards that users reorder by keyboard or by dragging. You own the `columns` data and update it from `onChange`. `import { Kanban, KanbanColumn, KanbanCard } from "@jplimack/styles";`; Required: `columns`, `onChange`, `title`, `value`
+- **Stat**: A KPI tile with a label, a headline value, a trend delta and an optional sparkline. Use it for dashboards and summaries. `import { Stat, StatLabel, StatValue, StatDelta, StatHelp } from "@jplimack/styles";`; Required: `direction`
+- **Table**: A styled semantic HTML table for records such as invoices, team members or deployments. Server-safe, with density, striping, row hover, a sticky header and numeric alignment. For sorting, filtering, paging and selection use DataTable. `import { Table, TableCaption, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell } from "@jplimack/styles";`
+- **Tag**: An interactive chip for filters, labels and selected values. It can toggle on and off and can be removed. Use Badge for a static status label. `import { Tag } from "@jplimack/styles";`
+- **Timeline**: A vertical activity feed of events with a marker, title, description and time. Use it for audit logs, order tracking and release history. `import { Timeline, TimelineItem } from "@jplimack/styles";`; Required: `title`
+- **Tree**: A hierarchical list with expandable branches and single selection, for file browsers, navigation trees and nested categories. `import { Tree, TreeItem } from "@jplimack/styles";`; Required: `label`, `value`
+
+### Layout
+- **AppShell**: The page frame for an application: a sticky header, an independently scrolling sidebar, the main content, an optional aside and a footer, with a skip link wired to the main content. It has no client code, so it renders in server components. `import { AppShell, AppShellHeader, AppShellSidebar, AppShellMain, AppShellAside, AppShellFooter } from "@jplimack/styles";`
+- **AspectRatio**: A box that keeps a width-to-height ratio while its media child (image, video, iframe) fills it. Prevents layout shift while media loads. `import { AspectRatio } from "@jplimack/styles";`
+- **Container**: A centred, max-width wrapper with inline padding. Use it to give page content a readable line length at every viewport width. `import { Container } from "@jplimack/styles";`
+- **Divider**: A horizontal or vertical rule that separates groups of content, with an optional centred label such as "or". `import { Divider } from "@jplimack/styles";`
+- **Grid**: A CSS grid with a fixed column count or an auto-fit mode driven by a minimum item width. Use it for card galleries, dashboards and form columns. `import { Grid } from "@jplimack/styles";`
+- **Inline**: A horizontal flex row that wraps, with token-based gap, alignment and distribution. Use it for button groups, tag lists and toolbars. `import { Inline } from "@jplimack/styles";`
+- **PageHeader**: The title area at the top of a page: an optional breadcrumb, a heading, a description, meta information and an actions slot. `import { PageHeader } from "@jplimack/styles";`; Required: `title`
+- **ResizablePanels**: Two or more panels separated by draggable, keyboard-operable handles. Use it for editors, inspectors and side panels where users decide how much space each region gets. `import { ResizablePanels, ResizablePanel, ResizableHandle } from "@jplimack/styles";`
+- **ScrollArea**: A bordered, fixed-size region whose overflowing content scrolls natively with styled scrollbars. Use it for long lists, logs and code samples inside a bounded layout. `import { ScrollArea } from "@jplimack/styles";`
+- **Section**: A full-width vertical page band with a padding scale and a background tone. Stack Sections to build marketing pages and long documents. `import { Section } from "@jplimack/styles";`
+- **Split**: A two-pane layout with a main pane and an aside. The panes stack when the Split's own width drops below a threshold, so it adapts inside sidebars and dialogs as well as full pages. `import { Split, SplitMain, SplitAside } from "@jplimack/styles";`
+- **Stack**: A vertical flex column with token-based spacing and optional dividers. Use it for forms, card bodies and any top-to-bottom flow. `import { Stack } from "@jplimack/styles";`
+- **Sticky**: Pins its content to the top of the viewport while the page scrolls and flags when it is pinned with a `data-stuck` attribute, for styling such as a shadow or border. `import { Sticky } from "@jplimack/styles";`
+
+### Marketing
+- **BentoGrid**: An asymmetric grid of feature tiles where some span several columns or rows. It uses its full layout when wide, two columns in the middle and one column when narrow. `import { BentoGrid, BentoItem } from "@jplimack/styles";`
+- **CTA**: A call-to-action band with a headline, one supporting line and actions, in a quiet, accent or inverted tone. `import { CTA } from "@jplimack/styles";`; Required: `title`
+- **FAQ**: A list of frequently asked questions as native disclosures, in a single column or beside the title in two columns. `import { FAQ } from "@jplimack/styles";`; Required: `items`
+- **FeatureGrid**: A section that presents product features in two, three or four columns, each with an icon tile, title, description and optional link. Columns collapse with the grid's own width. `import { FeatureGrid, Feature } from "@jplimack/styles";`; Required: `title`
+- **Hero**: The opening band of a marketing page: eyebrow, headline, description, actions and a visual, in centred, split, full-bleed media and email-capture layouts. `import { Hero, HeroEyebrow, HeroTitle, HeroDescription, HeroActions, HeroMedia } from "@jplimack/styles";`
+- **LogoCloud**: A band of customer or partner logos as a centred row or a bordered grid, with an optional grayscale-until-hover treatment. `import { LogoCloud } from "@jplimack/styles";`
+- **Marquee**: Content that scrolls endlessly along one line, for logos, quotes or tags. It pauses on hover and focus and becomes a static wrapping row for people who prefer reduced motion. `import { Marquee } from "@jplimack/styles";`
+- **Newsletter**: An email signup with a headline, one field, a button, success and error messages and a privacy note. It posts to an `action` URL or calls `onSubscribe`. `import { Newsletter } from "@jplimack/styles";`; Required: `title`
+- **PricingTable**: A row of pricing plans with name, price, feature checklist and call to action, a featured highlight, and an optional monthly/yearly billing switch. `import { PricingTable, PricingPlan } from "@jplimack/styles";`; Required: `name`, `price`
+- **StatsBand**: A band of large numbers with short labels, two per row on narrow widths and one divided row when wide. `import { StatsBand } from "@jplimack/styles";`; Required: `stats`
+- **Testimonial**: A customer quote with author name, role, avatar and optional company logo. Large and centred on its own; use TestimonialGrid to show several as cards. `import { Testimonial, TestimonialGrid } from "@jplimack/styles";`; Required: `author`
+
+### Media
+- **Carousel**: A row of slides moved with previous/next buttons, dots, arrow keys or a swipe, built on Embla. Supports looping, several slides per view and an optional, pausable autoplay. `import { Carousel, CarouselContent, CarouselSlide, CarouselPrevious, CarouselNext, CarouselDots } from "@jplimack/styles";`
+- **Compare**: A before/after comparison: two pieces of media stacked, with a draggable divider that reveals one or the other. Works sideways or top to bottom. `import { Compare } from "@jplimack/styles";`; Required: `after`, `before`
+- **GalleryGrid**: A responsive grid of equally sized media tiles with captions. Items can open a Lightbox. Reach for it when order matters or tiles should line up; use Masonry for mixed heights. `import { GalleryGrid, GalleryItem } from "@jplimack/styles";`
+- **Image**: An image with a reserved aspect ratio, lazy loading, a skeleton while it loads and a fallback when it fails. Use it for any content image that should not shift the layout. `import { Image } from "@jplimack/styles";`; Required: `alt`, `src`
+- **Lightbox**: A full-screen viewer for a set of images, built on Dialog. Browse with buttons, arrow keys or swipe, read captions and zoom in. Open it from a GalleryGrid item or any button. `import { Lightbox } from "@jplimack/styles";`; Required: `items`
+- **Masonry**: A multi-column layout for items of different heights, such as photos or cards, that packs them tightly with no row gaps. Pure CSS, so it also renders in server components. `import { Masonry } from "@jplimack/styles";`
+- **ThumbnailStrip**: A scrollable row of thumbnails where one is selected. Drive a Carousel or Lightbox by sharing the selected index through `value` and `onValueChange`. `import { ThumbnailStrip, ThumbnailStripItem } from "@jplimack/styles";`
+- **Video**: A native video player with a poster, caption tracks, a fixed aspect ratio and a styled play button. After the first play the browser's own controls take over, so scrubbing, volume and fullscreen stay native and accessible. `import { Video } from "@jplimack/styles";`
+
+### Charts
+- **AreaChart**: A line chart with the area below filled, stacked to show how parts add up or overlapping to compare series. Use it when volume matters as much as direction. `import { AreaChart } from "@jplimack/styles/charts";`; Required: `data`, `series`, `summary`, `title`, `xKey`
+- **BarChart**: Compares discrete amounts across categories. Group series side by side, stack them to show a total, or lay the bars out horizontally for long labels. `import { BarChart } from "@jplimack/styles/charts";`; Required: `categoryKey`, `data`, `series`, `summary`, `title`
+- **CandlestickChart**: Open-high-low-close candles with an optional volume histogram, a crosshair and a pannable time scale, drawn on canvas with lightweight-charts. Import it from the financial entry point. `import { CandlestickChart } from "@jplimack/styles/charts/financial";`; Required: `data`, `summary`, `title`
+- **ChartContainer**: The frame every chart sits in: title, description, interactive legend, and a visually hidden data table. Use it directly to build a chart the library does not ship; ChartLegend, ChartTooltipContent and ChartDataTable are exported for the same purpose. `import { ChartContainer, ChartLegend, ChartTooltipContent, ChartDataTable } from "@jplimack/styles/charts";`; Required: `summary`, `title`, `items`, `label`, `formatValue`, `caption`, `columns`, `rows`
+- **FunnelChart**: Shows how many items survive each stage of a process, labelled with the conversion from the first stage. Use it for sign-up, checkout and pipeline analysis. `import { FunnelChart } from "@jplimack/styles/charts";`; Required: `data`, `summary`, `title`
+- **Gauge**: A semicircular meter showing one value within a range, with optional status zones coloured by the success, warning and danger tokens. Use it for capacity, health scores and quotas. `import { Gauge } from "@jplimack/styles/charts";`; Required: `label`, `value`
+- **Heatmap**: A grid of cells whose colour encodes a value, for patterns across two categories such as day by hour or cohort by week. Drawn in plain SVG with a sequential scale between two tokens. `import { Heatmap } from "@jplimack/styles/charts";`; Required: `columns`, `rows`, `summary`, `title`, `values`
+- **LineChart**: Plots how one or more measures change across an ordered axis such as time. Use it for trends; use BarChart to compare discrete amounts. `import { LineChart } from "@jplimack/styles/charts";`; Required: `data`, `series`, `summary`, `title`, `xKey`
+- **PieChart**: Shows how a few categories divide a whole, as a pie or a donut with a centre label. Prefer BarChart when there are more than five categories or the values are close. `import { PieChart } from "@jplimack/styles/charts";`; Required: `data`, `summary`, `title`
+- **RadarChart**: Compares one or more profiles across several measures on the same scale, one spoke per measure. Use it for scorecards with four to eight axes. `import { RadarChart } from "@jplimack/styles/charts";`; Required: `axisKey`, `data`, `series`, `summary`, `title`
+- **ScatterChart**: Shows the relationship between two numeric measures, one dot per item, with an optional third measure encoded as dot area. Use it to spot correlation and outliers. `import { ScatterChart } from "@jplimack/styles/charts";`; Required: `groups`, `summary`, `title`, `xLabel`, `yLabel`
+- **Sparkline**: A tiny line, area or bar chart without axes, for showing the shape of a trend beside a number in a table cell, stat tile or list row. `import { Sparkline } from "@jplimack/styles/charts";`; Required: `data`, `label`
+- **Treemap**: Nested rectangles sized by value, for comparing many parts of a whole across one or two levels of hierarchy, such as spend by service. `import { Treemap } from "@jplimack/styles/charts";`; Required: `data`, `summary`, `title`
+
+### Brand
+- **AssetDownload**: A link that downloads one brand file (logo, icon, social image, archive) and states its format and size. `import { AssetDownload } from "@jplimack/styles";`; Required: `filename`, `format`, `href`, `label`
+- **BrandSection**: A labelled section of a brand book or guidelines page: a ruled heading that can be linked to, an optional lead and the content. `import { BrandSection } from "@jplimack/styles";`; Required: `id`, `title`
+- **ClearSpace**: Shows the protected empty zone around a logo, drawn to scale with a dashed outline. Use it in brand books next to the clear-space rule. `import { ClearSpace } from "@jplimack/styles";`
+- **ColorSwatch**: One colour as a chip with its name, token, resolved values and usage. Use it in brand books and token docs; group several with Palette. `import { ColorSwatch } from "@jplimack/styles";`; Required: `color`, `name`
+- **DoDont**: Guidance marked as the right or the wrong way, with an optional visual example. Use pairs in brand books, usage docs and writing guides. `import { DoDont } from "@jplimack/styles";`; Required: `kind`
+- **Logo**: The brand logo as inline SVG. It draws with theme tokens, so it follows light, dark and any custom theme without separate image files. `import { Logo } from "@jplimack/styles";`
+- **TypeSpecimen**: A typeface shown with its role, name, font token and a sample line set in it. Use one per face in a brand book's typography section. `import { TypeSpecimen } from "@jplimack/styles";`; Required: `kind`, `name`, `sample`, `token`
+
+### Utilities
+- **FocusTrap**: Keeps keyboard focus inside a region while it is active, then returns focus to where it was. For custom overlays; Dialog already does this. `import { FocusTrap } from "@jplimack/styles";`
+- **Portal**: Renders its children into a different DOM node, by default document.body, so they escape clipping and stacking contexts. Safe to server-render: it outputs nothing until the client mounts. `import { Portal } from "@jplimack/styles";`
+- **ThemeToggle**: A three-way switch for light, dark or the system colour scheme. It reads and sets the mode through ThemeProvider, which remembers the choice. `import { ThemeToggle } from "@jplimack/styles";`
+- **VisuallyHidden**: Hides text from sight while leaving it readable by screen readers. Use it for labels and status messages that the layout already conveys visually. `import { VisuallyHidden } from "@jplimack/styles";`
+
+## Tokens
+
+### color
+- `--jp-color-bg`: Page background.
+- `--jp-color-bg-subtle`: Recessed areas and stripes.
+- `--jp-color-bg-muted`: Hover fills and quiet controls.
+- `--jp-color-surface`: Cards and panels.
+- `--jp-color-surface-raised`: Popovers, menus and dialogs.
+- `--jp-color-fg`: Primary text.
+- `--jp-color-fg-muted`: Secondary text.
+- `--jp-color-fg-subtle`: Placeholder and disabled text. Meets 4.5:1 on every page and panel surface.
+- `--jp-color-border`: Default borders and dividers.
+- `--jp-color-border-strong`: Input borders and emphasis. Meets 3:1 on every page and panel surface.
+- `--jp-color-accent`: Solid primary fill. Ink by default, so the primary button is black on paper and paper on black. For a coloured button set color-accent to accent-600 / accent-500 (see the Theming docs).
+- `--jp-color-accent-hover`: Hovered solid primary fill. Use accent-700 / accent-400 with a coloured accent.
+- `--jp-color-accent-fg`: Text on solid primary fill. Use neutral-0 / neutral-950 with a coloured accent.
+- `--jp-color-accent-subtle`: Quiet tinted background: selected rows, soft badges, hover. Use accent-100 / accent-900 for a coloured tint.
+- `--jp-color-accent-subtle-fg`: Text on the quiet tinted background. Use accent-800 / accent-200 with a coloured tint.
+- `--jp-color-accent-text`: Link and emphasis text. Ink by default; use accent-700 / accent-300 for coloured links.
+- `--jp-color-ring`: Focus ring, drawn in the accent ramp so changing the accent hue recolours it. Meets 3:1 on every page and panel surface.
+- `--jp-color-backdrop`: Scrim behind overlays.
+- `--jp-color-success`: Solid success fill.
+- `--jp-color-success-fg`: Text on solid success.
+- `--jp-color-success-subtle`: Tinted success background.
+- `--jp-color-success-subtle-fg`: Text on tinted success.
+- `--jp-color-success-border`: Border for success surfaces.
+- `--jp-color-warning`: Solid warning fill.
+- `--jp-color-warning-fg`: Text on solid warning.
+- `--jp-color-warning-subtle`: Tinted warning background.
+- `--jp-color-warning-subtle-fg`: Text on tinted warning.
+- `--jp-color-warning-border`: Border for warning surfaces.
+- `--jp-color-danger`: Solid danger fill.
+- `--jp-color-danger-fg`: Text on solid danger.
+- `--jp-color-danger-subtle`: Tinted danger background.
+- `--jp-color-danger-subtle-fg`: Text on tinted danger.
+- `--jp-color-danger-border`: Border for danger surfaces.
+- `--jp-color-info`: Solid info fill.
+- `--jp-color-info-fg`: Text on solid info.
+- `--jp-color-info-subtle`: Tinted info background.
+- `--jp-color-info-subtle-fg`: Text on tinted info.
+- `--jp-color-info-border`: Border for info surfaces.
+
+### chart
+- `--jp-chart-1`: Categorical chart colour 1.
+- `--jp-chart-2`: Categorical chart colour 2.
+- `--jp-chart-3`: Categorical chart colour 3.
+- `--jp-chart-4`: Categorical chart colour 4.
+- `--jp-chart-5`: Categorical chart colour 5.
+- `--jp-chart-6`: Categorical chart colour 6.
+- `--jp-chart-7`: Categorical chart colour 7.
+- `--jp-chart-8`: Categorical chart colour 8.
+
+### font
+- `--jp-font-sans`: Interface and body text.
+- `--jp-font-display`: Headlines and heroes.
+- `--jp-font-heading`: Headings, page titles and card, dialog and drawer titles. Follows font-display unless set.
+- `--jp-font-label`: Buttons, badges, tags, tabs, table heads and field labels.
+- `--jp-font-numeric`: Figures in stats and numeric table cells. inherit keeps the surrounding font; set a mono face for tabular figures.
+- `--jp-font-serif`: Long-form accents.
+- `--jp-font-mono`: Code and tabular figures.
+
+### radius
+- `--jp-radius`: Base corner radius. Every other radius derives from it.
+- `--jp-radius-sm`: Badges, checkboxes.
+- `--jp-radius-md`: Buttons, inputs.
+- `--jp-radius-lg`: Cards, dialogs.
+- `--jp-radius-xl`: Heroes, large media.
+- `--jp-radius-full`: Pills and avatars.
+
+### density
+- `--jp-density`: Control height multiplier, and the scale for inset-sm/md/lg paddings. The default 0.8 is compact; 1 is the roomy classic size, 1.2 is airy.
+
+### control
+- `--jp-control-sm`: Small control height.
+- `--jp-control-md`: Default control height.
+- `--jp-control-lg`: Large control height.
+
+### border
+- `--jp-border-width`: Default border width.
+
+### ring
+- `--jp-ring-width`: Focus ring width.
+- `--jp-ring-offset`: Gap between element and focus ring.
+
+### shadow
+- `--jp-shadow-sm`: Resting cards.
+- `--jp-shadow-md`: Menus and popovers.
+- `--jp-shadow-lg`: Dialogs and drawers.
+
+### duration
+- `--jp-duration-fast`: Hover and press feedback.
+- `--jp-duration-normal`: Popovers and toggles.
+- `--jp-duration-slow`: Dialogs, drawers and page-level motion.
+
+### ease
+- `--jp-ease-out`: Entrances.
+- `--jp-ease-in-out`: Moves and resizes.
+
+### z
+- `--jp-z-dropdown`: Menus, selects, popovers.
+- `--jp-z-sticky`: Sticky headers.
+- `--jp-z-overlay`: Dialogs and drawers.
+- `--jp-z-toast`: Notifications.
+- `--jp-z-tooltip`: Tooltips.
+
+### container
+- `--jp-container-sm`: Narrow reading column.
+- `--jp-container-md`: Forms and articles.
+- `--jp-container-lg`: Default page width.
+- `--jp-container-xl`: Wide dashboards.
+
+### character
+- `--jp-weight-body`: Body text weight.
+- `--jp-weight-heading`: Headings, card titles, dialog titles and stat figures.
+- `--jp-weight-label`: Buttons, badges, tags, tabs, nav items and field labels.
+- `--jp-weight-strong`: Emphasis inside components: table heads, sidebar section titles, alert titles.
+- `--jp-tracking-heading`: Letter spacing of headings.
+- `--jp-tracking-label`: Letter spacing of labels. Open it up (0.06em) when case-label is uppercase.
+- `--jp-case-heading`: text-transform of headings: none or uppercase.
+- `--jp-case-label`: text-transform of labels (buttons, badges, tabs, table heads): none or uppercase.
+- `--jp-scale-heading`: Multiplier on Heading and PageHeader sizes. Above 1 widens the contrast between headings and body.
+- `--jp-scale-label`: Multiplier on label font size. Use about 0.85 with uppercase labels, 1 with sentence case.
+- `--jp-heading-color`: Colour of headings.
+- `--jp-border-width-control`: Border width of buttons, inputs, selects, textareas and toggles.
+- `--jp-rule-width`: Emphasis rules: table header underline, navbar and sidebar edges, tab tracks.
+- `--jp-rule-color`: Colour of emphasis rules.
+- `--jp-rule-style`: Line style of rules and row dividers: solid, dotted or dashed.
+- `--jp-indicator-width`: Thickness of the active-tab and current-link underline.
+- `--jp-card-border-color`: Border colour of outline cards, stats, tables, dialogs and drawers.
+- `--jp-card-border-width`: Border width of cards, stats, tables, alerts, dialogs and drawers.
+- `--jp-card-bg`: Fill of cards and stats. A tint gives a colour field.
+- `--jp-card-shadow`: Resting shadow of outline cards and stats.
+- `--jp-panel-header-bg`: Fill behind card, dialog and drawer headers. A solid colour makes a header band.
+- `--jp-panel-header-fg`: Title colour in panel headers. Pair it with panel-header-bg.
+- `--jp-panel-header-muted`: Description colour in panel headers. Pair it with panel-header-bg.
+- `--jp-panel-header-pad-end`: Padding under a panel header. Give a header band room below its text.
+- `--jp-radius-button`: Buttons and toggles.
+- `--jp-radius-badge`: Badges and stat deltas.
+- `--jp-selected-bg`: Fill of the selected or current item in navs, sidebars and toggles. Tint is quiet; the solid accent is loud.
+- `--jp-selected-fg`: Text on the selected item. Drawn in the accent ramp, so selection is where the accent hue shows. Pair it with selected-bg.
+- `--jp-selected-indicator`: Colour of the active-tab and current-link underline. Drawn in the accent ramp.
+- `--jp-inset-sm`: Compact padding that follows density: table rows, alerts, list rows.
+- `--jp-inset-md`: Standard padding that follows density: table cells, stats, dialog bodies.
+- `--jp-inset-lg`: Generous padding that follows density: cards, dialogs and drawers.

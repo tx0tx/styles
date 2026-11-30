@@ -1,5 +1,6 @@
 import { Tab, Tabs, TabsList, TabsPanel } from "@jplimack/styles";
 import {
+  iconsSection,
   nextLayoutSection,
   perComponentCssSection,
   serverClientSection,
@@ -50,6 +51,7 @@ export function ProjectPage() {
       <GuideSectionView section={viteSection} />
       <GuideSectionView section={perComponentCssSection} />
       <GuideSectionView section={serverClientSection} />
+      <GuideSectionView section={iconsSection} />
     </article>
   );
 }

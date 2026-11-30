@@ -1,0 +1,31 @@
+{
+  "name": "@jplimack/styles-cli",
+  "version": "0.2.0",
+  "description": "jp-styles: build a theme stylesheet and preview the @jplimack/styles gallery in your own theme and brand.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jplimack/styles.git",
+    "directory": "packages/cli"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "bin": {
+    "jp-styles": "./dist/bin.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@jplimack/styles": "workspace:*"
+  }
+}

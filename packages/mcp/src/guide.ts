@@ -581,6 +581,37 @@ pnpm add lightweight-charts`,
   ],
 };
 
+export const iconsSection: GuideSection = {
+  id: "icons",
+  title: "Icons",
+  blocks: [
+    prose(
+      "Components never bundle an icon set. Every prop that takes an icon (`startIcon`, `endIcon`, `icon`, and the children of `IconButton`) accepts any React node. The recommended set is lucide-react, an optional peer dependency: install it only if you use it.",
+    ),
+    code("sh", "pnpm add lucide-react"),
+    code(
+      "tsx",
+      `import { Button } from "@jplimack/styles";
+import { ArrowRightIcon, SaveIcon } from "lucide-react";
+
+export function WithIcons() {
+  return (
+    <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
+      <Button startIcon={<SaveIcon size="1em" aria-hidden />}>Save draft</Button>
+      <Button variant="outline" endIcon={<ArrowRightIcon size="1em" aria-hidden />}>Continue</Button>
+    </div>
+  );
+}`,
+    ),
+    list(
+      'Pass `size="1em"` so the icon follows the size of the slot it sits in.',
+      "Add `aria-hidden`: the label next to the icon already names the action.",
+      "An icon-only button still needs an `aria-label` on the `IconButton`.",
+      "An icon that carries meaning with no text beside it needs its own `aria-label` instead of `aria-hidden`.",
+    ),
+  ],
+};
+
 const MCP_RUN = ["npx", "-y", MCP_PACKAGE_NAME];
 
 const MCP_AUTH_NOTE =

@@ -16,6 +16,10 @@ const PAGES = [
   ["MCP server", McpPage],
 ] as const;
 
+it("the project page explains icons", () => {
+  expect(renderToString(<ProjectPage />)).toContain('<h2 id="guide-icons">Icons</h2>');
+});
+
 describe.each(PAGES)("%s page", (_name, Page) => {
   it("renders on the server", () => {
     expect(renderToString(<Page />)).toContain("<h1>");

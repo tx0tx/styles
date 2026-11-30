@@ -1,6 +1,8 @@
 import { join } from "node:path";
 import { defineConfig } from "vitest/config";
 
+const E2E_TIMEOUT_MS = 60_000;
+
 export default defineConfig({
   test: {
     restoreMocks: true,
@@ -63,6 +65,34 @@ export default defineConfig({
           include: ["tools/*.test.ts"],
         },
       },
+      {
+        resolve: {
+          alias: {
+            "@jplimack/styles/create-theme": join(
+              import.meta.dirname,
+              "packages/styles/src/theme/create-theme.ts",
+            ),
+          },
+        },
+        test: {
+          name: "cli",
+          environment: "node",
+          include: ["packages/cli/src/**/*.test.ts"],
+        },
+      },
+      ...(process.env.JP_E2E === "1"
+        ? [
+            {
+              test: {
+                name: "e2e",
+                environment: "node" as const,
+                include: ["tools/e2e/**/*.e2e.test.ts"],
+                testTimeout: E2E_TIMEOUT_MS,
+                hookTimeout: E2E_TIMEOUT_MS,
+              },
+            },
+          ]
+        : []),
     ],
   },
 });

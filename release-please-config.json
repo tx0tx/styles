@@ -22,13 +22,18 @@
       "release-type": "node",
       "component": "styles-mcp",
       "changelog-path": "CHANGELOG.md"
+    },
+    "packages/cli": {
+      "release-type": "node",
+      "component": "styles-cli",
+      "changelog-path": "CHANGELOG.md"
     }
   },
   "plugins": [
     {
       "type": "linked-versions",
       "groupName": "styles",
-      "components": ["styles", "styles-mcp"]
+      "components": ["styles", "styles-mcp", "styles-cli"]
     }
   ]
 }

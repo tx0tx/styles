@@ -18,6 +18,7 @@
   "files": [
     "dist",
     "manifest.generated.json",
+    "llms.generated.txt",
     "brand.generated.json"
   ],
   "exports": {
@@ -54,6 +55,7 @@
       "default": "./dist/themes/index.js"
     },
     "./manifest.json": "./manifest.generated.json",
+    "./llms.txt": "./llms.generated.txt",
     "./brand.json": "./brand.generated.json",
     "./css/*.css": "./dist/css/*.css",
     "./fonts/*.css": "./dist/fonts/*.css",
@@ -71,6 +73,7 @@
   },
   "peerDependencies": {
     "lightweight-charts": "^5.3.0",
+    "lucide-react": ">=0.400.0",
     "react": "^18.2.0 || ^19.0.0",
     "react-dom": "^18.2.0 || ^19.0.0",
     "react-is": "^18.2.0 || ^19.0.0",
@@ -89,11 +92,15 @@
     "@fontsource-variable/inter-tight": "5.3.0",
     "@fontsource-variable/jetbrains-mono": "5.3.0",
     "lightweight-charts": "5.3.0",
+    "lucide-react": "1.81.0",
     "react-is": "19.3.1",
     "recharts": "3.11.3"
   },
   "peerDependenciesMeta": {
     "lightweight-charts": {
+      "optional": true
+    },
+    "lucide-react": {
       "optional": true
     },
     "recharts": {

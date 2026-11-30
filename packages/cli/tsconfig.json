@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@jplimack/styles": ["../styles/src/index.ts"],
+      "@jplimack/styles/create-theme": ["../styles/src/theme/create-theme.ts"]
+    }
+  },
+  "include": ["src"]
+}
