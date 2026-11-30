@@ -36,12 +36,14 @@ CLI := @jplimack/styles-cli
 GALLERY := @jplimack/styles-gallery
 FIXTURES := $(filter-out fixtures/_shared,$(wildcard fixtures/*))
 # Stylesheet and data exports have no types for attw to resolve.
-ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css tokens.css tokens.json manifest.json llms.txt \
+ATTW_NON_JS_ENTRYPOINTS := styles.css styles.unlayered.css charts.css charts.unlayered.css marketing.css marketing.unlayered.css tokens.css tokens.json manifest.json llms.txt \
 	brand.json compat/shadcn.css tailwind.css package.json
 GENERATED := packages/styles/src/tokens/tokens.generated.css \
 	packages/styles/src/tokens/tokens.generated.json \
 	packages/styles/src/tokens/tokens.generated.ts \
 	packages/styles/src/styles.generated.css \
+	packages/styles/src/charts.generated.css \
+	packages/styles/src/marketing.generated.css \
 	packages/styles/src/components/index.generated.ts \
 	packages/styles/src/charts/index.generated.ts \
 	packages/styles/src/charts/financial/index.generated.ts \

@@ -114,7 +114,7 @@
 .jp-dialog__close {
   position: absolute;
   top: var(--jp-space-4);
-  right: var(--jp-space-4);
+  inset-inline-end: var(--jp-space-4);
   display: inline-flex;
   align-items: center;
   justify-content: center;

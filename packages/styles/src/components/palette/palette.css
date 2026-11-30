@@ -1,0 +1,20 @@
+.jp-palette {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, var(--jp-palette-min, calc(var(--jp-space-32) + var(--jp-space-24)))), 1fr)
+    );
+  gap: var(--jp-space-6) var(--jp-space-4);
+}
+
+.jp-palette[data-layout="ramp"] {
+  grid-template-columns: repeat(auto-fit, minmax(var(--jp-palette-min, var(--jp-space-16)), 1fr));
+  gap: var(--jp-space-1);
+}
+
+.jp-palette__item {
+  min-inline-size: 0;
+}

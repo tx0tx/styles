@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "../../internal/icons.tsx";
+import { ArrowRightIcon } from "lucide-react";
 import { Button } from "../button/button.tsx";
 import { CTA } from "./cta.tsx";
 
@@ -9,7 +9,7 @@ export function Subtle() {
       description="Free for small teams. No credit card, and you can export everything later."
       actions={
         <>
-          <Button size="lg" endIcon={<ArrowRightIcon />}>
+          <Button size="lg" endIcon={<ArrowRightIcon size="1em" aria-hidden />}>
             Start for free
           </Button>
           <Button size="lg" variant="ghost" tone="neutral">

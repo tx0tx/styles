@@ -1,13 +1,6 @@
-import { Children, type ComponentPropsWithoutRef, forwardRef, version } from "react";
+import { Children, type ComponentPropsWithoutRef, forwardRef } from "react";
 import { cx } from "../../internal/cx.ts";
-
-const FIRST_BOOLEAN_INERT_MAJOR = 19;
-
-// React 19 treats `inert` as a boolean attribute, where "" would mean false. React 18 does not
-// know the attribute, so it only reaches the DOM as a string.
-const INERT_ATTRIBUTE = (
-  Number.parseInt(version, 10) >= FIRST_BOOLEAN_INERT_MAJOR ? { inert: true } : { inert: "" }
-) as ComponentPropsWithoutRef<"ul">;
+import { INERT_ATTRIBUTE } from "../../internal/inert.ts";
 
 export interface MarqueeProps extends ComponentPropsWithoutRef<"div"> {
   /**

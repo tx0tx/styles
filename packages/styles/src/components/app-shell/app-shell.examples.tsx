@@ -1,6 +1,6 @@
+import { CalendarIcon, FileIcon, InboxIcon, SearchIcon } from "lucide-react";
 import { useState } from "react";
 import { useMediaQuery } from "../../hooks/use-media-query.ts";
-import { CalendarIcon, FileIcon, InboxIcon, SearchIcon } from "../../internal/icons.tsx";
 import { Button } from "../button/button.tsx";
 import { Footer, FooterBottom } from "../footer/footer.tsx";
 import { Heading } from "../heading/heading.tsx";
@@ -49,13 +49,13 @@ export function Dashboard() {
       <AppShellSidebar>
         <Sidebar mobileOpen={sidebarOpen} onMobileOpenChange={setSidebarOpen}>
           <SidebarSection title="Workspace">
-            <SidebarItem href="/inbox" icon={<InboxIcon />} current>
+            <SidebarItem href="/inbox" icon={<InboxIcon size="1em" aria-hidden />} current>
               Inbox
             </SidebarItem>
-            <SidebarItem href="/calendar" icon={<CalendarIcon />}>
+            <SidebarItem href="/calendar" icon={<CalendarIcon size="1em" aria-hidden />}>
               Calendar
             </SidebarItem>
-            <SidebarItem href="/search" icon={<SearchIcon />}>
+            <SidebarItem href="/search" icon={<SearchIcon size="1em" aria-hidden />}>
               Search
             </SidebarItem>
           </SidebarSection>
@@ -117,7 +117,7 @@ export function SidebarOnly() {
       <AppShellSidebar>
         <Sidebar aria-label="Files">
           <SidebarSection title="Files">
-            <SidebarItem href="/files/reports" icon={<FileIcon />}>
+            <SidebarItem href="/files/reports" icon={<FileIcon size="1em" aria-hidden />}>
               Reports
             </SidebarItem>
           </SidebarSection>

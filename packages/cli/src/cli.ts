@@ -1,21 +1,11 @@
-export interface CliIo {
-  stdout: (line: string) => void;
-  stderr: (line: string) => void;
-}
+import { type CliIo, type Command, EXIT_OK, EXIT_USAGE } from "./command.ts";
+import { themeBuildCommand } from "./theme-build.ts";
 
-export interface Command {
-  usage: string;
-  summary: string;
-  run: (args: string[], io: CliIo) => Promise<number>;
-}
-
-export const EXIT_OK = 0;
-export const EXIT_FAILURE = 1;
-export const EXIT_USAGE = 2;
+export { type CliIo, type Command, EXIT_FAILURE, EXIT_OK, EXIT_USAGE } from "./command.ts";
 
 const USAGE_COLUMN = 28;
 
-export const COMMANDS: Record<string, Command> = {};
+export const COMMANDS: Record<string, Command> = { "theme build": themeBuildCommand };
 
 function usageLines(commands: Record<string, Command>): string[] {
   return [

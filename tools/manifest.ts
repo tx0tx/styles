@@ -19,13 +19,23 @@ import {
   type PartDoc,
   type PropDoc,
 } from "../packages/styles/src/internal/define.ts";
-import { COMPONENTS_DIR, componentSlugs, fail, loadMeta, STYLES_DIR } from "./lib.ts";
+import { COMPONENTS_DIR, componentSlugs, fail, loadMeta, SRC_DIR, STYLES_DIR } from "./lib.ts";
 
 const PACKAGE_NAME = "@jplimack/styles";
 
+/** Source of each public entry point, keyed by the specifier examples are published with. */
+const ENTRY_FILES: Record<string, string> = {
+  [PACKAGE_NAME]: join(SRC_DIR, "index.ts"),
+  [`${PACKAGE_NAME}/charts`]: join(SRC_DIR, "charts/index.generated.ts"),
+  [`${PACKAGE_NAME}/charts/financial`]: join(SRC_DIR, "charts/financial/index.generated.ts"),
+};
+
 const slugs = componentSlugs();
 const program = ts.createProgram(
-  slugs.map((slug) => join(COMPONENTS_DIR, slug, `${slug}.tsx`)),
+  [
+    ...slugs.map((slug) => join(COMPONENTS_DIR, slug, `${slug}.tsx`)),
+    ...Object.values(ENTRY_FILES),
+  ],
   {
     target: ts.ScriptTarget.ES2023,
     module: ts.ModuleKind.NodeNext,
@@ -38,6 +48,15 @@ const program = ts.createProgram(
   },
 );
 const checker = program.getTypeChecker();
+
+/** Every name each entry point exports; `getExportsOfModule` follows `export *`. */
+const entryExports = new Map<string, Set<string>>();
+for (const [specifier, file] of Object.entries(ENTRY_FILES)) {
+  const source = program.getSourceFile(file);
+  const symbol = source && checker.getSymbolAtLocation(source);
+  if (!symbol) fail(`cannot read ${file}`);
+  entryExports.set(specifier, new Set(checker.getExportsOfModule(symbol).map((s) => s.name)));
+}
 
 function isOwnDeclaration(symbol: ts.Symbol): boolean {
   const declarations = symbol.getDeclarations() ?? [];
@@ -123,6 +142,14 @@ function readExamples(slug: string, pathOf: Map<string, string>): ExampleDoc[] {
     const from = match[3] ?? "";
     if (from.startsWith(".")) libraryNames.push(...names);
     else externalImports.push({ names, from });
+  }
+
+  for (const name of libraryNames) {
+    // The DataTable examples import `type DataTableColumn` inline.
+    const bare = name.replace(/^type\s+/, "");
+    const from = pathOf.get(bare) ?? PACKAGE_NAME;
+    if (!entryExports.get(from)?.has(bare))
+      fail(`${slug}.examples.tsx imports ${bare}, which ${from} does not export`);
   }
 
   const starts = [...source.matchAll(EXAMPLE_PATTERN)];

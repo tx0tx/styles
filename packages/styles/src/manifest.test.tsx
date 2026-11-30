@@ -33,6 +33,16 @@ describe.each(manifest.components)("$name", (component) => {
     expect(undocumented).toEqual([]);
   });
 
+  it("imports no internal icon from the package", () => {
+    expect(
+      component.examples
+        .filter((example) =>
+          /import \{[^}]*\b\w+Icon\b[^}]*\} from "@jplimack\/styles/.test(example.code),
+        )
+        .map((example) => example.name),
+    ).toEqual([]);
+  });
+
   describe.each(component.examples)("example $name", (example) => {
     const Example = exampleComponent(component.slug, example.name);
 
@@ -45,4 +55,33 @@ describe.each(manifest.components)("$name", (component) => {
       expect(await axeViolations(container)).toEqual([]);
     });
   });
+});
+
+const LUCIDE_SLUGS = [
+  "app-shell",
+  "bottom-nav",
+  "cta",
+  "fab",
+  "feature-grid",
+  "icon-button",
+  "sidebar",
+  "timeline",
+  "toggle",
+  "toggle-group",
+  "tree",
+  "visually-hidden",
+];
+
+it.each(LUCIDE_SLUGS)("%s examples draw decorative 1em lucide icons", (slug) => {
+  const component = manifest.components.find((candidate) => candidate.slug === slug);
+  if (!component) throw new Error(`no component ${slug}`);
+  const icons = component.examples.flatMap((example) => {
+    const Example = exampleComponent(slug, example.name);
+    return [...render(<Example />).container.querySelectorAll("svg.lucide")];
+  });
+  expect(icons.length).toBeGreaterThan(0);
+  for (const icon of icons) {
+    expect(icon.getAttribute("aria-hidden")).toBe("true");
+    expect(icon.getAttribute("width")).toBe("1em");
+  }
 });

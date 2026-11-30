@@ -1,4 +1,4 @@
-import { CheckIcon, CloseIcon, InfoIcon } from "../../internal/icons.tsx";
+import { CheckIcon, InfoIcon, XIcon } from "lucide-react";
 import { Timeline, TimelineItem } from "./timeline.tsx";
 
 export function Deployments() {
@@ -6,7 +6,7 @@ export function Deployments() {
     <Timeline aria-label="Deployment history" style={{ maxWidth: "28rem" }}>
       <TimelineItem
         tone="success"
-        icon={<CheckIcon />}
+        icon={<CheckIcon size="1em" aria-hidden />}
         title="Deployed to production"
         description="Release 4.12.0 passed all checks."
         time="2 hours ago"
@@ -14,7 +14,7 @@ export function Deployments() {
       />
       <TimelineItem
         tone="danger"
-        icon={<CloseIcon />}
+        icon={<XIcon size="1em" aria-hidden />}
         title="Staging deploy failed"
         description="Migration 0042 timed out."
         time="5 hours ago"
@@ -22,7 +22,7 @@ export function Deployments() {
       />
       <TimelineItem
         tone="info"
-        icon={<InfoIcon />}
+        icon={<InfoIcon size="1em" aria-hidden />}
         title="Pull request opened"
         time="Yesterday"
         dateTime="2026-03-13T16:45"

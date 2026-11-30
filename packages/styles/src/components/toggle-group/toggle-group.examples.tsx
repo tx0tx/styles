@@ -1,5 +1,5 @@
+import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react";
 import { useState } from "react";
-import { BoldIcon, ItalicIcon, UnderlineIcon } from "../../internal/icons.tsx";
 import { ToggleGroup, ToggleGroupItem } from "./toggle-group.tsx";
 
 export function SingleSelect() {
@@ -16,13 +16,13 @@ export function MultipleSelect() {
   return (
     <ToggleGroup aria-label="Text formatting" multiple defaultValue={["bold"]} variant="ghost">
       <ToggleGroupItem value="bold" aria-label="Bold">
-        <BoldIcon />
+        <BoldIcon size="1em" aria-hidden />
       </ToggleGroupItem>
       <ToggleGroupItem value="italic" aria-label="Italic">
-        <ItalicIcon />
+        <ItalicIcon size="1em" aria-hidden />
       </ToggleGroupItem>
       <ToggleGroupItem value="underline" aria-label="Underline">
-        <UnderlineIcon />
+        <UnderlineIcon size="1em" aria-hidden />
       </ToggleGroupItem>
     </ToggleGroup>
   );

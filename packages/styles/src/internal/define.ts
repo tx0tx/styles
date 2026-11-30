@@ -25,6 +25,9 @@ export type Category = (typeof CATEGORIES)[number];
 export const ENTRY_POINTS = ["charts", "charts/financial"] as const;
 export type EntryPoint = (typeof ENTRY_POINTS)[number];
 
+export const STYLESHEETS = ["styles", "charts", "marketing"] as const;
+export type Stylesheet = (typeof STYLESHEETS)[number];
+
 export interface ComponentMeta {
   /** Exported component name, e.g. `Button`. */
   name: string;
@@ -50,6 +53,12 @@ export interface ComponentMeta {
    * boolean, string or number.
    */
   playground?: { props?: Record<string, unknown>; children?: string };
+}
+
+/** The published stylesheet that carries a component's CSS: chart entries and marketing sections ship apart so apps without them do not download their rules. */
+export function stylesheetFor(meta: Pick<ComponentMeta, "entry" | "category">): Stylesheet {
+  if (meta.entry !== undefined) return "charts";
+  return meta.category === "marketing" ? "marketing" : "styles";
 }
 
 export function defineComponent(meta: ComponentMeta): ComponentMeta {

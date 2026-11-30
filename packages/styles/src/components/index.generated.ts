@@ -83,6 +83,7 @@ export * from "./newsletter/index.ts";
 export * from "./number-input/index.ts";
 export * from "./page-header/index.ts";
 export * from "./pagination/index.ts";
+export * from "./palette/index.ts";
 export * from "./pin-input/index.ts";
 export * from "./popover/index.ts";
 export * from "./portal/index.ts";

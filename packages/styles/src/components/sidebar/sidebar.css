@@ -157,6 +157,10 @@
   outline-offset: -2px;
 }
 
+.jp-sidebar__toggle:dir(rtl) svg {
+  scale: -1 1;
+}
+
 .jp-sidebar__icon {
   display: inline-flex;
   flex: none;

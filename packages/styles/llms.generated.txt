@@ -171,6 +171,7 @@ Exact props and runnable examples for every component are in "@jplimack/styles/m
 - **ColorSwatch**: One colour as a chip with its name, token, resolved values and usage. Use it in brand books and token docs; group several with Palette. `import { ColorSwatch } from "@jplimack/styles";`; Required: `color`, `name`
 - **DoDont**: Guidance marked as the right or the wrong way, with an optional visual example. Use pairs in brand books, usage docs and writing guides. `import { DoDont } from "@jplimack/styles";`; Required: `kind`
 - **Logo**: The brand logo as inline SVG. It draws with theme tokens, so it follows light, dark and any custom theme without separate image files. `import { Logo } from "@jplimack/styles";`
+- **Palette**: A named list of colour swatches, as a responsive grid of cards or as one ramp of equal steps. `import { Palette } from "@jplimack/styles";`; Required: `label`
 - **TypeSpecimen**: A typeface shown with its role, name, font token and a sample line set in it. Use one per face in a brand book's typography section. `import { TypeSpecimen } from "@jplimack/styles";`; Required: `kind`, `name`, `sample`, `token`
 
 ### Utilities

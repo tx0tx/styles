@@ -2,6 +2,7 @@
  * Builds every stylesheet the package publishes into packages/styles/dist:
  *   styles.css             everything, in cascade layers
  *   styles.unlayered.css   the same rules without layers, for Tailwind 3 apps
+ *   charts.css, marketing.css  chart-entry and marketing components, each with an .unlayered twin
  *   css/<component>.css    one layered sheet per component
  *   tokens.css/.json       tokens on their own
  *   compat/shadcn.css      bridge from shadcn/ui variables
@@ -43,23 +44,28 @@ function minify(filename: string, css: string): Uint8Array {
 }
 
 // Layered and unlayered bundles from the same generated entry.
-const entry = join(SRC_DIR, "styles.generated.css");
-write("styles.css", bundle({ filename: entry, minify: true, targets: TARGETS }).code);
+function bundleSheet(entryFile: string, outName: string): void {
+  const entry = join(SRC_DIR, entryFile);
+  write(`${outName}.css`, bundle({ filename: entry, minify: true, targets: TARGETS }).code);
 
-const unlayeredEntry = join(SRC_DIR, "styles.unlayered.tmp.css");
-const unlayeredSource = readFileSync(entry, "utf8")
-  .replace(/^@layer [^;]+;\n/m, "")
-  .replace(/ layer\([^)]+\);/g, ";");
-writeFileSync(unlayeredEntry, unlayeredSource);
-try {
-  write(
-    "styles.unlayered.css",
-    bundle({ filename: unlayeredEntry, minify: true, targets: TARGETS }).code,
-  );
-} finally {
-  // The temporary entry must sit beside the real one so relative imports resolve.
-  rmSync(unlayeredEntry);
+  const unlayeredEntry = join(SRC_DIR, `${outName}.unlayered.tmp.css`);
+  const unlayeredSource = readFileSync(entry, "utf8")
+    .replace(/^@layer [^;]+;\n/m, "")
+    .replace(/ layer\([^)]+\);/g, ";");
+  writeFileSync(unlayeredEntry, unlayeredSource);
+  try {
+    write(
+      `${outName}.unlayered.css`,
+      bundle({ filename: unlayeredEntry, minify: true, targets: TARGETS }).code,
+    );
+  } finally {
+    // The temporary entry must sit beside the real one so relative imports resolve.
+    rmSync(unlayeredEntry);
+  }
 }
+bundleSheet("styles.generated.css", "styles");
+bundleSheet("charts.generated.css", "charts");
+bundleSheet("marketing.generated.css", "marketing");
 
 for (const slug of componentSlugs()) {
   const css = readFileSync(join(COMPONENTS_DIR, slug, `${slug}.css`), "utf8");

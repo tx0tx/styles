@@ -1,5 +1,5 @@
+import { FileIcon } from "lucide-react";
 import { useState } from "react";
-import { FileIcon } from "../../internal/icons.tsx";
 import { Badge } from "../badge/badge.tsx";
 import { Tree, TreeItem } from "./tree.tsx";
 
@@ -13,13 +13,18 @@ export function FileBrowser() {
     >
       <TreeItem value="src" label="src">
         <TreeItem value="components" label="components">
-          <TreeItem value="button" label="button.tsx" icon={<FileIcon />} />
-          <TreeItem value="card" label="card.tsx" icon={<FileIcon />} />
+          <TreeItem value="button" label="button.tsx" icon={<FileIcon size="1em" aria-hidden />} />
+          <TreeItem value="card" label="card.tsx" icon={<FileIcon size="1em" aria-hidden />} />
         </TreeItem>
-        <TreeItem value="index" label="index.ts" icon={<FileIcon />} />
+        <TreeItem value="index" label="index.ts" icon={<FileIcon size="1em" aria-hidden />} />
       </TreeItem>
-      <TreeItem value="package" label="package.json" icon={<FileIcon />} />
-      <TreeItem value="readme" label="README.md" icon={<FileIcon />} disabled />
+      <TreeItem value="package" label="package.json" icon={<FileIcon size="1em" aria-hidden />} />
+      <TreeItem
+        value="readme"
+        label="README.md"
+        icon={<FileIcon size="1em" aria-hidden />}
+        disabled
+      />
     </Tree>
   );
 }

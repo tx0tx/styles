@@ -66,3 +66,13 @@ describe("run", () => {
     expect(commandA.run).toHaveBeenCalledWith(["x.ts"], io);
   });
 });
+
+describe("registered commands", () => {
+  it("lists theme build in the help", async () => {
+    const { io, stdout } = collect();
+    expect(await run(["--help"], io, "0.2.0")).toBe(0);
+    expect(stdout).toContain(
+      `  ${"theme build <theme.ts>".padEnd(28)} Write a theme stylesheet from a createTheme() module`,
+    );
+  });
+});

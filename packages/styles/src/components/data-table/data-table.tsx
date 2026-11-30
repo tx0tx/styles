@@ -24,7 +24,6 @@ import {
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
-  type ComponentPropsWithoutRef,
   type ForwardedRef,
   forwardRef,
   type ReactElement,
@@ -33,10 +32,10 @@ import {
   useId,
   useMemo,
   useRef,
-  version,
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.ts";
 import { ChevronDownIcon, ChevronsUpDownIcon, ChevronUpIcon } from "../../internal/icons.tsx";
+import { INERT_ATTRIBUTE } from "../../internal/inert.ts";
 import { useDefaults } from "../../theme/styles-provider.tsx";
 import { Checkbox } from "../checkbox/checkbox.tsx";
 import { EmptyState } from "../empty-state/empty-state.tsx";
@@ -47,15 +46,6 @@ import { Skeleton } from "../skeleton/skeleton.tsx";
 import type { TableProps } from "../table/table.tsx";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table/table.tsx";
 import { VisuallyHidden } from "../visually-hidden/visually-hidden.tsx";
-
-const FIRST_BOOLEAN_INERT_MAJOR = 19;
-
-// Spacer rows only reserve scroll height. `inert` takes them out of the tab order and the
-// accessibility tree. React 19 treats `inert` as a boolean attribute, where "" would mean false.
-// React 18 does not know the attribute, so it only reaches the DOM as a string.
-const INERT_ATTRIBUTE = (
-  Number.parseInt(version, 10) >= FIRST_BOOLEAN_INERT_MAJOR ? { inert: true } : { inert: "" }
-) as ComponentPropsWithoutRef<"tr">;
 
 const features = tableFeatures({
   columnFilteringFeature,

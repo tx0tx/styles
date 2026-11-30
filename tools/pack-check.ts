@@ -15,6 +15,10 @@ const PACKAGES = ["packages/styles", "packages/mcp", "packages/cli"];
 const SIZE_BUDGETS: Record<string, number> = {
   "packages/styles/dist/styles.css": 40_000,
   "packages/styles/dist/styles.unlayered.css": 40_000,
+  "packages/styles/dist/charts.css": 2_500,
+  "packages/styles/dist/charts.unlayered.css": 2_500,
+  "packages/styles/dist/marketing.css": 5_500,
+  "packages/styles/dist/marketing.unlayered.css": 5_500,
   "packages/styles/dist/tokens.css": 6_000,
   "packages/styles/llms.generated.txt": 20_000,
 };

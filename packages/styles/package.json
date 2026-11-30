@@ -44,6 +44,10 @@
     },
     "./styles.css": "./dist/styles.css",
     "./styles.unlayered.css": "./dist/styles.unlayered.css",
+    "./charts.css": "./dist/charts.css",
+    "./charts.unlayered.css": "./dist/charts.unlayered.css",
+    "./marketing.css": "./dist/marketing.css",
+    "./marketing.unlayered.css": "./dist/marketing.unlayered.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./dist/tokens.json",
     "./create-theme": {

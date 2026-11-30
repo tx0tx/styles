@@ -6,13 +6,13 @@ date: 2026-11-29
 deciders: []
 project: styles
 repos: [styles]
-governs: [packages/styles/package.json#exports, tools/entries.ts, .github/workflows/release.yml]
+governs: [packages/styles/package.json#exports, tools/entries.ts, tools/css-build.ts, .github/workflows/release.yml]
 supersedes: []
 superseded_by: []
 builds_on: []
 conflicts_with: []
 relates_to: []
-decided_in: []
+decided_in: [D-010]
 constrains: []
 implemented_by: []
 enforced_by: ["make pack-check", "make test-consumers"]
@@ -26,7 +26,7 @@ Five private apps consume the library. Charts need Recharts or lightweight-chart
 
 ## Decision
 
-`@jplimack/styles` is published to GitHub Packages (private) as one package. Charts ship from `@jplimack/styles/charts` and `/charts/financial`, whose engines are optional peer dependencies; a component's meta `entry` decides its entry point. The MCP server ships as `@jplimack/styles-mcp` with a linked version.
+`@jplimack/styles` is published to GitHub Packages (private) as one package. Charts ship from `@jplimack/styles/charts` and `/charts/financial`, whose engines are optional peer dependencies; a component's meta `entry` decides its entry point. The MCP server ships as `@jplimack/styles-mcp` with a linked version. Stylesheets follow the same rule: chart-entry components ship in `charts.css` and marketing sections in `marketing.css` (each with an unlayered twin), decided in D-010.
 
 ## Alternatives considered
 

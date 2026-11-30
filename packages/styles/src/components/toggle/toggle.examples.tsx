@@ -1,5 +1,5 @@
+import { BookmarkIcon } from "lucide-react";
 import { useState } from "react";
-import { BookmarkIcon } from "../../internal/icons.tsx";
 import { Toggle } from "./toggle.tsx";
 
 export function Basic() {
@@ -29,7 +29,7 @@ export function Outline() {
 export function IconOnly() {
   return (
     <Toggle aria-label="Bookmark" variant="outline">
-      <BookmarkIcon />
+      <BookmarkIcon size="1em" aria-hidden />
     </Toggle>
   );
 }

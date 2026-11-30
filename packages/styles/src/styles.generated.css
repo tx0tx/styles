@@ -95,6 +95,7 @@
 @import "./components/number-input/number-input.css" layer(jp.components);
 @import "./components/page-header/page-header.css" layer(jp.components);
 @import "./components/pagination/pagination.css" layer(jp.components);
+@import "./components/palette/palette.css" layer(jp.components);
 @import "./components/pie-chart/pie-chart.css" layer(jp.components);
 @import "./components/pin-input/pin-input.css" layer(jp.components);
 @import "./components/popover/popover.css" layer(jp.components);

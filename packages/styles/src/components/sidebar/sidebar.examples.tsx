@@ -1,5 +1,5 @@
+import { BellIcon, CalendarIcon, FileIcon, InboxIcon, SearchIcon } from "lucide-react";
 import { useState } from "react";
-import { BellIcon, CalendarIcon, FileIcon, InboxIcon, SearchIcon } from "../../internal/icons.tsx";
 import { Badge } from "../badge/badge.tsx";
 import { Button } from "../button/button.tsx";
 import {
@@ -22,22 +22,22 @@ export function Basic() {
         <SidebarSection>
           <SidebarItem
             href="/inbox"
-            icon={<InboxIcon />}
+            icon={<InboxIcon size="1em" aria-hidden />}
             badge={<Badge size="sm">12</Badge>}
             current
           >
             Inbox
           </SidebarItem>
-          <SidebarItem href="/calendar" icon={<CalendarIcon />}>
+          <SidebarItem href="/calendar" icon={<CalendarIcon size="1em" aria-hidden />}>
             Calendar
           </SidebarItem>
-          <SidebarItem href="/search" icon={<SearchIcon />}>
+          <SidebarItem href="/search" icon={<SearchIcon size="1em" aria-hidden />}>
             Search
           </SidebarItem>
         </SidebarSection>
         <SidebarFooter>
           <SidebarSection>
-            <SidebarItem href="/notifications" icon={<BellIcon />}>
+            <SidebarItem href="/notifications" icon={<BellIcon size="1em" aria-hidden />}>
               Notifications
             </SidebarItem>
           </SidebarSection>
@@ -52,11 +52,11 @@ export function NestedAndCollapsibleGroups() {
     <div style={{ blockSize: "30rem" }}>
       <Sidebar aria-label="Documentation">
         <SidebarSection title="Guides" collapsible>
-          <SidebarItem href="/start" icon={<FileIcon />}>
+          <SidebarItem href="/start" icon={<FileIcon size="1em" aria-hidden />}>
             Getting started
           </SidebarItem>
           <SidebarItem
-            icon={<FileIcon />}
+            icon={<FileIcon size="1em" aria-hidden />}
             defaultOpen
             items={
               <>
@@ -71,7 +71,7 @@ export function NestedAndCollapsibleGroups() {
           </SidebarItem>
         </SidebarSection>
         <SidebarSection title="Community" collapsible defaultOpen={false}>
-          <SidebarItem href="/forum" icon={<InboxIcon />}>
+          <SidebarItem href="/forum" icon={<InboxIcon size="1em" aria-hidden />}>
             Forum
           </SidebarItem>
         </SidebarSection>
@@ -89,10 +89,10 @@ export function ControlledCollapsed() {
           <SidebarToggle />
         </SidebarHeader>
         <SidebarSection title="Projects">
-          <SidebarItem href="/projects/atlas" icon={<FileIcon />} current>
+          <SidebarItem href="/projects/atlas" icon={<FileIcon size="1em" aria-hidden />} current>
             Atlas
           </SidebarItem>
-          <SidebarItem href="/projects/beacon" icon={<FileIcon />}>
+          <SidebarItem href="/projects/beacon" icon={<FileIcon size="1em" aria-hidden />}>
             Beacon
           </SidebarItem>
         </SidebarSection>

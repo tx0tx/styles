@@ -29,6 +29,11 @@
   box-shadow: inset calc(var(--jp-rule-width) * -1) 0 var(--jp-rule-color);
 }
 
+/* The rail follows the indicator to the inline end in right-to-left layouts. */
+.jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__list:dir(rtl) {
+  box-shadow: inset var(--jp-rule-width) 0 var(--jp-rule-color);
+}
+
 .jp-tabs[data-variant="pills"] .jp-tabs__list {
   align-self: flex-start;
   padding: var(--jp-space-1);
@@ -95,9 +100,9 @@
 
 .jp-tabs[data-variant="underline"][data-orientation="vertical"] .jp-tabs__indicator {
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: auto;
-  left: auto;
+  inset-inline-start: auto;
   width: var(--jp-indicator-width);
   height: var(--active-tab-height);
   translate: 0 var(--active-tab-top);

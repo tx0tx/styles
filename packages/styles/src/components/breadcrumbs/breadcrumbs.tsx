@@ -27,7 +27,7 @@ export interface BreadcrumbsProps extends ComponentPropsWithoutRef<"nav"> {
   /** BreadcrumbItem elements, from the top of the hierarchy down to the current page. */
   children?: ReactNode;
   /**
-   * What is drawn between items. It is hidden from assistive technology.
+   * What is drawn between items. It is hidden from assistive technology. An SVG separator is mirrored in right-to-left layouts.
    * @default <ChevronRightIcon />
    */
   separator?: ReactNode;

@@ -1,10 +1,10 @@
-import { PlusIcon } from "../../internal/icons.tsx";
+import { PlusIcon } from "lucide-react";
 import { VisuallyHidden } from "./visually-hidden.tsx";
 
 export function IconLink() {
   return (
     <a href="/projects/new" style={{ display: "inline-flex", fontSize: "1.5rem" }}>
-      <PlusIcon />
+      <PlusIcon size="1em" aria-hidden />
       <VisuallyHidden>Create a new project</VisuallyHidden>
     </a>
   );

@@ -1,14 +1,14 @@
-import { useEffect, useState } from "react";
 import {
   BookmarkIcon,
   CalendarIcon,
   CopyIcon,
-  EditIcon,
   FileIcon,
   MoonIcon,
+  PencilIcon,
   PlusIcon,
   SunIcon,
-} from "../../internal/icons.tsx";
+} from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "../button/button.tsx";
 import { Kbd } from "../kbd/kbd.tsx";
 import {
@@ -56,21 +56,33 @@ export function GroupsWithIconsAndShortcuts() {
         <CommandPaletteList>
           <CommandPaletteEmpty />
           <CommandPaletteGroup heading="Create">
-            <CommandPaletteItem icon={<PlusIcon />} shortcut="⌘N" onSelect={setLast}>
+            <CommandPaletteItem
+              icon={<PlusIcon size="1em" aria-hidden />}
+              shortcut="⌘N"
+              onSelect={setLast}
+            >
               New document
             </CommandPaletteItem>
-            <CommandPaletteItem icon={<CalendarIcon />} shortcut="⌘E" onSelect={setLast}>
+            <CommandPaletteItem
+              icon={<CalendarIcon size="1em" aria-hidden />}
+              shortcut="⌘E"
+              onSelect={setLast}
+            >
               New event
             </CommandPaletteItem>
           </CommandPaletteGroup>
           <CommandPaletteGroup heading="Document">
-            <CommandPaletteItem icon={<EditIcon />} onSelect={setLast}>
+            <CommandPaletteItem icon={<PencilIcon size="1em" aria-hidden />} onSelect={setLast}>
               Rename
             </CommandPaletteItem>
-            <CommandPaletteItem icon={<CopyIcon />} keywords={["clone"]} onSelect={setLast}>
+            <CommandPaletteItem
+              icon={<CopyIcon size="1em" aria-hidden />}
+              keywords={["clone"]}
+              onSelect={setLast}
+            >
               Duplicate
             </CommandPaletteItem>
-            <CommandPaletteItem icon={<BookmarkIcon />} disabled>
+            <CommandPaletteItem icon={<BookmarkIcon size="1em" aria-hidden />} disabled>
               Add to favourites
             </CommandPaletteItem>
           </CommandPaletteGroup>
@@ -93,7 +105,7 @@ export function ThemeCommands() {
         <CommandPaletteList>
           <CommandPaletteEmpty>Nothing matches that search.</CommandPaletteEmpty>
           <CommandPaletteItem
-            icon={<SunIcon />}
+            icon={<SunIcon size="1em" aria-hidden />}
             value="light"
             keywords={["theme", "bright", "day"]}
             onSelect={setTheme}
@@ -101,7 +113,7 @@ export function ThemeCommands() {
             Switch to light theme
           </CommandPaletteItem>
           <CommandPaletteItem
-            icon={<MoonIcon />}
+            icon={<MoonIcon size="1em" aria-hidden />}
             value="dark"
             keywords={["theme", "night"]}
             onSelect={setTheme}
@@ -146,7 +158,7 @@ export function AsyncResults() {
           {!loading && results.length === 0 ? <CommandPaletteEmpty /> : null}
           {!loading
             ? results.map((title) => (
-                <CommandPaletteItem key={title} icon={<FileIcon />}>
+                <CommandPaletteItem key={title} icon={<FileIcon size="1em" aria-hidden />}>
                   {title}
                 </CommandPaletteItem>
               ))

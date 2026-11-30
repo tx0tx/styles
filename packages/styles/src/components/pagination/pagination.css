@@ -21,6 +21,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.jp-pagination__control:dir(rtl) svg {
+  scale: -1 1;
+}
+
 .jp-pagination[data-size="sm"] .jp-pagination__control {
   min-inline-size: var(--jp-control-sm);
 }
