@@ -24,7 +24,9 @@ const PAGE_TITLES: Array<[route: string, title: string]> = [
   ["/brand/colour", "Colour"],
   ["/brand/typography", "Typography"],
   ["/brand/voice", "Voice and tone"],
-  ["/brand/guidelines", "Icons, imagery and motion"],
+  ["/brand/iconography", "Iconography"],
+  ["/brand/imagery", "Imagery"],
+  ["/brand/motion", "Motion"],
   ["/foundations/tokens", "Tokens"],
   ...CATEGORIES.flatMap((category): Array<[string, string]> => {
     const first = manifest.components.find((component) => component.category === category);
@@ -87,7 +89,7 @@ describe("gallery pages loaded on demand", () => {
     TEST_TIMEOUT_MS,
   );
 
-  it.each(["/components/nope", "/docs/recipes/nope"])(
+  it.each(["/components/nope", "/docs/recipes/nope", "/brand/guidelines"])(
     "shows Page not found at %s",
     async (route) => {
       renderAt(route);

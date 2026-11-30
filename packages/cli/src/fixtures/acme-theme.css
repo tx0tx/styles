@@ -1,0 +1,5 @@
+.jp-theme-acme,
+.jp-theme-acme :where([data-theme], .light, .dark) {
+  --jp-accent-hue: 30;
+  --jp-radius: 0.75rem;
+}

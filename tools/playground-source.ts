@@ -1,3 +1,5 @@
+import type { ComponentMeta } from "../packages/styles/src/internal/define.ts";
+
 /** Reads the composed JSX out of a `<slug>.playground.tsx` file (see the component contract). */
 const SHAPE =
   /^export function Playground\(props: (\w+)\) \{\n {2}return \(\n([\s\S]*?)\n {2}\);\n\}$/m;
@@ -17,4 +19,16 @@ export function extractPlaygroundJsx(slug: string, rootName: string, source: str
     .split("\n")
     .map((line) => line.replace(/^ {1,4}/, ""))
     .join("\n");
+}
+
+/** The problem with a multi-part component whose playground would render its root alone, if any. */
+export function bareRootPlayground(
+  slug: string,
+  meta: ComponentMeta,
+  hasPlaygroundFile: boolean,
+): string | undefined {
+  const multiPart = (meta.parts?.length ?? 1) > 1;
+  if (!multiPart || !meta.playground || meta.playground.children !== undefined || hasPlaygroundFile)
+    return undefined;
+  return `${slug}: meta.playground renders ${meta.name} alone; add ${slug}.playground.tsx or set playground.children`;
 }

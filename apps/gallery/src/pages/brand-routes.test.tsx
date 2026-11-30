@@ -6,25 +6,19 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import manifest from "../../../../packages/styles/manifest.generated.json" with { type: "json" };
 import { axeViolations } from "../../../../tools/axe.ts";
+import { BRAND_PAGES } from "../site-map.ts";
 import { ThemeEditorProvider } from "../theme-state.tsx";
+import { BrandIconographyPage } from "./brand/iconography-page.tsx";
+import { BrandImageryPage } from "./brand/imagery-page.tsx";
+import { BrandMotionPage } from "./brand/motion-page.tsx";
 import {
   BrandColourPage,
-  BrandGuidelinesPage,
   BrandLogoPage,
-  BrandOverview,
   BrandTypographyPage,
   BrandVoicePage,
 } from "./brand-pages.tsx";
+import { BRAND_LOADERS, BRAND_ROUTES } from "./brand-routes.ts";
 import { ComponentPage } from "./component-page.tsx";
-
-const BRAND_PAGE_CASES = [
-  ["overview", BrandOverview],
-  ["logo", BrandLogoPage],
-  ["colour", BrandColourPage],
-  ["typography", BrandTypographyPage],
-  ["voice", BrandVoicePage],
-  ["guidelines", BrandGuidelinesPage],
-] as const;
 
 const button = (manifest as unknown as Manifest).components.find(
   (entry) => entry.slug === "button",
@@ -109,8 +103,56 @@ describe("brand pages use the library components", () => {
   });
 });
 
-describe.each(BRAND_PAGE_CASES)("%s brand page", (_name, Page) => {
-  it("renders on the server", () => {
+describe("brand route table", () => {
+  it("has one loader per brand page", () => {
+    expect(new Set(BRAND_PAGES.map((page) => page.label)).size).toBe(BRAND_PAGES.length);
+    expect(Object.keys(BRAND_LOADERS).sort()).toEqual(BRAND_PAGES.map((page) => page.label).sort());
+    expect(BRAND_ROUTES.map((route) => route.label)).toEqual([
+      "Overview",
+      "Logo",
+      "Colour",
+      "Typography",
+      "Voice and tone",
+      "Iconography",
+      "Imagery",
+      "Motion",
+    ]);
+    expect(BRAND_ROUTES.some((route) => route.path === "/brand/guidelines")).toBe(false);
+  });
+
+  it("lists each rule on the iconography, imagery and motion pages", () => {
+    const brand = {
+      ...jplimack,
+      iconography: ["A", "B"],
+      imagery: ["C", "D"],
+      motion: ["E", "F"],
+    };
+    const cases = [
+      ["iconography", BrandIconographyPage, ["A", "B"]],
+      ["imagery", BrandImageryPage, ["C", "D"]],
+      ["motion", BrandMotionPage, ["E", "F"]],
+    ] as const;
+    for (const [name, Page, rules] of cases) {
+      const { container, unmount } = render(
+        <ThemeEditorProvider>
+          <Page brand={brand} />
+        </ThemeEditorProvider>,
+      );
+      expect(
+        Array.from(
+          container.querySelectorAll(`section[aria-labelledby="${name}-rules"] li`),
+          (item) => item.textContent,
+        ),
+      ).toEqual(rules);
+      expect(container.querySelector(`#${name}-rules`)?.textContent).toBe("Rules");
+      unmount();
+    }
+  });
+});
+
+describe.each(BRAND_ROUTES)("$label brand page", (route) => {
+  it("renders on the server", async () => {
+    const Page = await route.load();
     expect(
       renderToString(
         <ThemeEditorProvider>
@@ -121,6 +163,7 @@ describe.each(BRAND_PAGE_CASES)("%s brand page", (_name, Page) => {
   });
 
   it("has one h1 and no accessibility violations", async () => {
+    const Page = await route.load();
     const { container } = render(
       <ThemeEditorProvider>
         <Page brand={jplimack} />

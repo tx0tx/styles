@@ -81,9 +81,19 @@ export const BRAND_PAGES: readonly SitePage[] = [
     description: "How the interface speaks, and the words to prefer or avoid.",
   },
   {
-    path: "/brand/guidelines",
-    label: "Icons, imagery, motion",
-    description: "The rules that keep icons, imagery and motion consistent.",
+    path: "/brand/iconography",
+    label: "Iconography",
+    description: "Icon grid, stroke, sizes and colour, and every icon the components draw.",
+  },
+  {
+    path: "/brand/imagery",
+    label: "Imagery",
+    description: "Frame ratios and how to compose images.",
+  },
+  {
+    path: "/brand/motion",
+    label: "Motion",
+    description: "Duration and easing tokens, played live, and what reduced motion does.",
   },
 ];
 

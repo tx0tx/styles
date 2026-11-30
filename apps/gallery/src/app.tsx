@@ -2,7 +2,6 @@ import brand from "virtual:jp-brand";
 import index from "virtual:jp-manifest-index";
 import {
   Button,
-  CATEGORIES,
   Kbd,
   Logo,
   Select,
@@ -10,17 +9,10 @@ import {
   useCommandPaletteShortcut,
 } from "@jplimack/styles";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import type { ComponentSummary } from "./manifest-index.ts";
+import { Navigation } from "./navigation.tsx";
+import { BRAND_ROUTES } from "./pages/brand-routes.ts";
 import { routeQuery } from "./route-query.ts";
 import { href, useRoute } from "./router.ts";
-import {
-  BRAND_PAGES,
-  categoryLabel,
-  componentPath,
-  DOCS_PAGES,
-  EXPLORE_PAGES,
-  FOUNDATION_PAGES,
-} from "./site-map.ts";
 import { ROUTE as PICKER_ROUTE } from "./theme-picker/picker-state.ts";
 import { useApplyPickerTheme } from "./theme-picker/use-applied-theme.ts";
 import { ErrorBoundary } from "./ui.tsx";
@@ -45,23 +37,11 @@ const RecipeRoute = lazy(() =>
 const ThemingPage = lazy(() =>
   import("./docs/theming-page.tsx").then((module) => ({ default: module.ThemingPage })),
 );
-const BrandColourPage = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandColourPage })),
-);
-const BrandGuidelinesPage = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandGuidelinesPage })),
-);
-const BrandLogoPage = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandLogoPage })),
-);
-const BrandOverview = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandOverview })),
-);
-const BrandTypographyPage = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandTypographyPage })),
-);
-const BrandVoicePage = lazy(() =>
-  import("./pages/brand-pages.tsx").then((module) => ({ default: module.BrandVoicePage })),
+const BRAND_PAGE_COMPONENTS = new Map(
+  BRAND_ROUTES.map((entry) => [
+    entry.path,
+    lazy(() => entry.load().then((Page) => ({ default: Page }))),
+  ]),
 );
 const ComponentRoute = lazy(() =>
   import("./pages/component-route.tsx").then((module) => ({ default: module.ComponentRoute })),
@@ -101,78 +81,6 @@ function PageLoading() {
   );
 }
 
-function NavLink({ path, label, current }: { path: string; label: string; current: string }) {
-  return (
-    <a href={href(path)} aria-current={current === path ? "page" : undefined}>
-      {label}
-    </a>
-  );
-}
-
-function Navigation({ route, components }: { route: string; components: ComponentSummary[] }) {
-  const byCategory = CATEGORIES.map((category) => ({
-    category,
-    items: components.filter((component) => component.category === category),
-  })).filter((group) => group.items.length > 0);
-  return (
-    <nav className="g-nav" aria-label="Gallery">
-      <h2>Docs</h2>
-      <ul>
-        {DOCS_PAGES.map((page) => (
-          <li key={page.path}>
-            <NavLink path={page.path} label={page.label} current={route} />
-          </li>
-        ))}
-      </ul>
-      <h2>Explore</h2>
-      <ul>
-        {EXPLORE_PAGES.map((page) => (
-          <li key={page.path}>
-            <a
-              href={href(page.path)}
-              aria-current={route.startsWith(page.path) ? "page" : undefined}
-            >
-              {page.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <h2>Brand book</h2>
-      <ul>
-        {BRAND_PAGES.map((page) => (
-          <li key={page.path}>
-            <NavLink path={page.path} label={page.label} current={route} />
-          </li>
-        ))}
-      </ul>
-      <h2>Foundations</h2>
-      <ul>
-        {FOUNDATION_PAGES.map((page) => (
-          <li key={page.path}>
-            <NavLink path={page.path} label={page.label} current={route} />
-          </li>
-        ))}
-      </ul>
-      {byCategory.map((group) => (
-        <div key={group.category}>
-          <h2>{categoryLabel(group.category)}</h2>
-          <ul>
-            {group.items.map((component) => (
-              <li key={component.slug}>
-                <NavLink
-                  path={componentPath(component.slug)}
-                  label={component.name}
-                  current={route}
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </nav>
-  );
-}
-
 function Page({
   route,
   path,
@@ -185,12 +93,8 @@ function Page({
   direction: "ltr" | "rtl";
 }) {
   if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
-  if (path === "/") return <BrandOverview brand={brand} />;
-  if (path === "/brand/logo") return <BrandLogoPage brand={brand} />;
-  if (path === "/brand/colour") return <BrandColourPage brand={brand} />;
-  if (path === "/brand/typography") return <BrandTypographyPage brand={brand} />;
-  if (path === "/brand/voice") return <BrandVoicePage brand={brand} />;
-  if (path === "/brand/guidelines") return <BrandGuidelinesPage brand={brand} />;
+  const BrandPage = BRAND_PAGE_COMPONENTS.get(path);
+  if (BrandPage) return <BrandPage brand={brand} />;
   if (path === "/docs/getting-started") return <GettingStartedPage />;
   if (path === "/docs/project") return <ProjectPage />;
   if (path === "/docs/theming") return <ThemingPage />;

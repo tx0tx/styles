@@ -5,7 +5,8 @@
     "types": ["node"],
     "paths": {
       "@jplimack/styles": ["../styles/src/index.ts"],
-      "@jplimack/styles/create-theme": ["../styles/src/theme/create-theme.ts"]
+      "@jplimack/styles/create-theme": ["../styles/src/theme/create-theme.ts"],
+      "@jplimack/styles/brand": ["../styles/src/brand/index.ts"]
     }
   },
   "include": ["src"]

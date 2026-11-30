@@ -441,29 +441,3 @@ export function BrandVoicePage({ brand }: { brand: Brand }) {
     </article>
   );
 }
-
-export function BrandGuidelinesPage({ brand }: { brand: Brand }) {
-  const groups = [
-    { title: "Iconography", items: brand.iconography },
-    { title: "Imagery", items: brand.imagery },
-    { title: "Motion", items: brand.motion },
-  ];
-  return (
-    <article>
-      <PageHeader
-        eyebrow="Brand book"
-        title="Icons, imagery and motion"
-        lead="The rules that keep everything else consistent."
-      />
-      {groups.map((group) => (
-        <BrandSection key={group.title} title={group.title} id={group.title.toLowerCase()}>
-          <ul className="g-list">
-            {group.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </BrandSection>
-      ))}
-    </article>
-  );
-}

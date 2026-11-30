@@ -1,11 +1,15 @@
 import { type CliIo, type Command, EXIT_OK, EXIT_USAGE } from "./command.ts";
+import { galleryCommand } from "./gallery.ts";
 import { themeBuildCommand } from "./theme-build.ts";
 
 export { type CliIo, type Command, EXIT_FAILURE, EXIT_OK, EXIT_USAGE } from "./command.ts";
 
 const USAGE_COLUMN = 28;
 
-export const COMMANDS: Record<string, Command> = { "theme build": themeBuildCommand };
+export const COMMANDS: Record<string, Command> = {
+  "theme build": themeBuildCommand,
+  gallery: galleryCommand,
+};
 
 function usageLines(commands: Record<string, Command>): string[] {
   return [

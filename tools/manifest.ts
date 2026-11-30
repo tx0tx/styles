@@ -32,7 +32,7 @@ import {
   SRC_DIR,
   STYLES_DIR,
 } from "./lib.ts";
-import { extractPlaygroundJsx } from "./playground-source.ts";
+import { bareRootPlayground, extractPlaygroundJsx } from "./playground-source.ts";
 
 const PACKAGE_NAME = "@jplimack/styles";
 
@@ -310,6 +310,8 @@ for (const slug of slugs) {
       fail((error as Error).message);
     }
   }
+  const bareRoot = bareRootPlayground(slug, meta, existsSync(playgroundFile));
+  if (bareRoot) fail(bareRoot);
   components.push({
     ...meta,
     slug,

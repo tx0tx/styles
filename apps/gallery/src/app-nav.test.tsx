@@ -1,4 +1,4 @@
-import { ThemeProvider } from "@jplimack/styles";
+import { CATEGORIES, ThemeProvider } from "@jplimack/styles";
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { App } from "./app.tsx";
@@ -18,7 +18,9 @@ const PAGE_LINKS = [
   "Colour",
   "Typography",
   "Voice and tone",
-  "Icons, imagery, motion",
+  "Iconography",
+  "Imagery",
+  "Motion",
   "Tokens",
 ];
 
@@ -40,12 +42,14 @@ afterEach(() => {
 
 describe("gallery sidebar", () => {
   it("lists the same sections and page links in the same order", () => {
+    const everySection = ["docs", "explore", "brand", "foundations", ...CATEGORIES];
+    window.localStorage.setItem("jp-gallery-nav-v1", JSON.stringify(everySection));
     const nav = renderAt("/docs/getting-started");
     const headings = within(nav)
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent);
     expect(headings.slice(0, 4)).toEqual(["Docs", "Explore", "Brand book", "Foundations"]);
-    expect(headings).toContain("Data display");
+    expect(headings.some((heading) => heading?.startsWith("Data display"))).toBe(true);
     const links = within(nav).getAllByRole("link");
     expect(links.slice(0, PAGE_LINKS.length).map((link) => link.textContent)).toEqual(PAGE_LINKS);
     expect(within(nav).getByRole("link", { name: "Button" }).getAttribute("href")).toBe(
