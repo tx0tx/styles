@@ -2,7 +2,7 @@
 id: T-0370
 title: Keep the gallery's page list in one site map module
 kind: library
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -348,3 +348,7 @@ T-0410 (brand route table, another slice) registers later brand pages as `BRAND_
    - In the component links, replace ``path={`/components/${component.slug}`}`` with `path={componentPath(component.slug)}`.
    `PICKER_ROUTE` stays imported (`Page` still uses it).
 5. Gates: `make test FILTER=app` (includes `app-nav` and T-0351's `app.test.tsx`), `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report). Commit as `refactor: keep the gallery's page list in one site map module`.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 5594b56, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2523 passed. `make test-react18`: 2523 passed. `make gallery-budget`: 330,598 / 350,000 JS. `make test-consumers`: 3 built. `make generate-check`: pass.

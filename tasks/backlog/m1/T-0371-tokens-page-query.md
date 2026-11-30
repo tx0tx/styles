@@ -2,7 +2,7 @@
 id: T-0371
 title: Open the tokens page pre-filtered from its link
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -222,3 +222,7 @@ Pre-flighted 2026-11-30 on a scratch copy of main with T-0351 applied: the files
    - Replace `<Page route={route} previewWidth={previewWidth} />` with `<Page route={route} path={path} previewWidth={previewWidth} />`.
 5. Run `make test FILTER=tokens`, `make test FILTER=route-query` and `make test FILTER=app` (T-0351's `app.test.tsx` must still pass): all pass.
 6. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report). Commit as `feat: open the tokens page pre-filtered from its link`.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 5594b56, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2523 passed. `make test-react18`: 2523 passed. `make gallery-budget`: 330,598 / 350,000 JS. `make test-consumers`: 3 built. `make generate-check`: pass.

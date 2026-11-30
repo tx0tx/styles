@@ -2,7 +2,7 @@
 id: T-0352
 title: Load a component's examples only when its page opens
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -311,3 +311,7 @@ Pre-flighted 2026-11-30 on a scratch copy of main with T-0351 applied (main has 
    Run `make test FILTER=lazy-export` (5 pass), `make test FILTER=component-page` (3 pass), `make gallery-budget` (exit 0).
 6. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report); then the Measurement "after" figure. Commit as `chore: load a component's examples only when its page opens` with a body line `component-page chunk <before> -> <after> bytes gzipped.`
 7. Pitfalls: `TabsPanel value="preview" keepMounted` stays as is, so the preview loads on page open. Never call `lazy()` inside a component body (it would remount on every render); always go through `lazyExport`. Biome's existing `useExhaustiveDependencies` finding in `app.tsx` is not this task's.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 5594b56, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2523 passed. `make test-react18`: 2523 passed. `make gallery-budget`: 330,598 / 350,000 JS. `make test-consumers`: 3 built. `make generate-check`: pass.
