@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.4...styles-mcp-v0.4.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* styles.css and styles.unlayered.css no longer contain chart or marketing component rules. Import @jplimack/styles/charts.css or @jplimack/styles/marketing.css (or their .unlayered.css twins) where you render them.
+
+### Features
+
+* ship chart and marketing styles in their own stylesheets ([ab74fe7](https://github.com/jplimack/styles/commit/ab74fe7c57a5b683ca4f7199264e803be9765022))
+
 ## [0.3.4](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.3...styles-mcp-v0.3.4) (2026-11-30)
 
 
