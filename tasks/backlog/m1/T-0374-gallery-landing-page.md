@@ -10,7 +10,7 @@ groups: []
 part_of: E-005
 decomposed_from: T-0040
 implements: []
-depends_on: [T-0351, T-0353, T-0370, T-0410, T-0438]
+depends_on: [T-0351, T-0353, T-0370, T-0373, T-0410, T-0438]
 awaits: []
 lanes: []
 touches: [apps/gallery/src/pages/home-page.tsx, apps/gallery/src/pages/home-page.test.tsx, apps/gallery/src/app.tsx, apps/gallery/src/site-map.ts, apps/gallery/src/gallery.css, tools/gallery-budget.ts]

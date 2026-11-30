@@ -2,7 +2,7 @@
 id: T-0410
 title: Load every brand-book page from one loader table
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -152,3 +152,7 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 9 (T-0372, T-0434, T
 6. Delete `BrandGuidelinesPage` from brand-pages.tsx; move the tests (step "Tests to write first", AC2) and delete `brand-pages.test.tsx`.
 7. Edit `app.test.tsx` and `app-nav.test.tsx` as in Tests to write first (AC4 and the existing-test line).
 8. Gates, each run as `make -o node_modules/.install-stamp <target>` (dependencies are installed and the sandbox blocks the install step): `typecheck`, `test`, `gallery-build`, `gallery-budget`. Then ask for an unsandboxed run of `make lint`; if it is refused, report lint as not run. No browser check.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 7444088, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2633 passed. `make test-react18`: 2633 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make gallery-budget`: 151,309 / 160,000 JS. `make generate-check`: pass.

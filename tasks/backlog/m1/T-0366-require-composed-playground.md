@@ -2,7 +2,7 @@
 id: T-0366
 title: Reject a bare-root playground on a multi-part component
 kind: chore
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -95,3 +95,7 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 9 (T-0362 to T-0365 
 4. Before committing, confirm with `jq -r '.components[] | select(((.parts // []) | length) > 1 and .playground != null and .playground.children == null and .playgroundJsx == null) | .slug' packages/styles/manifest.generated.json` that the output is empty (on 2026-11-29, before T-0363 to T-0365, it listed the 14 slugs those tasks cover: bento-grid bottom-nav breadcrumbs description-list drawer list menu navbar popover radio sidebar stepper sub-nav toggle-group).
 5. Gates: `make generate`, `make typecheck`, `make test`, `make lint` (unsandboxed; when it cannot run, say so).
 6. The `new-component` skill's contract already says to add a playground file for multi-part components (T-0360); nothing else to document.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit 7444088, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2633 passed. `make test-react18`: 2633 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make gallery-budget`: 151,309 / 160,000 JS. `make generate-check`: pass.

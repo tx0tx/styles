@@ -2,7 +2,7 @@
 id: T-0435
 title: Preview the whole library in an app's theme and brand with jp-styles gallery
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -140,3 +140,7 @@ D-030 is answered (A, 2026-11-29); this task is written for that answer. Exempla
    });
    ```
 8. Pitfall: `make test` runs the `cli` project in Node; starting Vite there is fine but slow (a few seconds per server). AC1, AC2 and AC4 each start one; AC3 starts none.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 7444088, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2633 passed. `make test-react18`: 2633 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make gallery-budget`: 151,309 / 160,000 JS. `make generate-check`: pass.

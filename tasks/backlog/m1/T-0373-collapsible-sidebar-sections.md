@@ -2,7 +2,7 @@
 id: T-0373
 title: Collapse gallery sidebar sections and remember which are open
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -101,3 +101,7 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 9 (T-0372, T-0434, T
 6. `app-nav.test.tsx`, test "lists the same sections and page links in the same order": change line 1 to `import { CATEGORIES, ThemeProvider } from "@jplimack/styles";`; insert as the first two lines of that test, before `const nav = renderAt("/docs/getting-started");`, `const everySection = ["docs", "explore", "brand", "foundations", ...CATEGORIES];` and `window.localStorage.setItem("jp-gallery-nav-v1", JSON.stringify(everySection));`; replace `expect(headings).toContain("Data display");` with `expect(headings.some((heading) => heading?.startsWith("Data display"))).toBe(true);` (category headings now end with their count). Leave `PAGE_LINKS` alone (T-0410 edits it).
 7. CSS in `gallery.css` (tokens only; gallery.css is unlayered so it wins over the library's layered `.jp-collapsible__*` rules). In the existing `.g-nav h2` rule change `margin: var(--jp-space-4) 0 var(--jp-space-1);` to `margin: var(--jp-space-2) 0 0;`. Insert directly above `.g-nav ul {`: `.g-nav__toggle { display: flex; align-items: center; gap: var(--jp-space-2); inline-size: 100%; padding: var(--jp-space-1) var(--jp-space-2); border: 0; border-radius: var(--jp-radius-sm); background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }`, `.g-nav__toggle:hover { background: var(--jp-color-bg-muted); color: var(--jp-color-fg); }`, `.g-nav__toggle:focus-visible { outline: var(--jp-ring-width) solid var(--jp-color-ring); outline-offset: var(--jp-ring-offset); }`, `.g-nav__count { margin-inline-start: auto; font-family: var(--jp-font-mono); font-variant-numeric: tabular-nums; font-weight: var(--jp-weight-medium); }`, `.g-nav .jp-collapsible__content { padding: 0; }` (one rule per block, formatted like the rest of the file). Keep the chevron the trigger renders; it sits after the count.
 8. Gates: `make typecheck`, `make test`, `make gallery-budget` (record the `initial JavaScript` line), then an unsandboxed `make lint`; when that run is refused, report lint as not run. No browser check.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 7444088, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2633 passed. `make test-react18`: 2633 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make gallery-budget`: 151,309 / 160,000 JS. `make generate-check`: pass.
