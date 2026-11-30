@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Brand } from "../packages/styles/src/brand/define.ts";
+import { FONTS } from "../packages/styles/src/tokens/definitions.ts";
 import { exportPalette, exportTemplatePalette } from "./brand-palette.ts";
 import { ico } from "./ico.ts";
 import { ROOT, SRC_DIR, STYLES_DIR } from "./lib.ts";
@@ -30,9 +31,10 @@ export async function buildBrandAssets(outDir: string): Promise<AssetRecord[]> {
     const { jplimack: brand } = (await load(join(SRC_DIR, "brand/jplimack.ts"))) as {
       jplimack: Brand;
     };
-    const { AppIcon, ICON_PADDING } = (await load(
-      join(SRC_DIR, "brand/templates.tsx"),
-    )) as typeof import("../packages/styles/src/brand/templates.tsx");
+    const { AppIcon, ICON_PADDING, SOCIAL_CARD_HEIGHT, SOCIAL_CARD_WIDTH, SocialCard } =
+      (await load(
+        join(SRC_DIR, "brand/templates.tsx"),
+      )) as typeof import("../packages/styles/src/brand/templates.tsx");
     const ICONS = [
       {
         file: "apple-touch-icon.png",
@@ -121,6 +123,30 @@ export async function buildBrandAssets(outDir: string): Promise<AssetRecord[]> {
         bytes: png.length,
       });
     }
+    const fontFamily = FONTS["font-sans"]?.value;
+    if (!fontFamily) throw new Error("brand-assets: token font-sans is missing");
+    const cardSvg = renderToStaticMarkup(
+      createElement(SocialCard, { brand, palette: exportTemplatePalette("light"), fontFamily }),
+    );
+    const [card] = await rasterise(
+      [{ svg: cardSvg, width: SOCIAL_CARD_WIDTH, height: SOCIAL_CARD_HEIGHT }],
+      FONT_CSS_FILE,
+    );
+    if (!card) throw new Error("brand-assets: no image for social-card.png");
+    const cardSize = pngSize(card);
+    if (cardSize.width !== SOCIAL_CARD_WIDTH || cardSize.height !== SOCIAL_CARD_HEIGHT)
+      throw new Error(
+        `brand-assets: social-card.png is ${cardSize.width}×${cardSize.height}, expected ${SOCIAL_CARD_WIDTH}×${SOCIAL_CARD_HEIGHT}`,
+      );
+    writeFileSync(join(outDir, "social-card.png"), card);
+    records.push({
+      file: "social-card.png",
+      label: "Social card",
+      format: "PNG",
+      width: SOCIAL_CARD_WIDTH,
+      height: SOCIAL_CARD_HEIGHT,
+      bytes: card.length,
+    });
     return records;
   });
 }

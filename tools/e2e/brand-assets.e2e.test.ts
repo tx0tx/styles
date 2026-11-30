@@ -116,4 +116,39 @@ describe("buildBrandAssets", () => {
     for (const e of [6, 22, 38])
       expect(icon.readUInt32LE(icon.readUInt32LE(e + 12))).toBe(0x474e5089);
   });
+
+  const isInk = (rgba: number[], i: number) =>
+    (rgba[i] ?? 255) < 100 && (rgba[i + 1] ?? 255) < 100 && (rgba[i + 2] ?? 255) < 100;
+  const hasInk = (rgba: number[]) => rgba.some((_, i) => i % 4 === 0 && isInk(rgba, i));
+
+  it("writes a 1200 × 630 social card", () => {
+    expect(records.at(-1)).toEqual({
+      file: "social-card.png",
+      label: "Social card",
+      format: "PNG",
+      width: 1200,
+      height: 630,
+      bytes: statSync(join(dir, "social-card.png")).size,
+    });
+    expect(pngSize(readFileSync(join(dir, "social-card.png")))).toEqual({
+      width: 1200,
+      height: 630,
+    });
+  });
+
+  it("draws the headline on paper", async () => {
+    const card = readFileSync(join(dir, "social-card.png"));
+    const hex = exportTemplatePalette("light").paper;
+    const paper = [1, 3, 5].map((start) => Number.parseInt(hex.slice(start, start + 2), 16));
+    const [r = -1, g = -1, b = -1, a = -1] = await readPixels(card, 10, 10, 1, 1);
+    for (const [index, channel] of [r, g, b].entries())
+      expect(Math.abs(channel - (paper[index] ?? 0))).toBeLessThanOrEqual(1);
+    expect(a).toBe(255);
+    expect(hasInk(await readPixels(card, 80, 280, 1040, 140))).toBe(true);
+  });
+
+  it("leaves the space under the headline empty", async () => {
+    const card = readFileSync(join(dir, "social-card.png"));
+    expect(hasInk(await readPixels(card, 80, 450, 1040, 90))).toBe(false);
+  });
 });
