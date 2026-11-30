@@ -2,7 +2,7 @@
 id: T-0410
 title: Load every brand-book page from one loader table
 kind: chore
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0406, T-0370]
 profile: ""
 relates_to: [T-0374]
 derived_from: "tasks/backlog/m1/T-0051-brand-pages.md — the new pages need one place to register; the combined 'Icons, imagery and motion' page splits into Iconography, Imagery and Motion. Integrates with T-0370's site map (S4 edge '+ T-0051 T-0370')."
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0351, T-0370, T-0372, T-0407]
 ---
 
 ## Outcome
@@ -29,6 +30,7 @@ A new brand-book page appears in the gallery's sidebar, search, routing and page
 ## Out of scope
 - The content of the new pages beyond their rule lists: Iconography T-0411, Imagery T-0412, Motion T-0413, Layout T-0415, Applications T-0416/T-0417, Downloads T-0418.
 - Moving the Overview from `/` to `/brand`: T-0374, which follows this task (it depends on it). When this task lands the Overview is still at `/`; loaders are keyed by page label, not path, so T-0374 only changes the Overview's `path` in `site-map.ts`.
+- Looking at the pages in a browser: not done (the owner stopped browser checks); AC2 and AC4 cover rendering, axe and routing.
 - A redirect from the old `#/brand/guidelines` route: it shows the existing "Page not found" view; the gallery is private and unpublished.
 
 ## Acceptance criteria
@@ -47,7 +49,7 @@ All in `apps/gallery/src/pages/brand-routes.test.tsx` (new; vitest `docs`).
 - AC1 — "has one loader per brand page" (write this one first) — asserts `new Set(BRAND_PAGES.map((page) => page.label)).size` equals `BRAND_PAGES.length`, `Object.keys(BRAND_LOADERS).sort()` equals `BRAND_PAGES.map((page) => page.label).sort()`, `BRAND_ROUTES.map((route) => route.label)` equals `["Overview", "Logo", "Colour", "Typography", "Voice and tone", "Iconography", "Imagery", "Motion"]`, and `BRAND_ROUTES.some((route) => route.path === "/brand/guidelines")` is `false` — fails before the work because `./brand-routes.ts` does not exist (the import fails).
 - AC2 — `describe.each(BRAND_ROUTES)("$label brand page", (route) => {})` holding "renders on the server", which asserts `renderToString(<ThemeEditorProvider><Page brand={jplimack} /></ThemeEditorProvider>)` contains `"<h1"` for `const Page = await route.load()`, and "has one h1 and no accessibility violations", which asserts `container.querySelectorAll("h1")` has length 1 and `await axeViolations(container)` equals `[]` — fails before the work because `./brand-routes.ts` does not exist. In the same step, move T-0407's AC1–AC4 tests ("colour page draws swatches with the library", "typography page uses type specimens", "logo page frames clear space and offers SVG downloads", "do and don't guidance uses the library DoDont") from `brand-pages.test.tsx` into this file unchanged, drop its `BRAND_PAGE_CASES` harness (replaced by this one), and delete `brand-pages.test.tsx`.
 - AC3 — "lists each rule on the iconography, imagery and motion pages" — renders each of `BrandIconographyPage`, `BrandImageryPage`, `BrandMotionPage` with `const brand = { ...jplimack, iconography: ["A", "B"], imagery: ["C", "D"], motion: ["E", "F"] }` and asserts `Array.from(container.querySelectorAll('section[aria-labelledby="<page>-rules"] li'), (item) => item.textContent)` equals `["A", "B"]`, `["C", "D"]` and `["E", "F"]` respectively, and that `container.querySelector("#<page>-rules")?.textContent` equals `"Rules"` — fails before the work because `./brand/iconography-page.tsx` and the other two modules do not exist.
-- AC4 — in `apps/gallery/src/app.test.tsx` (existing; vitest `docs`, `make test FILTER=app.test`): add `"/brand/guidelines"` to the list of the existing `it.each(["/components/nope", "/docs/recipes/nope"])("shows Page not found at %s", …)`, which asserts the first `#main` level-1 heading's `textContent` is `"Page not found"`; and in `PAGE_TITLES` replace `["/brand/guidelines", "Icons, imagery and motion"],` with `["/brand/iconography", "Iconography"],`, `["/brand/imagery", "Imagery"],`, `["/brand/motion", "Motion"],` (the existing "renders %s with its title" test finds a level-1 heading with that name in `#main`). The not-found case fails before the work because `/brand/guidelines` renders `BrandGuidelinesPage`; the three title cases fail because those routes show "Page not found".
+- AC4 — in `apps/gallery/src/app.test.tsx` (existing; vitest `docs`, `make test FILTER=app.test`): add `"/brand/guidelines"` to the list of the existing `it.each(["/components/nope", "/docs/recipes/nope"])` test named `"shows Page not found at %s"`, which asserts the first `#main` level-1 heading's `textContent` is `"Page not found"`; and in `PAGE_TITLES` replace `["/brand/guidelines", "Icons, imagery and motion"],` with `["/brand/iconography", "Iconography"],`, `["/brand/imagery", "Imagery"],`, `["/brand/motion", "Motion"],` (the existing "renders %s with its title" test finds a level-1 heading with that name in `#main`). The not-found case fails before the work because `/brand/guidelines` renders `BrandGuidelinesPage`; the three title cases fail because those routes show "Page not found".
 - Existing test kept passing — `apps/gallery/src/app-nav.test.tsx` `PAGE_LINKS` lists `"Icons, imagery, motion"`; replace that one line with the three lines `"Iconography",`, `"Imagery",`, `"Motion",` (same position).
 
 ## Provides

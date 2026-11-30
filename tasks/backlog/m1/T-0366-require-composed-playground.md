@@ -2,7 +2,7 @@
 id: T-0366
 title: Reject a bare-root playground on a multi-part component
 kind: chore
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0360]
 profile: ""
 relates_to: []
 derived_from: "tasks/backlog/m1/T-0041-composed-playground.md (draft): docs never drift — a new multi-part component must not regress to a bare-root playground"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0360, T-0363, T-0364, T-0365]
 ---
 
 ## Outcome
@@ -41,7 +42,7 @@ None: the four exempting conditions and the failing one are all in AC1 and AC2.
 ## Tests to write first
 All in `tools/playground-source.test.ts` (created by T-0360), vitest project `tools`, run with `make test FILTER=playground-source`. Each new test first fails because `bareRootPlayground` is not exported from `./playground-source.ts`.
 - AC1 — `flags a multi-part bare-root playground` — `expect(bareRootPlayground("drawer", drawer, false)).toBe("drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children")`.
-- AC2 — `accepts a playground file` (`bareRootPlayground("drawer", drawer, true)`), `accepts playground children` (`{ ...drawer, playground: { children: "Open" } }`), `accepts a single-part component` (`{ ...drawer, parts: ["Drawer"] }`), `accepts a component without a playground` (`drawer` without its `playground` key) — each `expect(…).toBeUndefined()`.
+- AC2 — four tests, each `expect(<call>).toBeUndefined()`: `accepts a playground file` with `bareRootPlayground("drawer", drawer, true)`; `accepts playground children` with `bareRootPlayground("drawer", { ...drawer, playground: { children: "Open" } }, false)`; `accepts a single-part component` with `bareRootPlayground("drawer", { ...drawer, parts: ["Drawer"] }, false)`; `accepts a component without a playground` with `bareRootPlayground("drawer", withoutPlayground, false)` (Fixtures).
 - AC3 — `make generate` (exit 0), then the rename control (make exits 2 because the generator exits 1, with `error: drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children`), recorded in the report; before this task the rename control exits 0, because nothing checks for the file.
 
 ## Provides
@@ -70,6 +71,9 @@ An inline `ComponentMeta` literal in the test (`import type { ComponentMeta } fr
 
 ## Readiness
 All Definition of Ready items hold.
+
+## Readiness notes
+Pre-flighted 2026-11-30 in a scratch copy of main plus wave 9 (T-0362 to T-0365 applied): the build notes were applied as written; the Build notes step 4 `jq` query printed nothing, `make test FILTER=playground-source` passed (11 tests), `make generate` exited 0, and with `drawer.playground.tsx` moved to `$TMPDIR` it exited 2 printing `error: drawer: meta.playground renders Drawer alone; add drawer.playground.tsx or set playground.children` (moved back afterwards, `make generate` exited 0 again). Exemplar: `extractPlaygroundJsx` in the same file (T-0360). No file is shared with another wave-10 task.
 
 ## Build notes
 1. Open `tools/playground-source.ts`, its test, and the component loop in `tools/manifest.ts` (the `playgroundFile` block T-0360 added).
