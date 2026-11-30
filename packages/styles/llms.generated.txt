@@ -1,6 +1,6 @@
 # @jplimack/styles
 
-> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once, and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.
+> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.
 
 Exact props and runnable examples for every component are in "@jplimack/styles/manifest.json". The MCP server "@jplimack/styles-mcp" (binary jp-styles-mcp) serves the same data and can validate JSX with styles_validate_usage.
 

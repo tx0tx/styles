@@ -19,6 +19,19 @@ function readSheet(name: string): string[] {
 }
 
 describe("generated stylesheets", () => {
+  it("main sheet leaves out chart and marketing components", () => {
+    const lines = readSheet("styles.generated.css");
+    expect(lines.filter((line) => line.includes("./components/"))).toEqual(
+      MANIFEST.components
+        .filter((c) => stylesheetFor(c) === "styles")
+        .map((c) => c.slug)
+        .sort()
+        .map(importLine),
+    );
+    expect(lines).toContain('@import "./tokens/tokens.generated.css" layer(jp.tokens);');
+    expect(lines).toContain('@import "./base/base.css" layer(jp.base);');
+  });
+
   it("charts sheet imports exactly the chart-entry components", () => {
     const lines = readSheet("charts.generated.css");
     expect(lines.slice(0, 2)).toEqual(HEADER);

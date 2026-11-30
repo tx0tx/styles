@@ -1,6 +1,8 @@
 import "@jplimack/styles/fonts/inter-tight.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@jplimack/styles/styles.css";
+import "@jplimack/styles/charts.css";
+import "@jplimack/styles/marketing.css";
 import "./gallery.css";
 import { ThemeProvider } from "@jplimack/styles";
 import { StrictMode } from "react";

@@ -1,6 +1,6 @@
 /**
  * Builds every stylesheet the package publishes into packages/styles/dist:
- *   styles.css             everything, in cascade layers
+ *   styles.css             every component except chart-entry and marketing ones, in cascade layers
  *   styles.unlayered.css   the same rules without layers, for Tailwind 3 apps
  *   charts.css, marketing.css  chart-entry and marketing components, each with an .unlayered twin
  *   css/<component>.css    one layered sheet per component

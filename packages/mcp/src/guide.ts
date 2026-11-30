@@ -271,7 +271,7 @@ export const perComponentCssSection: GuideSection = {
   title: "Per-component CSS",
   blocks: [
     prose(
-      "`styles.css` contains every component. To ship only what a page uses, declare the layer order, load the tokens, then import one sheet per component you render. Each sheet is already wrapped in the `jp.components` layer.",
+      "`styles.css` contains every component except charts and marketing sections, which ship in `charts.css` and `marketing.css`. To ship only what a page uses, declare the layer order, load the tokens, then import one sheet per component you render. Each sheet is already wrapped in the `jp.components` layer.",
     ),
     code(
       "css",

@@ -17,6 +17,12 @@ describe("llms.txt", () => {
     }
   });
 
+  it("llms.txt names the chart and marketing stylesheets", () => {
+    expect(lines[2]).toBe(
+      '> Themeable React components and design tokens. Import components from "@jplimack/styles", load "@jplimack/styles/styles.css" once (plus "@jplimack/styles/charts.css" for charts and "@jplimack/styles/marketing.css" for marketing sections), and use var(--jp-*) tokens for every colour, space, radius and font. Never hard-code a colour.',
+    );
+  });
+
   it("llms.txt lists the semantic tokens and no primitives", () => {
     for (const token of tokens) {
       if (token.tier === "semantic") {

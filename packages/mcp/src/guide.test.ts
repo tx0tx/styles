@@ -188,10 +188,19 @@ describe("setupGuide", () => {
   });
 });
 
+const PER_COMPONENT_FIRST_SENTENCE =
+  "`styles.css` contains every component except charts and marketing sections, which ship in `charts.css` and `marketing.css`.";
 const MARKETING_SENTENCE =
   "Marketing sections (`Hero`, `PricingTable`, `FeatureGrid` and the rest of that category) ship in `@jplimack/styles/marketing.css`: import it alongside `styles.css`, or use their per-component sheets.";
 
 describe("stylesheet guidance", () => {
+  it("first per-component sentence names the extra sheets", () => {
+    const first = perComponentCssSection.blocks[0];
+    expect(first?.kind === "prose" && first.text.startsWith(PER_COMPONENT_FIRST_SENTENCE)).toBe(
+      true,
+    );
+  });
+
   it("charts section shows the stylesheet imports", () => {
     expect(chartsSection.blocks).toContainEqual({
       kind: "code",

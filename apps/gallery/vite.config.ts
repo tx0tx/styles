@@ -18,6 +18,14 @@ export default defineConfig({
       { find: /^@jplimack\/styles\/themes$/, replacement: join(stylesSrc, "themes/index.ts") },
       { find: /^@jplimack\/styles\/tokens$/, replacement: join(stylesSrc, "tokens/index.ts") },
       {
+        find: /^@jplimack\/styles\/charts\.css$/,
+        replacement: join(stylesSrc, "charts.generated.css"),
+      },
+      {
+        find: /^@jplimack\/styles\/marketing\.css$/,
+        replacement: join(stylesSrc, "marketing.generated.css"),
+      },
+      {
         find: /^@jplimack\/styles\/styles\.css$/,
         replacement: join(stylesSrc, "styles.generated.css"),
       },
