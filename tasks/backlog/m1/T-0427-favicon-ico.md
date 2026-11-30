@@ -2,7 +2,7 @@
 id: T-0427
 title: Add a multi-size favicon.ico to make brand-assets
 kind: feature
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -106,3 +106,9 @@ All Definition of Ready items hold.
    `AssetRecord.format` already allows `"ICO"`; change nothing else in the file.
 4. Gates: `make typecheck`, `make test FILTER=ico`, `make test`, `make test-e2e FILTER=brand-assets` (Chromium launches only outside the sandbox: run it unsandboxed), `make lint` (unsandboxed). When an unsandboxed run is refused, report AC3 as not run.
 5. Check: `file apps/gallery/brand-assets/favicon.ico` after `make brand-assets` (unsandboxed, since it launches Chromium) prints a line containing `MS Windows icon resource - 3 icons`.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

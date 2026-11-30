@@ -2,7 +2,7 @@
 id: T-0304
 title: Serve page recipes from the MCP server
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -159,3 +159,9 @@ Exemplar: `styles_get_component` and `styles_list_components` in `packages/mcp/s
    });
    ```
 8. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=server`, `make test FILTER=tool-docs`, `make test`, `make mcp-inspect`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

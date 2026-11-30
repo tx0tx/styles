@@ -2,7 +2,7 @@
 id: T-0302
 title: Document the streamable HTTP mode on the MCP docs page
 kind: chore
-state: ready
+state: done
 size: XS
 project: styles
 repos: [styles]
@@ -108,3 +108,9 @@ Re-checked 2026-11-29 against main after wave 3 (a35c1f2) on a scratch copy: gui
 3. In `mcp-page.tsx`, render `<GuideSectionView section={mcpHttpSection} level={3} />` after the `mcpClientSections` map and before `mcpRepoSection`. In the "What it does" template string, replace `runs on your machine over stdio (binary \`${MCP_BIN_NAME}\`).` with `runs on your machine over stdio, or over streamable HTTP with \`--http\` (binary \`${MCP_BIN_NAME}\`).` and leave the rest of the string as it is.
 4. Browser check: `make gallery`, open http://localhost:5173/#/docs/mcp. In light and in dark: inside "Connect your tool", the `h3` "Streamable HTTP" appears after "VS Code" and before "This repository's .mcp.json", styled like the "VS Code" `h3`; its first `.g-code` block's bar label reads `sh` and its text is `npx -y @jplimack/styles-mcp --http --port 3100`; the second's label reads `.mcp.json` and contains `http://127.0.0.1:3100/mcp`; all text is readable against its background. At 375 px width the page has no horizontal scroll (long lines scroll inside the `pre`).
 5. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=guide`, `make test FILTER=pages`, `make test`, `make gallery-build`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

@@ -2,7 +2,7 @@
 id: T-0437
 title: Fail the build when the gallery's first load grows past its gzip budget
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -286,3 +286,9 @@ Pre-flighted again 2026-11-29 against main after wave 3 (a35c1f2) on a scratch c
 10. `.github/workflows/ci.yml`, job `gallery`: change `name: make gallery-build` to `name: make gallery-budget` and the step `run: make gallery-build` to `run: make gallery-budget` (it builds first, so the artifact upload still finds `apps/gallery/dist`). Do not change pins or other jobs (the Makefile and CI must call the same target).
 11. Gates, in order: `make fmt` (unsandboxed), `make typecheck` (the tools tsconfig includes the new files), `make test FILTER=initial-assets`, `make test`, `make gallery-budget`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
 12. Pitfalls: GNU make 3.81 (no `.ONESHELL`); recipe lines are tabs. `make test FILTER=initial-assets` filters by file name.
+
+## Evidence
+- Built by a Haiku builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

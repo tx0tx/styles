@@ -2,7 +2,7 @@
 id: T-0305
 title: Show page recipes in the gallery
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -248,3 +248,9 @@ Exemplar: `apps/gallery/src/docs/examples-page.tsx` (Tabs Preview/Code) and `app
    - `http://localhost:5173/#/docs/recipes/no-such-recipe` shows "Page not found".
    - The sidebar's Docs list shows "Page recipes" after "Examples".
 7. Gates, in order: `make fmt` (unsandboxed), `make typecheck`, `make test FILTER=recipes-page`, `make test`, `make gallery-build`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

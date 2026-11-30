@@ -2,7 +2,7 @@
 id: T-0314
 title: Every published example and recipe compiles in a consumer app
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -292,3 +292,9 @@ Pre-flighted 2026-11-29 against main after wave 3 (a35c1f2) on a scratch copy. T
    Then add ` examples-check` to the `ci:` prerequisites as the last name, directly before ` ## Run everything CI runs.`; leave every other name on that line as it is (other tasks add and rename names there in no fixed order). In `.github/workflows/ci.yml`, add `, examples-check` to the `check` job's `matrix.target` list as the last entry, directly before its closing `]`; leave every other entry as it is.
 7. Run `make generate`, then `make examples-check`; it must print `examples-check: <N> snippets, 0 errors`, with `<N>` the `jq` count from Tests to write first, and exit 0. Do not edit example files.
 8. Gates, in order: `make generate`, `make fmt` (unsandboxed), `make typecheck`, `make test`, `make examples-check`, `make lint` (unsandboxed). When an unsandboxed run is refused, report that gate as not run. `make generate-check` compares against the git index, so the builder does not run it; the lead runs it after staging the change.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.

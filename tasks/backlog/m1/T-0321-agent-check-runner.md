@@ -2,7 +2,7 @@
 id: T-0321
 title: Run a coding agent restricted to the MCP server with make agent-check
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -141,3 +141,9 @@ All Definition of Ready items hold.
    	CLAUDE="$(CLAUDE)" AGENT_MODEL="$(AGENT_MODEL)" AGENT_BUDGET_USD="$(AGENT_BUDGET_USD)" AGENT_FLAGS="$(AGENT_FLAGS)" DRY_RUN="$(DRY_RUN)" $(NODE) tools/agent-check.ts
    ```
 8. Gates: `make typecheck`, `make test FILTER=agent-check`, AC4's two commands, `make lint` (unsandboxed). Do not run the paid `make agent-check` against the real `claude`: it spends API money and needs the owner's login, and T-0322 runs it once recipes and icons exist. Report the real run as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit b6dbf17, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2414 passed. `make test-react18`: 2414 passed. `make pack-check`: pass. `make generate-check`: pass.
+- `make mcp-inspect`: 12 tools over stdio and http. `make examples-check`: 537 snippets, 0 errors. `make gallery-budget`: within budget. `make test-e2e`: 5 passed. `make test-consumers`: 3 built.
+- Browser checks were not run: the owner asked to stop browser testing.
