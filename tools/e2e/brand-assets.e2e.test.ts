@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,6 +7,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { type AssetRecord, buildBrandAssets } from "../brand-assets-build.ts";
 import { exportTemplatePalette } from "../brand-palette.ts";
 import { pngSize } from "../png.ts";
+
+const zipPath = () => join(dir, "jplimack-brand-assets.zip");
+const LOGO_FILES = ["primary", "mark", "wordmark"].flatMap((variant) =>
+  ["light", "dark"].map((scheme) => `logos/jplimack-${variant}-${scheme}.svg`),
+);
 
 const APP_ICON_FILES: readonly string[] = [
   "icon.svg",
@@ -150,5 +156,45 @@ describe("buildBrandAssets", () => {
   it("leaves the space under the headline empty", async () => {
     const card = readFileSync(join(dir, "social-card.png"));
     expect(hasInk(await readPixels(card, 80, 450, 1040, 90))).toBe(false);
+  });
+
+  it("zips every generated file with the logos and a readme", () => {
+    expect(
+      execFileSync("unzip", ["-Z1", zipPath()], { encoding: "utf8" }).trim().split("\n").sort(),
+    ).toEqual(
+      [
+        ...records.filter((record) => record.format !== "ZIP").map((record) => record.file),
+        ...LOGO_FILES,
+        "README.txt",
+      ].sort(),
+    );
+  });
+
+  it("indexes the files with the zip first", () => {
+    expect(JSON.parse(readFileSync(join(dir, "index.json"), "utf8"))).toEqual({
+      brand: "JPlimack",
+      files: records,
+    });
+    expect(records[0]).toEqual({
+      file: "jplimack-brand-assets.zip",
+      label: "Every brand file",
+      format: "ZIP",
+      bytes: statSync(zipPath()).size,
+    });
+  });
+
+  it("the readme names the brand, its source and every file", () => {
+    const lines = execFileSync("unzip", ["-p", zipPath(), "README.txt"], {
+      encoding: "utf8",
+    }).split("\n");
+    expect(lines.slice(0, 4)).toEqual([
+      "JPlimack brand assets",
+      "",
+      "Generated from packages/styles/src/brand/ by make brand-assets.",
+      "",
+    ]);
+    for (const record of records.filter((item) => item.format !== "ZIP"))
+      expect(lines).toContain(`${record.file}: ${record.label}`);
+    expect(lines).toContain("logos/jplimack-mark-dark.svg: Mark, for dark backgrounds");
   });
 });

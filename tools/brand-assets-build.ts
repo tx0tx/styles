@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -10,6 +10,7 @@ import { ROOT, SRC_DIR, STYLES_DIR } from "./lib.ts";
 import { pngSize } from "./png.ts";
 import { rasterise } from "./rasterise.ts";
 import { withSsrModules } from "./ssr.ts";
+import { zip } from "./zip.ts";
 
 export interface AssetRecord {
   file: string;
@@ -147,6 +148,41 @@ export async function buildBrandAssets(outDir: string): Promise<AssetRecord[]> {
       height: SOCIAL_CARD_HEIGHT,
       bytes: card.length,
     });
-    return records;
+    const slug = brand.name.toLowerCase();
+    const zipFile = `${slug}-brand-assets.zip`;
+    const logoFiles = brand.logos.flatMap((logo) =>
+      (["light", "dark"] as const).map((scheme) => ({
+        name: `logos/${slug}-${logo.variant}-${scheme}.svg`,
+        label: `${logo.label}, for ${scheme} backgrounds`,
+        data: renderToStaticMarkup(createElement(logo.Artwork, { palette: exportPalette(scheme) })),
+      })),
+    );
+    const readme = [
+      `${brand.name} brand assets`,
+      "",
+      "Generated from packages/styles/src/brand/ by make brand-assets.",
+      "",
+      ...records.map((record) => `${record.file}: ${record.label}`),
+      ...logoFiles.map((logo) => `${logo.name}: ${logo.label}`),
+      "",
+    ].join("\n");
+    const archive = zip([
+      ...records.map((record) => ({
+        name: record.file,
+        data: readFileSync(join(outDir, record.file)),
+      })),
+      ...logoFiles.map(({ name, data }) => ({ name, data })),
+      { name: "README.txt", data: readme },
+    ]);
+    writeFileSync(join(outDir, zipFile), archive);
+    const files: AssetRecord[] = [
+      { file: zipFile, label: "Every brand file", format: "ZIP", bytes: archive.length },
+      ...records,
+    ];
+    writeFileSync(
+      join(outDir, "index.json"),
+      `${JSON.stringify({ brand: brand.name, files }, null, 2)}\n`,
+    );
+    return files;
   });
 }
