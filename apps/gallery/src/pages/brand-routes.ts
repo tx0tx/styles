@@ -21,6 +21,8 @@ export const BRAND_LOADERS: Readonly<Record<string, BrandPageLoader>> = {
     import("./brand/layout-page.tsx").then((module) => module.BrandLayoutPage),
   Applications: () =>
     import("./brand/applications-page.tsx").then((module) => module.BrandApplicationsPage),
+  Downloads: () =>
+    import("./brand/downloads-page.tsx").then((module) => module.BrandDownloadsRoute),
 };
 
 export interface BrandRoute extends SitePage {

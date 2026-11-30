@@ -133,7 +133,7 @@ gallery: build ## Serve the gallery and brand book. BRAND=path/to/brand.tsx prev
 	JP_GALLERY_BRAND="$(if $(BRAND),$(abspath $(BRAND)),)" JP_GALLERY_THEME="$(if $(THEME),$(abspath $(THEME)),)" $(call pnpm-run,$(GALLERY),dev)
 
 .PHONY: gallery-build
-gallery-build: build ## Build the static gallery site.
+gallery-build: build brand-assets ## Build the static gallery site (renders brand assets first).
 	$(call pnpm-run,$(GALLERY),build)
 
 .PHONY: new-component

@@ -14,7 +14,7 @@ import {
   Palette,
   TypeSpecimen,
 } from "@jplimack/styles";
-import type { Brand, LogoPalette } from "@jplimack/styles/brand";
+import type { Brand } from "@jplimack/styles/brand";
 import {
   CONTRAST_PAIRS,
   HUES,
@@ -24,7 +24,6 @@ import {
 } from "@jplimack/styles/tokens";
 import { contrastRatio, oklchToHex } from "@styles-src/theme/color.ts";
 import {
-  type HueOverrides,
   resolveChart,
   resolveRamp,
   resolveSemantic,
@@ -32,8 +31,8 @@ import {
 } from "@styles-src/theme/resolve.ts";
 import { CHART_COLORS } from "@styles-src/tokens/definitions.ts";
 import { createElement, useState } from "react";
-import { logoSvg } from "../logo-svg.ts";
-import { useThemeEditor } from "../theme-state.tsx";
+import { exportPalette, logoSvg } from "../logo-svg.ts";
+import { useHueOverrides, useThemeEditor } from "../theme-state.tsx";
 import { PageHeader } from "../ui.tsx";
 
 const SCHEMES: readonly Scheme[] = ["light", "dark"];
@@ -43,20 +42,6 @@ const CLEAR_SPACE_MARK_REM = 3;
 const DOWNLOAD_URL_LIFETIME_MS = 10_000;
 const WCAG_AA = 4.5;
 const WCAG_AAA = 7;
-
-function useHueOverrides(): HueOverrides {
-  const { options } = useThemeEditor();
-  return options.hues ?? {};
-}
-
-/** Concrete colours for exported files, which cannot read CSS variables. */
-function exportPalette(scheme: Scheme, hues: HueOverrides): LogoPalette {
-  return {
-    accent: oklchToHex(resolveSemantic("accent", scheme, hues)),
-    onAccent: oklchToHex(resolveSemantic("accent-fg", scheme, hues)),
-    ink: oklchToHex(resolveSemantic("fg", scheme, hues)),
-  };
-}
 
 function download(filename: string, blob: Blob): void {
   const url = URL.createObjectURL(blob);

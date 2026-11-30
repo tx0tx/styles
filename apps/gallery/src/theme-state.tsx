@@ -1,4 +1,5 @@
 import { createTheme, type Theme, type ThemeOptions } from "@jplimack/styles";
+import type { HueOverrides } from "@styles-src/theme/resolve.ts";
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
 
 /** The knobs the theme editor exposes. Everything else in a theme derives from these. */
@@ -112,4 +113,10 @@ export function useThemeEditor(): ThemeEditorValue {
   const value = useContext(ThemeEditorContext);
   if (!value) throw new Error("useThemeEditor must be used inside <ThemeEditorProvider>");
   return value;
+}
+
+/** The editor's hue overrides, for colours that must be resolved outside CSS. */
+export function useHueOverrides(): HueOverrides {
+  const { options } = useThemeEditor();
+  return options.hues ?? {};
 }

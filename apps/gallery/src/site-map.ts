@@ -105,6 +105,11 @@ export const BRAND_PAGES: readonly SitePage[] = [
     label: "Applications",
     description: "Social cards, favicons, app icons, email signatures, slides and documents.",
   },
+  {
+    path: "/brand/downloads",
+    label: "Downloads",
+    description: "Logos, icons, the social card and one zip of everything.",
+  },
 ];
 
 /** A category slug as a sentence-case heading: `data-display` becomes `Data display`. */

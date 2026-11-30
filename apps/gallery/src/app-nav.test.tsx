@@ -23,6 +23,7 @@ const PAGE_LINKS = [
   "Motion",
   "Layout and spacing",
   "Applications",
+  "Downloads",
   "Tokens",
 ];
 

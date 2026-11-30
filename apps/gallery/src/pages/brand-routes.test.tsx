@@ -118,6 +118,7 @@ describe("brand route table", () => {
       "Motion",
       "Layout and spacing",
       "Applications",
+      "Downloads",
     ]);
     expect(BRAND_ROUTES.some((route) => route.path === "/brand/guidelines")).toBe(false);
   });
