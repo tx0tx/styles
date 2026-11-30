@@ -828,6 +828,120 @@
       ]
     },
     {
+      "name": "AssetDownload",
+      "category": "brand",
+      "description": "A link that downloads one brand file (logo, icon, social image, archive) and states its format and size.",
+      "parts": [
+        "AssetDownload"
+      ],
+      "a11y": [
+        "A real <a download>: keyboard and screen readers treat it as a link; its name reads the label, format, detail and action in order.",
+        "The preview is hidden from assistive technology; the label must describe the file.",
+        "Browsers only honour `download` for same-origin and data: URLs; others open in the tab."
+      ],
+      "cssVars": {
+        "--jp-asset-download-radius": "Corner radius. Defaults to --jp-radius-md."
+      },
+      "usage": {
+        "do": [
+          "Say which background a logo file is for in `label`."
+        ],
+        "dont": [
+          "Don't use it for actions that are not a file download; use Button."
+        ]
+      },
+      "related": [
+        "Link",
+        "Button",
+        "Logo"
+      ],
+      "playground": {
+        "props": {
+          "href": "#",
+          "filename": "jplimack-mark.svg",
+          "label": "Mark, for light backgrounds",
+          "format": "SVG",
+          "detail": "64 × 64"
+        }
+      },
+      "slug": "asset-download",
+      "import": "import { AssetDownload } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/asset-download.css",
+      "partDocs": [
+        {
+          "name": "AssetDownload",
+          "element": "a",
+          "props": [
+            {
+              "name": "filename",
+              "type": "string",
+              "required": true,
+              "description": "Name the browser saves the file as."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": true,
+              "description": "File format, shown as a small label, e.g. \"SVG\"."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "description": "URL of the file: a path, an absolute same-origin URL or a `data:` URL."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "What the file is, e.g. \"Mark, for dark backgrounds\"."
+            },
+            {
+              "name": "actionLabel",
+              "type": "string",
+              "required": false,
+              "default": "\"Download\"",
+              "description": "Visible action text, for translation."
+            },
+            {
+              "name": "detail",
+              "type": "string",
+              "required": false,
+              "description": "Dimensions or size, e.g. \"1200 × 630 · 48 kB\"."
+            },
+            {
+              "name": "preview",
+              "type": "ReactNode",
+              "required": false,
+              "description": "A small decorative preview, such as the logo itself."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "LogoFile",
+          "title": "Logo file",
+          "code": "import { AssetDownload, Logo } from \"@jplimack/styles\";\n\nexport function LogoFile() {\n  return (\n    <AssetDownload\n      href=\"#mark-light\"\n      filename=\"jplimack-mark.svg\"\n      label=\"Mark, for light backgrounds\"\n      format=\"SVG\"\n      detail=\"64 × 64\"\n      preview={<Logo variant=\"mark\" height=\"2rem\" label=\"\" />}\n    />\n  );\n}\n"
+        },
+        {
+          "name": "SocialImage",
+          "title": "Social image",
+          "code": "import { AssetDownload } from \"@jplimack/styles\";\n\nexport function SocialImage() {\n  return (\n    <AssetDownload\n      href=\"#social-card\"\n      filename=\"jplimack-social-card.png\"\n      label=\"Social card\"\n      format=\"PNG\"\n      detail=\"1200 × 630 · 48 kB\"\n    />\n  );\n}\n"
+        },
+        {
+          "name": "Archive",
+          "title": "Archive",
+          "code": "import { AssetDownload } from \"@jplimack/styles\";\n\nexport function Archive() {\n  return (\n    <AssetDownload\n      href=\"#brand-assets\"\n      filename=\"jplimack-brand-assets.zip\"\n      label=\"Every brand asset\"\n      format=\"ZIP\"\n      detail=\"14 files · 310 kB\"\n    />\n  );\n}\n"
+        },
+        {
+          "name": "NoDetail",
+          "title": "No detail",
+          "code": "import { AssetDownload } from \"@jplimack/styles\";\n\nexport function NoDetail() {\n  return <AssetDownload href=\"#favicon\" filename=\"favicon.ico\" label=\"Favicon\" format=\"ICO\" />;\n}\n"
+        }
+      ]
+    },
+    {
       "name": "Avatar",
       "category": "data-display",
       "description": "A person or entity picture that falls back to initials on a name-derived colour while the image loads or when it fails. Optionally shows a presence status.",
@@ -1739,6 +1853,94 @@
           "name": "HiddenOnWideScreens",
           "title": "Hidden on wide screens",
           "code": "import { BellIcon, BottomNav, BottomNavItem, InboxIcon, SearchIcon } from \"@jplimack/styles\";\n\nexport function HiddenOnWideScreens() {\n  return (\n    <BottomNav aria-label=\"Sections\" showBelow=\"md\">\n      <BottomNavItem href=\"/home\" icon={<InboxIcon />}>\n        Home\n      </BottomNavItem>\n      <BottomNavItem href=\"/explore\" icon={<SearchIcon />} current>\n        Explore\n      </BottomNavItem>\n      <BottomNavItem href=\"/profile\" icon={<BellIcon />}>\n        Activity\n      </BottomNavItem>\n    </BottomNav>\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "BrandSection",
+      "category": "brand",
+      "description": "A labelled section of a brand book or guidelines page: a ruled heading that can be linked to, an optional lead and the content.",
+      "parts": [
+        "BrandSection"
+      ],
+      "a11y": [
+        "A <section> named by its heading through aria-labelledby, so it is a region landmark.",
+        "Pick `level` to fit the page outline; keep `id` unique on the page."
+      ],
+      "cssVars": {
+        "--jp-brand-section-gap": "Space after the section. Defaults to --jp-space-12."
+      },
+      "usage": {
+        "do": [
+          "Give every section an id so the brand book can deep-link to it."
+        ],
+        "dont": [
+          "Don't use it for marketing page bands; use Section."
+        ]
+      },
+      "related": [
+        "Section",
+        "PageHeader",
+        "Heading"
+      ],
+      "playground": {
+        "props": {
+          "id": "playground-section",
+          "title": "Clear space"
+        },
+        "children": "Keep empty space equal to half the mark's height on every side."
+      },
+      "slug": "brand-section",
+      "import": "import { BrandSection } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/brand-section.css",
+      "partDocs": [
+        {
+          "name": "BrandSection",
+          "element": "section",
+          "props": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "description": "Id of the heading, so `#<id>` links land on the section. Unique on the page."
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "Section heading."
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": false,
+              "description": "One or two sentences under the heading."
+            },
+            {
+              "name": "level",
+              "type": "2 | 3",
+              "required": false,
+              "default": "2",
+              "description": "Heading level, chosen to fit the page outline."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Basic",
+          "title": "Basic",
+          "code": "import { BrandSection } from \"@jplimack/styles\";\n\nexport function Basic() {\n  return (\n    <BrandSection id=\"story\" title=\"Our story\">\n      <p>\n        JPlimack builds tools for people who run real systems: trading desks, hardware fleets, tax\n        filings. The work is serious, so the interface is calm.\n      </p>\n    </BrandSection>\n  );\n}\n"
+        },
+        {
+          "name": "WithDescription",
+          "title": "With description",
+          "code": "import { BrandSection } from \"@jplimack/styles\";\n\nexport function WithDescription() {\n  return (\n    <BrandSection id=\"ramps\" title=\"Ramps\" description=\"Each ramp is generated from one hue.\">\n      <p>Change --jp-accent-hue and all twelve accent steps follow.</p>\n    </BrandSection>\n  );\n}\n"
+        },
+        {
+          "name": "Nested",
+          "title": "Nested",
+          "code": "import { BrandSection } from \"@jplimack/styles\";\n\nexport function Nested() {\n  return (\n    <BrandSection id=\"logos\" title=\"Logos\">\n      <BrandSection id=\"primary-lockup\" title=\"Primary lockup\" level={3}>\n        <p>The default. Use it wherever there is room: site headers, documents, slides.</p>\n      </BrandSection>\n      <BrandSection id=\"mark\" title=\"Mark\" level={3}>\n        <p>For small or square spaces: favicons, app icons, avatars, tight headers.</p>\n      </BrandSection>\n    </BrandSection>\n  );\n}\n"
         }
       ]
     },
@@ -3396,6 +3598,72 @@
       ]
     },
     {
+      "name": "ClearSpace",
+      "category": "brand",
+      "description": "Shows the protected empty zone around a logo, drawn to scale with a dashed outline. Use it in brand books next to the clear-space rule.",
+      "parts": [
+        "ClearSpace"
+      ],
+      "a11y": [
+        "Renders a <figure>; give the artwork inside an accessible name, or hide it and let the caption describe the rule.",
+        "The zone is decorative; state the rule in `caption` or nearby text."
+      ],
+      "cssVars": {
+        "--jp-clear-space-size": "Width of the zone. Set by `space`; defaults to --jp-space-6."
+      },
+      "usage": {
+        "do": [
+          "Set `space` from the artwork's own size, e.g. half the rendered mark height."
+        ],
+        "dont": [
+          "Don't use ClearSpace as a general frame for images."
+        ]
+      },
+      "related": [
+        "Logo"
+      ],
+      "slug": "clear-space",
+      "import": "import { ClearSpace } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/clear-space.css",
+      "partDocs": [
+        {
+          "name": "ClearSpace",
+          "element": "figure",
+          "props": [
+            {
+              "name": "caption",
+              "type": "ReactNode",
+              "required": false,
+              "description": "The clear-space rule in words."
+            },
+            {
+              "name": "space",
+              "type": "string",
+              "required": false,
+              "description": "Width of the protected zone on every side, as a CSS length. Defaults to --jp-space-6."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "MarkClearSpace",
+          "title": "Mark clear space",
+          "code": "import { ClearSpace, Logo } from \"@jplimack/styles\";\n\nexport function MarkClearSpace() {\n  return (\n    <ClearSpace\n      space=\"1.5rem\"\n      caption=\"Keep empty space equal to half the mark's height on every side.\"\n    >\n      <Logo variant=\"mark\" height=\"3rem\" label=\"JPlimack mark\" />\n    </ClearSpace>\n  );\n}\n"
+        },
+        {
+          "name": "LockupClearSpace",
+          "title": "Lockup clear space",
+          "code": "import { ClearSpace, Logo } from \"@jplimack/styles\";\n\nexport function LockupClearSpace() {\n  return (\n    <ClearSpace space=\"1rem\" caption=\"The primary lockup keeps half its height clear.\">\n      <Logo variant=\"primary\" height=\"2rem\" label=\"JPlimack\" />\n    </ClearSpace>\n  );\n}\n"
+        },
+        {
+          "name": "DefaultSpace",
+          "title": "Default space",
+          "code": "import { ClearSpace, Logo } from \"@jplimack/styles\";\n\nexport function DefaultSpace() {\n  return (\n    <ClearSpace>\n      <Logo variant=\"wordmark\" height=\"2rem\" label=\"JPlimack wordmark\" />\n    </ClearSpace>\n  );\n}\n"
+        }
+      ]
+    },
+    {
       "name": "Code",
       "category": "typography",
       "description": "Inline code for commands, identifiers, file names and values that appear inside a sentence.",
@@ -3880,6 +4148,116 @@
       ]
     },
     {
+      "name": "ColorSwatch",
+      "category": "brand",
+      "description": "One colour as a chip with its name, token, resolved values and usage. Use it in brand books and token docs; group several with Palette.",
+      "parts": [
+        "ColorSwatch"
+      ],
+      "a11y": [
+        "The chip is decorative (`aria-hidden`); the name, code and values carry the information as text.",
+        "Pass resolved values as text so they are read and can be copied; colour alone conveys nothing to a screen reader.",
+        "In forced-colours mode the chip keeps its real colour (`forced-color-adjust: none`)."
+      ],
+      "cssVars": {
+        "--jp-color-swatch-value": "The chip colour. Set by the `color` prop.",
+        "--jp-color-swatch-height": "Chip height. Defaults to --jp-space-20, or --jp-space-12 when compact.",
+        "--jp-color-swatch-radius": "Chip corner radius. Defaults to --jp-radius-md, or --jp-radius-sm when compact."
+      },
+      "usage": {
+        "do": [
+          "Pass the token as `color` (`var(--jp-color-accent)`) so the chip follows light, dark and custom themes."
+        ],
+        "dont": [
+          "Don't use a swatch as a colour picker; it is not interactive."
+        ]
+      },
+      "related": [
+        "Palette",
+        "Logo"
+      ],
+      "playground": {
+        "props": {
+          "color": "var(--jp-color-accent)",
+          "name": "Accent",
+          "code": "--jp-color-accent",
+          "style": {
+            "maxWidth": "14rem"
+          }
+        }
+      },
+      "slug": "color-swatch",
+      "import": "import { ColorSwatch } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/color-swatch.css",
+      "partDocs": [
+        {
+          "name": "ColorSwatch",
+          "element": "div",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "required": true,
+              "description": "Any CSS colour for the chip: a token reference such as `var(--jp-color-accent)` or a literal such as `#1c1a17`."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": "The colour's name, e.g. \"Ink\"."
+            },
+            {
+              "name": "code",
+              "type": "string",
+              "required": false,
+              "description": "Token or code shown in monospace, e.g. `--jp-color-fg`."
+            },
+            {
+              "name": "size",
+              "type": "\"card\" | \"compact\"",
+              "required": false,
+              "default": "\"card\"",
+              "description": "`card` shows a tall chip above the text; `compact` a short chip for ramp steps."
+            },
+            {
+              "name": "usage",
+              "type": "string",
+              "required": false,
+              "description": "What the colour means and where it appears."
+            },
+            {
+              "name": "values",
+              "type": "ReadonlyArray<ColorSwatchValue>",
+              "required": false,
+              "description": "Resolved values listed under the name, e.g. one per colour scheme."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "BrandColour",
+          "title": "Brand colour",
+          "code": "import { ColorSwatch } from \"@jplimack/styles\";\n\nexport function BrandColour() {\n  return (\n    <ColorSwatch\n      color=\"var(--jp-color-fg)\"\n      name=\"Ink\"\n      code=\"--jp-color-fg\"\n      values={[\n        { label: \"Light\", value: \"#1e1a12\" },\n        { label: \"Dark\", value: \"#f3ecde\" },\n      ]}\n      usage=\"Body text, headings, the primary button, links and the logo mark. Ink is the brand's main colour.\"\n    />\n  );\n}\n"
+        },
+        {
+          "name": "TokenOnly",
+          "title": "Token only",
+          "code": "import { ColorSwatch } from \"@jplimack/styles\";\n\nexport function TokenOnly() {\n  return <ColorSwatch color=\"var(--jp-color-bg)\" name=\"Paper\" code=\"--jp-color-bg\" />;\n}\n"
+        },
+        {
+          "name": "Compact",
+          "title": "Compact",
+          "code": "import { ColorSwatch } from \"@jplimack/styles\";\n\nexport function Compact() {\n  return (\n    <div style={{ display: \"flex\", gap: \"var(--jp-space-3)\" }}>\n      {[300, 500, 700].map((step) => (\n        <ColorSwatch\n          key={step}\n          size=\"compact\"\n          color={`var(--jp-accent-${step})`}\n          name={String(step)}\n          code={`--jp-accent-${step}`}\n        />\n      ))}\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "StatusColour",
+          "title": "Status colour",
+          "code": "import { ColorSwatch } from \"@jplimack/styles\";\n\nexport function StatusColour() {\n  return (\n    <ColorSwatch\n      color=\"var(--jp-color-danger)\"\n      name=\"Danger\"\n      code=\"--jp-color-danger\"\n      values={[\n        { label: \"Light\", value: \"#c52b30\" },\n        { label: \"Dark\", value: \"#e9504d\" },\n      ]}\n      usage=\"Errors, losses and destructive actions.\"\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    {
       "name": "Combobox",
       "category": "forms",
       "description": "A text input joined to a list of options that filters as the user types. Reach for it instead of Select when there are too many options to scan. Takes the same `items` as Select.",
@@ -3887,7 +4265,7 @@
         "Combobox"
       ],
       "a11y": [
-        "Needs a label: point a <label htmlFor> at the combobox's `id`, or pass `aria-label`.",
+        "Needs a label: give the visible <label> an id and pass it as aria-labelledby (keep htmlFor so clicking the label focuses the input), or pass aria-label. Base UI hides everything outside the combobox from assistive technology while the list is open, so a label linked only by htmlFor loses its name then.",
         "Implements the ARIA combobox pattern: the input owns focus, Arrow keys move the highlight through the list, Enter selects and Escape closes.",
         "The empty-state text is announced politely when filtering leaves no match. Translate it with `emptyText`.",
         "`invalid` sets aria-invalid on the input; link the error text with aria-describedby.",
@@ -4033,7 +4411,7 @@
         {
           "name": "Basic",
           "title": "Basic",
-          "code": "import { Combobox } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"18rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst countries = [\n  { value: \"br\", label: \"Brazil\" },\n  { value: \"ca\", label: \"Canada\" },\n  { value: \"de\", label: \"Germany\" },\n  { value: \"jp\", label: \"Japan\" },\n  { value: \"nz\", label: \"New Zealand\" },\n  { value: \"se\", label: \"Sweden\" },\n  { value: \"us\", label: \"United States\" },\n];\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"combobox-country\" style={label}>\n        Country\n      </label>\n      <Combobox id=\"combobox-country\" items={countries} placeholder=\"Search countries\" />\n    </div>\n  );\n}\n"
+          "code": "import { Combobox } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"18rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst countries = [\n  { value: \"br\", label: \"Brazil\" },\n  { value: \"ca\", label: \"Canada\" },\n  { value: \"de\", label: \"Germany\" },\n  { value: \"jp\", label: \"Japan\" },\n  { value: \"nz\", label: \"New Zealand\" },\n  { value: \"se\", label: \"Sweden\" },\n  { value: \"us\", label: \"United States\" },\n];\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label id=\"combobox-country-label\" htmlFor=\"combobox-country\" style={label}>\n        Country\n      </label>\n      <Combobox\n        id=\"combobox-country\"\n        aria-labelledby=\"combobox-country-label\"\n        items={countries}\n        placeholder=\"Search countries\"\n      />\n    </div>\n  );\n}\n"
         },
         {
           "name": "Controlled",
@@ -4053,7 +4431,7 @@
         {
           "name": "Invalid",
           "title": "Invalid",
-          "code": "import { Combobox } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"18rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst countries = [\n  { value: \"br\", label: \"Brazil\" },\n  { value: \"ca\", label: \"Canada\" },\n  { value: \"de\", label: \"Germany\" },\n  { value: \"jp\", label: \"Japan\" },\n  { value: \"nz\", label: \"New Zealand\" },\n  { value: \"se\", label: \"Sweden\" },\n  { value: \"us\", label: \"United States\" },\n];\n\nexport function Invalid() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"combobox-invalid\" style={label}>\n        Billing country\n      </label>\n      <Combobox\n        id=\"combobox-invalid\"\n        items={countries}\n        invalid\n        aria-describedby=\"combobox-invalid-help\"\n      />\n      <span\n        id=\"combobox-invalid-help\"\n        style={{ fontSize: \"0.75rem\", color: \"var(--jp-color-danger)\" }}\n      >\n        Choose a country to continue.\n      </span>\n    </div>\n  );\n}\n"
+          "code": "import { Combobox } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"18rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst countries = [\n  { value: \"br\", label: \"Brazil\" },\n  { value: \"ca\", label: \"Canada\" },\n  { value: \"de\", label: \"Germany\" },\n  { value: \"jp\", label: \"Japan\" },\n  { value: \"nz\", label: \"New Zealand\" },\n  { value: \"se\", label: \"Sweden\" },\n  { value: \"us\", label: \"United States\" },\n];\n\nexport function Invalid() {\n  return (\n    <div style={field}>\n      <label id=\"combobox-invalid-label\" htmlFor=\"combobox-invalid\" style={label}>\n        Billing country\n      </label>\n      <Combobox\n        id=\"combobox-invalid\"\n        aria-labelledby=\"combobox-invalid-label\"\n        items={countries}\n        invalid\n        aria-describedby=\"combobox-invalid-help\"\n      />\n      <span\n        id=\"combobox-invalid-help\"\n        style={{ fontSize: \"0.75rem\", color: \"var(--jp-color-danger)\" }}\n      >\n        Choose a country to continue.\n      </span>\n    </div>\n  );\n}\n"
         }
       ]
     },
@@ -5159,7 +5537,8 @@
         "The header checkbox selects every row on the current page and shows the mixed state when only some are selected. Row checkboxes are named by `labels.selectRow`.",
         "While `loading` the table has aria-busy and a status region announces `labels.loading`. Skeleton rows are hidden from assistive technology.",
         "With `virtualize`, the table sets aria-rowcount to the full row count and each rendered row sets aria-rowindex, so screen readers report the true position even though most rows are not in the DOM.",
-        "The scroll wrapper is keyboard focusable and named by `labels.scrollRegion`. Translate every built-in string through `labels`."
+        "The scroll wrapper is keyboard focusable and named by `labels.scrollRegion`. Translate every built-in string through `labels`.",
+        "Paging controls are a Pagination landmark named by `labels.pagination`; page buttons are named by `labels.pageButton` and the current page carries aria-current."
       ],
       "cssVars": {
         "--jp-table-radius": "Corner radius of the table wrapper. Defaults to --jp-radius-md.",
@@ -5183,7 +5562,8 @@
         "Checkbox",
         "Select",
         "EmptyState",
-        "Skeleton"
+        "Skeleton",
+        "Pagination"
       ],
       "slug": "data-table",
       "import": "import { DataTable } from \"@jplimack/styles\";",
@@ -6369,6 +6749,91 @@
       ]
     },
     {
+      "name": "DoDont",
+      "category": "brand",
+      "description": "Guidance marked as the right or the wrong way, with an optional visual example. Use pairs in brand books, usage docs and writing guides.",
+      "parts": [
+        "DoDont"
+      ],
+      "a11y": [
+        "The kind is stated in text (Do / Don't), never by colour alone; the icon is hidden from assistive technology.",
+        "Translate the tag with `label`.",
+        "An `example` is content: give images inside it alt text."
+      ],
+      "cssVars": {
+        "--jp-do-dont-radius": "Corner radius. Defaults to --jp-radius-sm."
+      },
+      "usage": {
+        "do": [
+          "Pair each don't with the do that replaces it."
+        ],
+        "dont": [
+          "Don't use DoDont for status messages; use Alert or Callout."
+        ]
+      },
+      "related": [
+        "Callout",
+        "Alert"
+      ],
+      "playground": {
+        "props": {
+          "kind": "do"
+        },
+        "children": "Lead with the point."
+      },
+      "slug": "do-dont",
+      "import": "import { DoDont } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/do-dont.css",
+      "partDocs": [
+        {
+          "name": "DoDont",
+          "element": "div",
+          "props": [
+            {
+              "name": "kind",
+              "type": "\"do\" | \"dont\"",
+              "required": true,
+              "description": "Whether this shows the right way or the wrong way."
+            },
+            {
+              "name": "example",
+              "type": "ReactNode",
+              "required": false,
+              "description": "A visual example shown above the tag, such as a logo on a busy background."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": "Tag text, for translation. Defaults to \"Do\" or \"Don't\" following `kind`."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Pair",
+          "title": "Pair",
+          "code": "import { DoDont } from \"@jplimack/styles\";\n\nconst pair = {\n  display: \"grid\",\n  gridTemplateColumns: \"repeat(2, minmax(0, 1fr))\",\n  gap: \"var(--jp-space-4)\",\n} as const;\n\nexport function Pair() {\n  return (\n    <div style={pair}>\n      <DoDont kind=\"do\">Your export is ready. It has 1,204 rows.</DoDont>\n      <DoDont kind=\"dont\">\n        We're pleased to let you know that the export process you started has now finished.\n      </DoDont>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "WithExample",
+          "title": "With example",
+          "code": "import { DoDont, Logo } from \"@jplimack/styles\";\n\nexport function WithExample() {\n  return (\n    <DoDont\n      kind=\"dont\"\n      example={\n        <Logo\n          variant=\"mark\"\n          height=\"2.5rem\"\n          style={{ transform: \"skewX(-12deg)\" }}\n          label=\"Skewed logo\"\n        />\n      }\n    >\n      Don't stretch, rotate or skew the logo.\n    </DoDont>\n  );\n}\n"
+        },
+        {
+          "name": "TranslatedLabels",
+          "title": "Translated labels",
+          "code": "import { DoDont } from \"@jplimack/styles\";\n\nconst pair = {\n  display: \"grid\",\n  gridTemplateColumns: \"repeat(2, minmax(0, 1fr))\",\n  gap: \"var(--jp-space-4)\",\n} as const;\n\nexport function TranslatedLabels() {\n  return (\n    <div style={pair} lang=\"fr\">\n      <DoDont kind=\"do\" label=\"À faire\">\n        Votre export est prêt. Il contient 1 204 lignes.\n      </DoDont>\n      <DoDont kind=\"dont\" label=\"À éviter\">\n        Nous avons le plaisir de vous informer que l'export que vous avez lancé est terminé.\n      </DoDont>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Vocabulary",
+          "title": "Vocabulary",
+          "code": "import { DoDont } from \"@jplimack/styles\";\n\nconst pair = {\n  display: \"grid\",\n  gridTemplateColumns: \"repeat(2, minmax(0, 1fr))\",\n  gap: \"var(--jp-space-4)\",\n} as const;\n\nexport function Vocabulary() {\n  return (\n    <div style={pair}>\n      <DoDont kind=\"do\">sign in · delete · set up</DoDont>\n      <DoDont kind=\"dont\">login · terminate · leverage</DoDont>\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
       "name": "Drawer",
       "category": "overlays",
       "description": "The library's slide-out: a panel that enters from the start, end, top or bottom edge for navigation, filters or a detail view, and can be swiped away. Use Sheet for the small-screen bottom variant with a drag handle and snap heights.",
@@ -6389,7 +6854,7 @@
         "With `modal={false}` the page stays interactive and no backdrop is shown; focus is not trapped, so keep the trigger reachable. `modal=\"trap-focus\"` keeps focus inside without a backdrop.",
         "DrawerTitle is required: it names the drawer. DrawerDescription is optional.",
         "The close button's name comes from `closeLabel`; translate it with the rest of the UI.",
-        "`start` and `end` follow the reading direction supplied by Base UI's DirectionProvider; wrap right-to-left apps in it as well as setting `dir`."
+        "`start` and `end` follow the reading direction from `DirectionProvider` (exported by this package); wrap right-to-left apps in it as well as setting `dir`."
       ],
       "cssVars": {
         "--jp-drawer-radius": "Corner radius of the inner edge of top and bottom drawers. Defaults to --jp-radius-lg."
@@ -7166,7 +7631,7 @@
         "FieldError renders only while the Field is invalid, and its text is not announced on its own: move focus to the control (or use FormErrorSummary) after a failed submit.",
         "`required` sets the required state on the control; the asterisk is hidden from screen readers so it is not announced twice.",
         "Checkbox, Switch, RadioGroup, CheckboxGroup, Slider and RangeSlider have no single element a <label for> can target, so inside a Field they are named with aria-labelledby pointing at FieldLabel instead. For a group of related controls, prefer Fieldset.",
-        "aria-describedby is filled in after mount, so the server-rendered HTML does not yet list the hint and error."
+        "FieldHint and FieldError placed directly in the Field (or inside plain elements and fragments) are linked in the server-rendered HTML. One returned by your own component is linked after hydration."
       ],
       "cssVars": {},
       "usage": {
@@ -7199,7 +7664,7 @@
               "name": "children",
               "type": "ReactNode | ((control: FieldControlProps) => ReactNode)",
               "required": false,
-              "description": "FieldLabel, the control, FieldHint and FieldError, or a function that receives the control wiring."
+              "description": "FieldLabel, the control, FieldHint and FieldError, or a function that receives the control wiring. A render function must be pure and call no hooks: Field may call it more than once per render."
             },
             {
               "name": "disabled",
@@ -11156,7 +11621,7 @@
         "MultiSelect"
       ],
       "a11y": [
-        "Needs a label: point a <label htmlFor> at the control's `id`, or pass `aria-label`.",
+        "Needs a label: give the visible <label> an id and pass it as aria-labelledby (keep htmlFor so clicking the label focuses the input), or pass aria-label. Base UI hides everything outside the control from assistive technology while the list is open, so a label linked only by htmlFor loses its name then.",
         "The input owns focus and implements the ARIA combobox pattern. From the start of the input, ArrowLeft moves focus onto the chips; Backspace or Delete on a chip removes it.",
         "Each chip's remove button is named by `removeLabel`; translate it with the rest of the UI.",
         "Chips beyond `maxVisibleChips` collapse into a visible \"+N\" count but stay selected and submitted.",
@@ -11316,7 +11781,7 @@
         {
           "name": "Basic",
           "title": "Basic",
-          "code": "import { MultiSelect } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"24rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst labels = [\n  { value: \"bug\", label: \"Bug\" },\n  { value: \"design\", label: \"Design\" },\n  { value: \"docs\", label: \"Documentation\" },\n  { value: \"perf\", label: \"Performance\" },\n  { value: \"security\", label: \"Security\" },\n  { value: \"a11y\", label: \"Accessibility\" },\n];\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label htmlFor=\"multi-select-labels\" style={label}>\n        Labels\n      </label>\n      <MultiSelect id=\"multi-select-labels\" items={labels} placeholder=\"Add labels\" />\n    </div>\n  );\n}\n"
+          "code": "import { MultiSelect } from \"@jplimack/styles\";\n\nconst field = { display: \"grid\", gap: \"0.375rem\", maxWidth: \"24rem\" } as const;\n\nconst label = { fontSize: \"0.875rem\", fontWeight: 500 } as const;\n\n\nconst labels = [\n  { value: \"bug\", label: \"Bug\" },\n  { value: \"design\", label: \"Design\" },\n  { value: \"docs\", label: \"Documentation\" },\n  { value: \"perf\", label: \"Performance\" },\n  { value: \"security\", label: \"Security\" },\n  { value: \"a11y\", label: \"Accessibility\" },\n];\n\nexport function Basic() {\n  return (\n    <div style={field}>\n      <label id=\"multi-select-labels-label\" htmlFor=\"multi-select-labels\" style={label}>\n        Labels\n      </label>\n      <MultiSelect\n        id=\"multi-select-labels\"\n        aria-labelledby=\"multi-select-labels-label\"\n        items={labels}\n        placeholder=\"Add labels\"\n      />\n    </div>\n  );\n}\n"
         },
         {
           "name": "Controlled",
@@ -18860,7 +19325,7 @@
       ],
       "a11y": [
         "The tooltip opens on hover and on keyboard focus, and closes on blur, on pointer leave and on Escape. Escape does not close anything else.",
-        "The tooltip text is visual only: Base UI does not link it to the trigger with aria-describedby, so screen readers do not read it. The trigger must have its own accessible name.",
+        "While open, the tooltip is linked to its trigger with aria-describedby and has role=tooltip, so screen readers read it after the trigger's name. It is not announced while closed, so never put essential information in it, and the trigger must still have its own accessible name.",
         "Do not use a tooltip for essential information. Touch devices and many assistive technologies never show it. Put anything the user needs in visible text, or use Popover.",
         "An icon-only trigger needs its own accessible name (`aria-label`); the tooltip is a supplement, not the name.",
         "Tooltip content cannot be focused or clicked. If it needs a link or button, use Popover or HoverCard."
@@ -19367,6 +19832,107 @@
           "name": "WithoutLegend",
           "title": "Without legend",
           "code": "import { Treemap } from \"@jplimack/styles/charts\";\n\nexport function WithoutLegend() {\n  return (\n    <Treemap\n      title=\"Spend by group\"\n      summary=\"Compute and Storage make up most of the spend.\"\n      data={[\n        { name: \"Compute\", value: 67200 },\n        { name: \"Storage\", value: 35200 },\n        { name: \"Network\", value: 20900 },\n        { name: \"Data\", value: 22700 },\n      ]}\n      showLegend={false}\n      width={420}\n      height={220}\n    />\n  );\n}\n"
+        }
+      ]
+    },
+    {
+      "name": "TypeSpecimen",
+      "category": "brand",
+      "description": "A typeface shown with its role, name, font token and a sample line set in it. Use one per face in a brand book's typography section.",
+      "parts": [
+        "TypeSpecimen"
+      ],
+      "a11y": [
+        "Renders a <figure> whose <figcaption> names the face, so the sample is announced with its caption.",
+        "`kind` is the typeface's job (display, body or mono); the element keeps its native figure role."
+      ],
+      "cssVars": {
+        "--jp-type-specimen-font": "Font stack of the sample. Set from `token`."
+      },
+      "usage": {
+        "do": [
+          "Pass the font token, not a font name, so a theme that swaps the face updates the specimen."
+        ],
+        "dont": [
+          "Don't use a specimen for running text; it is set large on purpose."
+        ]
+      },
+      "related": [
+        "Heading",
+        "Text",
+        "Badge"
+      ],
+      "playground": {
+        "props": {
+          "kind": "body",
+          "name": "Inter Tight",
+          "token": "font-sans",
+          "sample": "Every screen should make the next action obvious."
+        }
+      },
+      "slug": "type-specimen",
+      "import": "import { TypeSpecimen } from \"@jplimack/styles\";",
+      "css": "@jplimack/styles/css/type-specimen.css",
+      "partDocs": [
+        {
+          "name": "TypeSpecimen",
+          "element": "figure",
+          "props": [
+            {
+              "name": "kind",
+              "type": "\"display\" | \"body\" | \"mono\"",
+              "required": true,
+              "description": "Which job the face does; display samples are set large and bold."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": "Typeface name, e.g. \"Inter Tight\"."
+            },
+            {
+              "name": "sample",
+              "type": "string",
+              "required": true,
+              "description": "Text set in the face."
+            },
+            {
+              "name": "token",
+              "type": "TokenName",
+              "required": true,
+              "description": "Font token the sample is set in, e.g. `font-display`."
+            },
+            {
+              "name": "kindLabel",
+              "type": "string",
+              "required": false,
+              "default": "the value of `kind`",
+              "description": "Text of the badge that names the kind. Translate it with the rest of the UI."
+            },
+            {
+              "name": "usage",
+              "type": "string",
+              "required": false,
+              "description": "Where to use the face."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Display",
+          "title": "Display",
+          "code": "import { TypeSpecimen } from \"@jplimack/styles\";\n\nexport function Display() {\n  return (\n    <TypeSpecimen\n      kind=\"display\"\n      name=\"Inter Tight\"\n      token=\"font-display\"\n      sample=\"Software that stays out of your way.\"\n      usage=\"Headlines and heroes. Bold, with tight tracking.\"\n    />\n  );\n}\n"
+        },
+        {
+          "name": "Body",
+          "title": "Body",
+          "code": "import { TypeSpecimen } from \"@jplimack/styles\";\n\nexport function Body() {\n  return (\n    <TypeSpecimen\n      kind=\"body\"\n      name=\"Inter Tight\"\n      token=\"font-sans\"\n      sample=\"Every screen should make the next action obvious.\"\n      usage=\"Interface and body text. Regular for reading; labels are semibold, small and uppercase.\"\n    />\n  );\n}\n"
+        },
+        {
+          "name": "Mono",
+          "title": "Mono",
+          "code": "import { TypeSpecimen } from \"@jplimack/styles\";\n\nexport function Mono() {\n  return (\n    <TypeSpecimen\n      kind=\"mono\"\n      name=\"JetBrains Mono\"\n      token=\"font-mono\"\n      sample=\"make ci  ·  0.1.0  ·  1,284.50\"\n      usage=\"Code, identifiers and figures that need to line up.\"\n    />\n  );\n}\n"
         }
       ]
     },

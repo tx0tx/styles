@@ -1,11 +1,53 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { hydrateRoot, type Root } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
 import { Input } from "../input/input.tsx";
 import { Select } from "../select/select.tsx";
 import { Slider } from "../slider/slider.tsx";
 import { Textarea } from "../textarea/textarea.tsx";
+import { WithError, WithLibraryControls } from "./field.examples.tsx";
 import { Field, FieldError, FieldHint, FieldLabel } from "./field.tsx";
+
+function parseServerHtml(element: React.ReactElement): Document {
+  return new DOMParser().parseFromString(renderToString(element), "text/html");
+}
+
+function Username({ invalid }: { invalid: boolean }) {
+  return (
+    <Field invalid={invalid}>
+      {(control) => (
+        <>
+          <FieldLabel>Username</FieldLabel>
+          <Input {...control} />
+          <FieldHint>Letters only.</FieldHint>
+          <FieldError>Already taken.</FieldError>
+        </>
+      )}
+    </Field>
+  );
+}
+
+async function hydrateServerHtml(
+  element: React.ReactElement,
+  onRecoverableError: (error: unknown) => void,
+): Promise<() => void> {
+  const doc = parseServerHtml(<Username invalid />);
+  const container = document.createElement("div");
+  document.body.append(container);
+  container.append(...Array.from(doc.body.childNodes));
+  let root: Root | undefined;
+  await act(async () => {
+    root = hydrateRoot(container, element, { onRecoverableError });
+  });
+  return () => {
+    act(() => {
+      root?.unmount();
+    });
+    container.remove();
+  };
+}
 
 describe("Field", () => {
   it("focuses the control when its label is clicked", async () => {
@@ -111,5 +153,86 @@ describe("Field", () => {
       </Field>,
     );
     expect(screen.getByRole("slider", { name: "Volume" })).toBeInTheDocument();
+  });
+
+  it("links the hint and the error in the server-rendered HTML", () => {
+    const doc = parseServerHtml(<WithError />);
+    const input = doc.querySelector("input");
+    expect(input?.getAttribute("aria-describedby")).toBe(`${input?.id}-hint ${input?.id}-error`);
+    expect(doc.getElementById(`${input?.id}-hint`)).not.toBeNull();
+    expect(doc.getElementById(`${input?.id}-error`)).not.toBeNull();
+  });
+
+  it("links the hint of a library control on the server", () => {
+    const doc = parseServerHtml(<WithLibraryControls />);
+    const hint = Array.from(doc.querySelectorAll("p")).find(
+      (p) => p.textContent === "Between 1 and 500.",
+    );
+    const control = doc.getElementById(hint?.id.replace(/-hint$/, "") ?? "");
+    expect(control?.getAttribute("aria-describedby")).toBe(hint?.id);
+  });
+
+  it("omits aria-describedby on the server when there is nothing to describe", () => {
+    const noHint = parseServerHtml(
+      <Field>
+        {(control) => (
+          <>
+            <FieldLabel>Username</FieldLabel>
+            <Input {...control} />
+          </>
+        )}
+      </Field>,
+    );
+    const validError = parseServerHtml(
+      <Field>
+        {(control) => (
+          <>
+            <FieldLabel>Username</FieldLabel>
+            <Input {...control} />
+            <FieldError>Already taken.</FieldError>
+          </>
+        )}
+      </Field>,
+    );
+    expect(noHint.querySelector("input")?.hasAttribute("aria-describedby")).toBe(false);
+    expect(validError.querySelector("input")?.hasAttribute("aria-describedby")).toBe(false);
+  });
+
+  it("hydrates the server HTML without a mismatch", async () => {
+    const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
+    const onRecoverableError = vi.fn();
+    const cleanMatch = await hydrateServerHtml(<Username invalid />, onRecoverableError);
+    expect(consoleError).not.toHaveBeenCalled();
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    cleanMatch();
+
+    consoleError.mockClear();
+    onRecoverableError.mockClear();
+    const mismatch = await hydrateServerHtml(<Username invalid={false} />, onRecoverableError);
+    expect(consoleError.mock.calls.length + onRecoverableError.mock.calls.length).toBeGreaterThan(
+      0,
+    );
+    mismatch();
+    consoleError.mockRestore();
+  });
+
+  it("still links a hint rendered by a custom component after mounting", () => {
+    function Hint() {
+      return <FieldHint>Letters only.</FieldHint>;
+    }
+    render(
+      <Field>
+        {(control) => (
+          <>
+            <FieldLabel>Username</FieldLabel>
+            <Input {...control} />
+            <Hint />
+          </>
+        )}
+      </Field>,
+    );
+    expect(screen.getByRole("textbox", { name: "Username" })).toHaveAccessibleDescription(
+      "Letters only.",
+    );
   });
 });

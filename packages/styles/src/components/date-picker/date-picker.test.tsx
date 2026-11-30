@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DatePicker } from "./date-picker.tsx";
@@ -20,7 +20,7 @@ describe("DatePicker", () => {
     await userEvent.click(await screen.findByRole("button", { name: /March 12th, 2026/ }));
     const picked = onValueChange.mock.calls[0]?.[0] as Date;
     expect([picked.getFullYear(), picked.getMonth(), picked.getDate()]).toEqual([2026, 2, 12]);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: /Start/ })).toHaveTextContent("Mar 12, 2026");
   });
 

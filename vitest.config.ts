@@ -56,6 +56,13 @@ export default defineConfig({
           include: ["packages/mcp/src/**/*.test.ts"],
         },
       },
+      {
+        test: {
+          name: "tools",
+          environment: "node",
+          include: ["tools/*.test.ts"],
+        },
+      },
     ],
   },
 });

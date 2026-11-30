@@ -2,7 +2,18 @@
 
 import { Tooltip as BaseTooltip } from "@base-ui/react/tooltip";
 import type { useRender } from "@base-ui/react/use-render";
-import { type ComponentPropsWithoutRef, forwardRef, type ReactNode } from "react";
+import {
+  type ComponentPropsWithoutRef,
+  createContext,
+  forwardRef,
+  type ReactNode,
+  useContext,
+  useEffect,
+  useId,
+  useMemo,
+  useState,
+} from "react";
+import { useControllableState } from "../../hooks/use-controllable-state.ts";
 import { cx } from "../../internal/cx.ts";
 import { useDefaults } from "../../theme/styles-provider.tsx";
 
@@ -50,6 +61,14 @@ export interface TooltipProps {
   disabled?: boolean;
 }
 
+interface TooltipDescription {
+  id: string;
+  open: boolean;
+  setContentId: (id: string | undefined) => void;
+}
+
+const TooltipDescriptionContext = createContext<TooltipDescription | null>(null);
+
 /** A short text hint shown when its trigger is hovered or keyboard-focused. */
 export function Tooltip({
   children,
@@ -58,15 +77,23 @@ export function Tooltip({
   onOpenChange,
   disabled = false,
 }: TooltipProps) {
+  const generatedId = useId();
+  const [contentId, setContentId] = useState<string | undefined>(undefined);
+  const [isOpen, setOpen] = useControllableState({
+    value: open,
+    defaultValue: defaultOpen ?? false,
+    onChange: onOpenChange,
+  });
+  const description = useMemo(
+    () => ({ id: contentId ?? generatedId, open: isOpen, setContentId }),
+    [contentId, generatedId, isOpen],
+  );
   return (
-    <BaseTooltip.Root
-      {...(open !== undefined ? { open } : {})}
-      {...(defaultOpen !== undefined ? { defaultOpen } : {})}
-      onOpenChange={(next) => onOpenChange?.(next)}
-      disabled={disabled}
-    >
-      {children}
-    </BaseTooltip.Root>
+    <TooltipDescriptionContext.Provider value={description}>
+      <BaseTooltip.Root open={isOpen} onOpenChange={(next) => setOpen(next)} disabled={disabled}>
+        {children}
+      </BaseTooltip.Root>
+    </TooltipDescriptionContext.Provider>
   );
 }
 
@@ -93,7 +120,17 @@ export interface TooltipTriggerProps extends ComponentPropsWithoutRef<"button"> 
 /** The element a tooltip describes. It renders a button unless `render` swaps the element. */
 export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>(
   function TooltipTrigger(props, ref) {
-    return <BaseTooltip.Trigger ref={ref} {...(props as object)} />;
+    const description = useContext(TooltipDescriptionContext);
+    const describedBy = description?.open
+      ? [props["aria-describedby"], description.id].filter(Boolean).join(" ")
+      : props["aria-describedby"];
+    return (
+      <BaseTooltip.Trigger
+        ref={ref}
+        {...(props as object)}
+        {...(describedBy !== undefined ? { "aria-describedby": describedBy } : {})}
+      />
+    );
   },
 );
 
@@ -138,8 +175,16 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
       container,
       className,
       children,
+      id,
       ...rest
     } = useDefaults("TooltipContent", props);
+    const description = useContext(TooltipDescriptionContext);
+    const setContentId = description?.setContentId;
+    useEffect(() => {
+      if (id === undefined || setContentId === undefined) return undefined;
+      setContentId(id);
+      return () => setContentId(undefined);
+    }, [id, setContentId]);
     return (
       <BaseTooltip.Portal {...(container ? { container } : {})}>
         <BaseTooltip.Positioner
@@ -148,7 +193,13 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
           align={align}
           sideOffset={sideOffset}
         >
-          <BaseTooltip.Popup ref={ref} className={cx("jp-tooltip", className)} {...rest}>
+          <BaseTooltip.Popup
+            ref={ref}
+            className={cx("jp-tooltip", className)}
+            id={id ?? description?.id}
+            role="tooltip"
+            {...rest}
+          >
             {arrow ? <BaseTooltip.Arrow className="jp-tooltip__arrow" /> : null}
             {children}
           </BaseTooltip.Popup>

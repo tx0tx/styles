@@ -1,7 +1,7 @@
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   CommandPalette,
   CommandPaletteEmpty,
@@ -12,19 +12,6 @@ import {
   CommandPaletteLoading,
   useCommandPaletteShortcut,
 } from "./command-palette.tsx";
-
-// jsdom implements neither API; cmdk calls both while it lays out and scrolls the list.
-beforeAll(() => {
-  Element.prototype.scrollIntoView = () => {};
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      unobserve() {}
-      disconnect() {}
-    },
-  );
-});
 
 afterEach(() => {
   vi.restoreAllMocks();

@@ -78,6 +78,8 @@ export interface Brand {
   iconography: string[];
   imagery: string[];
   motion: string[];
+  /** Rules for spacing, grids and page width. */
+  layout?: string[];
   /** True while the brand uses stand-in artwork and copy. The brand book shows a notice. */
   placeholder?: boolean;
 }

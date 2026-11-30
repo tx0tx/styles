@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   Carousel,
   CarouselContent,
@@ -13,15 +13,6 @@ import {
 } from "./carousel.tsx";
 
 const SLIDE_WIDTH = 300;
-
-class NoopObserver {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
-  takeRecords() {
-    return [];
-  }
-}
 
 function slideIndex(element: HTMLElement): number {
   const slides = element.parentElement?.querySelectorAll(".jp-carousel__slide") ?? [];
@@ -37,17 +28,17 @@ function stubOffset(property: "offsetWidth" | "offsetHeight" | "offsetLeft" | "o
   });
 }
 
-// Embla measures slides with offset* properties and needs the three observers, none of which
-// jsdom provides. Stubbing them gives it a 300px track (a flex container, so as wide as the
-// viewport) holding four 300px slides that overflow it.
+// Embla measures slides with offset* properties, which jsdom reports as 0. These spies give it a
+// 300px track (a flex container, so as wide as the viewport) holding four 300px slides that
+// overflow it.
 beforeEach(() => {
-  vi.stubGlobal("IntersectionObserver", NoopObserver);
-  vi.stubGlobal("ResizeObserver", NoopObserver);
   stubOffset("offsetWidth");
   stubOffset("offsetHeight");
   stubOffset("offsetLeft");
   stubOffset("offsetTop");
 });
+
+afterEach(() => vi.unstubAllGlobals());
 
 const TITLES = ["Ridge", "Valley", "Pass", "Lake"];
 
@@ -105,6 +96,14 @@ describe("Carousel", () => {
     await userEvent.click(screen.getByRole("button", { name: "Next slide" }));
     expect(current()).toBe(1);
     await userEvent.click(screen.getByRole("button", { name: "Previous slide" }));
+    expect(current()).toBe(0);
+  });
+
+  it("renders every slide and stays put without observers", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+    render(<Gallery />);
+    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(4);
+    await userEvent.click(screen.getByRole("button", { name: "Next slide" }));
     expect(current()).toBe(0);
   });
 

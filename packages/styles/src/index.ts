@@ -1,3 +1,8 @@
+export {
+  DirectionProvider,
+  type DirectionProviderProps,
+  type TextDirection,
+} from "@base-ui/react/direction-provider";
 export type { BrandData } from "./brand/define.ts";
 export * from "./components/index.generated.ts";
 export * from "./hooks/index.ts";

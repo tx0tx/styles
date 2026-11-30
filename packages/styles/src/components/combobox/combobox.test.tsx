@@ -1,7 +1,20 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import { axeViolations } from "../../../../../tools/axe.ts";
+import { Basic, Invalid } from "./combobox.examples.tsx";
+import meta from "./combobox.meta.ts";
 import { Combobox } from "./combobox.tsx";
+
+const COMBOBOX_LABEL_NOTE =
+  "Needs a label: give the visible <label> an id and pass it as aria-labelledby (keep htmlFor so clicking the label focuses the input), or pass aria-label. Base UI hides everything outside the combobox from assistive technology while the list is open, so a label linked only by htmlFor loses its name then.";
+
+async function openList(): Promise<HTMLElement> {
+  const input = screen.getByRole("combobox");
+  await userEvent.click(input);
+  await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "true"));
+  return input;
+}
 
 const items = [
   { value: "br", label: "Brazil" },
@@ -52,5 +65,23 @@ describe("Combobox", () => {
     await userEvent.click(screen.getByRole("combobox", { name: "Country" }));
     await userEvent.click(await screen.findByRole("option", { name: "Germany" }));
     expect(onValueChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("Combobox examples", () => {
+  it("keeps the Invalid example labelled while the list is open", async () => {
+    render(<Invalid />);
+    await openList();
+    expect(await axeViolations(document.body)).toEqual([]);
+  });
+
+  it("names the Basic example's input by its visible label while the list is open", async () => {
+    render(<Basic />);
+    const input = await openList();
+    expect(input).toHaveAccessibleName("Country");
+  });
+
+  it("tells agents to label the combobox with aria-labelledby", () => {
+    expect(meta.a11y[0]).toBe(COMBOBOX_LABEL_NOTE);
   });
 });

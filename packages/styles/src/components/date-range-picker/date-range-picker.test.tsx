@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { DateRangePicker } from "./date-range-picker.tsx";
@@ -20,7 +20,7 @@ describe("DateRangePicker", () => {
     await userEvent.click(await screen.findByRole("button", { name: /March 10th, 2026/ }));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: /March 14th, 2026/ }));
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent("Mar 10");
     expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent("14, 2026");
   });
@@ -46,7 +46,7 @@ describe("DateRangePicker", () => {
     await userEvent.click(await screen.findByRole("button", { name: "First week" }));
     const range = onValueChange.mock.lastCall?.[0] as { from: Date; to: Date };
     expect([range.from.getDate(), range.to.getDate()]).toEqual([1, 7]);
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
   });
 
   it("clears the range", async () => {

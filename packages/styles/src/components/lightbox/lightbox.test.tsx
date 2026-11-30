@@ -86,7 +86,8 @@ describe("Lightbox", () => {
     render(<Viewer />);
     await openViewer();
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    // Base UI unmounts after the exit animation, as a browser does once getAnimations exists.
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Open photos" }));
   });
 
@@ -175,7 +176,7 @@ describe("Lightbox", () => {
     await userEvent.click(screen.getByRole("button", { name: "Tile" }));
     await screen.findByRole("dialog");
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).toBeNull();
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Tile" }));
   });
 

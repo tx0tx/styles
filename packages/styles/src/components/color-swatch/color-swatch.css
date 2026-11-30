@@ -1,0 +1,75 @@
+.jp-color-swatch {
+  display: grid;
+  align-content: start;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-color-swatch[data-size="compact"] {
+  gap: var(--jp-space-1);
+  font-size: var(--jp-text-xs);
+  line-height: var(--jp-leading-xs);
+}
+
+.jp-color-swatch__chip {
+  block-size: var(--jp-color-swatch-height, var(--jp-space-20));
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-color-swatch-radius, var(--jp-radius-md));
+  background: var(--jp-color-swatch-value);
+}
+
+.jp-color-swatch[data-size="compact"] .jp-color-swatch__chip {
+  block-size: var(--jp-color-swatch-height, var(--jp-space-12));
+  border-radius: var(--jp-color-swatch-radius, var(--jp-radius-sm));
+}
+
+.jp-color-swatch__body {
+  display: grid;
+  gap: var(--jp-space-1);
+  min-inline-size: 0;
+}
+
+.jp-color-swatch__name {
+  font-weight: var(--jp-weight-label);
+}
+
+.jp-color-swatch__code,
+.jp-color-swatch__values code {
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-text-xs);
+  color: var(--jp-color-fg-muted);
+  overflow-wrap: anywhere;
+}
+
+.jp-color-swatch__values {
+  display: grid;
+  gap: var(--jp-space-0-5);
+  margin: 0;
+}
+
+.jp-color-swatch__values > div {
+  display: flex;
+  gap: var(--jp-space-2);
+}
+
+.jp-color-swatch__values dt {
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-color-swatch__values dd {
+  margin: 0;
+}
+
+.jp-color-swatch__usage {
+  margin: 0;
+  color: var(--jp-color-fg-muted);
+}
+
+@media (forced-colors: active) {
+  .jp-color-swatch__chip {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,43 @@
+.jp-clear-space {
+  display: grid;
+  justify-items: center;
+  gap: var(--jp-space-3);
+  margin: 0;
+  padding: var(--jp-space-8);
+  border-radius: var(--jp-radius-lg);
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-clear-space__zone {
+  display: inline-flex;
+  padding: var(--jp-clear-space-size, var(--jp-space-6));
+  outline: var(--jp-border-width) dashed var(--jp-color-border-strong);
+  outline-offset: 0;
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-clear-space__artwork {
+  display: inline-flex;
+  gap: var(--jp-space-2);
+  background: var(--jp-color-bg);
+  box-shadow: 0 0 0 var(--jp-border-width) var(--jp-color-border);
+}
+
+.jp-clear-space__artwork svg {
+  display: block;
+  inline-size: auto;
+}
+
+.jp-clear-space__caption {
+  color: var(--jp-color-fg-muted);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-align: center;
+}
+
+@media (forced-colors: active) {
+  .jp-clear-space__artwork {
+    outline: var(--jp-border-width) solid CanvasText;
+  }
+}

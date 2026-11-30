@@ -107,7 +107,7 @@ All Definition of Ready items hold.
    </Palette>
    ```
    Each ramp keeps its `<div key={hue} className="g-ramp"><h3>{hue}</h3>` wrapper; the `g-ramp__steps` div inside becomes `<Palette label={`${hue} ramp`} layout="ramp">{RAMP_STEPS.map((step) => <ColorSwatch key={step} size="compact" color={`var(--jp-${hue}-${step})`} name={String(step)} code={oklchToHex(resolveRamp(`${hue}-${step}`, hues))} />)}</Palette>`. The chart palette's `g-ramp__steps` div becomes `<Palette label="Chart palette" layout="ramp">{CHART_COLORS.map((_, index) => <ColorSwatch key={index} size="compact" color={`var(--jp-chart-${index + 1})`} name={`chart-${index + 1}`} code={oklchToHex(resolveChart(index, "light"))} />)}</Palette>` (the existing `key={index}` stays). Delete the local `Swatch` function.
-5. Typography page: each face → `<TypeSpecimen key={face.role} role={face.role} name={face.name} token={face.token} sample={face.specimen} usage={face.usage} />`.
+5. Typography page: each face → `<TypeSpecimen key={face.role} kind={face.role} name={face.name} token={face.token} sample={face.specimen} usage={face.usage} />`.
 6. Logo page. `BrandLogoPage` already declares `const slug = brand.name.toLowerCase();` (line 135): reuse it, do not declare it again. Replace the two "SVG for {scheme}" `Button`s with a `<div className="g-grid-2">` placed before the `g-actions` div and holding, for each `scheme` of `SCHEMES`:
    ```tsx
    <AssetDownload

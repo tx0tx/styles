@@ -1,9 +1,8 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { DEFAULT_COPIED_DURATION_MS } from "../../hooks/use-clipboard.ts";
 import { CopyButton } from "./copy-button.tsx";
-
-const SHORT_DURATION_MS = 30;
 
 function stubClipboard(writeText: (text: string) => Promise<void>) {
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
@@ -12,6 +11,7 @@ function stubClipboard(writeText: (text: string) => Promise<void>) {
 describe("CopyButton", () => {
   afterEach(() => {
     Reflect.deleteProperty(navigator, "clipboard");
+    vi.useRealTimers();
   });
 
   it("writes value to the clipboard when clicked", async () => {
@@ -38,12 +38,31 @@ describe("CopyButton", () => {
     await waitFor(() => expect(onCopy).toHaveBeenCalledWith("abc"));
   });
 
-  it("returns to the idle label after the duration", async () => {
-    stubClipboard(async () => {});
-    render(<CopyButton value="x" duration={SHORT_DURATION_MS} />);
-    await userEvent.click(screen.getByRole("button", { name: "Copy" }));
-    await screen.findByRole("button", { name: "Copied" });
-    await waitFor(() => expect(screen.getByRole("button", { name: "Copy" })).toBeTruthy());
+  it("returns to the idle label exactly when the duration ends", async () => {
+    // Only the timers: React's act() and the clipboard promise must keep running for real.
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    let written: Promise<void> = Promise.resolve();
+    stubClipboard(() => {
+      written = Promise.resolve();
+      return written;
+    });
+    render(<CopyButton value="x" />);
+    // userEvent and findBy* wait on a real setTimeout(0) inside Testing Library, which never fires under
+    // faked timers, so this test clicks with fireEvent. useClipboard awaited `written` first, so by the
+    // time this await resumes it has already set the copied status.
+    fireEvent.click(screen.getByRole("button", { name: "Copy" }));
+    await act(async () => {
+      await written;
+    });
+    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(DEFAULT_COPIED_DURATION_MS - 1);
+    });
+    expect(screen.getByRole("button", { name: "Copied" })).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(screen.getByRole("button", { name: "Copy" })).toBeInTheDocument();
     expect(screen.getByRole("status").textContent).toBe("");
   });
 

@@ -153,7 +153,7 @@ export const Carousel = forwardRef<HTMLElement, CarouselProps>(function Carousel
     () => ({
       // Embla constructs these observers unconditionally. Without them (old engines, jsdom) it
       // stays inactive and the carousel renders its first slide instead of throwing.
-      active: REQUIRED_OBSERVERS.every((name) => name in globalThis),
+      active: REQUIRED_OBSERVERS.every((name) => typeof globalThis[name] === "function"),
       loop,
       startIndex,
       align: "start" as const,

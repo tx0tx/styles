@@ -17,10 +17,15 @@ const countries = [
 export function Basic() {
   return (
     <div style={field}>
-      <label htmlFor="combobox-country" style={label}>
+      <label id="combobox-country-label" htmlFor="combobox-country" style={label}>
         Country
       </label>
-      <Combobox id="combobox-country" items={countries} placeholder="Search countries" />
+      <Combobox
+        id="combobox-country"
+        aria-labelledby="combobox-country-label"
+        items={countries}
+        placeholder="Search countries"
+      />
     </div>
   );
 }
@@ -84,11 +89,12 @@ export function EmptyAndDisabledOptions() {
 export function Invalid() {
   return (
     <div style={field}>
-      <label htmlFor="combobox-invalid" style={label}>
+      <label id="combobox-invalid-label" htmlFor="combobox-invalid" style={label}>
         Billing country
       </label>
       <Combobox
         id="combobox-invalid"
+        aria-labelledby="combobox-invalid-label"
         items={countries}
         invalid
         aria-describedby="combobox-invalid-help"

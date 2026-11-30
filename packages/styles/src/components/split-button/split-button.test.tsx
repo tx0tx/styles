@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SplitButton } from "./split-button.tsx";
@@ -44,7 +44,8 @@ describe("SplitButton", () => {
     renderSplit();
     await userEvent.click(screen.getByRole("button", { name: "More actions" }));
     await userEvent.click(await screen.findByRole("menuitem", { name: "Squash and merge" }));
-    expect(screen.queryByRole("menu")).toBeNull();
+    // The menu unmounts after its exit animation.
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull());
   });
 
   it("opens with Enter, moves with ArrowDown and chooses with Enter", async () => {
@@ -52,6 +53,10 @@ describe("SplitButton", () => {
     screen.getByRole("button", { name: "More actions" }).focus();
     await userEvent.keyboard("{Enter}");
     await screen.findByRole("menu");
+    // Opening by keyboard focuses the first item; act only once it has.
+    await waitFor(() =>
+      expect(screen.getByRole("menuitem", { name: "Squash and merge" })).toHaveFocus(),
+    );
     await userEvent.keyboard("{ArrowDown}{Enter}");
     expect(onSelectRebase).toHaveBeenCalledTimes(1);
     expect(onSelectSquash).not.toHaveBeenCalled();

@@ -8,7 +8,7 @@ export default defineComponent({
   parts: ["Tooltip", "TooltipProvider", "TooltipTrigger", "TooltipContent"],
   a11y: [
     "The tooltip opens on hover and on keyboard focus, and closes on blur, on pointer leave and on Escape. Escape does not close anything else.",
-    "The tooltip text is visual only: Base UI does not link it to the trigger with aria-describedby, so screen readers do not read it. The trigger must have its own accessible name.",
+    "While open, the tooltip is linked to its trigger with aria-describedby and has role=tooltip, so screen readers read it after the trigger's name. It is not announced while closed, so never put essential information in it, and the trigger must still have its own accessible name.",
     "Do not use a tooltip for essential information. Touch devices and many assistive technologies never show it. Put anything the user needs in visible text, or use Popover.",
     "An icon-only trigger needs its own accessible name (`aria-label`); the tooltip is a supplement, not the name.",
     "Tooltip content cannot be focused or clicked. If it needs a link or button, use Popover or HoverCard.",

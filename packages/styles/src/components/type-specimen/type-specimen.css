@@ -1,0 +1,53 @@
+.jp-type-specimen {
+  display: grid;
+  gap: var(--jp-space-3);
+  margin: 0;
+  padding-block: var(--jp-space-5);
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+  color: var(--jp-color-fg);
+}
+
+.jp-type-specimen__sample {
+  margin: 0;
+  font-family: var(--jp-type-specimen-font, var(--jp-font-sans));
+  font-size: var(--jp-text-3xl);
+  line-height: var(--jp-leading-3xl);
+  overflow-wrap: anywhere;
+}
+
+.jp-type-specimen[data-kind="display"] .jp-type-specimen__sample {
+  font-size: var(--jp-text-5xl);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
+  line-height: var(--jp-leading-5xl);
+}
+
+.jp-type-specimen[data-kind="mono"] .jp-type-specimen__sample {
+  font-size: var(--jp-text-2xl);
+  line-height: var(--jp-leading-2xl);
+}
+
+.jp-type-specimen__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--jp-space-2) var(--jp-space-3);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-type-specimen__name {
+  font-weight: var(--jp-weight-label);
+}
+
+.jp-type-specimen__token {
+  font-family: var(--jp-font-mono);
+  font-size: var(--jp-text-xs);
+  color: var(--jp-color-fg-muted);
+}
+
+.jp-type-specimen__usage {
+  flex-basis: 100%;
+  color: var(--jp-color-fg-muted);
+}

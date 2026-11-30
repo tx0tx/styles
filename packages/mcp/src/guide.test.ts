@@ -3,6 +3,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   type GuideBlock,
+  type GuideSection,
+  mcpClientSections,
   nextLayoutSection,
   stylesheetSections,
   type TailwindSetup,
@@ -51,6 +53,77 @@ describe.each(Object.entries(FIXTURE_FOR))("tailwind %s snippets", (setup, fixtu
       expect(isSubsequence(block.code, fixtureFile(fixture, block.filename))).toBe(true);
     });
   }
+});
+
+function clientSection(id: string): GuideSection {
+  const found = mcpClientSections.find((section) => section.id === id);
+  if (!found) throw new Error(`no ${id} section`);
+  return found;
+}
+
+function clientFile(sectionId: string, filename: string): string {
+  const found = files(clientSection(sectionId).blocks).find((block) => block.filename === filename);
+  if (!found) throw new Error(`no ${filename} block in the ${sectionId} section`);
+  return found.code;
+}
+
+describe("VS Code MCP section", () => {
+  const vscode = clientSection("vscode");
+
+  it("VS Code leads with the same .mcp.json as Claude Code", () => {
+    expect(files(vscode.blocks).map((b) => b.filename)).toEqual([".mcp.json", ".vscode/mcp.json"]);
+    expect(clientFile("vscode", ".mcp.json")).toBe(clientFile("claude-code", ".mcp.json"));
+    expect(JSON.parse(clientFile("vscode", ".vscode/mcp.json"))).toEqual({
+      inputs: [
+        {
+          type: "promptString",
+          id: "github-token",
+          description: "GitHub token with read:packages",
+          password: true,
+        },
+      ],
+      servers: {
+        "jplimack-styles": {
+          type: "stdio",
+          command: "npx",
+          args: ["-y", "@jplimack/styles-mcp"],
+          env: { NODE_AUTH_TOKEN: "${input:github-token}" },
+        },
+      },
+    });
+  });
+
+  it("VS Code prose names the user-level portable file", () => {
+    const prose = vscode.blocks
+      .flatMap((block) => (block.kind === "prose" ? [block.text] : []))
+      .join("\n");
+    expect(prose).toContain("`~/.copilot/mcp-config.json`");
+    expect(prose).toContain("editor-managed `.vscode/mcp.json`");
+    expect(prose).toContain("secret storage");
+  });
+});
+
+describe("portable .mcp.json format", () => {
+  it("the portable file uses only braced environment references", () => {
+    const code = clientFile("claude-code", ".mcp.json");
+    expect(JSON.parse(code)).toEqual({
+      mcpServers: {
+        "jplimack-styles": {
+          type: "stdio",
+          command: "npx",
+          args: ["-y", "@jplimack/styles-mcp"],
+          env: { NODE_AUTH_TOKEN: "${NODE_AUTH_TOKEN}" },
+        },
+      },
+    });
+    expect(code.includes('"inputs"')).toBe(false);
+    expect(code.includes("${input:")).toBe(false);
+    expect(code.includes("${env:")).toBe(false);
+    // Positive control: the same observer sees these forms where they do appear.
+    expect(clientFile("vscode", ".vscode/mcp.json").includes('"inputs"')).toBe(true);
+    expect(clientFile("vscode", ".vscode/mcp.json").includes("${input:")).toBe(true);
+    expect(clientFile("cursor", ".cursor/mcp.json").includes("${env:")).toBe(true);
+  });
 });
 
 describe("root layout snippet", () => {

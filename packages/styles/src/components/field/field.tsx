@@ -1,9 +1,12 @@
 "use client";
 
 import {
+  Children,
   type ComponentPropsWithoutRef,
   createContext,
+  Fragment,
   forwardRef,
+  isValidElement,
   type ReactNode,
   useCallback,
   useContext,
@@ -106,7 +109,10 @@ export function useFieldBinding(own: FieldBindingInput) {
 }
 
 export interface FieldProps extends Omit<ComponentPropsWithoutRef<"div">, "children"> {
-  /** FieldLabel, the control, FieldHint and FieldError, or a function that receives the control wiring. */
+  /**
+   * FieldLabel, the control, FieldHint and FieldError, or a function that receives the control wiring.
+   * A render function must be pure and call no hooks: Field may call it more than once per render.
+   */
   children?: ReactNode | ((control: FieldControlProps) => ReactNode);
   /**
    * Field name. Inside a Form it selects this field's entry in `errors` and gives the control
@@ -166,7 +172,23 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(props
 
   const hintId = `${baseId}-hint`;
   const errorId = `${baseId}-error`;
-  const describedBy = [rendered.hint && hintId, rendered.error && errorId]
+  const registeredDescribedBy = [rendered.hint && hintId, rendered.error && errorId]
+    .filter(Boolean)
+    .join(" ");
+  const provisionalControl: FieldControlProps = {
+    id: baseId,
+    ...(registeredDescribedBy ? { "aria-describedby": registeredDescribedBy } : {}),
+    invalid,
+    disabled,
+    required,
+  };
+  const provisional = typeof children === "function" ? children(provisionalControl) : children;
+  const found: Record<FieldPart, boolean> = { hint: false, error: false };
+  findParts(provisional, invalid, formError, found);
+  const describedBy = [
+    (rendered.hint || found.hint) && hintId,
+    (rendered.error || found.error) && errorId,
+  ]
     .filter(Boolean)
     .join(" ");
 
@@ -208,7 +230,9 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(props
         data-disabled={disabled ? "" : undefined}
         {...rest}
       >
-        {typeof children === "function" ? children(controlProps(context)) : children}
+        {typeof children === "function" && describedBy !== registeredDescribedBy
+          ? children(controlProps(context))
+          : provisional}
       </div>
     </FieldContext.Provider>
   );
@@ -277,6 +301,10 @@ export interface FieldErrorProps extends ComponentPropsWithoutRef<"p"> {
   children?: ReactNode;
 }
 
+function hasErrorContent(content: ReactNode): boolean {
+  return content !== undefined && content !== null && content !== false;
+}
+
 /** The error message. Rendered only while the Field is invalid, and linked to the control. */
 export const FieldError = forwardRef<HTMLParagraphElement, FieldErrorProps>(function FieldError(
   { className, children, ...rest },
@@ -284,8 +312,7 @@ export const FieldError = forwardRef<HTMLParagraphElement, FieldErrorProps>(func
 ) {
   const field = useContext(FieldContext);
   const content = children ?? field?.formError;
-  const visible =
-    field?.invalid === true && content !== undefined && content !== null && content !== false;
+  const visible = field?.invalid === true && hasErrorContent(content);
   useRegisterPart("error", visible, field);
   if (!field) throw new Error("FieldError must be rendered inside a Field.");
   if (!visible) return null;
@@ -295,3 +322,22 @@ export const FieldError = forwardRef<HTMLParagraphElement, FieldErrorProps>(func
     </p>
   );
 });
+
+/** Finds the hint and visible error placed in a Field's own tree, so the first render can link them. */
+function findParts(
+  node: ReactNode,
+  invalid: boolean,
+  formError: string | undefined,
+  found: Record<FieldPart, boolean>,
+): void {
+  Children.forEach(node, (child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return;
+    if (child.type === FieldHint) {
+      found.hint = true;
+    } else if (child.type === FieldError) {
+      found.error ||= invalid && hasErrorContent(child.props.children ?? formError);
+    } else if (typeof child.type === "string" || child.type === Fragment) {
+      findParts(child.props.children, invalid, formError, found);
+    }
+  });
+}

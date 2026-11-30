@@ -25,8 +25,9 @@ archived checklist, already imported. Lessons are in `tasks/lessons.md`, decisio
   reports only a count when it blocks — run the review to see findings, never skip it.
 - `make test FILTER=x` filters test file names; every component example runs from
   `packages/styles/src/manifest.test.tsx`, so there is no per-component filter.
-- jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; component tests stub them
-  locally. Open popups are invisible to the generated axe suite: test them in behaviour tests.
+- jsdom lacks `IntersectionObserver`, `ResizeObserver` and `scrollIntoView`; `tools/test-setup.ts`
+  gives every test inert versions. Stub your own only when a test needs the observer to report
+  something. Open popups are invisible to the generated axe suite: test them in behaviour tests.
 - Node comes from `.node-version`, installed into `bin/` by make (checksum-verified); the system `node`
   is never used, so a broken Homebrew Node does not matter here.
 - `make backlog-*` runs `charlotte-backlog` from PATH; Go installs it to `~/go/bin`, so add that to

@@ -16,10 +16,15 @@ const labels = [
 export function Basic() {
   return (
     <div style={field}>
-      <label htmlFor="multi-select-labels" style={label}>
+      <label id="multi-select-labels-label" htmlFor="multi-select-labels" style={label}>
         Labels
       </label>
-      <MultiSelect id="multi-select-labels" items={labels} placeholder="Add labels" />
+      <MultiSelect
+        id="multi-select-labels"
+        aria-labelledby="multi-select-labels-label"
+        items={labels}
+        placeholder="Add labels"
+      />
     </div>
   );
 }

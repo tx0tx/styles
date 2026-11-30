@@ -1,0 +1,39 @@
+.jp-brand-section {
+  display: grid;
+  gap: var(--jp-space-4);
+  margin-block: 0 var(--jp-brand-section-gap, var(--jp-space-12));
+  padding-block-start: var(--jp-space-6);
+  border-block-start: var(--jp-border-width) solid var(--jp-color-border);
+  color: var(--jp-color-fg);
+}
+
+.jp-brand-section__heading {
+  margin: 0;
+  color: var(--jp-heading-color);
+  font-family: var(--jp-font-heading);
+  font-size: var(--jp-text-2xl);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
+  line-height: var(--jp-leading-2xl);
+  text-transform: var(--jp-case-heading);
+  scroll-margin-block-start: var(--jp-space-6);
+}
+
+.jp-brand-section[data-level="3"] .jp-brand-section__heading {
+  font-size: var(--jp-text-xl);
+  line-height: var(--jp-leading-xl);
+}
+
+.jp-brand-section__description {
+  margin: 0;
+  max-inline-size: var(--jp-container-sm);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-md);
+  line-height: var(--jp-leading-md);
+}
+
+.jp-brand-section__body {
+  display: grid;
+  gap: var(--jp-space-4);
+  min-inline-size: 0;
+}

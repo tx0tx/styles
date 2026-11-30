@@ -2,11 +2,12 @@
  * Checks what the packages would publish:
  *   - every `exports` and `bin` target exists
  *   - nothing from tests, examples or component metadata ships
- *   - stylesheets stay within their size budgets
+ *   - stylesheets and JavaScript entries stay within their size budgets
  */
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
+import { entryGraph } from "./entry-size.ts";
 import { ROOT } from "./lib.ts";
 
 const PACKAGES = ["packages/styles", "packages/mcp"];
@@ -15,6 +16,12 @@ const SIZE_BUDGETS: Record<string, number> = {
   "packages/styles/dist/styles.css": 40_000,
   "packages/styles/dist/styles.unlayered.css": 40_000,
   "packages/styles/dist/tokens.css": 6_000,
+};
+/** Gzipped bytes of each entry's published module graph, dependencies excluded. Raise deliberately, with the reason in the commit. */
+const JS_ENTRY_BUDGETS: Record<string, number> = {
+  "packages/styles/dist/index.js": 113_500,
+  "packages/styles/dist/charts/index.generated.js": 12_500,
+  "packages/styles/dist/charts/financial/index.generated.js": 7_500,
 };
 const FORBIDDEN_IN_DIST = /\.(test|examples|meta)\.(js|d\.ts)$/;
 
@@ -64,6 +71,16 @@ for (const [file, budget] of Object.entries(SIZE_BUDGETS)) {
   console.log(`${status.padEnd(4)} ${file}: ${size} / ${budget} bytes gzipped`);
   if (size > budget)
     problems.push(`${file} is ${size} bytes gzipped, over its ${budget} byte budget`);
+}
+
+for (const [file, budget] of Object.entries(JS_ENTRY_BUDGETS)) {
+  const { files, gzipBytes } = entryGraph(join(ROOT, file));
+  const status = gzipBytes <= budget ? "ok" : "over";
+  console.log(
+    `${status.padEnd(4)} ${file}: ${gzipBytes} / ${budget} bytes gzipped (${files.length} files)`,
+  );
+  if (gzipBytes > budget)
+    problems.push(`${file} is ${gzipBytes} bytes gzipped, over its ${budget} byte budget`);
 }
 
 if (problems.length > 0) {

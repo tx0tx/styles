@@ -1,0 +1,78 @@
+.jp-asset-download {
+  display: flex;
+  align-items: center;
+  gap: var(--jp-space-4);
+  padding: var(--jp-space-3) var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-asset-download-radius, var(--jp-radius-md));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+  text-decoration: none;
+  transition: border-color var(--jp-duration-fast) var(--jp-ease-out);
+}
+
+.jp-asset-download:hover {
+  border-color: var(--jp-color-border-strong);
+}
+
+.jp-asset-download:focus-visible {
+  outline: var(--jp-ring-width) solid var(--jp-color-ring);
+  outline-offset: var(--jp-ring-offset);
+}
+
+.jp-asset-download__preview {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: var(--jp-space-12);
+  block-size: var(--jp-space-12);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-asset-download__preview svg,
+.jp-asset-download__preview img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+
+.jp-asset-download__text {
+  display: grid;
+  flex: 1;
+  gap: var(--jp-space-0-5);
+  min-inline-size: 0;
+}
+
+.jp-asset-download__label {
+  font-weight: var(--jp-weight-label);
+  overflow-wrap: anywhere;
+}
+
+.jp-asset-download__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jp-space-2);
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+}
+
+.jp-asset-download__format {
+  font-family: var(--jp-font-mono);
+}
+
+.jp-asset-download__action {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--jp-space-1);
+  color: var(--jp-color-accent-text);
+  font-weight: var(--jp-weight-label);
+}
+
+.jp-asset-download__action svg {
+  inline-size: 1em;
+  block-size: 1em;
+}

@@ -157,4 +157,9 @@ export const jplimack = defineBrand({
     "Use --jp-duration-fast for feedback and --jp-duration-normal for elements entering.",
     "Honour reduced-motion settings: the library does this for its own components.",
   ],
+  layout: [
+    "Take every gap from the spacing scale: --jp-space-* steps, never ad-hoc pixels.",
+    "Pages sit in one of four container widths; running text stays within --jp-container-sm.",
+    "Group with space first and lines second: a divider is the last resort.",
+  ],
 });

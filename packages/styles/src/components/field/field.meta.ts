@@ -12,7 +12,7 @@ export default defineComponent({
     "FieldError renders only while the Field is invalid, and its text is not announced on its own: move focus to the control (or use FormErrorSummary) after a failed submit.",
     "`required` sets the required state on the control; the asterisk is hidden from screen readers so it is not announced twice.",
     "Checkbox, Switch, RadioGroup, CheckboxGroup, Slider and RangeSlider have no single element a <label for> can target, so inside a Field they are named with aria-labelledby pointing at FieldLabel instead. For a group of related controls, prefer Fieldset.",
-    "aria-describedby is filled in after mount, so the server-rendered HTML does not yet list the hint and error.",
+    "FieldHint and FieldError placed directly in the Field (or inside plain elements and fragments) are linked in the server-rendered HTML. One returned by your own component is linked after hydration.",
   ],
   cssVars: {},
   usage: {

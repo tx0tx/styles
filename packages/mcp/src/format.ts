@@ -116,6 +116,9 @@ export function formatBrand(brand: BrandData, section: BrandSection | "all"): st
       bullets(brand.imagery),
       "## Motion",
       bullets(brand.motion),
+      ...(brand.layout && brand.layout.length > 0
+        ? ["## Layout and spacing", bullets(brand.layout)]
+        : []),
     ].join("\n\n"),
   };
   const notice = brand.placeholder

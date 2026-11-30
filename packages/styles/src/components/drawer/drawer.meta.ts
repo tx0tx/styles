@@ -22,7 +22,7 @@ export default defineComponent({
     'With `modal={false}` the page stays interactive and no backdrop is shown; focus is not trapped, so keep the trigger reachable. `modal="trap-focus"` keeps focus inside without a backdrop.',
     "DrawerTitle is required: it names the drawer. DrawerDescription is optional.",
     "The close button's name comes from `closeLabel`; translate it with the rest of the UI.",
-    "`start` and `end` follow the reading direction supplied by Base UI's DirectionProvider; wrap right-to-left apps in it as well as setting `dir`.",
+    "`start` and `end` follow the reading direction from `DirectionProvider` (exported by this package); wrap right-to-left apps in it as well as setting `dir`.",
   ],
   cssVars: {
     "--jp-drawer-radius":

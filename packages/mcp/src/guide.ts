@@ -603,6 +603,21 @@ export const mcpAuthSection: GuideSection = {
   ],
 };
 
+const PORTABLE_MCP_JSON = JSON.stringify(
+  {
+    mcpServers: {
+      [MCP_SERVER_NAME]: {
+        type: "stdio",
+        command: MCP_RUN[0],
+        args: MCP_RUN.slice(1),
+        env: { NODE_AUTH_TOKEN: "${NODE_AUTH_TOKEN}" },
+      },
+    },
+  },
+  null,
+  2,
+);
+
 export const mcpClientSections: GuideSection[] = [
   {
     id: "claude-code",
@@ -620,23 +635,7 @@ export const mcpClientSections: GuideSection[] = [
       prose(
         "Single quotes keep your shell from expanding the variable, so `.mcp.json` stores the reference and Claude Code expands it when it starts the server. Check the result with `claude mcp list`, or `/mcp` inside a session.",
       ),
-      code(
-        "json",
-        JSON.stringify(
-          {
-            mcpServers: {
-              [MCP_SERVER_NAME]: {
-                command: MCP_RUN[0],
-                args: MCP_RUN.slice(1),
-                env: { NODE_AUTH_TOKEN: "${NODE_AUTH_TOKEN}" },
-              },
-            },
-          },
-          null,
-          2,
-        ),
-        ".mcp.json",
-      ),
+      code("json", PORTABLE_MCP_JSON, ".mcp.json"),
     ],
     sources: [{ label: "Claude Code docs: MCP", url: "https://code.claude.com/docs/en/mcp" }],
   },
@@ -697,7 +696,11 @@ export const mcpClientSections: GuideSection[] = [
     title: "VS Code",
     blocks: [
       prose(
-        "In `.vscode/mcp.json` the top-level key is `servers`, not `mcpServers`. An `inputs` entry with `password: true` makes VS Code ask for the token once and store it securely, so it never appears in the file. The current VS Code reference calls this workspace file the editor-managed format and prefers a Copilot configuration for new setups; it still works for VS Code's own chat.",
+        "VS Code reads the same `.mcp.json` in the project root as Claude Code, so one checked-in file serves both. It takes the token from the environment VS Code was started in; for every project, put the same `mcpServers` entry in `~/.copilot/mcp-config.json`.",
+      ),
+      code("json", PORTABLE_MCP_JSON, ".mcp.json"),
+      prose(
+        "If you would rather have VS Code ask for the token once and keep it in its secret storage, use the editor-managed `.vscode/mcp.json` instead. Its top-level key is `servers`, and its `inputs` entry is not understood by the portable file. VS Code documents this format as the one for its Local harness, due for removal in February 2027.",
       ),
       code(
         "json",

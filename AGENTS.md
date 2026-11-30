@@ -68,5 +68,5 @@ make ci              # everything CI runs
 - React 18.2+ and 19 are both supported (`make test-react18`); use `forwardRef`, not React-19-only APIs.
 - Apps on Tailwind 3, Tailwind 4 and no Tailwind are all supported (`make test-consumers`).
 - Size budgets (gzip): `styles.css` and `styles.unlayered.css` 40 kB, `tokens.css` 6 kB; per-entry JS
-  budgets are provisional until measured (see the backlog).
+  JS entries (published module graph): main 113.5 kB, `/charts` 12.5 kB, `/charts/financial` 7.5 kB.
 - Node ≥ 24; CI uses `.node-version`.

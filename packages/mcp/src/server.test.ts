@@ -5,6 +5,7 @@ import brand from "../../styles/brand.generated.json" with { type: "json" };
 import manifest from "../../styles/manifest.generated.json" with { type: "json" };
 import tokens from "../../styles/src/tokens/tokens.generated.json" with { type: "json" };
 import type { StylesData } from "./data.ts";
+import { formatBrand } from "./format.ts";
 import { createStylesServer } from "./server.ts";
 import { validateUsage } from "./validate.ts";
 
@@ -155,6 +156,35 @@ describe("styles MCP server", () => {
     const { text } = await call("styles_get_brand", { section: "logo" });
     expect(text).toContain("placeholders");
     expect(text).toContain('variant="mark"');
+  });
+
+  it("carries the layout rules into brand.json", () => {
+    expect(data.brand.layout).toEqual([
+      "Take every gap from the spacing scale: --jp-space-* steps, never ad-hoc pixels.",
+      "Pages sit in one of four container widths; running text stays within --jp-container-sm.",
+      "Group with space first and lines second: a divider is the last resort.",
+    ]);
+  });
+
+  it("serves layout rules with the guidelines", async () => {
+    const { text } = await call("styles_get_brand", { section: "guidelines" });
+    expect(text.indexOf("## Motion")).toBeGreaterThanOrEqual(0);
+    expect(text.indexOf("## Layout and spacing")).toBeGreaterThan(text.indexOf("## Motion"));
+    for (const rule of data.brand.layout ?? []) expect(text).toContain(`- ${rule}`);
+  });
+
+  it("omits the layout heading when a brand has no layout rules", () => {
+    const { layout: _layout, ...withoutLayout } = data.brand;
+    const absent = formatBrand(withoutLayout, "guidelines");
+    const empty = formatBrand({ ...withoutLayout, layout: [] }, "guidelines");
+    const present = formatBrand(
+      { ...withoutLayout, layout: ["Use the 4 px scale."] },
+      "guidelines",
+    );
+    expect(absent).not.toContain("## Layout and spacing");
+    expect(empty).not.toContain("## Layout and spacing");
+    expect(present).toContain("## Layout and spacing");
+    expect(present).toContain("- Use the 4 px scale.");
   });
 
   it("serves voice principles with examples", async () => {

@@ -1,0 +1,66 @@
+.jp-do-dont {
+  display: grid;
+  align-content: start;
+  gap: var(--jp-space-2);
+  padding: var(--jp-space-3) var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-inline-start: calc(var(--jp-border-width) * 3) solid var(--jp-color-success);
+  border-radius: var(--jp-do-dont-radius, var(--jp-radius-sm));
+  background: var(--jp-color-surface);
+  color: var(--jp-color-fg);
+  font-family: var(--jp-font-sans);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.jp-do-dont[data-kind="dont"] {
+  border-inline-start-color: var(--jp-color-danger);
+}
+
+.jp-do-dont__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--jp-space-1);
+  justify-self: start;
+  padding: var(--jp-space-0-5) var(--jp-space-2);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-color-success-subtle);
+  color: var(--jp-color-success-subtle-fg);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
+}
+
+.jp-do-dont[data-kind="dont"] .jp-do-dont__tag {
+  background: var(--jp-color-danger-subtle);
+  color: var(--jp-color-danger-subtle-fg);
+}
+
+.jp-do-dont__tag svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.jp-do-dont__example {
+  display: grid;
+  place-items: center;
+  min-block-size: var(--jp-space-24);
+  padding: var(--jp-space-4);
+  border-radius: var(--jp-radius-sm);
+  background: var(--jp-color-bg-subtle);
+}
+
+.jp-do-dont__body > :first-child {
+  margin-block-start: 0;
+}
+
+.jp-do-dont__body > :last-child {
+  margin-block-end: 0;
+}
+
+@media (forced-colors: active) {
+  .jp-do-dont__tag {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+}

@@ -41,6 +41,7 @@ describe("Sticky", () => {
   });
 
   it("renders without IntersectionObserver", () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
     render(<Sticky>Bar</Sticky>);
     expect(screen.getByText("Bar")).toBeInTheDocument();
   });
