@@ -29,6 +29,7 @@ const PAGE_TITLES: Array<[route: string, title: string]> = [
   ["/brand/imagery", "Imagery"],
   ["/brand/motion", "Motion"],
   ["/brand/layout", "Layout and spacing"],
+  ["/brand/applications", "Applications"],
   ["/foundations/tokens", "Tokens"],
   ...CATEGORIES.flatMap((category): Array<[string, string]> => {
     const first = manifest.components.find((component) => component.category === category);

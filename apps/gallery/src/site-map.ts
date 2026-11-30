@@ -100,6 +100,11 @@ export const BRAND_PAGES: readonly SitePage[] = [
     label: "Layout and spacing",
     description: "The spacing scale, radii, container widths and breakpoints.",
   },
+  {
+    path: "/brand/applications",
+    label: "Applications",
+    description: "Social cards, favicons, app icons, email signatures, slides and documents.",
+  },
 ];
 
 /** A category slug as a sentence-case heading: `data-display` becomes `Data display`. */

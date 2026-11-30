@@ -939,3 +939,136 @@
 .g-home__links a:hover {
   text-decoration: underline;
 }
+
+/* Brand book: Applications */
+.g-app-preview {
+  display: grid;
+  gap: var(--jp-space-2);
+  margin: 0;
+}
+
+.g-social-card {
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+}
+
+.g-icon-previews {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--jp-space-8);
+  padding: var(--jp-space-6);
+  border-radius: var(--jp-radius-lg);
+  background: var(--jp-color-bg-subtle);
+  color: var(--jp-color-fg);
+}
+
+.g-icon-previews figure {
+  display: grid;
+  justify-items: center;
+  gap: var(--jp-space-2);
+  margin: 0;
+}
+
+.g-maskable {
+  position: relative;
+  display: inline-flex;
+}
+
+/* inset 10% leaves the 80% safe circle */
+.g-maskable::after {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: var(--jp-border-width) dashed var(--jp-color-border-strong);
+  border-radius: var(--jp-radius-full);
+  pointer-events: none;
+}
+
+.g-signature {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--jp-space-1);
+  padding: var(--jp-space-4);
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  border-radius: var(--jp-radius-md);
+  background: var(--jp-color-bg);
+  color: var(--jp-color-fg);
+  font-size: var(--jp-text-sm);
+  line-height: var(--jp-leading-sm);
+}
+
+.g-signature span:last-child {
+  color: var(--jp-color-fg-muted);
+}
+
+.g-slide-frame,
+.g-doc-frame .jp-aspect-ratio {
+  border: var(--jp-border-width) solid var(--jp-color-border);
+  background: var(--jp-color-bg);
+}
+
+.g-doc-frame {
+  max-inline-size: 22rem;
+}
+
+.g-slide-header,
+.g-doc-header {
+  display: grid;
+  align-content: start;
+  gap: var(--jp-space-6);
+  padding: 6%;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.g-slide-header__bar,
+.g-doc-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jp-space-3);
+  padding-block-end: var(--jp-space-3);
+  border-block-end: var(--jp-border-width) solid var(--jp-color-fg);
+}
+
+.g-slide-header__bar {
+  justify-content: flex-start;
+}
+
+.g-slide-header__section,
+.g-doc-header__meta {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  font-weight: var(--jp-weight-label);
+  letter-spacing: var(--jp-tracking-label);
+  text-transform: var(--jp-case-label);
+}
+
+.g-slide-header__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-3xl);
+  font-weight: var(--jp-weight-heading);
+  letter-spacing: var(--jp-tracking-heading);
+  line-height: var(--jp-leading-3xl);
+}
+
+.g-doc-header__title {
+  margin: 0;
+  font-family: var(--jp-font-display);
+  font-size: var(--jp-text-xl);
+  font-weight: var(--jp-weight-heading);
+  line-height: var(--jp-leading-xl);
+}
+
+/* 40rem is BREAKPOINTS.sm: a 16:9 frame at phone width is about 190px tall and clips overflow */
+@media (max-width: 40rem) {
+  .g-slide-header__title {
+    font-size: var(--jp-text-xl);
+    line-height: var(--jp-leading-xl);
+  }
+}
