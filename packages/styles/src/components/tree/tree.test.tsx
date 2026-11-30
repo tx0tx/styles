@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+import treeMeta from "./tree.meta.ts";
 import { Tree, TreeItem } from "./tree.tsx";
 
 function renderTree(props: Partial<Parameters<typeof Tree>[0]> = {}) {
@@ -118,5 +119,30 @@ describe("Tree", () => {
     renderTree();
     await userEvent.click(item("locked.txt"));
     expect(item("locked.txt").getAttribute("aria-selected")).toBe("false");
+  });
+});
+
+describe("Tree in a right-to-left layout", () => {
+  it("expands a branch with ArrowLeft and collapses it with ArrowRight", async () => {
+    render(
+      <div dir="rtl">
+        <Tree aria-label="Files">
+          <TreeItem value="src" label="src">
+            <TreeItem value="button" label="button.tsx" />
+          </TreeItem>
+        </Tree>
+      </div>,
+    );
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(item("src").getAttribute("aria-expanded")).toBe("true");
+    await userEvent.keyboard("{ArrowRight}");
+    expect(item("src").getAttribute("aria-expanded")).toBe("false");
+  });
+
+  it("documents the swapped arrow keys in the a11y notes", () => {
+    expect(treeMeta.a11y.join(" ")).toContain(
+      "In a right-to-left layout Arrow Left and Right swap.",
+    );
   });
 });

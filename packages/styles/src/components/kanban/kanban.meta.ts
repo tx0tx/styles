@@ -7,7 +7,7 @@ export default defineComponent({
     "A board of columns and cards that users reorder by keyboard or by dragging. You own the `columns` data and update it from `onChange`.",
   parts: ["Kanban", "KanbanColumn", "KanbanCard"],
   a11y: [
-    "Every card is a button, so it is reachable with Tab. Space or Enter picks it up (aria-pressed becomes true), Arrow Left and Right move it between columns, Arrow Up and Down reorder it, Enter or Space drops it and Escape cancels. Leaving the card cancels the move.",
+    "Every card is a button, so it is reachable with Tab. Space or Enter picks it up (aria-pressed becomes true), Arrow Left and Right move it between columns, Arrow Up and Down reorder it, Enter or Space drops it and Escape cancels. Leaving the card cancels the move. In a right-to-left layout Arrow Left and Right swap.",
     "A polite live region announces the card, column and position on pick-up, after each move, on drop and on cancel. Replace all four messages through `announcements` to translate them; `instructions` is the how-to text every card is described by.",
     "Columns are labelled sections with real headings (set `headingLevel`) and cards are list items, so the structure is readable without dragging.",
     "Pointer dragging uses native HTML drag and drop, which is not available to touch or keyboard users; the keyboard path is the accessible equivalent. Provide another way to move cards, such as a Menu, on touch-only apps.",

@@ -14,6 +14,7 @@ import {
   useState,
 } from "react";
 import { useControllableState } from "../../hooks/use-controllable-state.ts";
+import { readingArrowKey } from "../../internal/arrow-key.ts";
 import { cx } from "../../internal/cx.ts";
 import { ChevronRightIcon } from "../../internal/icons.tsx";
 import { useDefaults } from "../../theme/styles-provider.tsx";
@@ -205,7 +206,7 @@ export const TreeItem = forwardRef<HTMLLIElement, TreeItemProps>(function TreeIt
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.target !== event.currentTarget) return;
     const element = event.currentTarget;
-    switch (event.key) {
+    switch (readingArrowKey(event.key, element)) {
       case "ArrowDown":
         focusRelative(element, 1);
         break;

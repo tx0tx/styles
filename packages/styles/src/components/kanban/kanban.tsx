@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { readingArrowKey } from "../../internal/arrow-key.ts";
 import { cx } from "../../internal/cx.ts";
 import { useDefaults } from "../../theme/styles-provider.tsx";
 import { VisuallyHidden } from "../visually-hidden/visually-hidden.tsx";
@@ -223,7 +224,7 @@ export const Kanban = forwardRef<HTMLDivElement, KanbanProps>(function Kanban(pr
       }
       if (!event.key.startsWith("Arrow")) return;
       event.preventDefault();
-      const draft = keyboardMove(held, event.key);
+      const draft = keyboardMove(held, readingArrowKey(event.key, event.currentTarget));
       if (!draft) return;
       focusRequest.current = cardId;
       setHeld({ ...held, draft });

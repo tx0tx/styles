@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
+import kanbanMeta from "./kanban.meta.ts";
 import { Kanban, type KanbanColumnData } from "./kanban.tsx";
 import { moveCard } from "./move-card.ts";
 
@@ -151,5 +152,37 @@ describe("moveCard", () => {
 
   it("returns the board unchanged for an unknown card", () => {
     expect(moveCard(BOARD, "zzz", "done", 0)).toEqual(BOARD);
+  });
+});
+
+describe("Kanban in a right-to-left layout", () => {
+  it("moves a held card to the next column with ArrowLeft", async () => {
+    render(
+      <div dir="rtl">
+        <Board />
+      </div>,
+    );
+    card("Write docs").focus();
+    await userEvent.keyboard("{Enter}{ArrowLeft}");
+    expect(titlesIn("To do")).toEqual(["Fix login"]);
+    expect(titlesIn("Doing")).toEqual(["Write docs", "Ship v2"]);
+  });
+
+  it("moves a held card back to the previous column with ArrowRight", async () => {
+    render(
+      <div dir="rtl">
+        <Board />
+      </div>,
+    );
+    card("Ship v2").focus();
+    await userEvent.keyboard("{Enter}{ArrowRight}");
+    expect(titlesIn("To do")).toEqual(["Ship v2", "Write docs", "Fix login"]);
+    expect(titlesIn("Doing")).toEqual([]);
+  });
+
+  it("documents the swapped arrow keys in the a11y notes", () => {
+    expect(kanbanMeta.a11y.join(" ")).toContain(
+      "In a right-to-left layout Arrow Left and Right swap.",
+    );
   });
 });

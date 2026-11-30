@@ -8,7 +8,7 @@ export default defineComponent({
   parts: ["Tree", "TreeItem"],
   a11y: [
     "Implements the WAI-ARIA tree pattern: role=tree with role=treeitem items, aria-level, aria-expanded on branches and aria-selected on every item.",
-    "The tree is one tab stop (roving tabindex). Arrow Up and Down move between visible items, Home and End jump to the first and last, Arrow Right expands a branch or enters it, Arrow Left collapses it or moves to the parent, Enter and Space select.",
+    "The tree is one tab stop (roving tabindex). Arrow Up and Down move between visible items, Home and End jump to the first and last, Arrow Right expands a branch or enters it, Arrow Left collapses it or moves to the parent, Enter and Space select. In a right-to-left layout Arrow Left and Right swap.",
     "Type-ahead jumps to the next visible item whose label starts with the typed text; turn it off with `typeAhead={false}`.",
     "Name the tree with `aria-label` or `aria-labelledby`. Icons and the chevron are hidden from assistive technology, so the label must carry the meaning.",
     "Disabled items are announced as disabled and skipped by arrow-key navigation. Selected state uses system colours in forced-colors mode.",
