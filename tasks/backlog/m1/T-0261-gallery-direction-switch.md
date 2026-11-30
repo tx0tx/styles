@@ -2,7 +2,7 @@
 id: T-0261
 title: Preview gallery examples in right-to-left
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -93,3 +93,7 @@ All Definition of Ready items hold.
 5. `component-page.tsx`: in the named `@jplimack/styles` import add `DirectionProvider,` after `ComponentDoc,` and `type TextDirection,` after `TabsPanel,`. `Playground`'s signature becomes `function Playground({ component, direction }: { component: ComponentDoc; direction: TextDirection })`; in its return, wrap the `<div className="g-preview">…</div>` as `<DirectionProvider direction={direction}><div className="g-preview" dir={direction}>…unchanged child…</div></DirectionProvider>`. `ComponentPage` destructures `direction = "ltr",` after `previewWidth,` and types it `direction?: TextDirection;`; the playground call becomes `<Playground key={component.slug} component={component} direction={direction} />`; the example preview becomes `<DirectionProvider direction={direction}><div className="g-preview" dir={direction} style={{ maxWidth: previewWidth }}>…unchanged children…</div></DirectionProvider>`. Do not edit the bare-root branch or the imports' first line (T-0362's lines).
 6. Gates: `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report).
 7. Pitfalls: the select's labels are gallery text, not library strings, so they need no translation props. Do not put `"use client"` in gallery files.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

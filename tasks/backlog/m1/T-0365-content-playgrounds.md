@@ -2,7 +2,7 @@
 id: T-0365
 title: Give seven content components composed playgrounds
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -122,3 +122,7 @@ Exemplar: T-0360 (`dialog.playground.tsx`). Pre-flighted 2026-11-30 on a scratch
 5. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`, `make gallery-budget`, `make lint` (Trunk needs an unsandboxed run; when it cannot run, say so in the report). Then the AC1, AC2 and AC3 commands.
 6. Contract pitfalls: no inline styles for variants (the `style` maxWidth here is layout, copied from the example); no component file edits.
 7. Commit message: `feat: composed playgrounds for seven content components`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

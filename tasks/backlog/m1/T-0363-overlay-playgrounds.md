@@ -2,7 +2,7 @@
 id: T-0363
 title: Give the overlay components composed playgrounds
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -108,3 +108,7 @@ Exemplar: T-0360 (`dialog.playground.tsx` and `playground: {}` in `dialog.meta.t
 4. Gates: `make generate`, `make typecheck`, `make test`, `make pack-check`, `make gallery-budget`, `make lint` (Trunk needs an unsandboxed run; when it cannot run, say so in the report). Then the AC1, AC2 and AC3 commands.
 5. Component-contract pitfalls that apply: popups render outside the example container, so axe in the generated suite sees only the closed trigger — that is expected; keep the examples' copy (no lorem ipsum); do not edit the component files themselves.
 6. Commit message: `feat: composed playgrounds for alert dialog, drawer, popover and menu`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

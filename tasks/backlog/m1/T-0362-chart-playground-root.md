@@ -2,7 +2,7 @@
 id: T-0362
 title: Render chart playgrounds from the component's own entry point
 kind: bug
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -218,3 +218,7 @@ Exemplar: T-0361 (the composed branch of `Playground` and its tests). Pre-flight
    Leave `code = formatJsx(component.name, changed, children);` and everything else unchanged.
 8. Gates: `make typecheck`, `make test`, `make gallery-budget` (AC4: compare with Build notes 1), `make lint` (Trunk needs an unsandboxed run; when it cannot run, say so in the report).
 9. Commit message: `fix: render chart playgrounds from the component's entry point`.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

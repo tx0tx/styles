@@ -2,7 +2,7 @@
 id: T-0372
 title: Search the whole gallery from a ⌘K palette
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -126,3 +126,7 @@ All Definition of Ready items hold.
 8. `tools/gallery-budget.ts`: add `"search-palette",` as the last entry of `GALLERY_RULES.lazyChunks` (after `"dialog.playground",`). Before step 6, `make gallery-budget` fails with `error: lazy chunk search-palette was not emitted`; after it, it passes.
 9. Gates: `make generate` (no diff in generated files), `make typecheck`, `make test`, `make gallery-budget`, `make lint` (unsandboxed; when it cannot run, say so in the report).
 10. Pitfalls: the palette renders in a portal: query with `screen`, not `container`. Do not put `"use client"` in gallery files.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.

@@ -2,7 +2,7 @@
 id: T-0434
 title: Ship the gallery's sources inside @jplimack/styles-cli
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -99,3 +99,7 @@ All Definition of Ready items hold.
 5. `vite-plugin-manifest.ts`: change `import { readFileSync } from "node:fs";` to `import { existsSync, readFileSync } from "node:fs";` and make the first statement of `configureServer(server) {` `if (!existsSync(join(repoRoot, "tools/manifest.ts"))) return;`. The AC4 test goes in a new `describe("manifestPlugin outside the repository", …)` block at the end of `apps/gallery/src/vite-plugin-manifest.test.ts`; change its `node:fs` import to `import { mkdtempSync, readFileSync } from "node:fs";` and add `import { tmpdir } from "node:os";` (the file's existing `repoRoot` constant is the positive control's root). A copied gallery has no generators to run, and the manifest it ships is already current.
 6. Gates: `make typecheck`, `make test`, `make build`, `make pack-check`, `make lint` (unsandboxed). Record the CLI tarball size (`ls -l dist/jplimack-styles-cli-*.tgz`) for Measurement.
 7. Pitfall: pnpm in a consumer app gives the CLI's files only the CLI's own dependencies — that is why the library's dependencies are repeated here rather than reached through `@jplimack/styles`. Keep the versions identical to the library's; Renovate updates one package name across every `package.json` in a single PR, so the pins stay identical.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit d312512, 2026-11-30.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2598 passed. `make test-react18`: 2598 passed. `make gallery-budget`: 148,302 / 160,000 JS. `make pack-check`: pass. `make test-consumers`: 3 built. `make test-e2e`: 11 passed. `make generate-check`: pass.
