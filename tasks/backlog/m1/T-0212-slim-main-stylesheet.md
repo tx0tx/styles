@@ -2,7 +2,7 @@
 id: T-0212
 title: Leave chart and marketing rules out of styles.css
 kind: chore
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -239,3 +239,8 @@ both still said `styles.css` holds every component; the dependency on T-0351 ser
    (unsandboxed, AC5), `make lint` (unsandboxed). Record each command and result in `## Evidence`.
 10. Commit with the message in Contract. Pitfalls: never edit `*.generated.*` by hand; commit the
     regenerated `styles.generated.css` and `llms.generated.txt`, or `make generate-check` fails.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit ab74fe7 (breaking), 2026-11-30.
+- `make pack-check`: styles.css 31,903 and styles.unlayered.css 31,851 bytes gzipped (was 37,626 and 37,577). `make test-consumers`: 3 built. `make gallery-budget`: within budget.
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2504 passed. `make test-react18`: 2504 passed. `make examples-check`: 541 snippets, 0 errors. `make generate-check`: pass.
