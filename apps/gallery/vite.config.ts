@@ -48,6 +48,14 @@ export default defineConfig({
         find: /^@jplimack\/styles\/tokens\.json$/,
         replacement: join(stylesSrc, "tokens/tokens.generated.json"),
       },
+      {
+        find: /^@jplimack\/styles\/charts$/,
+        replacement: join(stylesSrc, "charts/index.generated.ts"),
+      },
+      {
+        find: /^@jplimack\/styles\/charts\/financial$/,
+        replacement: join(stylesSrc, "charts/financial/index.generated.ts"),
+      },
       { find: /^@jplimack\/styles$/, replacement: join(stylesSrc, "index.ts") },
       { find: "@styles-src", replacement: stylesSrc },
       { find: "@mcp-src", replacement: mcpSrc },

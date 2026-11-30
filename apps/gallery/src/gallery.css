@@ -571,3 +571,16 @@
 .g-table td q {
   quotes: none;
 }
+
+.g-search__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--jp-space-3);
+  inline-size: 100%;
+}
+
+.g-search__hint {
+  color: var(--jp-color-fg-muted);
+  font-size: var(--jp-text-xs);
+  white-space: nowrap;
+}

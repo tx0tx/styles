@@ -27,4 +27,5 @@ export default defineComponent({
     ],
   },
   related: ["Collapsible", "Tabs"],
+  playground: { props: { defaultValue: ["shipping"], style: { maxWidth: "32rem" } } },
 });

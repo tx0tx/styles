@@ -42,5 +42,5 @@ export default defineComponent({
     ],
   },
   related: ["AppShell", "Navbar", "Drawer", "Tooltip"],
-  playground: { props: { collapsed: false, "aria-label": "Sidebar" } },
+  playground: { props: { collapsed: false, "aria-label": "Workspace" } },
 });

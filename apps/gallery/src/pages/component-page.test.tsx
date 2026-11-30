@@ -106,6 +106,39 @@ describe("component page playground", () => {
     TEST_TIMEOUT_MS,
   );
 
+  it(
+    "renders the playground for a component in the charts entry",
+    async () => {
+      const { container } = renderPage("area-chart");
+      await waitFor(
+        () => expect(container.querySelector(".g-playground .g-preview svg")).not.toBeNull(),
+        { timeout: FIND_TIMEOUT_MS },
+      );
+      expect(
+        container
+          .querySelector(".g-playground .g-code code")
+          ?.textContent?.startsWith("<AreaChart"),
+      ).toBe(true);
+    },
+    TEST_TIMEOUT_MS,
+  );
+
+  it(
+    "still renders the playground for a component in the main entry",
+    async () => {
+      const { container } = renderPage("button");
+      const preview = container.querySelector(".g-playground .g-preview") as HTMLElement;
+      expect(
+        await within(preview).findByRole(
+          "button",
+          { name: "Save changes" },
+          { timeout: FIND_TIMEOUT_MS },
+        ),
+      ).toBeInTheDocument();
+    },
+    TEST_TIMEOUT_MS,
+  );
+
   it("keeps the bare-root playground for Button", () => {
     const { container } = renderPage("button");
     expect(container.querySelector(".g-playground .g-code code")?.textContent).toBe(

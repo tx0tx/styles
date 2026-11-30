@@ -20,6 +20,20 @@ export default defineConfig({
         resolve: {
           alias: [
             {
+              find: /^@jplimack\/styles\/charts$/,
+              replacement: join(
+                import.meta.dirname,
+                "packages/styles/src/charts/index.generated.ts",
+              ),
+            },
+            {
+              find: /^@jplimack\/styles\/charts\/financial$/,
+              replacement: join(
+                import.meta.dirname,
+                "packages/styles/src/charts/financial/index.generated.ts",
+              ),
+            },
+            {
               find: /^@jplimack\/styles$/,
               replacement: join(import.meta.dirname, "packages/styles/src/index.ts"),
             },

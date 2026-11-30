@@ -38,4 +38,5 @@ export default defineComponent({
     ],
   },
   related: ["Dialog", "Button", "ToastProvider"],
+  playground: {},
 });

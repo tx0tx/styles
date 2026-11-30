@@ -35,6 +35,16 @@
         "Collapsible",
         "Tabs"
       ],
+      "playground": {
+        "props": {
+          "defaultValue": [
+            "shipping"
+          ],
+          "style": {
+            "maxWidth": "32rem"
+          }
+        }
+      },
       "slug": "accordion",
       "import": "import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/accordion.css",
@@ -151,7 +161,8 @@
           "title": "With disabled item",
           "code": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from \"@jplimack/styles\";\n\nexport function WithDisabledItem() {\n  return (\n    <Accordion style={{ maxWidth: \"32rem\" }}>\n      <AccordionItem value=\"basic\">\n        <AccordionTrigger>Basic plan</AccordionTrigger>\n        <AccordionContent>Up to 3 projects and community support.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"enterprise\" disabled>\n        <AccordionTrigger>Enterprise plan (contact sales)</AccordionTrigger>\n        <AccordionContent>Custom limits and a dedicated manager.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Accordion {...props}>\n  <AccordionItem value=\"shipping\">\n    <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n    <AccordionContent>\n      Orders leave the warehouse within one business day and usually arrive in three to five.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"returns\">\n    <AccordionTrigger>What is the returns policy?</AccordionTrigger>\n    <AccordionContent>\n      Unused items can be returned within 30 days for a full refund.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"warranty\">\n    <AccordionTrigger>Is there a warranty?</AccordionTrigger>\n    <AccordionContent>Every product carries a two-year limited warranty.</AccordionContent>\n  </AccordionItem>\n</Accordion>"
     },
     {
       "name": "Alert",
@@ -322,6 +333,7 @@
         "Button",
         "ToastProvider"
       ],
+      "playground": {},
       "slug": "alert-dialog",
       "import": "import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/alert-dialog.css",
@@ -443,7 +455,8 @@
           "title": "Controlled",
           "code": "import { useState } from \"react\";\nimport { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger, Button } from \"@jplimack/styles\";\n\nexport function Controlled() {\n  const [status, setStatus] = useState(\"Subscribed\");\n  return (\n    <div style={{ display: \"grid\", gap: \"0.75rem\", justifyItems: \"start\" }}>\n      <p style={{ margin: 0 }}>Status: {status}</p>\n      <AlertDialog>\n        <AlertDialogTrigger render={<Button variant=\"outline\" />}>Unsubscribe</AlertDialogTrigger>\n        <AlertDialogContent>\n          <AlertDialogHeader>\n            <AlertDialogTitle>Unsubscribe from release notes?</AlertDialogTitle>\n            <AlertDialogDescription>\n              You will stop receiving the monthly product digest.\n            </AlertDialogDescription>\n          </AlertDialogHeader>\n          <AlertDialogFooter>\n            <AlertDialogCancel>Stay subscribed</AlertDialogCancel>\n            <AlertDialogAction onClick={() => setStatus(\"Unsubscribed\")}>\n              Unsubscribe\n            </AlertDialogAction>\n          </AlertDialogFooter>\n        </AlertDialogContent>\n      </AlertDialog>\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<AlertDialog {...props}>\n  <AlertDialogTrigger render={<Button tone=\"danger\" variant=\"outline\" />}>\n    Delete project\n  </AlertDialogTrigger>\n  <AlertDialogContent>\n    <AlertDialogHeader>\n      <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n      <AlertDialogDescription>\n        This permanently removes the project and its 14 deployments. You can't undo this.\n      </AlertDialogDescription>\n    </AlertDialogHeader>\n    <AlertDialogFooter>\n      <AlertDialogCancel>Keep project</AlertDialogCancel>\n      <AlertDialogAction>Delete project</AlertDialogAction>\n    </AlertDialogFooter>\n  </AlertDialogContent>\n</AlertDialog>"
     },
     {
       "name": "AppShell",
@@ -1595,7 +1608,7 @@
       ],
       "playground": {
         "props": {
-          "columns": 4
+          "columns": 3
         }
       },
       "slug": "bento-grid",
@@ -1680,7 +1693,8 @@
           "title": "Three columns",
           "code": "import { BentoGrid, BentoItem } from \"@jplimack/styles\";\n\nexport function ThreeColumns() {\n  return (\n    <BentoGrid columns={3}>\n      <BentoItem\n        colSpan={2}\n        title=\"Preview every pull request\"\n        description=\"A live URL in thirty seconds, with comments pinned to the page.\"\n      />\n      <BentoItem\n        tone=\"subtle\"\n        title=\"One-click rollback\"\n        description=\"Shift traffic back gradually.\"\n      />\n      <BentoItem title=\"Environment parity\" description=\"Staging matches production.\" />\n      <BentoItem\n        colSpan={2}\n        tone=\"accent\"\n        title=\"Built for teams\"\n        description=\"Roles, approvals and audit logs from the first seat.\"\n      />\n    </BentoGrid>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<BentoGrid {...props}>\n  <BentoItem\n    colSpan={2}\n    title=\"Preview every pull request\"\n    description=\"A live URL in thirty seconds, with comments pinned to the page.\"\n  />\n  <BentoItem\n    tone=\"subtle\"\n    title=\"One-click rollback\"\n    description=\"Shift traffic back gradually.\"\n  />\n  <BentoItem title=\"Environment parity\" description=\"Staging matches production.\" />\n  <BentoItem\n    colSpan={2}\n    tone=\"accent\"\n    title=\"Built for teams\"\n    description=\"Roles, approvals and audit logs from the first seat.\"\n  />\n</BentoGrid>"
     },
     {
       "name": "Blockquote",
@@ -1785,7 +1799,8 @@
       "playground": {
         "props": {
           "position": "sticky",
-          "showBelow": "always"
+          "showBelow": "always",
+          "aria-label": "Primary"
         }
       },
       "slug": "bottom-nav",
@@ -1869,7 +1884,8 @@
           "title": "Hidden on wide screens",
           "code": "import { BellIcon, InboxIcon, SearchIcon } from \"lucide-react\";\nimport { BottomNav, BottomNavItem } from \"@jplimack/styles\";\n\nexport function HiddenOnWideScreens() {\n  return (\n    <BottomNav aria-label=\"Sections\" showBelow=\"md\">\n      <BottomNavItem href=\"/home\" icon={<InboxIcon size=\"1em\" aria-hidden />}>\n        Home\n      </BottomNavItem>\n      <BottomNavItem href=\"/explore\" icon={<SearchIcon size=\"1em\" aria-hidden />} current>\n        Explore\n      </BottomNavItem>\n      <BottomNavItem href=\"/profile\" icon={<BellIcon size=\"1em\" aria-hidden />}>\n        Activity\n      </BottomNavItem>\n    </BottomNav>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<BottomNav {...props}>\n  <BottomNavItem href=\"/inbox\" icon={<InboxIcon size=\"1em\" aria-hidden />} current>\n    Inbox\n  </BottomNavItem>\n  <BottomNavItem href=\"/calendar\" icon={<CalendarIcon size=\"1em\" aria-hidden />}>\n    Calendar\n  </BottomNavItem>\n  <BottomNavItem href=\"/search\" icon={<SearchIcon size=\"1em\" aria-hidden />}>\n    Search\n  </BottomNavItem>\n  <BottomNavItem href=\"/alerts\" icon={<BellIcon size=\"1em\" aria-hidden />}>\n    Alerts\n  </BottomNavItem>\n</BottomNav>"
     },
     {
       "name": "BrandSection",
@@ -2101,7 +2117,8 @@
           "title": "Custom separator",
           "code": "import { BreadcrumbItem, Breadcrumbs } from \"@jplimack/styles\";\n\nexport function CustomSeparator() {\n  return (\n    <Breadcrumbs\n      separator=\"/\"\n      aria-label=\"Fil d'Ariane\"\n      ellipsisLabel=\"Afficher les pages masquées\"\n    >\n      <BreadcrumbItem href=\"/\">Accueil</BreadcrumbItem>\n      <BreadcrumbItem href=\"/boutique\">Boutique</BreadcrumbItem>\n      <BreadcrumbItem current>Chaussures</BreadcrumbItem>\n    </Breadcrumbs>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Breadcrumbs {...props}>\n  <BreadcrumbItem href=\"/\">Home</BreadcrumbItem>\n  <BreadcrumbItem href=\"/projects\">Projects</BreadcrumbItem>\n  <BreadcrumbItem current>Atlas</BreadcrumbItem>\n</Breadcrumbs>"
     },
     {
       "name": "Button",
@@ -6370,7 +6387,10 @@
       "playground": {
         "props": {
           "layout": "horizontal",
-          "dividers": true
+          "dividers": true,
+          "style": {
+            "maxWidth": "32rem"
+          }
         }
       },
       "slug": "description-list",
@@ -6430,7 +6450,8 @@
           "title": "Multiple details",
           "code": "import { DescriptionDetails, DescriptionList, DescriptionTerm } from \"@jplimack/styles\";\n\nexport function MultipleDetails() {\n  return (\n    <DescriptionList layout=\"stacked\" style={{ maxWidth: \"20rem\" }}>\n      <DescriptionTerm>Maintainers</DescriptionTerm>\n      <DescriptionDetails>Ada Lovelace</DescriptionDetails>\n      <DescriptionDetails>Alan Turing</DescriptionDetails>\n      <DescriptionTerm>License</DescriptionTerm>\n      <DescriptionDetails>MIT</DescriptionDetails>\n    </DescriptionList>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<DescriptionList {...props}>\n  <DescriptionTerm>Plan</DescriptionTerm>\n  <DescriptionDetails>Team, billed annually</DescriptionDetails>\n  <DescriptionTerm>Owner</DescriptionTerm>\n  <DescriptionDetails>Grace Hopper</DescriptionDetails>\n  <DescriptionTerm>Region</DescriptionTerm>\n  <DescriptionDetails>eu-west-1</DescriptionDetails>\n</DescriptionList>"
     },
     {
       "name": "Dialog",
@@ -7078,7 +7099,8 @@
           "title": "Non modal filters",
           "code": "import { useState } from \"react\";\nimport { Button, Drawer, DrawerBody, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from \"@jplimack/styles\";\n\nexport function NonModalFilters() {\n  const [open, setOpen] = useState(false);\n  return (\n    <div style={{ display: \"grid\", gap: \"0.75rem\", justifyItems: \"start\" }}>\n      <Button variant=\"outline\" aria-expanded={open} onClick={() => setOpen((value) => !value)}>\n        {open ? \"Hide filters\" : \"Show filters\"}\n      </Button>\n      <Drawer open={open} onOpenChange={setOpen} modal={false} side=\"start\">\n        <DrawerContent size=\"sm\" closeLabel=\"Hide filters\">\n          <DrawerHeader>\n            <DrawerTitle>Filters</DrawerTitle>\n            <DrawerDescription>The list behind stays interactive.</DrawerDescription>\n          </DrawerHeader>\n          <DrawerBody>Status, owner and date range filters go here.</DrawerBody>\n        </DrawerContent>\n      </Drawer>\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Drawer {...props}>\n  <DrawerTrigger render={<Button variant=\"outline\" />}>Notification settings</DrawerTrigger>\n  <DrawerContent>\n    <DrawerHeader>\n      <DrawerTitle>Notification settings</DrawerTitle>\n      <DrawerDescription>Choose when we email you about activity.</DrawerDescription>\n    </DrawerHeader>\n    <DrawerBody>\n      <label\n        htmlFor=\"drawer-playground-digest-email\"\n        style={{ display: \"grid\", gap: \"0.375rem\", fontWeight: 500 }}\n      >\n        Digest email\n        <Input\n          id=\"drawer-playground-digest-email\"\n          type=\"email\"\n          defaultValue=\"alex@company.com\"\n        />\n      </label>\n    </DrawerBody>\n    <DrawerFooter>\n      <DrawerClose render={<Button variant=\"ghost\" tone=\"neutral\" />}>Cancel</DrawerClose>\n      <DrawerClose render={<Button />}>Save settings</DrawerClose>\n    </DrawerFooter>\n  </DrawerContent>\n</Drawer>"
     },
     {
       "name": "EmptyState",
@@ -10691,7 +10713,8 @@
           "title": "Nested",
           "code": "import { List, ListItem } from \"@jplimack/styles\";\n\nexport function Nested() {\n  return (\n    <List>\n      <ListItem>\n        Frontend\n        <List marker=\"circle\" spacing=\"tight\">\n          <ListItem>Components</ListItem>\n          <ListItem>Tokens</ListItem>\n        </List>\n      </ListItem>\n      <ListItem>Backend</ListItem>\n    </List>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<List {...props}>\n  <ListItem>Unlimited projects</ListItem>\n  <ListItem>90 days of history</ListItem>\n  <ListItem>Priority support</ListItem>\n</List>"
     },
     {
       "name": "LoadingOverlay",
@@ -11539,7 +11562,8 @@
           "title": "Account links",
           "code": "import { Button, Menu, MenuContent, MenuGroup, MenuGroupLabel, MenuItem, MenuLinkItem, MenuSeparator, MenuTrigger } from \"@jplimack/styles\";\n\nexport function AccountLinks() {\n  return (\n    <Menu>\n      <MenuTrigger render={<Button variant=\"ghost\" />}>Account</MenuTrigger>\n      <MenuContent align=\"end\">\n        <MenuGroup>\n          <MenuGroupLabel>Signed in as dana@example.com</MenuGroupLabel>\n          <MenuLinkItem href=\"/settings/profile\">Profile</MenuLinkItem>\n          <MenuLinkItem href=\"/settings/billing\">Billing</MenuLinkItem>\n          <MenuLinkItem href=\"/docs\" render={<a href=\"/docs\" target=\"_blank\" rel=\"noreferrer\" />}>\n            Documentation\n          </MenuLinkItem>\n        </MenuGroup>\n        <MenuSeparator />\n        <MenuItem tone=\"danger\">Sign out</MenuItem>\n      </MenuContent>\n    </Menu>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Menu {...props}>\n  <MenuTrigger render={<Button variant=\"outline\" />}>Document actions</MenuTrigger>\n  <MenuContent>\n    <MenuItem>\n      Rename\n      <MenuShortcut>F2</MenuShortcut>\n    </MenuItem>\n    <MenuItem>\n      Duplicate\n      <MenuShortcut>⌘D</MenuShortcut>\n    </MenuItem>\n    <MenuItem disabled>Move to folder</MenuItem>\n    <MenuSeparator />\n    <MenuItem tone=\"danger\">\n      Delete\n      <MenuShortcut>⌫</MenuShortcut>\n    </MenuItem>\n  </MenuContent>\n</Menu>"
     },
     {
       "name": "Menubar",
@@ -12091,7 +12115,8 @@
           "title": "Translated mobile menu",
           "code": "import { useState } from \"react\";\nimport { Navbar, NavbarBrand, NavbarItem, NavbarMenuToggle, NavbarNav } from \"@jplimack/styles\";\n\nexport function TranslatedMobileMenu() {\n  const [open, setOpen] = useState(false);\n  return (\n    <Navbar menuOpen={open} onMenuOpenChange={setOpen}>\n      <NavbarBrand href=\"/\">Boutique Lumière</NavbarBrand>\n      <NavbarNav aria-label=\"Principal\" menuTitle=\"Navigation\" closeLabel=\"Fermer\">\n        <NavbarItem href=\"/collection\">Collection</NavbarItem>\n        <NavbarItem href=\"/atelier\" current>\n          Atelier\n        </NavbarItem>\n        <NavbarItem href=\"/contact\">Contact</NavbarItem>\n      </NavbarNav>\n      <NavbarMenuToggle label=\"Ouvrir le menu\" />\n    </Navbar>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Navbar {...props}>\n  <NavbarBrand href=\"/\">Acme Analytics</NavbarBrand>\n  <NavbarNav>\n    <NavbarItem href=\"/dashboard\" current>\n      Dashboard\n    </NavbarItem>\n    <NavbarItem href=\"/reports\">Reports</NavbarItem>\n    <NavbarItem href=\"/pricing\">Pricing</NavbarItem>\n    <NavbarItem href=\"/docs\">Docs</NavbarItem>\n  </NavbarNav>\n  <NavbarActions>\n    <Button size=\"sm\" variant=\"outline\" tone=\"neutral\">\n      Sign in\n    </Button>\n    <Button size=\"sm\">Start free trial</Button>\n  </NavbarActions>\n  <NavbarMenuToggle />\n</Navbar>"
     },
     {
       "name": "NavigationMenu",
@@ -13613,7 +13638,8 @@
           "title": "Open on hover",
           "code": "import { Button, Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from \"@jplimack/styles\";\n\nexport function OpenOnHover() {\n  return (\n    <Popover>\n      <PopoverTrigger\n        openOnHover\n        delay={150}\n        aria-label=\"About API rate limits\"\n        render={<Button variant=\"soft\" tone=\"neutral\" size=\"sm\" />}\n      >\n        ?\n      </PopoverTrigger>\n      <PopoverContent side=\"right\" align=\"start\">\n        <PopoverTitle>API rate limits</PopoverTitle>\n        <PopoverDescription>\n          Each key can make 600 requests a minute. Requests over the limit return a 429 response.\n        </PopoverDescription>\n      </PopoverContent>\n    </Popover>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Popover {...props}>\n  <PopoverTrigger render={<Button variant=\"outline\" />}>Deployment details</PopoverTrigger>\n  <PopoverContent arrow>\n    <PopoverTitle>Deployed 4 minutes ago</PopoverTitle>\n    <PopoverDescription>\n      Commit 9f3c2a1 from the main branch went live in the Frankfurt region.\n    </PopoverDescription>\n    <PopoverClose />\n  </PopoverContent>\n</Popover>"
     },
     {
       "name": "Portal",
@@ -14451,7 +14477,9 @@
       ],
       "playground": {
         "props": {
-          "aria-label": "Plan"
+          "aria-label": "Billing period",
+          "orientation": "horizontal",
+          "defaultValue": "monthly"
         }
       },
       "slug": "radio",
@@ -14584,7 +14612,8 @@
           "title": "In field",
           "code": "import { Field, FieldError, FieldLabel, Radio, RadioGroup } from \"@jplimack/styles\";\n\nexport function InField() {\n  return (\n    <Field invalid>\n      <FieldLabel>Deployment target</FieldLabel>\n      <RadioGroup required>\n        <Radio value=\"staging\">Staging</Radio>\n        <Radio value=\"production\">Production</Radio>\n      </RadioGroup>\n      <FieldError>Choose where to deploy.</FieldError>\n    </Field>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<RadioGroup {...props}>\n  <Radio value=\"monthly\">Monthly</Radio>\n  <Radio value=\"yearly\">Yearly</Radio>\n</RadioGroup>"
     },
     {
       "name": "RangeSlider",
@@ -15770,7 +15799,7 @@
       "playground": {
         "props": {
           "collapsed": false,
-          "aria-label": "Sidebar"
+          "aria-label": "Workspace"
         }
       },
       "slug": "sidebar",
@@ -16003,7 +16032,8 @@
           "title": "Controlled collapsed",
           "code": "import { FileIcon } from \"lucide-react\";\nimport { useState } from \"react\";\nimport { Button, Sidebar, SidebarHeader, SidebarItem, SidebarSection, SidebarToggle } from \"@jplimack/styles\";\n\nexport function ControlledCollapsed() {\n  const [collapsed, setCollapsed] = useState(true);\n  return (\n    <div style={{ display: \"flex\", gap: \"1rem\", blockSize: \"20rem\" }}>\n      <Sidebar aria-label=\"Projects\" collapsed={collapsed} onCollapsedChange={setCollapsed}>\n        <SidebarHeader>\n          <SidebarToggle />\n        </SidebarHeader>\n        <SidebarSection title=\"Projects\">\n          <SidebarItem href=\"/projects/atlas\" icon={<FileIcon size=\"1em\" aria-hidden />} current>\n            Atlas\n          </SidebarItem>\n          <SidebarItem href=\"/projects/beacon\" icon={<FileIcon size=\"1em\" aria-hidden />}>\n            Beacon\n          </SidebarItem>\n        </SidebarSection>\n      </Sidebar>\n      <Button variant=\"outline\" onClick={() => setCollapsed((value) => !value)}>\n        {collapsed ? \"Expand\" : \"Collapse\"} from outside\n      </Button>\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<div style={{ blockSize: \"28rem\" }}>\n  <Sidebar {...props}>\n    <SidebarHeader>\n      <strong>Acme</strong>\n      <SidebarToggle />\n    </SidebarHeader>\n    <SidebarSection>\n      <SidebarItem\n        href=\"/inbox\"\n        icon={<InboxIcon size=\"1em\" aria-hidden />}\n        badge={<Badge size=\"sm\">12</Badge>}\n        current\n      >\n        Inbox\n      </SidebarItem>\n      <SidebarItem href=\"/calendar\" icon={<CalendarIcon size=\"1em\" aria-hidden />}>\n        Calendar\n      </SidebarItem>\n      <SidebarItem href=\"/search\" icon={<SearchIcon size=\"1em\" aria-hidden />}>\n        Search\n      </SidebarItem>\n    </SidebarSection>\n    <SidebarFooter>\n      <SidebarSection>\n        <SidebarItem href=\"/notifications\" icon={<BellIcon size=\"1em\" aria-hidden />}>\n          Notifications\n        </SidebarItem>\n      </SidebarSection>\n    </SidebarFooter>\n  </Sidebar>\n</div>"
     },
     {
       "name": "Skeleton",
@@ -17202,7 +17232,8 @@
       "playground": {
         "props": {
           "current": 1,
-          "orientation": "horizontal"
+          "orientation": "horizontal",
+          "aria-label": "Checkout progress"
         }
       },
       "slug": "stepper",
@@ -17316,7 +17347,8 @@
           "title": "Clickable completed",
           "code": "import { useState } from \"react\";\nimport { Step, Stepper } from \"@jplimack/styles\";\n\nexport function ClickableCompleted() {\n  const [current, setCurrent] = useState(2);\n  return (\n    <Stepper current={current} onCurrentChange={setCurrent} clickableCompleted aria-label=\"Booking\">\n      <Step label=\"Dates\" />\n      <Step label=\"Guests\" />\n      <Step label=\"Payment\" />\n      <Step label=\"Confirmation\" />\n    </Stepper>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Stepper {...props}>\n  <Step label=\"Cart\" />\n  <Step label=\"Shipping\" />\n  <Step label=\"Payment\" />\n  <Step label=\"Review\" />\n</Stepper>"
     },
     {
       "name": "Sticky",
@@ -17493,7 +17525,8 @@
           "title": "Overflowing",
           "code": "import { SubNav, SubNavItem } from \"@jplimack/styles\";\n\nexport function Overflowing() {\n  const sections = [\n    \"Overview\",\n    \"Deployments\",\n    \"Environment variables\",\n    \"Domains\",\n    \"Integrations\",\n    \"Usage\",\n    \"Audit log\",\n    \"Settings\",\n  ];\n  return (\n    <div style={{ maxWidth: \"24rem\" }}>\n      <SubNav aria-label=\"Workspace sections\">\n        {sections.map((section) => (\n          <SubNavItem\n            key={section}\n            href={`/workspace/${section.toLowerCase().replaceAll(\" \", \"-\")}`}\n            current={section === \"Domains\"}\n          >\n            {section}\n          </SubNavItem>\n        ))}\n      </SubNav>\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<SubNav {...props}>\n  <SubNavItem href=\"/projects/atlas\" current>\n    Overview\n  </SubNavItem>\n  <SubNavItem href=\"/projects/atlas/members\">Members</SubNavItem>\n  <SubNavItem href=\"/projects/atlas/billing\">Billing</SubNavItem>\n  <SubNavItem href=\"/projects/atlas/settings\">Settings</SubNavItem>\n</SubNav>"
     },
     {
       "name": "Switch",
@@ -17954,6 +17987,11 @@
       "related": [
         "Select"
       ],
+      "playground": {
+        "props": {
+          "defaultValue": "overview"
+        }
+      },
       "slug": "tabs",
       "import": "import { Tabs, TabsList, Tab, TabsPanel } from \"@jplimack/styles\";",
       "css": "@jplimack/styles/css/tabs.css",
@@ -18064,7 +18102,8 @@
           "title": "Vertical",
           "code": "import { Tab, Tabs, TabsList, TabsPanel } from \"@jplimack/styles\";\n\nexport function Vertical() {\n  return (\n    <Tabs defaultValue=\"profile\" orientation=\"vertical\">\n      <TabsList aria-label=\"Account settings\">\n        <Tab value=\"profile\">Profile</Tab>\n        <Tab value=\"billing\">Billing</Tab>\n        <Tab value=\"team\" disabled>\n          Team\n        </Tab>\n      </TabsList>\n      <TabsPanel value=\"profile\">Name, photo and contact details.</TabsPanel>\n      <TabsPanel value=\"billing\">Plan, invoices and payment method.</TabsPanel>\n      <TabsPanel value=\"team\">Members and roles.</TabsPanel>\n    </Tabs>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<Tabs {...props}>\n  <TabsList aria-label=\"Project sections\">\n    <Tab value=\"overview\">Overview</Tab>\n    <Tab value=\"activity\">Activity</Tab>\n    <Tab value=\"settings\">Settings</Tab>\n  </TabsList>\n  <TabsPanel value=\"overview\">Summary of the project and its current status.</TabsPanel>\n  <TabsPanel value=\"activity\">Recent commits, comments and deployments.</TabsPanel>\n  <TabsPanel value=\"settings\">Name, visibility and danger zone.</TabsPanel>\n</Tabs>"
     },
     {
       "name": "Tag",
@@ -19420,7 +19459,7 @@
       ],
       "playground": {
         "props": {
-          "aria-label": "View",
+          "aria-label": "Layout",
           "defaultValue": [
             "list"
           ]
@@ -19523,7 +19562,8 @@
           "title": "Controlled",
           "code": "import { useState } from \"react\";\nimport { ToggleGroup, ToggleGroupItem } from \"@jplimack/styles\";\n\nexport function Controlled() {\n  const [value, setValue] = useState<string[]>([\"weekly\"]);\n  return (\n    <div style={{ display: \"grid\", gap: \"0.5rem\", justifyItems: \"start\" }}>\n      <ToggleGroup aria-label=\"Billing period\" value={value} onValueChange={setValue} size=\"sm\">\n        <ToggleGroupItem value=\"weekly\">Weekly</ToggleGroupItem>\n        <ToggleGroupItem value=\"monthly\">Monthly</ToggleGroupItem>\n        <ToggleGroupItem value=\"yearly\">Yearly</ToggleGroupItem>\n      </ToggleGroup>\n      <p style={{ margin: 0, fontSize: \"0.875rem\" }}>Billed {value[0] ?? \"never\"}.</p>\n    </div>\n  );\n}\n"
         }
-      ]
+      ],
+      "playgroundJsx": "<ToggleGroup {...props}>\n  <ToggleGroupItem value=\"list\">List</ToggleGroupItem>\n  <ToggleGroupItem value=\"grid\">Grid</ToggleGroupItem>\n  <ToggleGroupItem value=\"board\">Board</ToggleGroupItem>\n</ToggleGroup>"
     },
     {
       "name": "Tooltip",

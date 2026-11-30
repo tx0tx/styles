@@ -24,5 +24,7 @@ export default defineComponent({
     ],
   },
   related: ["Checkbox", "Switch", "Select", "Fieldset"],
-  playground: { props: { "aria-label": "Plan" } },
+  playground: {
+    props: { "aria-label": "Billing period", orientation: "horizontal", defaultValue: "monthly" },
+  },
 });

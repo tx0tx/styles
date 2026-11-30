@@ -28,5 +28,5 @@ export default defineComponent({
     ],
   },
   related: ["FeatureGrid", "Grid", "Card"],
-  playground: { props: { columns: 4 } },
+  playground: { props: { columns: 3 } },
 });

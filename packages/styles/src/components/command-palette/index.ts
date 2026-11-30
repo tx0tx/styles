@@ -13,6 +13,8 @@ export {
   CommandPaletteLoading,
   type CommandPaletteLoadingProps,
   type CommandPaletteProps,
+} from "./command-palette.tsx";
+export {
   type CommandPaletteShortcutState,
   useCommandPaletteShortcut,
-} from "./command-palette.tsx";
+} from "./use-command-palette-shortcut.ts";

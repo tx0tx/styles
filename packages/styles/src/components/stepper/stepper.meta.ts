@@ -30,5 +30,7 @@ export default defineComponent({
     ],
   },
   related: ["Progress", "Tabs", "Pagination"],
-  playground: { props: { current: 1, orientation: "horizontal" } },
+  playground: {
+    props: { current: 1, orientation: "horizontal", "aria-label": "Checkout progress" },
+  },
 });

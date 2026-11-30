@@ -22,5 +22,5 @@ export default defineComponent({
     ],
   },
   related: ["List", "Card"],
-  playground: { props: { layout: "horizontal", dividers: true } },
+  playground: { props: { layout: "horizontal", dividers: true, style: { maxWidth: "32rem" } } },
 });

@@ -2,6 +2,7 @@ import * as Library from "@jplimack/styles";
 import {
   Badge,
   type ComponentDoc,
+  DirectionProvider,
   DoDont,
   Input,
   type PartDoc,
@@ -11,7 +12,9 @@ import {
   Tabs,
   TabsList,
   TabsPanel,
+  type TextDirection,
 } from "@jplimack/styles";
+import type { EntryPoint } from "@styles-src/internal/define.ts";
 import {
   type ComponentType,
   createElement,
@@ -64,6 +67,19 @@ function composedPlayground(
     : PlaygroundMissing;
 }
 
+/** Each entry point loads on demand, so chart libraries stay out of the gallery's first load. */
+const ENTRY_LOADERS: Record<"main" | EntryPoint, () => Promise<Record<string, unknown>>> = {
+  // The main entry is already loaded through the static `Library` import.
+  main: () => Promise.resolve({ ...Library }),
+  charts: () => import("@jplimack/styles/charts").then((module) => ({ ...module })),
+  "charts/financial": () =>
+    import("@jplimack/styles/charts/financial").then((module) => ({ ...module })),
+};
+
+function NoRoot() {
+  return null;
+}
+
 type Control =
   | { kind: "select"; options: string[] }
   | { kind: "boolean" }
@@ -93,7 +109,13 @@ function parseDefault(prop: PropDoc): unknown {
   return Number.isNaN(numeric) ? undefined : numeric;
 }
 
-function Playground({ component }: { component: ComponentDoc }) {
+function Playground({
+  component,
+  direction,
+}: {
+  component: ComponentDoc;
+  direction: TextDirection;
+}) {
   const root = component.partDocs[0];
   const controls = (root?.props ?? []).flatMap((prop) => {
     const control = controlFor(prop);
@@ -103,9 +125,6 @@ function Playground({ component }: { component: ComponentDoc }) {
   const set = (name: string, value: unknown) =>
     setValues((current) => ({ ...current, [name]: value }));
 
-  const Root = (Library as unknown as Record<string, ComponentType<Record<string, unknown>>>)[
-    component.name
-  ];
   if (!component.playground) return null;
   const initial = component.playground.props ?? {};
   const changed = Object.fromEntries(
@@ -126,16 +145,28 @@ function Playground({ component }: { component: ComponentDoc }) {
     );
     code = composeSnippet(component.playgroundJsx, { ...initial, ...changed });
   } else {
-    if (!Root) return null;
-    preview = createElement(Root, { ...initial, ...changed }, children);
+    const entry = component.entry ?? "main";
+    const Root = lazyExport<Record<string, unknown>>(
+      entry,
+      ENTRY_LOADERS[entry],
+      component.name,
+      NoRoot,
+    );
+    preview = (
+      <Suspense fallback={<p className="g-meta">Loading playground…</p>}>
+        {createElement(Root, { ...initial, ...changed }, children)}
+      </Suspense>
+    );
     code = formatJsx(component.name, changed, children);
   }
 
   return (
     <div className="g-playground">
-      <div className="g-preview">
-        <ErrorBoundary key={JSON.stringify(changed)}>{preview}</ErrorBoundary>
-      </div>
+      <DirectionProvider direction={direction}>
+        <div className="g-preview" dir={direction}>
+          <ErrorBoundary key={JSON.stringify(changed)}>{preview}</ErrorBoundary>
+        </div>
+      </DirectionProvider>
       <form className="g-controls" onSubmit={(event) => event.preventDefault()}>
         {controls.map(({ prop, control }) => {
           const id = `playground-${component.slug}-${prop.name}`;
@@ -238,9 +269,11 @@ function PropsTable({ part }: { part: PartDoc }) {
 export function ComponentPage({
   component,
   previewWidth,
+  direction = "ltr",
 }: {
   component: ComponentDoc;
   previewWidth: string;
+  direction?: TextDirection;
 }) {
   return (
     <article>
@@ -253,7 +286,7 @@ export function ComponentPage({
 
       {component.playground ? (
         <Section title="Playground" id="playground">
-          <Playground key={component.slug} component={component} />
+          <Playground key={component.slug} component={component} direction={direction} />
         </Section>
       ) : null}
 
@@ -269,13 +302,15 @@ export function ComponentPage({
                   <Tab value="code">Code</Tab>
                 </TabsList>
                 <TabsPanel value="preview" keepMounted>
-                  <div className="g-preview" style={{ maxWidth: previewWidth }}>
-                    <ErrorBoundary>
-                      <Suspense fallback={<p className="g-meta">Loading example…</p>}>
-                        <Example />
-                      </Suspense>
-                    </ErrorBoundary>
-                  </div>
+                  <DirectionProvider direction={direction}>
+                    <div className="g-preview" dir={direction} style={{ maxWidth: previewWidth }}>
+                      <ErrorBoundary>
+                        <Suspense fallback={<p className="g-meta">Loading example…</p>}>
+                          <Example />
+                        </Suspense>
+                      </ErrorBoundary>
+                    </div>
+                  </DirectionProvider>
                 </TabsPanel>
                 <TabsPanel value="code">
                   <CodeBlock code={example.code} label="TSX" />

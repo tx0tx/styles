@@ -23,4 +23,5 @@ export default defineComponent({
     dont: ["Don't use more tabs than fit on one line; move extras into a Select or menu."],
   },
   related: ["Select"],
+  playground: { props: { defaultValue: "overview" } },
 });

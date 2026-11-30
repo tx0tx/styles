@@ -1,11 +1,14 @@
 import { render, screen } from "@testing-library/react";
-import { Suspense } from "react";
+import { forwardRef, Suspense } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { lazyExport } from "./lazy-export.ts";
 import { ErrorBoundary } from "./ui.tsx";
 
 const Basic = () => <p>basic</p>;
 const Missing = () => <p>missing</p>;
+const Wrapped = forwardRef<HTMLParagraphElement>(function Wrapped(_props, ref) {
+  return <p ref={ref}>wrapped</p>;
+});
 
 describe("lazyExport", () => {
   it("renders the named export once the module loads", async () => {
@@ -31,6 +34,17 @@ describe("lazyExport", () => {
     );
     expect(await screen.findByText("missing")).toBeInTheDocument();
     expect(screen.queryByText("basic")).toBeNull();
+  });
+
+  it("renders a forwardRef export", async () => {
+    const Example = lazyExport("e", () => Promise.resolve({ Wrapped }), "Wrapped", Missing);
+    render(
+      <Suspense fallback={null}>
+        <Example />
+      </Suspense>,
+    );
+    expect(await screen.findByText("wrapped")).toBeInTheDocument();
+    expect(screen.queryByText("missing")).toBeNull();
   });
 
   it("lets a failed load reach the error boundary", async () => {

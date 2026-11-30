@@ -28,5 +28,5 @@ export default defineComponent({
     ],
   },
   related: ["Toggle", "ButtonGroup", "Tabs"],
-  playground: { props: { "aria-label": "View", defaultValue: ["list"] } },
+  playground: { props: { "aria-label": "Layout", defaultValue: ["list"] } },
 });

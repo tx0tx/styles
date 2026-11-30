@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Manifest } from "@jplimack/styles";
 import type { Plugin } from "vite";
@@ -52,6 +52,7 @@ export function manifestPlugin(repoRoot: string): Plugin {
       return `export default ${readFileSync(manifestFile, "utf8")};`;
     },
     configureServer(server) {
+      if (!existsSync(join(repoRoot, "tools/manifest.ts"))) return;
       let timer: NodeJS.Timeout | undefined;
       let running = false;
       let changedWhileRunning = false;

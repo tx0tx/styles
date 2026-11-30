@@ -15,7 +15,11 @@ export function lazyExport<P extends object>(
   const component = lazy(() =>
     load().then((module) => {
       const value = module[name];
-      return { default: typeof value === "function" ? (value as ComponentType<P>) : missing };
+      // forwardRef and memo components are objects that carry `$$typeof`, not functions.
+      const isComponent =
+        typeof value === "function" ||
+        (typeof value === "object" && value !== null && "$$typeof" in value);
+      return { default: isComponent ? (value as ComponentType<P>) : missing };
     }),
   );
   cache.set(id, component);

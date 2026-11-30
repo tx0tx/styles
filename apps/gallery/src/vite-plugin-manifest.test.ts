@@ -1,4 +1,5 @@
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Manifest } from "@jplimack/styles";
 import { describe, expect, it, vi } from "vitest";
@@ -23,5 +24,20 @@ describe("manifestPlugin", () => {
       `export default ${JSON.stringify(toManifestIndex(manifest))};`,
     );
     expect(context.addWatchFile).toHaveBeenCalledWith(manifestFile);
+  });
+});
+
+describe("manifestPlugin outside the repository", () => {
+  const configure = (root: string) => {
+    const stub = { watcher: { add: vi.fn(), on: vi.fn() } };
+    (manifestPlugin(root).configureServer as (server: unknown) => void)(stub);
+    return stub;
+  };
+
+  it("skips regeneration outside the repository", () => {
+    expect(configure(mkdtempSync(join(tmpdir(), "jp-root-"))).watcher.on).toHaveBeenCalledTimes(0);
+    const { watcher } = configure(join(import.meta.dirname, "../../.."));
+    for (const event of ["add", "change", "unlink"])
+      expect(watcher.on).toHaveBeenCalledWith(event, expect.any(Function));
   });
 });

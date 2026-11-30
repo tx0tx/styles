@@ -1,6 +1,14 @@
 import brand from "virtual:jp-brand";
 import index from "virtual:jp-manifest-index";
-import { Button, CATEGORIES, Input, Logo, Select, ThemeToggle } from "@jplimack/styles";
+import {
+  Button,
+  CATEGORIES,
+  Kbd,
+  Logo,
+  Select,
+  ThemeToggle,
+  useCommandPaletteShortcut,
+} from "@jplimack/styles";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { ComponentSummary } from "./manifest-index.ts";
 import { routeQuery } from "./route-query.ts";
@@ -70,10 +78,19 @@ const ThemePickerPage = lazy(() =>
   })),
 );
 
+const GallerySearch = lazy(() =>
+  import("./search/search-palette.tsx").then((module) => ({ default: module.GallerySearch })),
+);
+
 const PREVIEW_WIDTHS = [
   { value: "100%", label: "Full width" },
   { value: "48rem", label: "Tablet · 768" },
   { value: "23.4375rem", label: "Phone · 375" },
+];
+
+const READING_DIRECTIONS = [
+  { value: "ltr", label: "Left to right" },
+  { value: "rtl", label: "Right to left" },
 ];
 
 function PageLoading() {
@@ -160,10 +177,12 @@ function Page({
   route,
   path,
   previewWidth,
+  direction,
 }: {
   route: string;
   path: string;
   previewWidth: string;
+  direction: "ltr" | "rtl";
 }) {
   if (path.startsWith(PICKER_ROUTE)) return <ThemePickerPage route={route} />;
   if (path === "/") return <BrandOverview brand={brand} />;
@@ -184,7 +203,7 @@ function Page({
     return <TokensPage key={route} initialQuery={routeQuery(route, "q")} />;
   const slug = /^\/components\/([a-z0-9-]+)$/.exec(path)?.[1];
   if (slug && index.components.some((component) => component.slug === slug))
-    return <ComponentRoute slug={slug} previewWidth={previewWidth} />;
+    return <ComponentRoute slug={slug} previewWidth={previewWidth} direction={direction} />;
   return (
     <article>
       <h1>Page not found</h1>
@@ -197,23 +216,20 @@ function Page({
 
 export function App() {
   const route = useRoute();
-  const [query, setQuery] = useState("");
+  const search = useCommandPaletteShortcut();
+  const [searchMounted, setSearchMounted] = useState(false);
+  useEffect(() => {
+    if (search.open) setSearchMounted(true);
+  }, [search.open]);
   const [previewWidth, setPreviewWidth] = useState("100%");
   const [editorOpen, setEditorOpen] = useState(false);
+  const [direction, setDirection] = useState<"ltr" | "rtl">("ltr");
   useApplyPickerTheme();
   useEffect(() => {
     document.title = `${brand.name} Styles`;
   }, []);
   // Picks live in the query, so a pick must not look like a page change.
   const path = route.split("?")[0] ?? route;
-
-  const needle = query.trim().toLowerCase();
-  const components = index.components.filter(
-    (component) =>
-      needle === "" ||
-      component.name.toLowerCase().includes(needle) ||
-      component.description.toLowerCase().includes(needle),
-  );
 
   // Changing page should start at the top with focus on the new content.
   const firstRender = useRef(true);
@@ -236,15 +252,19 @@ export function App() {
         <a className="g-sidebar__brand" href={href("/")}>
           <Logo height="1.75rem" brand={brand} label={`${brand.name} Styles home`} />
         </a>
-        <Input
-          type="search"
+        <Button
+          variant="outline"
+          tone="neutral"
           size="sm"
-          aria-label="Filter components"
-          placeholder="Filter components"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-        />
-        <Navigation route={path} components={components} />
+          aria-keyshortcuts="Meta+K Control+K"
+          onClick={() => {
+            setSearchMounted(true);
+            search.onOpenChange(true);
+          }}
+        >
+          Search <Kbd>⌘K</Kbd>
+        </Button>
+        <Navigation route={path} components={index.components} />
       </div>
       <div className="g-main">
         <header className="g-topbar">
@@ -258,6 +278,13 @@ export function App() {
               items={PREVIEW_WIDTHS}
               value={previewWidth}
               onValueChange={(next) => setPreviewWidth(next ?? "100%")}
+            />
+            <Select
+              size="sm"
+              aria-label="Reading direction"
+              items={READING_DIRECTIONS}
+              value={direction}
+              onValueChange={(next) => setDirection(next === "rtl" ? "rtl" : "ltr")}
             />
             <ThemeToggle />
             <Button
@@ -273,7 +300,7 @@ export function App() {
         <main id="main" className="g-content" tabIndex={-1}>
           <ErrorBoundary key={path}>
             <Suspense fallback={<PageLoading />}>
-              <Page route={route} path={path} previewWidth={previewWidth} />
+              <Page route={route} path={path} previewWidth={previewWidth} direction={direction} />
             </Suspense>
           </ErrorBoundary>
         </main>
@@ -281,6 +308,15 @@ export function App() {
       {editorOpen ? (
         <Suspense fallback={null}>
           <ThemeEditor />
+        </Suspense>
+      ) : null}
+      {searchMounted ? (
+        <Suspense fallback={null}>
+          <GallerySearch
+            open={search.open}
+            onOpenChange={search.onOpenChange}
+            components={index.components}
+          />
         </Suspense>
       ) : null}
     </div>

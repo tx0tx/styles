@@ -30,5 +30,5 @@ export default defineComponent({
     ],
   },
   related: ["Navbar", "Sidebar", "Tabs"],
-  playground: { props: { position: "sticky", showBelow: "always" } },
+  playground: { props: { position: "sticky", showBelow: "always", "aria-label": "Primary" } },
 });
