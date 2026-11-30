@@ -2,7 +2,7 @@
 id: T-0311
 title: Published component examples import only names the package exports
 kind: bug
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0310]
 profile: ""
 relates_to: [T-0314]
 derived_from: "Found while grooming the lucide icon guidance (T-0310): 13 examples import internal icons, and the manifest publishes them as imports from @jplimack/styles"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0310]
 ---
 
 ## Outcome

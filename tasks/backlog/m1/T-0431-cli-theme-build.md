@@ -2,7 +2,7 @@
 id: T-0431
 title: Build a theme stylesheet with jp-styles theme build
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0430]
 profile: ""
 relates_to: []
 derived_from: "E-006 and the imported plan item for a jp-styles CLI: '`theme build theme.ts` → theme.css'"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0430]
 ---
 
 ## Outcome

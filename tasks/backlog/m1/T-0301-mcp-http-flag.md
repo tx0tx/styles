@@ -2,7 +2,7 @@
 id: T-0301
 title: Start the MCP server over HTTP with the --http flag
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0300]
 profile: ""
 relates_to: [T-0302]
 derived_from: "E-004 (Agents build correct UI): the MCP server also runs over HTTP, with --http"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0300]
 ---
 
 ## Outcome

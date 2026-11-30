@@ -2,7 +2,7 @@
 id: T-0421
 title: Write zip archives from build tools with node:zlib alone
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0006]
 profile: ""
 relates_to: []
 derived_from: "E-006 (Complete brand book and assets): the brand-asset plan item 'an asset zip', with no new dependency (Node 24's zlib has deflateRawSync and crc32)"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0006]
 ---
 
 ## Outcome

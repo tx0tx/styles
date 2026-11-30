@@ -2,7 +2,7 @@
 id: T-0313
 title: Typecheck TSX snippets the way a consumer app compiles them
 kind: library
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0006]
 profile: ""
 relates_to: [T-0314, T-0320]
 derived_from: "E-004 (Agents build correct UI): 'builds' must be checked mechanically; shared by the agent check (T-0320) and the published-examples check (T-0314)"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0006]
 ---
 
 ## Outcome

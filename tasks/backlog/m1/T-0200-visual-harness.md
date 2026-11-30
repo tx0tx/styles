@@ -2,7 +2,7 @@
 id: T-0200
 title: Screenshot one gallery component in a pinned Playwright container
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0420]
 profile: ""
 relates_to: [T-0265, T-0351]
 derived_from: "E-002: a make target compares gallery screenshots in light, dark and forced colours"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0010, T-0420]
 ---
 
 ## Outcome

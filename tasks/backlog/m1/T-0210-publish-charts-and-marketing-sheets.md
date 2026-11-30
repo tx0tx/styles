@@ -2,7 +2,7 @@
 id: T-0210
 title: Publish separate stylesheets for chart and marketing components
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0006]
 derived_from: "E-002 stylesheet headroom: styles.css at 36,544 of 40,000 bytes gzipped (2026-11-29); D-010 option A"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0006]
 ---
 
 ## Outcome

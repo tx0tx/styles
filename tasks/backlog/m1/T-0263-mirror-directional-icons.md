@@ -2,7 +2,7 @@
 id: T-0263
 title: Mirror directional chevrons in right-to-left layout
 kind: bug
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0013, T-0262, T-0265]
 derived_from: "E-003 proven-when: right-to-left; grooming audit 2026-11-29: menu, calendar, carousel, lightbox and tree mirror their chevrons in RTL; pagination, breadcrumbs and sidebar do not"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0006, T-0013]
 ---
 
 ## Outcome

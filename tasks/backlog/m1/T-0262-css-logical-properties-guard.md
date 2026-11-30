@@ -2,7 +2,7 @@
 id: T-0262
 title: Fail the suite when component CSS uses a physical side where direction matters
 kind: bug
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: []
 profile: ""
 relates_to: [T-0263, T-0265]
 derived_from: "E-003 proven-when: right-to-left; component contract rule 18 (logical properties so RTL works); grooming grep of component CSS 2026-11-29"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0006]
 ---
 
 ## Outcome

@@ -2,7 +2,7 @@
 id: T-0401
 title: Add the Palette brand component
 kind: feature
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0400]
 profile: ""
 relates_to: []
 derived_from: "E-006 brand components — Palette; replaces .g-ramp__steps and the brand colour table in apps/gallery/src/pages/brand-pages.tsx"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0400]
 ---
 
 ## Outcome
