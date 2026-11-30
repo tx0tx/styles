@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/jplimack/styles/compare/styles-mcp-v0.3.0...styles-mcp-v0.3.1) (2026-11-30)
+
+
+### Features
+
+* theme build CLI, MCP --http, Palette, chart and marketing stylesheets, RTL fixes ([0562cc9](https://github.com/jplimack/styles/commit/0562cc95001e6cc7afa9cd1411b110e78fe9e938))
+
 ## [0.3.0](https://github.com/jplimack/styles/compare/styles-mcp-v0.2.0...styles-mcp-v0.3.0) (2026-11-30)
 
 
