@@ -2,7 +2,7 @@
 id: T-0360
 title: Record a component's composed playground in the manifest
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0437]
 profile: ""
 relates_to: []
 derived_from: "E-005: decide the composed-playground mechanism and specify it"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0303, T-0437]
 ---
 
 ## Outcome

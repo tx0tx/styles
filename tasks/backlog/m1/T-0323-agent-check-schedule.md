@@ -2,7 +2,7 @@
 id: T-0323
 title: Run the agent check weekly in CI
 kind: chore
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0321]
 profile: ""
 relates_to: [T-0322]
 derived_from: "E-004: a repeatable agent check, not a one-off"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0321]
 ---
 
 ## Outcome

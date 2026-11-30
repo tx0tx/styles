@@ -2,7 +2,7 @@
 id: T-0211
 title: Tell agents and readers which stylesheet each component needs
 kind: feature
-state: draft
+state: ready
 size: S
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ reuses: [T-0210]
 profile: ""
 relates_to: []
 derived_from: "E-002 via D-010 option A: apps must learn to import charts.css and marketing.css"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "sonnet" }
+groomed_deps: [T-0210, T-0302, T-0303]
 ---
 
 ## Outcome

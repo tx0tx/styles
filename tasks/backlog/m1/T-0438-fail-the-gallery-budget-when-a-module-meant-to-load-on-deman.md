@@ -2,7 +2,7 @@
 id: T-0438
 title: Fail the gallery budget when a module meant to load on demand is in the first load
 kind: chore
-state: draft
+state: ready
 size: XS
 project: styles
 repos: [styles]
@@ -18,9 +18,10 @@ touches: [tools/initial-assets.ts, tools/initial-assets.test.ts, tools/gallery-b
 reuses: [T-0437]
 relates_to: [T-0351, T-0352, T-0353]
 derived_from: "E-005 (Docs never drift): the gallery code-split plan (T-0351, T-0352, T-0353) needs its first-load budget checked by a make target"
-groomed_with: ""
+groomed_with: 4f91902a09f8
 source_key: ""
 metadata: { executor: "haiku" }
+groomed_deps: [T-0437]
 ---
 
 ## Outcome
