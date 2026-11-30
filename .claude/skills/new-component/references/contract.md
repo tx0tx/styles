@@ -35,6 +35,7 @@ checkout's `bin/`, installed when the worktree was set up.
 - `<slug>.css` : plain CSS, class prefix `jp-<slug>`, BEM-ish parts `jp-<slug>__part`. No `@layer` (the build adds it). No `@import`.
 - `<slug>.meta.ts` : `defineComponent({...})` with name, category, description, `parts` (every exported part, root first), real `a11y` notes, `cssVars`, `usage.do/dont`, `related`, and `playground` when the root part is meaningfully tweakable.
 - `<slug>.examples.tsx` : 3 to 6 examples, each `export function Name() { ... }` with no props, importing from `./<slug>.tsx` (and other components by relative path). Realistic content, not lorem ipsum. Each must render on the server (`renderToString`), on the client, and pass axe with zero violations.
+- Optional `<slug>.playground.tsx`: `export function Playground(props: <Root>Props) { return ( <Root {...props}>…</Root> ); }`: one composed tree, no hooks, `{...props}` exactly once on the root part. Requires `playground` in the meta without `children`. Add one for every multi-part component whose root alone renders nothing useful.
 - `index.ts` : named exports of every part and every Props type.
 - Optional `<slug>.test.tsx` for behaviour the generated suite cannot see (keyboard, callbacks, controlled state). Testing Library + `userEvent` (named import from `@testing-library/user-event`) + vitest. No sleeps or timers. One behaviour per test, named after the scenario.
 
