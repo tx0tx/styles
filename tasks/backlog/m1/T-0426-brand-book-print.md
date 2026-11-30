@@ -2,7 +2,7 @@
 id: T-0426
 title: Export the whole brand book to PDF from a print view
 kind: feature
-state: ready
+state: done
 size: S
 project: styles
 repos: [styles]
@@ -383,3 +383,8 @@ Pre-flighted 2026-11-30 in a scratch copy of main plus wave 11 plus T-0416 and T
    });
    ```
 8. Gates: `make -o node_modules/.install-stamp typecheck` and `make -o node_modules/.install-stamp test` (sandboxed); then, unsandboxed (Chromium does not launch in the sandbox), `make -o node_modules/.install-stamp test-e2e` and `make -o node_modules/.install-stamp gallery-budget` (it runs `brand-assets`, T-0418); then, unsandboxed, `make fmt` followed by `make lint`. If an unsandboxed run is refused, report AC3, AC4, the budget and lint as not run.
+
+## Evidence
+- Built by a Sonnet builder from this specification, commit 00bf565, 2026-11-30.
+- `make test-e2e`: 13 passed, including the print layout and PDF checks (AC3, AC4).
+- `make lint`: no issues. `make typecheck`: pass. `make test`: 2678 passed. `make test-react18`: 2678 passed. `make pack-check`: pass. `make test-consumers`: 3 built. `make mcp-inspect`: stdio and http. `make examples-check`: 541 snippets, 0 errors. `make gallery-budget`: 153,518 / 160,000 JS. `make generate-check`: pass.
