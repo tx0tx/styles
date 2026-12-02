@@ -35,7 +35,9 @@ jobs:
 
   publish:
     needs: release-please
-    if: needs.release-please.outputs.release-created == 'true'
+    # releases-created covers every package of this monorepo (release-created is the root package
+    # only, and this repository has none); a manual dispatch publishes what the registry lacks.
+    if: needs.release-please.outputs.releases-created == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubicloud-standard-2
     timeout-minutes: 20
     permissions:
