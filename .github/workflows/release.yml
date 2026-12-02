@@ -37,7 +37,9 @@ jobs:
     needs: release-please
     # releases-created covers every package of this monorepo (release-created is the root package
     # only, and this repository has none); a manual dispatch publishes what the registry lacks.
-    if: needs.release-please.outputs.releases-created == 'true' || github.event_name == 'workflow_dispatch'
+    # !cancelled(): on a dispatch the release-please job is skipped, and a job whose dependency was
+    # skipped is skipped too unless its condition says otherwise.
+    if: ${{ !cancelled() && (needs.release-please.outputs.releases-created == 'true' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubicloud-standard-2
     timeout-minutes: 20
     permissions:
