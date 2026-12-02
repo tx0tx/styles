@@ -1,15 +1,8 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
-  extends: [
-    "config:recommended",
-    ":semanticCommits",
-    ":semanticCommitTypeAll(chore)",
-    "helpers:pinGitHubActionDigests",
-    ":maintainLockFilesWeekly",
-  ],
+  extends: ["github>tx0tx/github#v2", ":maintainLockFilesWeekly"],
   timezone: "America/Los_Angeles",
   schedule: ["before 6am on monday"],
-  labels: ["dependencies"],
   prConcurrentLimit: 6,
   prHourlyLimit: 2,
   minimumReleaseAge: "3 days",
@@ -32,6 +25,7 @@
     },
   ],
   packageRules: [
+    { matchDepNames: ["tx0tx/github"], enabled: false },
     {
       description: "Consumers install peers, so peer ranges stay wide",
       matchDepTypes: ["peerDependencies"],
