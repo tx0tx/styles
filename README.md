@@ -1,5 +1,10 @@
 # @tx0tx/styles
 
+[![ci](https://github.com/tx0tx/styles/actions/workflows/ci.yml/badge.svg)](https://github.com/tx0tx/styles/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/tx0tx/styles?filter=styles-v*&sort=semver)](https://github.com/tx0tx/styles/releases)
+[![license](https://img.shields.io/github/license/tx0tx/styles)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tx0tx/styles/badge)](https://scorecard.dev/viewer/?uri=github.com/tx0tx/styles)
+
 Themeable React components, design tokens, fonts and a brand book, shared across projects.
 
 - **Components** with light, dark and auto colour schemes built in.
