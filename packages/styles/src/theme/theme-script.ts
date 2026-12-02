@@ -17,5 +17,5 @@ export function themeScript(
   storageKey: string = DEFAULT_STORAGE_KEY,
   defaultMode: ThemeMode = "auto",
 ): string {
-  return `(function(){var m=${scriptLiteral(defaultMode)};try{m=localStorage.getItem(${scriptLiteral(storageKey)})||m}catch(e){}if(m==="light"||m==="dark"){document.documentElement.setAttribute("${THEME_ATTRIBUTE}",m)}})()`;
+  return `(function(){var m=${scriptLiteral(defaultMode)};try{var s=localStorage.getItem(${scriptLiteral(storageKey)});if(s==="light"||s==="dark"||s==="auto")m=s}catch(e){}if(m==="light"||m==="dark"){document.documentElement.setAttribute("${THEME_ATTRIBUTE}",m)}})()`;
 }

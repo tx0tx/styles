@@ -170,6 +170,22 @@ describe("themeScript default mode", () => {
     window.eval(themeScript("jp-theme", "dark"));
     expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
   });
+
+  it("falls back to the default mode when the saved value is not a mode", () => {
+    window.localStorage.setItem("jp-theme", "system");
+    document.documentElement.removeAttribute("data-theme");
+    // biome-ignore lint/security/noGlobalEval: executing the generated inline script is the behaviour under test
+    window.eval(themeScript("jp-theme", "dark"));
+    expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
+  });
+
+  it("sets no attribute for an unknown saved value when the default is auto", () => {
+    window.localStorage.setItem("jp-theme", "system");
+    document.documentElement.removeAttribute("data-theme");
+    // biome-ignore lint/security/noGlobalEval: executing the generated inline script is the behaviour under test
+    window.eval(themeScript("jp-theme", "auto"));
+    expect(document.documentElement.hasAttribute("data-theme")).toBe(false);
+  });
 });
 
 describe("ThemeProvider", () => {
