@@ -62,8 +62,9 @@ make ci              # everything CI runs
 
 ## Constraints
 
-- New dependencies, pushes, force-pushes and commits need the owner's go-ahead; publishing happens only
-  from CI (`make publish`).
+- Commits, pushes and merging pull requests once `ci-gate` passes are pre-approved by the owner
+  (standing approval, 2026-12-02); don't ask. New dependencies and force-pushes still need the
+  owner's go-ahead; publishing happens only from CI (`make publish`).
 - Versions are exact pins; dependency updates arrive through Renovate.
 - React 18.2+ and 19 are both supported (`make test-react18`); use `forwardRef`, not React-19-only APIs.
 - Apps on Tailwind 3, Tailwind 4 and no Tailwind are all supported (`make test-consumers`).
