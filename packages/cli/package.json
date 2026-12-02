@@ -2,7 +2,7 @@
   "name": "@tx0tx/styles-cli",
   "version": "0.5.0",
   "description": "jp-styles: build a theme stylesheet and preview the @tx0tx/styles gallery in your own theme and brand.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "repository": {
     "type": "git",
