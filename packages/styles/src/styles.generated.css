@@ -73,6 +73,7 @@
 @import "./components/masonry/masonry.css" layer(jp.components);
 @import "./components/menu/menu.css" layer(jp.components);
 @import "./components/menubar/menubar.css" layer(jp.components);
+@import "./components/meter/meter.css" layer(jp.components);
 @import "./components/multi-select/multi-select.css" layer(jp.components);
 @import "./components/navbar/navbar.css" layer(jp.components);
 @import "./components/navigation-menu/navigation-menu.css" layer(jp.components);
