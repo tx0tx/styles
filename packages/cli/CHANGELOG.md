@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.5.1](https://github.com/tx0tx/styles/compare/styles-cli-v0.5.0...styles-cli-v0.5.1) (2026-12-02)
+
+
+* **styles-cli:** Synchronize styles versions
+
 ## [0.5.0](https://github.com/tx0tx/styles/compare/styles-cli-v0.4.2...styles-cli-v0.5.0) (2026-11-30)
 
 

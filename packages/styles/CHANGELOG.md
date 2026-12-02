@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/tx0tx/styles/compare/styles-v0.5.0...styles-v0.5.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* apply the default theme mode when the saved value is not a mode ([81e2647](https://github.com/tx0tx/styles/commit/81e2647d53417e1518a8fd69a49998a8d025c3f1))
+
 ## [0.5.0](https://github.com/tx0tx/styles/compare/styles-v0.4.2...styles-v0.5.0) (2026-11-30)
 
 
