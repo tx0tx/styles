@@ -48,12 +48,13 @@ jobs:
           node-version-file: .node-version
           registry-url: https://npm.pkg.github.com
           scope: "@tx0tx"
-      - run: make publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: make test pack-check
       # GitHub Packages rejects `npm publish --provenance`, so the packed
-      # tarballs that make publish built in dist/ are attested instead.
+      # tarballs are attested instead, then published as the same files.
       - uses: tx0tx/github/.github/actions/attest@v2
         with:
           subject-path: dist/*.tgz
           backends: github
+      - run: make publish-dist
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

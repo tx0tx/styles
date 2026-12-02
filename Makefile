@@ -288,9 +288,13 @@ release-dry-run: pack ## Show what would be published, without publishing.
 	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" --filter "$(CLI)" publish --dry-run --no-git-checks
 
 .PHONY: publish
-publish: test pack-check ## Publish packages to GitHub Packages (CI only).
+publish: test pack-check publish-dist ## Test, pack and publish the packages to GitHub Packages (CI only).
+
+.PHONY: publish-dist
+publish-dist: ## Publish the tarballs already in dist/ as they are, so attested bytes are the published bytes (CI only).
 	@[ -n "$(CI)" ] || { echo "publish runs from CI only"; exit 1; }
-	$(PNPM) --filter "$(STYLES)" --filter "$(MCP)" --filter "$(CLI)" publish --no-git-checks
+	@ls dist/tx0tx-styles-*.tgz >/dev/null 2>&1 || { echo "no tarballs in dist/; run make pack first"; exit 1; }
+	for tarball in dist/tx0tx-styles-*.tgz; do $(PNPM) publish "$$tarball" --no-git-checks; done
 
 ##@ Tools
 
