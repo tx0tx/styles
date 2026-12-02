@@ -1,6 +1,6 @@
 {
   "name": "@tx0tx/styles-mcp",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "MCP server that teaches agents the @tx0tx/styles components, tokens and brand.",
   "license": "Apache-2.0",
   "type": "module",
