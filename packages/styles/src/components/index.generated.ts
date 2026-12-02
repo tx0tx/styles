@@ -76,6 +76,7 @@ export * from "./marquee/index.ts";
 export * from "./masonry/index.ts";
 export * from "./menu/index.ts";
 export * from "./menubar/index.ts";
+export * from "./meter/index.ts";
 export * from "./multi-select/index.ts";
 export * from "./navbar/index.ts";
 export * from "./navigation-menu/index.ts";

@@ -11726,6 +11726,131 @@
       ]
     },
     {
+      "name": "Meter",
+      "category": "data-display",
+      "description": "A small inline bar showing how large one value is within a range, for table cells and lists. Use `scale=\"log\"` when amounts span orders of magnitude. For a task in progress use Progress; for a labelled dial use Gauge.",
+      "parts": [
+        "Meter"
+      ],
+      "a11y": [
+        "Renders role=\"meter\" with aria-valuemin, aria-valuemax and aria-valuenow; the value is clamped to the range as the ARIA meter pattern requires.",
+        "`label` is the accessible name and is required: the bar has no visible text.",
+        "Pass `valueText` (for example \"$1.2M\") when the number alone is not meaningful to a listener. The bar never carries the value by colour alone, so show the number beside it.",
+        "The fill is not animated, so there is no motion to reduce. Under forced colours the track gets a border and the fill uses the system highlight colour."
+      ],
+      "cssVars": {
+        "--jp-meter-width": "Width of the bar. Defaults to 6rem."
+      },
+      "usage": {
+        "do": [
+          "Put the formatted number next to the bar; the bar shows relative size, not the exact amount.",
+          "Use one shared min and max across a column so the bars compare."
+        ],
+        "dont": [
+          "Don't use it for progress of a task; use Progress.",
+          "Don't use `scale=\"log\"` with a min at or below 0; the bar then stays empty."
+        ]
+      },
+      "related": [
+        "Progress",
+        "Gauge",
+        "Sparkline"
+      ],
+      "playground": {
+        "props": {
+          "label": "Purchase size",
+          "value": 0.6
+        }
+      },
+      "slug": "meter",
+      "import": "import { Meter } from \"@tx0tx/styles\";",
+      "css": "@tx0tx/styles/css/meter.css",
+      "stylesheet": "@tx0tx/styles/styles.css",
+      "partDocs": [
+        {
+          "name": "Meter",
+          "element": "div",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "What is being measured, e.g. \"Purchase size\". It is the accessible name of the meter."
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "The measured value. Clamped to the range for drawing and for `aria-valuenow`."
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "required": false,
+              "default": "1",
+              "description": "Value at which the bar is full. With `scale=\"log\"` it must be above 0."
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "required": false,
+              "default": "0",
+              "description": "Value at which the bar is empty. With `scale=\"log\"` it must be above 0."
+            },
+            {
+              "name": "scale",
+              "type": "\"linear\" | \"log\"",
+              "required": false,
+              "default": "\"linear\"",
+              "description": "How the value maps onto the bar. `\"log\"` places it on a base-10 logarithmic scale between `min` and `max`, so amounts that span orders of magnitude stay comparable."
+            },
+            {
+              "name": "size",
+              "type": "\"sm\" | \"md\"",
+              "required": false,
+              "default": "\"md\"",
+              "description": "Bar thickness."
+            },
+            {
+              "name": "tone",
+              "type": "\"neutral\" | \"positive\" | \"negative\" | \"warning\"",
+              "required": false,
+              "default": "\"neutral\"",
+              "description": "Colour of the bar."
+            },
+            {
+              "name": "valueText",
+              "type": "string",
+              "required": false,
+              "description": "The value in words for assistive technology, e.g. \"$1.2M\". Defaults to the number."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "name": "Linear",
+          "title": "Linear",
+          "code": "import { Meter } from \"@tx0tx/styles\";\n\nconst row = { display: \"flex\", alignItems: \"center\", gap: \"0.75rem\" } as const;\n\nexport function Linear() {\n  return (\n    <div style={row}>\n      <Meter label=\"Storage used\" value={0.65} />\n      <span>65% of quota</span>\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "LogScale",
+          "title": "Log scale",
+          "code": "import { Meter } from \"@tx0tx/styles\";\n\nconst row = { display: \"flex\", alignItems: \"center\", gap: \"0.75rem\" } as const;\n\nconst frame = { display: \"grid\", gap: \"0.75rem\" } as const;\n\nexport function LogScale() {\n  const buys = [\n    { who: \"Chief Executive Officer\", amount: 2_400_000 },\n    { who: \"Director\", amount: 85_000 },\n    { who: \"10% owner\", amount: 1_200 },\n  ];\n  return (\n    <div style={frame}>\n      {buys.map((buy) => (\n        <div key={buy.who} style={row}>\n          <Meter\n            label={`${buy.who} purchase`}\n            valueText={`$${buy.amount.toLocaleString(\"en-US\")}`}\n            value={buy.amount}\n            min={1_000}\n            max={10_000_000}\n            scale=\"log\"\n            tone=\"positive\"\n          />\n          <span>\n            {buy.who}: ${buy.amount.toLocaleString(\"en-US\")}\n          </span>\n        </div>\n      ))}\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Tones",
+          "title": "Tones",
+          "code": "import { Meter } from \"@tx0tx/styles\";\n\nconst frame = { display: \"grid\", gap: \"0.75rem\" } as const;\n\nexport function Tones() {\n  return (\n    <div style={frame}>\n      <Meter label=\"Neutral\" value={0.5} tone=\"neutral\" />\n      <Meter label=\"Positive\" value={0.5} tone=\"positive\" />\n      <Meter label=\"Negative\" value={0.5} tone=\"negative\" />\n      <Meter label=\"Warning\" value={0.5} tone=\"warning\" />\n    </div>\n  );\n}\n"
+        },
+        {
+          "name": "Sizes",
+          "title": "Sizes",
+          "code": "import { Meter } from \"@tx0tx/styles\";\n\nconst frame = { display: \"grid\", gap: \"0.75rem\" } as const;\n\nexport function Sizes() {\n  return (\n    <div style={frame}>\n      <Meter label=\"Small\" value={0.4} size=\"sm\" />\n      <Meter label=\"Medium\" value={0.4} size=\"md\" />\n    </div>\n  );\n}\n"
+        }
+      ]
+    },
+    {
       "name": "MultiSelect",
       "category": "forms",
       "description": "Picks several options from a filterable list and shows each choice as a removable chip in the field. Takes the same `items` as Select and Combobox.",

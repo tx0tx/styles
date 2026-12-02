@@ -1,0 +1,45 @@
+.jp-meter {
+  --_fill: var(--jp-color-fg-muted);
+  --_height: var(--jp-space-2);
+
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: var(--jp-meter-width, 6rem);
+  block-size: var(--_height);
+  overflow: hidden;
+  border-radius: var(--jp-radius-full);
+  background: var(--jp-color-bg-muted);
+}
+
+.jp-meter[data-size="sm"] {
+  --_height: var(--jp-space-1);
+}
+
+.jp-meter[data-tone="positive"] {
+  --_fill: var(--jp-color-success);
+}
+
+.jp-meter[data-tone="negative"] {
+  --_fill: var(--jp-color-danger);
+}
+
+.jp-meter[data-tone="warning"] {
+  --_fill: var(--jp-color-warning);
+}
+
+.jp-meter__fill {
+  display: block;
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--_fill);
+}
+
+@media (forced-colors: active) {
+  .jp-meter {
+    border: var(--jp-border-width) solid CanvasText;
+  }
+
+  .jp-meter__fill {
+    background: Highlight;
+  }
+}
