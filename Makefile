@@ -294,7 +294,11 @@ publish: test pack-check publish-dist ## Test, pack and publish the packages to 
 publish-dist: ## Publish the tarballs already in dist/ as they are, so attested bytes are the published bytes (CI only).
 	@[ -n "$(CI)" ] || { echo "publish runs from CI only"; exit 1; }
 	@ls dist/tx0tx-styles-*.tgz >/dev/null 2>&1 || { echo "no tarballs in dist/; run make pack first"; exit 1; }
-	for tarball in dist/tx0tx-styles-*.tgz; do $(PNPM) publish "$$tarball" --no-git-checks; done
+	for tarball in dist/tx0tx-styles-*.tgz; do \
+		spec=$$(tar -xOzf "$$tarball" package/package.json | jq -r '.name + "@" + .version'); \
+		if npm view "$$spec" version >/dev/null 2>&1; then echo "$$spec is already published; skipping"; continue; fi; \
+		$(PNPM) publish "$$tarball" --no-git-checks; \
+	done
 
 ##@ Tools
 
