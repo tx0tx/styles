@@ -29,9 +29,9 @@ jobs:
       config-overrides: >-
         {"include-component-in-tag":true,"changelog-sections":[{"type":"feat","section":"Features"},{"type":"fix","section":"Bug Fixes"},{"type":"perf","section":"Performance"},{"type":"deps","section":"Dependencies"},{"type":"chore","hidden":true},{"type":"test","hidden":true},{"type":"ci","hidden":true}],"initial-version":"0.1.0","plugins":[{"type":"linked-versions","groupName":"styles","components":["styles","styles-mcp","styles-cli"]}],"packages":{".":null,"packages/styles":{"component":"styles","changelog-path":"CHANGELOG.md"},"packages/mcp":{"component":"styles-mcp","changelog-path":"CHANGELOG.md"},"packages/cli":{"component":"styles-cli","changelog-path":"CHANGELOG.md"}}}
       check-commits: false # ci.yml's commits job checks them
-      app-client-id: ${{ vars.APP_CLIENT_ID }}
+      app-client-id: ${{ vars.ORG_RELEASE_PLEASE_CLIENT_ID }}
     secrets:
-      app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
+      app-private-key: ${{ secrets.ORG_RELEASE_PLEASE_PRIVATE_KEY }}
 
   publish:
     needs: release-please
